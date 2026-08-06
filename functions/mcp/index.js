@@ -41,7 +41,7 @@ function demoDefaults(tool, meta) {
     case 'get_cash_position':
       return { as_of: meta.forecast.as_of, currency: meta.currency };
     case 'check_payment':
-      return { doc_number: '00003', amount: 9500000 };
+      return { doc_number: '00003', amount: 380000000 };
     case 'reconcile':
       return {
         period: meta.reconcile.period,

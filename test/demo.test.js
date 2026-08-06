@@ -17,7 +17,7 @@ describe('frozen demo fixture', () => {
 
   test('cash position totals the starting balance', async () => {
     const pos = await open.get_cash_position({ as_of: meta.forecast.as_of });
-    expect(pos.total.amount).toBe(45000000);
+    expect(pos.total.amount).toBe(1800000000);
     expect(pos.total.currency).toBe('RUB');
   });
 
@@ -44,6 +44,6 @@ describe('frozen demo fixture', () => {
     });
     expect(fc.gap.will_occur).toBe(true);
     expect(fc.gap.first_gap_date).toBe('2026-08-12');
-    expect(fc.gap.deficit_amount).toBe(25000000);
+    expect(fc.gap.deficit_amount).toBe(1000000000);
   });
 });

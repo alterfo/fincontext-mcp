@@ -108,7 +108,7 @@ describe('MCP FaaS handler', () => {
     expect(res.statusCode).toBe(200);
     const body = JSON.parse(res.body);
     expect(body.tool).toBe('get_cash_position');
-    expect(body.result.total.amount).toBe(45000000);
+    expect(body.result.total.amount).toBe(1800000000);
     expect(body.result.total.currency).toBe('RUB');
   });
 
@@ -132,7 +132,7 @@ describe('MCP FaaS handler', () => {
     const body = JSON.parse(res.body);
     expect(body.result.gap.will_occur).toBe(true);
     expect(body.result.gap.first_gap_date).toBe('2026-08-12');
-    expect(body.result.gap.deficit_amount).toBe(25000000);
+    expect(body.result.gap.deficit_amount).toBe(1000000000);
   });
 
   test('POST /demo rejects an unknown tool with 404', async () => {

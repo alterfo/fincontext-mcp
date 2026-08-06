@@ -147,7 +147,7 @@ p { margin: 0; }
 .problem h3 { margin: 12px 0 8px; }
 .problem p { color: var(--muted); font-size: 15px; }
 
-.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
 .feature { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l); padding: 26px; transition: border-color .16s, transform .16s; }
 .feature:hover { border-color: var(--border-2); transform: translateY(-2px); }
 .feature .ico { width: 46px; height: 46px; border-radius: var(--r-m); background: rgba(239,49,36,0.10); border: 1px solid rgba(239,49,36,0.24); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
@@ -243,15 +243,45 @@ footer .row { display: flex; justify-content: space-between; align-items: center
 footer .muted { color: var(--muted-2); font-size: 14px; }
 footer a.muted:hover { color: var(--muted); }
 
+.lede-eyebrow { color: var(--muted); font-size: 18px; max-width: 720px; margin-top: 10px; }
+
+.story-list { display: grid; gap: 16px; }
+.story { display: grid; grid-template-columns: 1fr 220px; gap: 20px 30px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l); padding: 24px 28px; transition: border-color .16s; }
+.story:hover { border-color: var(--border-2); }
+.story .body h3 { margin-bottom: 8px; font-size: 19px; }
+.story .body p { color: var(--muted); font-size: 15px; }
+.story .cost { text-align: right; border-left: 1px solid var(--border); padding-left: 26px; }
+.story .cost .v { font-size: 24px; font-weight: 800; color: var(--danger); letter-spacing: -0.6px; white-space: nowrap; }
+.story .cost .l { font-size: 12.5px; color: var(--muted-2); margin-top: 5px; line-height: 1.4; }
+
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.why { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l); padding: 26px; }
+.why h3 { margin-bottom: 8px; font-size: 17px; }
+.why p { color: var(--muted); font-size: 15px; }
+.punch { margin-top: 40px; text-align: center; font-size: clamp(22px, 3.4vw, 32px); font-weight: 800; letter-spacing: -0.7px; line-height: 1.2; }
+.punch .grad { background: linear-gradient(96deg, var(--accent), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l); padding: 26px 24px; }
+.step .n { width: 34px; height: 34px; border-radius: 50%; background: rgba(239,49,36,0.12); border: 1px solid rgba(239,49,36,0.35); color: var(--accent); font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.step h3 { margin-bottom: 8px; font-size: 17px; }
+.step p { color: var(--muted); font-size: 14.5px; }
+.roadmap-line { color: var(--muted-2); font-size: 14px; margin-top: 26px; border-top: 1px solid var(--border); padding-top: 22px; max-width: 760px; }
+
 @media (max-width: 880px) {
   section { padding: 60px 0; }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .mock { order: 2; }
   .features { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
   .demo-grid { grid-template-columns: 1fr; }
   .security-grid { grid-template-columns: 1fr; }
   .security { padding: 28px; }
   .nav-links a:not(.btn) { display: none; }
+}
+@media (max-width: 620px) {
+  .story { grid-template-columns: 1fr; }
+  .story .cost { text-align: left; border-left: 0; border-top: 1px solid var(--border); padding-left: 0; padding-top: 14px; }
 }
 `;
 
@@ -362,7 +392,7 @@ const SCRIPT = `
         var body;
         try { body = RENDER[tool](res); } catch (e) { body = '<div class="exc">' + esc(e.message) + '</div>'; }
         out.innerHTML = '<div class="answer-body">' + body + '</div>' +
-          '<details class="raw"><summary>Ответ MCP-сервера (JSON)</summary><pre>' + esc(JSON.stringify(res, null, 2)) + '</pre></details>';
+          '<details class="raw"><summary>Ответ движка (JSON)</summary><pre>' + esc(JSON.stringify(res, null, 2)) + '</pre></details>';
       }
       if (result) { paint(result); return; }
       fetch(BASE + '/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tool: tool }) })
@@ -410,27 +440,38 @@ const SCRIPT = `
 })();
 `;
 
-const PROBLEMS = [
-  { n: '01', h: 'Картина размазана по банкам и площадкам', p: 'Деньги в нескольких банках плюс выплаты Ozon, Wildberries и Я.Маркета. Единой цифры не видит никто, а отчёты площадок сырые и не читаются без ручной обработки.' },
-  { n: '02', h: 'Деньги на счету есть — прибыли не видно', p: 'Комиссии, логистика, хранение, возвраты и реклама съедают маржу незаметно. Остаток на счёте ≠ прибыль, и понять реальную маржу без сведения всех данных невозможно.' },
-  { n: '03', h: 'Кассовый разрыв ловят постфактум', p: 'Площадки платят с задержкой, поставщики требуют предоплату, накладывается сезонность. О нехватке денег узнают, когда платить уже нечем.' },
-  { n: '04', h: 'Сверка и выписки — руками', p: 'Выписки, сопоставление с учётом, дубли при импорте. Часы ручной работы в Excel, а ошибки всплывают в конце месяца, когда исправлять поздно.' },
+const SCENARIOS = [
+  { h: 'Налоговая неделя, в которую всё сошлось', p: '25-е — НДС и страховые взносы. В ту же неделю аванс по зарплате и предоплата поставщику под сезон. А крупная постоплата от сети — по отсрочке на 45 дней. Месяц прибыльный, но в моменте платить нечем.', cost: '−10 млн ₽', costLabel: 'дно кассы на пике недели' },
+  { h: 'Маркетплейс заплатил не столько и не тогда', p: 'Отгрузили на 12 млн. Ozon и Wildberries удержали комиссии, логистику, штрафы и часть суммы в резерв — на счёт пришло 7,3 млн, остальное «когда-нибудь». Следующую закупку планируете вслепую.', cost: '4,7 млн ₽', costLabel: '«зависли» без понятной даты выплаты' },
+  { h: 'Деньги есть — но не на том юрлице', p: 'Остатки лежат на ООО «Розница» и на ИП под закупку, а платёж уходит с ООО «Опт». На группе профицит, а на нужном счёте в нужный день — недостаточно.', cost: 'разрыв', costLabel: 'при профиците на группе компаний' },
+  { h: 'Брать ли факторинг — решают на глаз', p: 'Ключевой клиент платит через 60 дней. Чтобы понять, нужно ли финансирование и на какую сумму, надо видеть будущий баланс по дням. Его никто не считает — берут «с запасом».', cost: 'переплата', costLabel: 'за финансирование, которого могло не быть' },
+];
+
+const WHY = [
+  { h: 'Деньги и обязательства — в разных местах', p: 'Остаток лежит в банке, а зарплата, налоги и платежи поставщикам живут в учёте. Никто автоматически не вычитает второе из первого.' },
+  { h: 'Приходы — не в срок и не полностью', p: 'Отсрочки, резервы и удержания маркетплейсов, задержки платежей. «Ожидаемые» деньги приходят позже и меньше, чем стоит в плане.' },
+  { h: 'Будущий баланс не считают по дням', p: 'Табличка казначея устаревает за день и не видит завтрашнего дна. Разрыв замечают, когда он уже наступил.' },
+];
+
+const STEPS = [
+  { h: 'Доступы — только на чтение', p: 'Токены банков и учётной системы кладутся в ваш Lockbox. FinContext видит операции, но двигать деньги физически не может.' },
+  { h: 'Всё сводится в одну модель', p: 'Операции всех счетов и проводки учёта нормализуются в единую картину: что пришло, что ушло, что запланировано.' },
+  { h: 'Баланс считается наперёд', p: 'Плановые платежи и ожидаемые приходы проецируются на календарь по дням — видно, где и на сколько касса уходит в минус.' },
+  { h: 'Вопрос — или предупреждение', p: 'Спрашиваете в своём AI-ассистенте «хватит ли до конца месяца?» — или видите приближающийся разрыв заранее, пока есть время решить.' },
 ];
 
 const FEATURES = [
+  { ico: 'chart', h: 'Прогноз кассовых разрывов', p: 'Когда и на сколько не хватит денег по плановым поступлениям и выплатам — заранее, пока ещё можно принять меры.' },
   { ico: 'wallet', h: 'Единая позиция по деньгам', p: 'Консолидированный остаток по всем банкам и счетам в один запрос — с честной пометкой, насколько свежие данные.' },
-  { ico: 'check', h: 'Проверка платежей за секунду', p: '«Прошёл ли платёж» по номеру и сумме — AI сам находит операцию в выписке, без ручного поиска.' },
+  { ico: 'check', h: 'Проверка платежей за секунду', p: '«Прошёл ли платёж» по номеру и сумме — операция находится в выписке сама, без ручного поиска.' },
   { ico: 'scale', h: 'Автосверка банк ↔ учёт', p: 'Автоматическое сопоставление выписки с учётной системой и понятный список расхождений с подсказками.' },
-  { ico: 'chart', h: 'Прогноз кассовых разрывов', p: 'Когда и на сколько не хватит денег по плановым поступлениям и выплатам — пока ещё можно принять меры.' },
-  { ico: 'layers', h: 'Коннекторы маркетплейсов', p: 'Выплаты и удержания Ozon, Wildberries и Я.Маркета — в общем финансовом контексте рядом с банками.', tag: 'скоро' },
-  { ico: 'tag', h: 'Прибыль и маржа по SKU', p: 'Реальная прибыль с учётом комиссий, логистики, хранения и возвратов — по товару и категории, а не только по счёту.', tag: 'скоро' },
 ];
 
 const ASKS = [
+  { tool: 'cashgap_forecast', q: 'Хватит денег до конца месяца?', d: 'Прогноз кассового разрыва' },
   { tool: 'get_cash_position', q: 'Сколько у нас денег по всем счетам?', d: 'Единый остаток по банкам' },
   { tool: 'check_payment', q: 'Оплата от контрагента прошла?', d: 'Поиск платежа в выписке' },
   { tool: 'reconcile', q: 'Банк сходится с учётом?', d: 'Автосверка и расхождения' },
-  { tool: 'cashgap_forecast', q: 'Хватит денег до конца месяца?', d: 'Прогноз кассового разрыва' },
 ];
 
 const SECURITY = [
@@ -452,8 +493,17 @@ function leadForm(source, buttonText) {
   );
 }
 
-function problemCard(x) {
-  return '<div class="problem"><div class="num">' + x.n + '</div><h3>' + escapeHtml(x.h) + '</h3><p>' + escapeHtml(x.p) + '</p></div>';
+function scenarioCard(x) {
+  return (
+    '<div class="story"><div class="body"><h3>' + escapeHtml(x.h) + '</h3><p>' + escapeHtml(x.p) + '</p></div>' +
+    '<div class="cost"><div class="v">' + escapeHtml(x.cost) + '</div><div class="l">' + escapeHtml(x.costLabel) + '</div></div></div>'
+  );
+}
+function whyCard(x) {
+  return '<div class="why"><h3>' + escapeHtml(x.h) + '</h3><p>' + escapeHtml(x.p) + '</p></div>';
+}
+function stepCard(x, i) {
+  return '<div class="step"><div class="n">' + (i + 1) + '</div><h3>' + escapeHtml(x.h) + '</h3><p>' + escapeHtml(x.p) + '</p></div>';
 }
 function featureCard(x) {
   return (
@@ -511,7 +561,7 @@ function heroMock(meta, startKopecks) {
   return (
     '<div class="mock">' +
     '<div class="bar"><i></i><i></i><i></i></div>' +
-    '<div class="q">Вы: <b>Сколько у нас денег и хватит ли до конца месяца?</b></div>' +
+    '<div class="q">Вы: <b>Хватит ли денег до конца месяца?</b></div>' +
     '<div class="a-metric">' + escapeHtml(formatRub(startKopecks)) + '</div>' +
     '<div class="a-sub">сейчас, по всем счетам · обновлено сегодня</div>' +
     '<div class="start"><span>Дальше по плану платежей:</span><span>остаток</span></div>' +
@@ -530,15 +580,15 @@ function landingHtml(demo) {
     '<!doctype html>\n<html lang="ru">\n<head>\n' +
     '<meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
-    '<title>FinContext — все деньги бизнеса, банки и маркетплейсы, в одном ответе AI</title>\n' +
-    '<meta name="description" content="FinContext сводит счета всех банков и маркетплейсов в единый финансовый контекст для AI-ассистента: реальный кэш, статус платежей, автосверка и прогноз кассовых разрывов. Self-hosted, данные не покидают ваш контур.">\n' +
+    '<title>FinContext — предупреждает кассовый разрыв до того, как денег не хватит</title>\n' +
+    '<meta name="description" content="FinContext следит за деньгами бизнеса и заранее показывает кассовый разрыв: сколько денег сейчас, хватит ли до конца месяца, сходится ли банк с учётом. Self-hosted — данные не покидают ваш контур.">\n' +
     '<style>' + STYLE + '</style>\n' +
     '</head>\n<body>\n' +
     '<nav><div class="wrap row">' +
     '<div class="brand"><span class="dot"></span> FinContext</div>' +
     '<div class="nav-links">' +
-    '<a href="#problem">Проблема</a>' +
-    '<a href="#features">Возможности</a>' +
+    '<a href="#pain">Знакомо?</a>' +
+    '<a href="#how">Как работает</a>' +
     '<a href="#demo">Демо</a>' +
     '<a href="#security">Безопасность</a>' +
     '<a href="#cta" class="btn btn-primary">Получить доступ</a>' +
@@ -546,10 +596,10 @@ function landingHtml(demo) {
 
     '<header class="hero"><div class="wrap hero-grid">' +
     '<div>' +
-    '<span class="eyebrow">Финансовый контекст для AI-ассистента</span>' +
-    '<h1>Все деньги бизнеса — <span class="grad">банки и маркетплейсы</span> — в одном ответе AI</h1>' +
-    '<p class="lede">FinContext сводит счета всех банков и площадок в единую финансовую картину. ' +
-    'Реальный кэш, статус платежей, автосверка и прогноз кассовых разрывов — на один вопрос, без выгрузок и Excel.</p>' +
+    '<span class="eyebrow">Управление деньгами группы компаний</span>' +
+    '<h1>Прибыль есть — <span class="grad">а платить нечем</span></h1>' +
+    '<p class="lede">Деньги размазаны по счетам и банкам, обязательства копятся в учёте, крупные приходы идут с отсрочкой. ' +
+    'FinContext сводит это в одну модель и считает баланс по дням наперёд — и показывает кассовый разрыв за недели до того, как он случится.</p>' +
     leadForm('hero', 'Получить доступ') +
     '<div class="lead-note">Развернём демо на ваших данных. Без спама — только по делу.</div>' +
     '<div class="hero-note"><span class="lk">🔒</span><div><b>Это не облачный сервис.</b> FinContext разворачивается в вашем Yandex Cloud: данные и токены банков остаются у вас, у нас доступа к ним нет.</div></div>' +
@@ -563,43 +613,48 @@ function landingHtml(demo) {
     '</div></header>\n' +
 
     '<div class="logos"><div class="wrap inner">' +
-    '<span class="label">Подключается к вашим банкам, площадкам и учёту:</span>' +
+    '<span class="label">Работает поверх ваших банков и учёта:</span>' +
     '<span class="chip">Точка</span>' +
     '<span class="chip">МойСклад</span>' +
-    '<span class="chip soon">Ozon</span>' +
-    '<span class="chip soon">Wildberries</span>' +
-    '<span class="chip soon">Я.Маркет</span>' +
-    '<span class="chip soon">1С</span>' +
-    '<span class="chip soon">Контур</span>' +
+    '<span class="chip soon">другие банки</span>' +
     '</div></div>\n' +
 
-    '<section id="problem"><div class="wrap">' +
-    '<div class="section-head"><h2>Бизнес растёт — а деньги как в тумане</h2>' +
-    '<p>Чем больше счетов, площадок и платежей, тем дороже обходится «знать примерно».</p></div>' +
-    '<div class="grid-auto">' + PROBLEMS.map(problemCard).join('') + '</div>' +
+    '<section id="pain"><div class="wrap">' +
+    '<div class="section-head"><h2>Знакомо? На этом встают компании с прибылью</h2>' +
+    '<p>Кассовый разрыв — не про убыточный бизнес. Он про то, что деньги есть, но не на том счёте и не в тот день. Вот как это выглядит на практике.</p></div>' +
+    '<div class="story-list">' + SCENARIOS.map(scenarioCard).join('') + '</div>' +
     '</div></section>\n' +
 
-    '<section id="features"><div class="wrap">' +
-    '<div class="section-head"><h2>Что делает FinContext</h2>' +
-    '<p>Ответы, которые нужны каждый день — на языке вопроса к AI. Часть уже работает, часть на подходе.</p></div>' +
-    '<div class="features">' + FEATURES.map(featureCard).join('') + '</div>' +
+    '<section id="why"><div class="wrap">' +
+    '<div class="section-head"><h2>Почему остаток на счёте вам врёт</h2>' +
+    '<p>Цифра в банке показывает прошлое. Она не знает про то, что вы уже должны, и про то, что вам ещё не заплатили.</p></div>' +
+    '<div class="why-grid">' + WHY.map(whyCard).join('') + '</div>' +
+    '<div class="punch">Остаток на счёте <span class="grad">≠ деньги, которые у вас есть</span></div>' +
     '</div></section>\n' +
 
-    '<section><div class="wrap band">' +
-    '<h2>Не ещё один дашборд, который надо «вести»</h2>' +
-    '<p>Вы уже пользуетесь AI-ассистентом. FinContext через MCP даёт ему контекст о ваших деньгах — и он отвечает на живые вопросы сам. Учиться новому интерфейсу не нужно.</p>' +
+    '<section id="how"><div class="wrap">' +
+    '<div class="section-head"><h2>Как работает FinContext</h2>' +
+    '<p>Никакого нового интерфейса, который надо «вести». Подключаете источники — дальше он считает сам.</p></div>' +
+    '<div class="steps">' + STEPS.map(stepCard).join('') + '</div>' +
     '</div></section>\n' +
 
     '<section id="demo"><div class="wrap">' +
-    '<div class="section-head"><h2>Посмотрите на реальном примере</h2>' +
-    '<p>Живые ответы движка на данных примера. Ничего подключать не нужно — выберите вопрос.</p></div>' +
+    '<div class="section-head"><h2>Тот же расчёт — на живом примере</h2>' +
+    '<p>Ответы движка на данных примера. Ничего подключать не нужно — выберите вопрос.</p></div>' +
     '<div class="demo-panel">' +
-    '<div class="scenario">Сценарий: <b>' + scenario + '</b>. На счёте 450 000 ₽, но впереди аренда, зарплата и закупка — а оптовый приход только в конце месяца.</div>' +
+    '<div class="scenario">Сценарий: <b>' + scenario + '</b>. На счетах ~18 млн ₽, но впереди налоговая неделя, аванс по зарплате и предоплата поставщику — а крупная постоплата от сети придёт позже.</div>' +
     '<div class="demo-grid">' +
     '<div class="ask-list">' + ASKS.map(askCard).join('') + '</div>' +
-    '<div class="answer" id="answer"><div class="empty">Выберите вопрос слева — AI ответит по данным примера.</div></div>' +
+    '<div class="answer" id="answer"><div class="empty">Выберите вопрос слева — движок ответит по данным примера.</div></div>' +
     '</div>' +
     '</div>' +
+    '</div></section>\n' +
+
+    '<section id="features"><div class="wrap">' +
+    '<div class="section-head"><h2>Что уже работает сегодня</h2>' +
+    '<p>Без «скоро» — это функции, которые отвечают на вопросы уже сейчас.</p></div>' +
+    '<div class="features">' + FEATURES.map(featureCard).join('') + '</div>' +
+    '<p class="roadmap-line">Дальше — коннекторы маркетплейсов (Ozon, Wildberries) и 1С, чтобы выплаты и удержания площадок ложились в ту же картину рядом с банками.</p>' +
     '</div></section>\n' +
 
     '<section id="security"><div class="wrap"><div class="security">' +
@@ -611,7 +666,7 @@ function landingHtml(demo) {
     '<div class="flow">' +
     '<div class="node">Банки и маркетплейсы<small>токены в вашем Lockbox</small></div>' +
     '<span class="arrow">→</span>' +
-    '<div class="node accent">FinContext MCP<small>работает у вас</small></div>' +
+    '<div class="node accent">FinContext<small>работает у вас</small></div>' +
     '<span class="arrow">→</span>' +
     '<div class="node">Ваш AI-ассистент<small>ваши вопросы</small></div>' +
     '</div></div>' +
@@ -628,14 +683,14 @@ function landingHtml(demo) {
     '</div></div></section>\n' +
 
     '<section id="cta"><div class="wrap"><div class="cta">' +
-    '<h2>Сведите все деньги бизнеса в одну картину</h2>' +
+    '<h2>Узнайте о следующем кассовом разрыве заранее</h2>' +
     '<p>Оставьте рабочий email — развернём демо на ваших данных и покажем, как это работает у вас.</p>' +
     leadForm('cta', 'Получить доступ') +
     '</div></div></section>\n' +
 
     '<footer><div class="wrap row">' +
     '<div class="brand"><span class="dot"></span> FinContext</div>' +
-    '<span class="muted">Финансовый контекст для AI-ассистента бизнеса · Self-hosted · Данные в вашем контуре</span>' +
+    '<span class="muted">Контроль денег бизнеса и прогноз кассовых разрывов · Self-hosted · Данные в вашем контуре</span>' +
     '</div></footer>\n' +
 
     '<script>window.__DEMO__ = ' + embedJson(embedded) + '; window.__BASE__ = ' + embedJson(data.baseUrl || '') + ';</script>\n' +
