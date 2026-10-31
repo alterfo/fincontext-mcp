@@ -65,3 +65,23 @@ Mapping:
 Note: this is financial aggregation of marketplace settlements — distinct from the crowded "AI review-reply for sellers" niche. It reinforces the neutral, cross-source moat rather than competing with the platforms' own tools.
 
 Both Ozon and WB are declared as future **premium** connectors (`connectors:ozon`, `connectors:wb`). API keys are self-serve, so they are cheaper to onboard than gated bank APIs — a good early premium track once M0 validation confirms demand.
+
+### Fetching the API docs (the 498 problem) — verified 2026-10-04
+
+The seller dev portals are behind anti-bot walls; a plain HTTP client does **not** work:
+
+- **`dev.wildberries.ru`** returns **HTTP 498** to `curl` / `webfetch` (both direct and via the Mac
+  SOCKS/Privoxy proxy). The 498 body is a JS challenge (`/__wbaas/challenges/antibot…`), not content.
+  **A headless Chrome passes it** — same chromedp pattern as `~/dev/tools/domain-picker` uses for
+  reg.ru: `headless=new`, `enable-automation=false`, `disable-blink-features=AutomationControlled`,
+  `AddScriptToEvaluateOnNewDocument` patching `navigator.webdriver`, a real desktop UA, then poll a
+  few seconds for the challenge to clear. With that, the "Документы и бухгалтерия" docs load: seller
+  **balance**, **financial reports**, and **documents**, gated by the token category **«Финансы»**.
+- **`docs.ozon.ru`** is a different block: through the proxy it serves Ozon's own "Похоже, нет
+  соединения / выключите VPN" page (Ozon rejects VPN/proxy ranges). Fetch it over the **direct**
+  channel, not the proxy.
+
+Practical rule for connector work: **do not scrape these portals with `curl`** — use the headless
+browser path, or read the docs from a browser. This only concerns reading *documentation*; the
+connector itself talks to the JSON API with the seller's token, which is not behind the antibot.
+
