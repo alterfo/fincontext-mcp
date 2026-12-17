@@ -36,7 +36,7 @@ const PAGE_CSS = `
   a { color: #38bdf8; }
 `;
 
-function buyPage(price, paymentNote = '') {
+function buyPage(price, paymentNote = '', renewal = '') {
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -52,7 +52,9 @@ function buyPage(price, paymentNote = '') {
 <p class="lead">Лицензия на 12 месяцев. Открывает прогноз кассового разрыва, сверку, алерты и коннекторы 1С и Контур.</p>
 <p class="price">${formatRub(price)} <span>в год</span></p>
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
+${renewal ? `<p class="fine">Если текущая лицензия ещё действует, новый срок добавится к ней.</p>` : ''}
 <form id="buyForm">
+<input type="hidden" id="renewal" value="${escapeHtml(renewal)}">
 <label for="email">Email для связи по заказу</label>
 <input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email">
 <button type="submit">Оплатить</button>
@@ -69,7 +71,7 @@ ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
     e.preventDefault();
     msg.textContent = '';
     btn.disabled = true;
-    fetch('/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value }) })
+    fetch('/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value, renewal_of: document.getElementById('renewal').value }) })
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (data && data.confirmation_url) { window.location.href = data.confirmation_url; return; }
@@ -107,6 +109,14 @@ function licensePage(info) {
     }
   }
   if (status === 'paid' && info.license) {
+    const renewalHref = orderId
+      ? `/buy?renew=${encodeURIComponent(orderId)}&utm_source=license_renewal`
+      : '';
+    const renewalLink = renewalHref
+      ? `<p><a href="${escapeHtml(renewalHref)}">${expired ? 'Купить новую лицензию' : 'Продлить лицензию'}</a></p>`
+      : expired
+        ? '<p><a href="/buy?utm_source=license_renewal">Купить новую лицензию</a></p>'
+        : '';
     const clientConfig = info.endpoint
       ? JSON.stringify(
           {
@@ -135,7 +145,7 @@ function licensePage(info) {
 <p class="brand">aprox</p>
 <h1>Оплата получена</h1>
 <p class="lead">${validity} Сохраните ключ и ссылку на эту страницу.</p>
-${expired ? '<p><a href="/buy?utm_source=license_renewal">Купить новую лицензию</a></p>' : ''}
+${renewalLink}
 <textarea id="key" readonly>${escapeHtml(info.license)}</textarea>
 <p><button type="button" id="copy">Скопировать ключ</button></p>
 <p id="msg" class="msg" role="status"></p>

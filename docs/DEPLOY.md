@@ -121,6 +121,12 @@ An expired key shows a renewal link to `/buy?utm_source=license_renewal`.
 Page and email dates use `Europe/Moscow`.
 It also shows a ready MCP client config with the hosted `/mcp` URL and the Pro key header.
 The self-hosted `FINCONTEXT_PRO_KEY` instruction stays below it.
+An active key also offers `Продлить лицензию` at
+`/buy?renew=<order_id>&utm_source=license_renewal`. `POST /buy` accepts `renewal_of`
+only for an existing paid order with an expiry and stores it on the new order.
+After payment, the new expiry is `max(now, previous expiry) + license_days`; an
+expired previous key starts from now. An invalid renewal reference returns 400
+`invalid_renewal`.
 
 After a paid order is saved, the handler emails the key and the absolute `/license` link to
 `order.email`. This uses the same Postbox sender as lead alerts: `lead_notify_from`

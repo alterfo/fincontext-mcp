@@ -44,6 +44,32 @@ describe('buy page', () => {
     expect(moscowDate).toContain('Ключ действует до 18 декабря 2099');
   });
 
+  test('paid licence offers early renewal that preserves the remaining term', () => {
+    const active = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      orderId: 'ord-123',
+      expiresAt: '2099-12-17T20:40:00.000Z',
+    });
+    expect(active).toContain('Продлить лицензию');
+    expect(active).toContain('href="/buy?renew=ord-123&amp;utm_source=license_renewal"');
+    const expired = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      orderId: 'ord-123',
+      expiresAt: '2000-01-01T00:00:00.000Z',
+    });
+    expect(expired).toContain('Купить новую лицензию');
+    expect(expired).toContain('renew=ord-123');
+  });
+
+  test('buyPage carries a renewal reference into the checkout request', () => {
+    const html = buyPage('49000.00', '', 'ord-123');
+    expect(html).toContain('id="renewal" value="ord-123"');
+    expect(html).toContain('renewal_of: document.getElementById');
+    expect(html).toContain('новый срок добавится к ней');
+  });
+
   test('licensePage provides a ready hosted MCP client config with the key', () => {
     const html = licensePage({
       status: 'paid',

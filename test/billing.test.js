@@ -38,6 +38,16 @@ describe('billing', () => {
     expect(check.payload.exp).toBe(Math.floor(now.getTime() / 1000) + 365 * 86400);
   });
 
+  test('licenseFor extends from a later renewal expiry instead of shortening it', () => {
+    const { publicKeyPem, privateKeyPem } = generateKeyPair();
+    const now = new Date('2026-12-17T10:00:00.000Z');
+    const base = new Date('2027-03-27T10:00:00.000Z');
+    const license = licenseFor({ email: 'buyer@shop.ru' }, { days: 365, privateKey: privateKeyPem }, now, base);
+    const check = verifyLicense(license, { publicKey: publicKeyPem, now: Math.floor(now.getTime() / 1000) });
+    expect(check.valid).toBe(true);
+    expect(check.payload.exp).toBe(Math.floor(base.getTime() / 1000) + 365 * 86400);
+  });
+
   test('orderItem and decodeItem round-trip', () => {
     const order = {
       id: 'abc',
@@ -48,6 +58,7 @@ describe('billing', () => {
       created_at: '2026-12-17T10:00:00.000Z',
       paid_at: '',
       license_email_sent_at: '',
+      renewal_of: '',
       amount: '49000.00',
       method: 'yookassa',
       amount_usdt: '',

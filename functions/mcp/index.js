@@ -182,6 +182,17 @@ async function deliverLicenseEmail(cfg, order) {
   }
 }
 
+async function issueLicense(cfg, order, now = new Date()) {
+  let base = now;
+  if (order.renewal_of) {
+    const prior = await loadOrder(cfg, order.renewal_of);
+    const priorExpiry = prior && prior.status === 'paid' ? licenseExpiry(prior.license) : null;
+    if (priorExpiry && priorExpiry.getTime() > base.getTime()) base = priorExpiry;
+  }
+  order.license = licenseFor(order, cfg, now, base);
+  return order.license;
+}
+
 async function retryLicenseEmails() {
   if (!licenseEmailConfigured()) return { attempted: 0, sent: 0 };
   const cfg = billingConfig();
@@ -431,6 +442,25 @@ async function handleBuy(event) {
     return response(503, { ok: false, error: 'billing_not_configured' }, CORS_HEADERS);
   }
 
+  let renewalOf = '';
+  if (payload.renewal_of) {
+    const candidate = clampStr(payload.renewal_of, 64);
+    if (!/^[0-9a-f-]{36}$/i.test(candidate)) {
+      return response(400, { ok: false, error: 'invalid_renewal' }, CORS_HEADERS);
+    }
+    let prior;
+    try {
+      prior = await loadOrder(cfg, candidate);
+    } catch (err) {
+      console.log(`[BUY] renewal lookup failed: ${err.message}`);
+      return response(502, { ok: false, error: 'renewal_lookup_failed' }, CORS_HEADERS);
+    }
+    if (!prior || prior.status !== 'paid' || !licenseExpiry(prior.license)) {
+      return response(400, { ok: false, error: 'invalid_renewal' }, CORS_HEADERS);
+    }
+    renewalOf = candidate;
+  }
+
   const order = {
     id: crypto.randomUUID(),
     email,
@@ -439,6 +469,7 @@ async function handleBuy(event) {
     license: '',
     created_at: new Date().toISOString(),
     paid_at: '',
+    renewal_of: renewalOf,
     amount: cfg.price,
     method: useYooKassa ? 'yookassa' : 'crypto',
     amount_usdt: '',
@@ -519,7 +550,7 @@ async function handleYooKassa(event) {
     order.status = 'paid';
     order.payment_id = payment.id;
     order.paid_at = new Date().toISOString();
-    order.license = licenseFor(order, cfg, new Date());
+    await issueLicense(cfg, order);
     await saveOrder(cfg, order);
     await deliverLicenseEmail(cfg, order);
     return response(200, { ok: true }, CORS_HEADERS);
@@ -555,6 +586,7 @@ async function handleLicense(event) {
       200,
       licensePage({
         status: 'paid',
+        orderId: id,
         license: order.license,
         email: order.email,
         expiresAt: expiry ? expiry.toISOString() : '',
@@ -716,7 +748,7 @@ async function handleCryptoStatus(event) {
     order.status = 'paid';
     order.payment_id = tx.transaction_id || '';
     order.paid_at = new Date().toISOString();
-    order.license = licenseFor(order, cfg, new Date());
+    await issueLicense(cfg, order);
     await saveOrder(cfg, order);
     await deliverLicenseEmail(cfg, order);
     return response(200, { status: 'paid', license: order.license });
@@ -806,7 +838,7 @@ async function confirmPendingCrypto() {
     order.status = 'paid';
     order.payment_id = tx.transaction_id || '';
     order.paid_at = new Date().toISOString();
-    order.license = licenseFor(order, cfg, new Date());
+    await issueLicense(cfg, order);
     await saveOrder(cfg, order);
     await deliverLicenseEmail(cfg, order);
     paid += 1;
@@ -916,7 +948,9 @@ module.exports.handler = async function handler(event, _context) {
       : cryptoAvailable(cryptoConfig())
         ? 'Оплата в USDT (TRC-20). Сумма в USDT фиксируется на момент заказа по курсу ЦБ.'
         : '';
-    return htmlResponse(200, buyPage(bcfg.price, paymentNote));
+    const renew = queryOf(event).renew || '';
+    const renewal = /^[0-9a-f-]{36}$/i.test(renew) ? renew : '';
+    return htmlResponse(200, buyPage(bcfg.price, paymentNote, renewal));
   }
 
   if (path === '/buy' && method === 'POST') {

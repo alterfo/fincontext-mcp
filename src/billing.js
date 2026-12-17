@@ -107,8 +107,9 @@ async function fetchPayment(cfg, paymentId) {
   return res.json;
 }
 
-function licenseFor(order, cfg, now = new Date()) {
-  const exp = Math.floor(now.getTime() / 1000) + cfg.days * 86400;
+function licenseFor(order, cfg, now = new Date(), baseTime = now) {
+  const start = baseTime instanceof Date && baseTime.getTime() > now.getTime() ? baseTime : now;
+  const exp = Math.floor(start.getTime() / 1000) + cfg.days * 86400;
   const payload = { sub: order.email, plan: 'pro', modules: KNOWN_MODULES.slice(), exp };
   return signLicense(payload, cfg.privateKey);
 }
@@ -140,6 +141,7 @@ function orderItem(order) {
     'created_at',
     'paid_at',
     'license_email_sent_at',
+    'renewal_of',
     'amount',
     'method',
     'amount_usdt',
