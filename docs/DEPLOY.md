@@ -211,6 +211,9 @@ Example MCP client configuration (streamable-HTTP transport):
 }
 ```
 
+MCP responses return `Access-Control-Allow-Origin: *`; browser preflight allows
+`X-FinContext-Pro-Key`, `MCP-Protocol-Version` and `Last-Event-ID`.
+
 Without a Pro-key the server exposes the open tools (`get_cash_position`,
 `check_payment`). With a valid Pro-key the premium tools (`reconcile`,
 `cashgap_forecast`) appear in `tools/list` and become callable — verified

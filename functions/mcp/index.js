@@ -44,7 +44,8 @@ const INDEXNOW_KEY = 'e51652d33e564e8d502422b50d9e6c1c';
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization, Mcp-Session-Id',
+  'Access-Control-Allow-Headers':
+    'Content-Type, Authorization, Mcp-Session-Id, MCP-Protocol-Version, Last-Event-ID, X-FinContext-Pro-Key',
 };
 
 const PDMM_DIR = path.join(__dirname, 'pdmm-assets');
@@ -286,7 +287,7 @@ async function handleJsonRpc(event) {
     const raw = decodeBody(event);
     message = JSON.parse(raw);
   } catch (_err) {
-    return response(200, makeError(null, ERROR.PARSE, 'Parse error: invalid JSON.'));
+    return response(200, makeError(null, ERROR.PARSE, 'Parse error: invalid JSON.'), CORS_HEADERS);
   }
 
   const isDemo = pathOf(event) === '/demo/mcp';
@@ -294,14 +295,14 @@ async function handleJsonRpc(event) {
   const result = await handleMessage(message, ctx);
 
   if (result === null) {
-    return response(202, null);
+    return response(202, null, CORS_HEADERS);
   }
   if (isDemo && result && result.result && result.result.serverInfo) {
     result.result.serverInfo = { ...result.result.serverInfo, name: 'fincontext-mcp-demo' };
     result.result.instructions =
       'Frozen demo data (August 2026), not a real company. All four tools are unlocked.';
   }
-  return response(200, result);
+  return response(200, result, CORS_HEADERS);
 }
 
 function queryOf(event) {

@@ -282,10 +282,22 @@ describe('MCP FaaS handler', () => {
     expect(JSON.parse(res.body).error).toBe('invalid_email');
   });
 
-  test('OPTIONS preflight returns 204 with CORS headers', async () => {
-    const res = await handler({ httpMethod: 'OPTIONS' });
+  test('MCP OPTIONS preflight returns 204 and allows the Pro key and protocol headers', async () => {
+    const res = await handler({ httpMethod: 'OPTIONS', path: '/mcp' });
     expect(res.statusCode).toBe(204);
     expect(res.headers['Access-Control-Allow-Methods']).toContain('POST');
+    expect(res.headers['Access-Control-Allow-Headers']).toContain('X-FinContext-Pro-Key');
+    expect(res.headers['Access-Control-Allow-Headers']).toContain('MCP-Protocol-Version');
+    expect(res.headers['Access-Control-Allow-Headers']).toContain('Last-Event-ID');
+  });
+
+  test('MCP JSON-RPC success, parse error and notification responses carry CORS headers', async () => {
+    const success = await handler(post({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }));
+    expect(success.headers['Access-Control-Allow-Origin']).toBe('*');
+    const error = await handler(post('{not json'));
+    expect(error.headers['Access-Control-Allow-Origin']).toBe('*');
+    const notification = await handler(post({ jsonrpc: '2.0', method: 'notifications/initialized' }));
+    expect(notification.headers['Access-Control-Allow-Origin']).toBe('*');
   });
 
   test('notification-only POST returns 202 with empty body', async () => {
