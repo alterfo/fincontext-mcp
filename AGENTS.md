@@ -105,6 +105,8 @@ endpoint.
   date from the signed expiry, and do not describe it as an email reminder.
 - The USDT pay page polls `/crypto/status` every 30 seconds and redirects to the licence page.
   Keep its automatic-check copy aligned with that script.
+- Render the buy page's USDT steps only when `paymentNote` names USDT, so a YooKassa deployment
+  does not show crypto wallet instructions.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 

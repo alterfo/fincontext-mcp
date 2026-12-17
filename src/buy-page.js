@@ -139,10 +139,22 @@ const PAGE_CSS = `
   button:disabled { opacity: .5; cursor: default; }
   .msg { min-height: 24px; color: #f87171; }
   .fine { margin-top: 28px; color: #8fa0b5; font-size: 14px; }
+  .steps { margin: 12px 0 24px; padding-left: 22px; color: #b6c2d4; }
+  .steps li { margin: 6px 0; }
   textarea { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: inherit; font: 13px/1.5 ui-monospace, monospace; }
   code { color: #38bdf8; }
   a { color: #38bdf8; }
 `;
+
+function cryptoPaymentSteps(paymentNote) {
+  if (!paymentNote.includes('USDT')) return '';
+  return `<h2>Как проходит оплата</h2>
+<ol class="steps">
+<li>Нажмите «Оплатить» — сайт покажет точную сумму в USDT и адрес кошелька.</li>
+<li>Отправьте эту сумму в сети Tron (TRC-20), без округления.</li>
+<li>После подтверждения сети страница сама откроет лицензию с ключом.</li>
+</ol>`;
+}
 
 function buyPage(price, paymentNote = '', renewal = '') {
   return `<!DOCTYPE html>
@@ -162,6 +174,7 @@ ${pageMeta('Купить лицензию FinContext MCP Pro: прогноз к�
 <p class="price">${formatRub(price)} <span>в год</span></p>
 <p class="fine">Около ${formatRub(Number(price) / 12)} в месяц при годовой оплате. Платёж один раз в год.</p>
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
+${cryptoPaymentSteps(paymentNote)}
 ${renewal ? `<p class="fine">Если текущая лицензия ещё действует, новый срок добавится к ней.</p>` : ''}
 <form id="buyForm">
 <input type="hidden" id="renewal" value="${escapeHtml(renewal)}">
