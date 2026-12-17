@@ -15,6 +15,8 @@
 Установка для Cline и LLM-агентов — [`llms-install.md`](llms-install.md) (remote Streamable HTTP или self-hosted Terraform).
 Agent Skill для каталогов навыков — [`skills/fincontext-cash-control/SKILL.md`](skills/fincontext-cash-control/SKILL.md).
 
+Статьи: [Хабр](https://habr.com/ru/articles/1121634/) · [vc.ru](https://vc.ru/life/3330711-kak-rasschitat-kassovyy-razryv-sellera) · [dev.to](https://dev.to/amiwho/fincontext-mcp-a-self-hosted-mcp-server-for-russian-smb-cash-flow-4pn6).
+
 ## Kiro
 
 [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=fincontext-mcp&config=%7B%22url%22%3A%22https%3A%2F%2Fd5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
