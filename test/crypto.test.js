@@ -159,6 +159,19 @@ describe('crypto checkout', () => {
       const again = await handler({ httpMethod: 'GET', path: '/crypto/status', queryStringParameters: { order: buy.order } });
       expect(JSON.parse(again.body).license).toBe(paidBody.license);
 
+      orders.get(secondBuy.order).amount_usdt.S = buy.amount_usdt;
+      transfers = [...transfers, { ...transfers[0], transaction_id: 'tx-crypto-2' }];
+      const reused = await handler({
+        httpMethod: 'GET',
+        path: '/crypto/status',
+        queryStringParameters: { order: secondBuy.order },
+      });
+      const reusedBody = JSON.parse(reused.body);
+      expect(reusedBody.status).toBe('paid');
+      const secondCheck = verifyLicense(reusedBody.license, { publicKey: publicKeyPem });
+      expect(secondCheck.valid).toBe(true);
+      expect(secondCheck.payload.sub).toBe('second-buyer@shop.ru');
+
       const redirect = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
       expect(redirect.statusCode).toBe(302);
     } finally {

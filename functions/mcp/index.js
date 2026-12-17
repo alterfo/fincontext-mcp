@@ -633,8 +633,8 @@ async function handleCryptoStatus(event) {
       console.log(`[CRYPTO] scan failed: ${err.message}`);
       return response(200, { status: 'pending' });
     }
-    const tx = findMatchingTransfer(transfers, ccfg.address, order.amount_usdt);
-    if (!tx) return response(200, { status: 'pending' });
+    const candidate = findMatchingTransfer(transfers, ccfg.address, order.amount_usdt);
+    if (!candidate) return response(200, { status: 'pending' });
 
     let orders;
     try {
@@ -646,8 +646,11 @@ async function handleCryptoStatus(event) {
     const used = new Set(
       orders.filter((o) => o.id !== order.id && o.status === 'paid' && o.payment_id).map((o) => o.payment_id)
     );
-    if (tx.transaction_id && used.has(tx.transaction_id)) {
-      console.log(`[CRYPTO] transfer ${tx.transaction_id} already used by another order`);
+    const tx = findMatchingTransfer(transfers, ccfg.address, order.amount_usdt, used);
+    if (!tx) {
+      if (candidate.transaction_id && used.has(candidate.transaction_id)) {
+        console.log(`[CRYPTO] transfer ${candidate.transaction_id} already used by another order`);
+      }
       return response(200, { status: 'pending' });
     }
 

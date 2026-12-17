@@ -148,9 +148,13 @@ In the YooKassa dashboard set the HTTP notification URL to
 When YooKassa is not configured and `crypto_usdt_address` is set, `POST /buy` creates a crypto
 order: it converts `license_price` at the CBR USD rate and chooses a cents suffix unused by every
 pending order. A failed order scan or an exhausted suffix range returns `502 crypto_create_failed`.
-The buyer gets `/pay?order=<id>` with the exact amount and address. `GET /crypto/status?order=<id>` scans
-TronGrid for the matching confirmed USDT transfer and signs the license on match. One transfer can pay at most one order: the matcher skips any `transaction_id` already stored as `payment_id` on a paid order (both in `/crypto/status` and in the timer), and a failed orders scan leaves the order `pending`. `GET /pay`
-redirects to `/license?order=<id>` after payment.
+The buyer gets `/pay?order=<id>` with the exact amount and address. `GET /crypto/status?order=<id>`
+scans TronGrid for the matching confirmed USDT transfer and signs the license on match. One
+transfer can pay at most one order: the matcher skips any `transaction_id` already stored as
+`payment_id` on a paid order (both in `/crypto/status` and in the timer), and a failed orders scan
+leaves the order `pending`. It continues past a used transfer to a later unused transfer with the
+same amount, so a reused quote still unlocks its new order. `GET /pay` redirects to
+`/license?order=<id>` after payment.
 
 `yandex_function_trigger.crypto_timer` invokes the function every 5 minutes with a timer event.
 It scans pending orders and signs licenses without a page hit. The pending `/license` page also
