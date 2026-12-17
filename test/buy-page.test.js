@@ -28,12 +28,14 @@ describe('buy page', () => {
       expiresAt: '2099-12-17T20:40:00.000Z',
     });
     expect(future).toContain('Ключ действует до 17 декабря 2099');
+    expect(future).not.toContain('utm_source=license_renewal');
     const past = licensePage({
       status: 'paid',
       license: 'abc.def',
       expiresAt: '2000-01-01T00:00:00.000Z',
     });
     expect(past).toContain('Срок ключа истёк 1 января 2000');
+    expect(past).toContain('href="/buy?utm_source=license_renewal"');
   });
 
   test('licensePage provides a ready hosted MCP client config with the key', () => {
