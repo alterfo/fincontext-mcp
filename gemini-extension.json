@@ -1,11 +1,11 @@
 {
   "name": "fincontext-mcp",
   "version": "0.1.1",
-  "description": "Finance context for a Russian SMB: cash position, payment check, statement reconciliation, cash-gap forecast.",
+  "description": "Try FinContext MCP on frozen data: cash position, payment check, reconciliation and cash-gap forecast. Self-host for live company data.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "fincontext": {
-      "httpUrl": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp"
+      "httpUrl": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp"
     }
   }
 }

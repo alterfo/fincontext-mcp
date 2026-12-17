@@ -10,7 +10,7 @@
 
 Сервер опубликован в официальном MCP Registry: `io.github.alterfo/fincontext-mcp` (<https://registry.modelcontextprotocol.io/v0/servers?search=fincontext-mcp>), метаданные — [`server.json`](server.json). Опубликованная запись 0.1.1 ещё указывает на публичный `/mcp` без данных компании. Для демо используйте `/demo/mcp`, для боевых данных — свой endpoint из Terraform.
 
-Расширение для Gemini CLI — [`gemini-extension.json`](gemini-extension.json) (тема репозитория `gemini-cli-extension`).
+Расширение для Gemini CLI — [`gemini-extension.json`](gemini-extension.json): подключает публичное демо `/demo/mcp` без ключа (тема репозитория `gemini-cli-extension`).
 
 Установка для Cline и LLM-агентов — [`llms-install.md`](llms-install.md) (демо `/demo/mcp` или self-hosted Terraform).
 Agent Skill для каталогов навыков — [`skills/fincontext-cash-control/SKILL.md`](skills/fincontext-cash-control/SKILL.md).

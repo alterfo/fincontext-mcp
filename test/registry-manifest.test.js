@@ -21,3 +21,13 @@ describe('MCP registry manifest', () => {
     expect(readme).toContain('Для демо используйте `/demo/mcp`');
   });
 });
+
+describe('Gemini CLI extension manifest', () => {
+  test('points at the frozen demo endpoint, not the empty production MCP', () => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, 'gemini-extension.json'), 'utf8'));
+    const url = new URL(manifest.mcpServers.fincontext.httpUrl);
+    expect(url.pathname).toBe('/demo/mcp');
+    expect(url.pathname).not.toBe('/mcp');
+    expect(manifest.description).toContain('frozen data');
+  });
+});

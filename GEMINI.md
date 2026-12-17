@@ -11,5 +11,6 @@ Tools:
 - `reconcile` — reconcile a bank statement against the accounting ledger for a period.
 - `cashgap_forecast` — projected daily balances and any cash gap, with assumptions.
 
-The hosted endpoint serves a frozen demo fixture. For real data the client deploys
-the server into their own Yandex Cloud; see README.md and docs/DEPLOY.md.
+The extension connects to the public `/demo/mcp` endpoint: frozen sample data for one
+company, not real company data. All four tools work there without a key. For real data,
+deploy the server into your own Yandex Cloud; see README.md and docs/DEPLOY.md.

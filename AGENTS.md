@@ -41,6 +41,8 @@ endpoint.
   description, Open Graph and Twitter metadata stay in sync.
 - Use Cline's documented `type: "streamableHttp"` in client JSON; do not rely on an undocumented
   `http` alias. Keep the licence-page config, `llms-install.md` and the `docs/DEPLOY.md` example aligned.
+- Hosted `/mcp` returns an empty cash position and only the two open tools. Point public demo
+  manifests and examples at `/demo/mcp`; keep `server.json` and `gemini-extension.json` aligned.
 - The Audit PDMM landing source is `landing-pdmm/`; `functions/mcp/pdmm-assets/` is its deployed
   copy. Keep them identical. Its `tokens.css`, `fonts.css`, `components.css` and `fonts/` are
   vendored from `../design-system`; refresh `tokens.css` and `components.css` from `dist/` when
