@@ -344,3 +344,9 @@ submission.
 - Added a `Current scope` section to `/llms.txt`: only Tochka and MoySklad connectors, Apache-2.0 code with two free tools, Pro reconcile/forecast/alerts, and self-hosted-only hosting. Regression tests now lock these facts and reject the all-banks wording.
 - Gate: 39 suites, 413 tests, lint, build. Commit `3dd2627`, deployed version `d4e8g63eqt2tnfgrog7j`. Live `/llms.txt` contains all four scope facts; the pushed README at that commit has the corrected wording. IndexNow accepted `/llms.txt` at both endpoints.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared.
+
+## Historical plan no longer reads as current scope (2026-12-17 22:18Z)
+
+- README linked `docs/PLAN.md` as the "full plan", but that file still described 1C/Kontur connectors, all banks and YooKassa as current. Added a prominent historical-document banner with the shipped Точка/МойСклад scope and renamed the README link to "исходный план и контекст (исторический)".
+- Gate: 39 suites, 413 tests, lint, build. Commit `8a01ccf`, no function deploy needed. Verified the pushed plan starts with the banner and the current-branch README still states the limited connector scope.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared.
