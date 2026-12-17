@@ -91,7 +91,7 @@ describe('analytics coverage', () => {
       const res = await handler({ httpMethod: 'GET', path: pagePath });
       const anchors = [...res.body.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
       const funnel = anchors.filter((a) =>
-        /href="\/(buy|demo|calculator|support|privacy)(?:[?#][^"]*)?"/.test(a)
+        /href="\/(buy|demo|calculator|connect|support|privacy)(?:[?#][^"]*)?"/.test(a)
       );
       expect(funnel.length).toBeGreaterThan(0);
       for (const anchor of funnel) expect(anchor).toContain('data-track="');

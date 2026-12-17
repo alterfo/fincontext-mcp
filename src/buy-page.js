@@ -87,6 +87,11 @@ const BUY_FAQ = [
     answer:
       'В вашем Yandex Cloud: сервер устанавливается через Terraform, а токены банков и учёта остаются в вашем Lockbox.',
   },
+  {
+    question: 'Облако оплачивается отдельно?',
+    answer:
+      'Да. Сервер и таблицы работают в вашем аккаунте Yandex Cloud по его тарифам. Лицензия облако не оплачивает, готового managed-сервиса нет.',
+  },
 ];
 
 function buyFaqMarkup() {
@@ -165,6 +170,7 @@ ${renewal ? `<p class="fine">Если текущая лицензия ещё д�
 <p id="resume" class="fine" hidden></p>
 <p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ и ссылку на неё.</p>
 <p class="fine">Хотите сначала проверить? <a href="/demo" data-track="cta_demo_buy">Демо всех четырёх инструментов без ключа</a>.</p>
+<p class="fine"><a href="/connect" data-track="cta_connect_buy">Как подключить сервер к Cline — пошаговая инструкция</a>.</p>
 <h2>Вопросы перед покупкой</h2>
 ${buyFaqMarkup()}
 <script type="application/ld+json">${buyFaqJsonLd()}</script>

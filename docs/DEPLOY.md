@@ -104,8 +104,9 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   The tracker loads on the landing and all server-rendered funnel pages:
   `/demo`, `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/connect`, `/support`,
   `/privacy`.
-- Every link on a public server-rendered page to `/buy`, `/demo`, `/calculator`, `/support` and
-  `/privacy` carries a `data-track` event, so a click is recorded separately from the page view.
+- Every link on a public server-rendered page to `/buy`, `/demo`, `/calculator`, `/connect`,
+  `/support` and `/privacy` carries a `data-track` event, so a click is recorded separately from
+  the page view.
 - A successful calculator submission emits `calculator_result` through `window.aproxTrack`;
   entered amounts stay in the browser and are not sent. Calculator and `/cashgap` action links
   carry tracked events, and the calculator buy link shows the configured annual price.
