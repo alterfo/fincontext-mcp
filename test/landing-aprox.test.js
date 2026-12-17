@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 const { handler } = require('../functions/mcp/index');
 
 const root = path.join(__dirname, '..');
@@ -115,6 +116,37 @@ describe('calculator', () => {
     expect(res.body).toContain('Калькулятор кассового разрыва');
     const home = await handler({ httpMethod: 'GET', path: '/' });
     expect(home.body).toContain('href="/calculator"');
+  });
+
+  test('calculator accounts for the delayed payout when showing the closing balance', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/calculator' });
+    const script = res.body.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const run = (payout) => {
+      const listeners = {};
+      const form = {
+        balance: { value: '60000' },
+        monthly: { value: '300000' },
+        payout: { value: payout },
+        delay: { value: '14' },
+        addEventListener: (name, fn) => {
+          listeners[name] = fn;
+        },
+      };
+      const out = { hidden: true, innerHTML: '' };
+      const document = { getElementById: (id) => (id === 'calcForm' ? form : out) };
+      vm.runInNewContext(script, { document });
+      listeners.submit({ preventDefault: () => {} });
+      return out;
+    };
+
+    const covered = run('400000');
+    expect(covered.hidden).toBe(false);
+    expect(covered.innerHTML).toContain('на <strong>6 дн.</strong>');
+    expect(covered.innerHTML).toContain('<strong>80 000 ₽</strong>');
+    expect(covered.innerHTML).toContain('остаток составит <strong>320 000 ₽</strong>');
+
+    const short = run('0');
+    expect(short.innerHTML).toContain('Выплаты не хватит: нужно ещё <strong>80 000 ₽</strong>');
   });
 });
 

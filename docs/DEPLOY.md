@@ -206,7 +206,9 @@ Every indexable page carries one meta description and one canonical URL built fr
 49000 RUB. Order-specific `/license` and `/pay` pages are `noindex`. `GET
 /e51652d33e564e8d502422b50d9e6c1c.txt` is the IndexNow key; after a deploy submit the URLs to
 `https://api.indexnow.org/indexnow`. `GET /llms.txt` serves a plain-text description of both MCP
-endpoints, tools and pages for AI crawlers.
+endpoints, tools and pages for AI crawlers. The `/calculator` days-of-cash result covers
+expenses only; its closing balance after the delayed payout uses the monthly payout input and
+shows any remaining shortfall.
 
 ## MCP Registry listing
 

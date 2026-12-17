@@ -46,6 +46,7 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
     e.preventDefault();
     var balance = Number(form.balance.value) || 0;
     var monthly = Number(form.monthly.value) || 0;
+    var payout = Math.max(0, Number(form.payout.value) || 0);
     var delay = Math.max(0, Number(form.delay.value) || 0);
     var daily = monthly / 30;
     if (daily <= 0) { out.hidden = false; out.textContent = 'Заполните расходы в месяц.'; return; }
@@ -55,6 +56,9 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
     html += '<p>Денег на счетах хватит примерно на <strong>' + days + ' дн.</strong> без новых поступлений.</p>';
     if (gap > 0) html += '<p>При задержке выплаты на ' + delay + ' дн. нехватка составит <strong>' + money(gap) + '</strong>.</p>';
     else html += '<p>Задержка ' + delay + ' дн. разрыва не даст.</p>';
+    var after = balance - daily * delay + payout;
+    html += '<p>После задержанной выплаты остаток составит <strong>' + money(after) + '</strong>.</p>';
+    if (after < 0) html += '<p>Выплаты не хватит: нужно ещё <strong>' + money(-after) + '</strong>.</p>';
     out.innerHTML = html;
     out.hidden = false;
   });
