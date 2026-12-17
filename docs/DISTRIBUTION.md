@@ -26,6 +26,7 @@ submission.
 | mcpharbor.dev | 2026-12-17 | POSTed the official `server.json` to `https://ai.mcpharbor.dev/api/v0/servers` → 202 accepted, status `pending` (maintainer review). |
 | Gemini CLI extension gallery | 2026-12-17 | Added `gemini-extension.json` (httpUrl → the MCP endpoint), `GEMINI.md`, and the repo topic `gemini-cli-extension`. The gallery crawler picks tagged repos daily. |
 | punkpeye/awesome-mcp-servers | 2026-12-17 | PR #23512 adds FinContext MCP to Finance & Fintech with the Glama connector badge. `check-submission` CI passed; awaiting maintainer merge. |
+| punkpeye/awesome-remote-mcp-servers | 2026-12-17 | PR #8918 adds the three-line Finance entry (endpoint, Glama connector badge, 🔓). CI passed; labels `endpoint-ok`, `has-connector`; starred the repo. |
 
 ## Gaps
 
