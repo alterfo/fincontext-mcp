@@ -33,6 +33,7 @@ submission.
 | Kiro registry (kiro.dev) | 2026-12-17 | Submitted the MCP server form: use case "Russian SMB cash flow", repo URL, remote config JSON. Added the Add to Kiro install badge + privacy and support links to the README. Confirmation: "We've received your submission". Awaiting review. |
 | MobinX/awesome-mcp-list | 2026-12-17 | PR #2134 adds one bullet in Finance & Fintech, format per CONTRIBUTING.md (stars badge + repo link). Awaiting review. |
 | Cline MCP Marketplace | 2026-12-17 | Issue #4963 with repo URL, 400×400 PNG logo (fincontext-icon.png) and a tested setup: `cline mcp add … --transport streamable-http --yes --json` → installed, warnings []. Added `llms-install.md`. Awaiting maintainer review. |
+| grok-build.directory (ex cursor.directory) | 2026-12-17 | Signed in with GitHub; added `.mcp.json`, `mcp.json` and the Agent Plugins `plugin.json` (commit `a181e5b`); Scan repo detected the MCP server. Published → https://grok-build.directory/plugins/fincontext-mcp ("unpublished and hidden … once the security agent finishes"). Awaiting the scan. |
 
 ## Gaps
 
