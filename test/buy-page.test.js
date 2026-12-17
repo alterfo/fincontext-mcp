@@ -70,6 +70,22 @@ describe('buy page', () => {
     expect(html).toContain('новый срок добавится к ней');
   });
 
+  test('paid licence offers a link copy and a downloadable key backup', () => {
+    const html = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      orderId: 'ord-123',
+      expiresAt: '2099-12-17T20:40:00.000Z',
+    });
+    expect(html).toContain('id="copy-link"');
+    expect(html).toContain('id="download"');
+    expect(html).toContain('navigator.clipboard.writeText(window.location.href)');
+    expect(html).toContain('expires_at: "2099-12-17T20:40:00.000Z"');
+    expect(html).toContain('order.replace(/[^A-Za-z0-9-]/g');
+    expect(html).toContain('URL.createObjectURL(blob)');
+    expect(html).toContain('URL.revokeObjectURL(link.href)');
+  });
+
   test('licensePage builds an MCP client config for the own deployed endpoint', () => {
     const html = licensePage({
       status: 'paid',

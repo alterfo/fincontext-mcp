@@ -156,6 +156,7 @@ function licensePage(info) {
 ${renewalLink}
 <textarea id="key" readonly>${escapeHtml(info.license)}</textarea>
 <p><button type="button" id="copy">Скопировать ключ</button></p>
+<p><button type="button" id="copy-link">Скопировать ссылку на лицензию</button> <button type="button" id="download">Скачать резервную копию</button></p>
 <p id="msg" class="msg" role="status"></p>
 <h2>Подключение MCP-клиента</h2>
 <p class="fine">Сервер работает в вашем Yandex Cloud. Замените URL в конфиге на значение <code>terraform output -raw mcp_endpoint</code>. Публичный <code>/mcp</code> на этом сайте не содержит данных вашей компании.</p>
@@ -182,6 +183,36 @@ if (configButton) {
     else if (document.execCommand('copy')) { done(); }
   });
 }
+document.getElementById('copy-link').addEventListener('click', function () {
+  var done = function () { document.getElementById('msg').textContent = 'Ссылка на лицензию скопирована.'; };
+  if (navigator.clipboard) { navigator.clipboard.writeText(window.location.href).then(done); }
+  else {
+    var area = document.createElement('textarea');
+    area.value = window.location.href;
+    document.body.appendChild(area);
+    area.select();
+    if (document.execCommand('copy')) { done(); }
+    area.remove();
+  }
+});
+document.getElementById('download').addEventListener('click', function () {
+  var order = new URLSearchParams(window.location.search).get('order') || '';
+  var backup = {
+    license: document.getElementById('key').value,
+    order_id: order,
+    license_url: window.location.href,
+    expires_at: ${JSON.stringify(info.expiresAt || '').replace(/</g, '\\u003c')}
+  };
+  var blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  var link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'fincontext-license-' + (order.replace(/[^A-Za-z0-9-]/g, '').slice(0, 64) || 'pro') + '.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+  document.getElementById('msg').textContent = 'Резервная копия скачана.';
+});
 </script>
 <script src="/tracker.js"></script>
 </body>
