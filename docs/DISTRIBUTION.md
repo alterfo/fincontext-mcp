@@ -77,3 +77,4 @@ submission.
 - LobeHub listing updated to 0.1.1 via `lhm plugin update`.
 - Developers Digest MCP Directory (mcp.developersdigest.tech): no visible submit form and no FinContext entry; likely fed from the official registry. Not submitted.
 - agentskills.my: form requires a specified license (MIT recommended). The repo has no LICENSE file and its license wording conflicts (README proprietary, package.json Apache-2.0), so not submitted.
+- Hacker News: created account `alterfo` (creds `~/.config/fincontext/hn.json`, mode 600). Show HN is restricted site-wide right now (`showlim`); a regular submission redirected to `toonew` — "Sorry, your account isn't able to submit this site." No post.
