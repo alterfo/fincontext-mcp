@@ -40,6 +40,8 @@ endpoint.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
+- Keep the README's first screen buyer-oriented: state 49 000 ₽/год, the live USDT-only public
+  checkout and automatic key, YooKassa as self-hosted only, and a keyless `/demo` link.
 - Keep the `Current scope` and `Corrections` blocks in `/llms.txt`: third-party catalogue text may
   persist outdated claims about a proprietary product, a managed service, or 1C/Kontur connectors.
 - Keep FAQPage JSON-LD in the visible FAQ body, not `<head>`. The metadata guard rejects

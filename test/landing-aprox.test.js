@@ -323,6 +323,10 @@ describe('installation docs', () => {
     expect(readme).toContain('токены Точки и МойСклад (read-only)');
     expect(readme).not.toContain('1С-Контур');
     expect(readme).toContain('Исходный план и контекст (исторический): [`docs/PLAN.md`](docs/PLAN.md).');
+    expect(readme).toContain('**Pro-лицензия стоит 49 000 ₽ в год.**');
+    expect(readme).toContain('**Попробовать демо без ключа:**');
+    expect(readme).toContain('**Купить Pro-лицензию за 49 000 ₽/год:**');
+    expect(readme).toContain('На публичном сайте оплата в USDT (TRC-20)');
     const plan = fs.readFileSync(path.join(root, 'docs/PLAN.md'), 'utf8');
     expect(plan).toContain('> **Исторический документ.** Это исходный план, а не описание текущей реализации.');
     expect(plan).toContain('Сейчас реализованы только коннекторы Точки и МойСклад. Коннекторов к 1С и Контуру нет.');
