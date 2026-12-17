@@ -82,3 +82,4 @@ submission.
 ## Landing
 
 - 2026-12-17 18:00Z: added a visible `FinContext MCP — MCP-сервер для AI-агентов` block and an `MCP` nav link to the landing (commit `c963d9d`), deployed live; IndexNow root URL → 200. Previously FinContext MCP appeared only in `<title>`, meta and the footer.
+- 2026-12-17 18:00Z: published dev.to article "FinContext MCP: a self-hosted MCP server for Russian SMB cash flow" — https://dev.to/amiwho/fincontext-mcp-a-self-hosted-mcp-server-for-russian-smb-cash-flow-4pn6 (id 5295837, POST /api/articles → 201; tags mcp, ai, finance, selfhosted; canonical → landing; ai_disclosure_level `fully_autonomous`). Visible on https://dev.to/t/mcp. API key in `~/.config/fincontext/devto.json` (mode 600); account `amiwho` (Oleg Sidorkin) via GitHub `alterfo`.
