@@ -166,6 +166,7 @@ describe('MCP FaaS handler', () => {
     expect(res.headers['Content-Type']).toContain('text/html');
     for (const tool of ['get_cash_position', 'check_payment', 'reconcile', 'cashgap_forecast']) {
       expect(res.body).toContain(`data-tool="${tool}"`);
+      expect(res.body).toContain(`data-track="demo_${tool}"`);
     }
     expect(res.body).toContain("fetch('/demo'");
     expect(res.body).toContain('<script src="/tracker.js"></script>');

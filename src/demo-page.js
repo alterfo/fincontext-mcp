@@ -26,14 +26,14 @@ function demoPage() {
 <h1>Демо FinContext MCP</h1>
 <p class="lead">Вымышленная компания, данные за 2 августа 2026. Ключ не нужен: все четыре инструмента открыты.</p>
 <p>Нажмите кнопку. Ответ вернёт тот же обработчик, который доступен MCP-клиенту на <code>POST /demo/mcp</code>.</p>
-<button class="tool" type="button" data-tool="get_cash_position">Остаток на счетах<code>get_cash_position</code></button>
-<button class="tool" type="button" data-tool="check_payment">Проверить платёж<code>check_payment</code></button>
-<button class="tool" type="button" data-tool="reconcile">Сверить выписку с учётом<code>reconcile</code></button>
-<button class="tool" type="button" data-tool="cashgap_forecast">Прогноз кассового разрыва<code>cashgap_forecast</code></button>
+<button class="tool" type="button" data-tool="get_cash_position" data-track="demo_get_cash_position">Остаток на счетах<code>get_cash_position</code></button>
+<button class="tool" type="button" data-tool="check_payment" data-track="demo_check_payment">Проверить платёж<code>check_payment</code></button>
+<button class="tool" type="button" data-tool="reconcile" data-track="demo_reconcile">Сверить выписку с учётом<code>reconcile</code></button>
+<button class="tool" type="button" data-tool="cashgap_forecast" data-track="demo_cashgap_forecast">Прогноз кассового разрыва<code>cashgap_forecast</code></button>
 <p id="msg" class="msg" role="status"></p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
 <p class="fine">На экране сырой JSON. Компания вымышленная, данные заморожены.</p>
-<p class="fine"><a href="/buy">Купить лицензию Pro — 49 000 ₽/год</a> · <a href="/">На главную</a> · <a href="/calculator">Калькулятор</a> · <a href="/support">Поддержка</a></p>
+<p class="fine"><a href="/buy" data-track="cta_buy_demo">Купить лицензию Pro — 49 000 ₽/год</a> · <a href="/">На главную</a> · <a href="/calculator">Калькулятор</a> · <a href="/support">Поддержка</a></p>
 </main>
 <script>
 (function () {
