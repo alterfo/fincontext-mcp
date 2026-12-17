@@ -313,3 +313,9 @@ submission.
 - The paid `/license` page now offers a local `.ics` download. The calendar event is seven days before the signed expiry, links to the existing `renew` checkout and says that no email is sent. Tests cover a valid future expiry, expired and near-term exclusions, CRLF line folding, byte bounds and the missing-order fallback. Gate: 38 suites, 409 tests, lint, build. Commit `13e78ac`, deployed version `d4etggdf5ivp26oodus1`.
 - Chrome at 390 and 901px showed no page-level overflow. The tested page produced a 577-byte `.ics` download with CRLF and the expected event fields. A live paid page could not be rendered because there are zero paid orders and the single pending order was not touched; live `/` returned 200 and `/license` without an order returned 400 with `no-store`. No public URL changed, so IndexNow was not called.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
+
+## Checkout intent instrumentation (2026-12-17 22:06Z)
+
+- Checkout now records `buy_submit`, `buy_created` and `buy_failed` without the buyer email. The USDT page tracks copy, check, confirmation, licence and support actions; the licence page tracks renewal, reminder, backup, copy, support and activation actions. No payload includes the licence key.
+- Gate: 39 suites, 412 tests, lint, build. Commit `ab5b1fc`, deployed version `d4eajlfkp7nv0ijhoq2k`. Live `/buy` has the three submit events and `no-store`; the packaged pay and licence pages contain the new event names. No public URL changed, so IndexNow was not called.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The pending order is the previously recorded smoke-test order; no new buyer appeared.
