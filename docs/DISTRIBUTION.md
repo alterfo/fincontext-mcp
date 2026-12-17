@@ -1,0 +1,38 @@
+# Distribution log
+
+Where FinContext MCP is listed, submitted, or was deliberately skipped. Update after each
+submission.
+
+## Live
+
+| Channel | Entry | Notes |
+|---|---|---|
+| Official MCP Registry | `io.github.alterfo/fincontext-mcp`, `https://registry.modelcontextprotocol.io/v0/servers?search=fincontext-mcp` | `server.json` at repo root; republish with `mcp-publisher`. |
+| mcpub | `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net` | Registered via the `submit` tool at `https://mcpub.dev/mcp`; needs `GET /.well-known/mcp.json`. |
+| skillfoxx.ru | `https://skillfoxx.ru/en/mcp/fincontext-mcp` | Auto-created listing (outdated wording). |
+
+## Waiting for review
+
+| Channel | Submitted | Status |
+|---|---|---|
+| mcpservers.org (wong2 list's site) | 2026-12-17 | Free plan, accepted: "Отправка успешна". Review up to 2 weeks, email notification. Filled: Finance, registry name, remote URL and the remote-connections checkbox. |
+| mcp.directory | 2026-12-17 | "Server Submitted!", publish within 24 hours. |
+| TensorBlock/awesome-mcp-servers | 2026-12-17 | Issue #10490; bot opened draft PR #10491. Needs maintainer merge. |
+| Glama | 2026-12-17 | Syncs the official Registry's Streamable HTTP endpoints hourly. `glama.json` added so the listing can be claimed. |
+
+## Gaps
+
+- `GET /.well-known/mcp.json` is served for mcpub (`functions/mcp/index.js` + `infra/openapi.yaml.tftpl`).
+- `glama.json` at repo root names `alterfo` as maintainer.
+- mcpservers.org and mcp.directory both used the public commit email `osidorkin85@gmail.com` for notifications.
+
+## Skipped
+
+- MCP Market (mcpmarket.com): paid only now ($29 / $69); the free queue is gone.
+- AgenticSkills: the submission form is closed ("This form is closed for now").
+- MCPHubs: submission redirects to a sign-in modal (email/password account required).
+- mcp.so, mcpfinder.org: paid.
+- PulseMCP: submissions paused; imports the official Registry when they reopen.
+- appcypher/awesome-mcp-servers: archived; PR cannot be created.
+- Awesome lists that require an OSS license: the product is proprietary.
+- Smithery: registry shutdown announced for 2026-10-31; not attempted.
