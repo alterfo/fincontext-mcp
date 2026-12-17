@@ -42,6 +42,8 @@ endpoint.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
 - Keep the `Current scope` and `Corrections` blocks in `/llms.txt`: third-party catalogue text may
   persist outdated claims about a proprietary product, a managed service, or 1C/Kontur connectors.
+- Keep FAQPage JSON-LD in the visible FAQ body, not `<head>`. The metadata guard rejects
+  Wildberries/Ozon there even inside a negative connector disclaimer.
 - The homepage is the FinContext MCP page, not the old Aprox consulting offer. List only Tochka and
   MoySklad as connectors; do not restore Wildberries/Ozon/1C API claims, setup fees or retainers.
 - The homepage source is `landing-aprox/index.html`, copied to `functions/mcp/aprox-assets`.

@@ -58,6 +58,25 @@ describe('aprox landing', () => {
     expect(home.body).not.toContain('коннекторы 1С и Контур');
   });
 
+  test('homepage FAQ schema matches the visible buyer answers', async () => {
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    const faq = [...home.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((data) => data['@type'] === 'FAQPage');
+    expect(faq.mainEntity).toHaveLength(6);
+    const visible = home.body
+      .replace(/<script[\s\S]*?<\/script>/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/\s+([.,:;])/g, '$1');
+    for (const item of faq.mainEntity) {
+      expect(item['@type']).toBe('Question');
+      expect(visible).toContain(item.name);
+      expect(visible).toContain(item.acceptedAnswer.text);
+    }
+    expect(home.body).toContain('<section id="faq"');
+  });
+
   test('landing describes only the shipped connectors, tools and prices', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     for (const stale of [

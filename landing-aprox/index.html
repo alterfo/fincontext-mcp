@@ -188,6 +188,25 @@
       <p><a href="/connect" data-track="cta_connect_deploy">Подключить Cline к демо: пошаговая инструкция</a></p>
     </section>
 
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Это облачный сервис или self-hosted?","acceptedAnswer":{"@type":"Answer","text":"Это self-hosted MCP-сервер. Он разворачивается через Terraform в вашем Yandex Cloud, а токены хранятся в вашем Lockbox. Прав на перевод денег и изменение учёта сервер не получает."}},{"@type":"Question","name":"С какими банками и учётными системами он работает?","acceptedAnswer":{"@type":"Answer","text":"В поставке только два коннектора: Точка для счетов, выписок и операций и МойСклад для входящих и исходящих платежей. Коннекторов к API 1С, Контура, Wildberries и Ozon нет."}},{"@type":"Question","name":"Что доступно без лицензии?","acceptedAnswer":{"@type":"Answer","text":"Без лицензии работают get_cash_position и check_payment. Pro-лицензия открывает reconcile, cashgap_forecast и алерты."}},{"@type":"Question","name":"Сколько стоит лицензия и как её получить?","acceptedAnswer":{"@type":"Answer","text":"Pro-лицензия стоит 49 000 ₽ в год, это около 4 083 ₽ в месяц. Ключ выдаётся автоматически после подтверждения платежа."}},{"@type":"Question","name":"Можно ли попробовать без токенов и ключа?","acceptedAnswer":{"@type":"Answer","text":"В демо доступны все четыре инструмента на замороженных данных вымышленной компании. Для MCP-клиента используйте /demo/mcp без заголовков."}},{"@type":"Question","name":"Что инструмент вернёт, если данных нет?","acceptedAnswer":{"@type":"Answer","text":"get_cash_position добавит предупреждение, а не покажет пустой остаток как подтверждённый ноль. Статус not_found в check_payment не подтверждает отсутствие платежа."}}]}</script>
+    <section id="faq" class="block reveal">
+      <div class="sec-head">
+        <h2>Вопросы перед установкой</h2>
+      </div>
+      <h3>Это облачный сервис или self-hosted?</h3>
+      <p>Это self-hosted MCP-сервер. Он разворачивается через Terraform в вашем Yandex Cloud, а токены хранятся в вашем Lockbox. Прав на перевод денег и изменение учёта сервер не получает.</p>
+      <h3>С какими банками и учётными системами он работает?</h3>
+      <p>В поставке только два коннектора: <strong>Точка</strong> для счетов, выписок и операций и <strong>МойСклад</strong> для входящих и исходящих платежей. Коннекторов к API 1С, Контура, Wildberries и Ozon нет.</p>
+      <h3>Что доступно без лицензии?</h3>
+      <p>Без лицензии работают <code>get_cash_position</code> и <code>check_payment</code>. Pro-лицензия открывает <code>reconcile</code>, <code>cashgap_forecast</code> и алерты.</p>
+      <h3>Сколько стоит лицензия и как её получить?</h3>
+      <p>Pro-лицензия стоит 49 000 ₽ в год, это около 4 083 ₽ в месяц. Ключ выдаётся автоматически после подтверждения платежа.</p>
+      <h3>Можно ли попробовать без токенов и ключа?</h3>
+      <p>В <a href="/demo" data-track="cta_demo_faq">демо</a> доступны все четыре инструмента на замороженных данных вымышленной компании. Для MCP-клиента используйте <code>/demo/mcp</code> без заголовков.</p>
+      <h3>Что инструмент вернёт, если данных нет?</h3>
+      <p><code>get_cash_position</code> добавит предупреждение, а не покажет пустой остаток как подтверждённый ноль. Статус <code>not_found</code> в <code>check_payment</code> не подтверждает отсутствие платежа.</p>
+    </section>
+
     <section id="license" class="block reveal">
       <div class="sec-head">
         <h2>Лицензия Pro</h2>
