@@ -43,6 +43,9 @@ describe('seo routes', () => {
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });
       expect(key.statusCode).toBe(200);
       expect(key.body).toBe('e51652d33e564e8d502422b50d9e6c1c');
+      const wellKnown = await handler({ httpMethod: 'GET', path: '/.well-known/mcp.json' });
+      expect(wellKnown.statusCode).toBe(200);
+      expect(JSON.parse(wellKnown.body).mcp).toBe('https://example.test/mcp');
     } finally {
       if (prev === undefined) delete process.env.PUBLIC_BASE_URL;
       else process.env.PUBLIC_BASE_URL = prev;

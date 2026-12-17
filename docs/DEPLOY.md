@@ -163,7 +163,8 @@ canonical + Open Graph and a Product JSON-LD with price 49000 RUB. `GET
 MCP Registry under the name `io.github.alterfo/fincontext-mcp`. To republish after a metadata
 change, install `mcp-publisher` from the `modelcontextprotocol/registry` releases, run
 `mcp-publisher login github` (device flow) and `mcp-publisher publish` from the repo root. Glama
-imports streamable-HTTP servers from the registry on an hourly schedule.
+imports streamable-HTTP servers from the registry on an hourly schedule. `GET /.well-known/mcp.json`
+serves the descriptor that the open mcpub directory checks before listing the endpoint.
 
 ## Support tickets
 

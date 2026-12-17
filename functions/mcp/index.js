@@ -756,6 +756,15 @@ module.exports.handler = async function handler(event, _context) {
     return htmlResponse(200, calculatorPage());
   }
 
+  if (method === 'GET' && path === '/.well-known/mcp.json') {
+    const body = JSON.stringify({
+      name: 'fincontext-mcp',
+      description: 'FinContext MCP — self-hosted financial context for Russian SMB',
+      mcp: `${siteBaseUrl()}/mcp`,
+    });
+    return assetResponse(200, body, 'application/json; charset=utf-8');
+  }
+
   if (method === 'GET' && path === '/robots.txt') {
     return assetResponse(200, robotsTxt(), 'text/plain; charset=utf-8');
   }

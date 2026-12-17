@@ -411,6 +411,17 @@ paths:
       responses:
         "200":
           description: Payment status JSON
+  /.well-known/mcp.json:
+    get:
+      summary: MCP directory well-known descriptor (mcpub)
+      operationId: wellKnownMcp
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JSON descriptor
   /robots.txt:
     get:
       summary: Crawler rules and sitemap link
