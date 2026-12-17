@@ -41,6 +41,7 @@ submission.
 | AIBase MCP Directory | 2026-12-17 | Submitted via https://mcp.aibase.com/submit after Google sign-in; `My Submitted MCP` shows FinContext MCP, type MCP Server, `Pending review` (submitted 19:00Z). |
 
 | apis.io | 2026-12-17 | Posted to its `/api/v1/submit` with the offered unverified fallback. Response: `already_queued` — the github.com URL was already in the profiling queue; "we will reply to the address you gave when it is live". |
+| Perplexity Connectors | 2026-12-17 | Submitted the 8-page Perplexity Connector Submission form (Google Forms, 19:09Z). Confirmation: "Thank you for submitting your connector for evaluation." No personal follow-ups; email only if the connector goes live. Company: FinContext, individual developer; auth: API key `X-FinContext-Pro-Key`; Streamable HTTP; protocol 2025-06-18; endpoint `/mcp`; SVG logo + headline submitted. |
 
 ## Gaps
 
@@ -151,3 +152,12 @@ submission.
 - Fields: Name FinContext MCP, Type MCP Server, URL https://github.com/alterfo/fincontext-mcp, 400×400 `fincontext-icon.png`, Service Configuration `{type: streamableHttp, config: {mcpServers: {"FinContext MCP": {type: streamableHttp, url: https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp}}}}`.
 - Confirmation: "Submitted, we'll process it ASAP". Table row: Pending review, submission time 2026-12-18 03:00:49 (site time, UTC+8 → 19:00Z). Google account kalinon7@gmail.com.
 - 18:52Z: landing and README list both Habr articles (commit `8bcd076`); deployed, live HTML contains 1121634 and 1121640.
+
+## Perplexity Connectors (2026-12-17 19:09Z)
+
+- Submitted the Perplexity Connector Submission form: https://docs.google.com/forms/d/e/1FAIpQLSddQ-HqoCdva79emMp1QJ5KvVAPO_4rmKdD_M3fP7RkNWflAA/viewform (linked from https://pplx.ai/connector-form-submission), 8 pages, Google account kalinon7@gmail.com.
+- Company: FinContext; legal entity: individual developer (no legal entity); website the landing; stage Private, 1–50 employees; HQ Russia; submitter Oleg Sidorkin, Founder, osidorkin85@gmail.com. Primary user segments: Small business or team + Developer.
+- Server: production endpoint `/mcp`, docs README link, authentication API key in `X-FinContext-Pro-Key`, Streamable HTTP only, MCP protocol 2025-06-18, universal endpoint. Rate limits: no application-level limit; 1s/2s/4s backoff on 5xx. Versioning: semver, server 0.1.1, GitHub Releases. Auth: no OAuth; signed Pro key, 365-day expiry, no refresh; rotation invalidates.
+- Data: read-only tools get_cash_position, check_payment, reconcile, cashgap_forecast; categories Business records + Financial; self-hosted in the customer's Yandex Cloud; privacy policy `/privacy`; no certifications. Demo: `POST /demo/mcp`, frozen synthetic dataset 2026-08-02, no key. Evaluation dataset link: `src/demo-data.json`. Owner and security contact: Oleg Sidorkin, osidorkin85@gmail.com; support `/support`; best-effort 2 business days.
+- Card: `fincontext-icon.svg` uploaded, headline "See Russian SMB cash across banks, payments, and the cash-gap forecast."
+- Confirmation: "Thank you for submitting your connector for evaluation." The form gives no progress updates and will email only if the connector goes live.
