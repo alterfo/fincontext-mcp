@@ -125,3 +125,9 @@ submission.
 - Habr karma gate: «Я пиарюсь» requires karma ≥ 30 (toast: «У вас недостаточно кармы»), so the article was published in the top-level hubs without it.
 - The article gives the architecture (Terraform in the client's Yandex Cloud, Lockbox, YDB) and curl examples for `POST /demo/mcp`. The first submit attempts returned «Запрос уже был обработан»; a fresh editor reload and resubmit worked.
 - 18:41Z: the landing MCP block and README now link the Habr, vc.ru and dev.to articles (commit `b5b1abb`; deployed, live HTML 200 with all three URLs).
+
+## ToolsDK MCP Registry (2026-12-17 18:45Z)
+
+- Opened PR https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2215 adding `packages/finance-fintech/fincontext-mcp.json`: `@toolsdk-remote/fincontext-mcp`, streamable-http at the live `/mcp`, runtime `node`, license `Proprietary`.
+- Fork `alterfo/toolsdk-mcp-registry`, branch `fincontext-mcp`, commit `04c4192`. Starred the registry from alterfo and checked the Star confirmation in the PR body.
+- `node scripts/validate-registry.mjs --all`: 6852 files, 0 errors. CI: biome and Package Schema Check passed. Awaiting review.
