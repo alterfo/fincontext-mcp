@@ -32,7 +32,9 @@ ${pageMeta('Как подключить FinContext MCP к Cline через Strea
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }
-  pre { overflow-x: auto; padding: 12px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: #cbd5e1; font: 13px/1.5 ui-monospace, monospace; }
+  article code { overflow-wrap: anywhere; }
+  pre { max-width: 100%; overflow-x: auto; padding: 12px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: #cbd5e1; font: 13px/1.5 ui-monospace, monospace; }
+  pre code { overflow-wrap: normal; }
 </style>
 </head>
 <body>

@@ -18,6 +18,7 @@ describe('client connection guide', () => {
     expect(res.body).toContain('terraform output -raw mcp_endpoint');
     expect(res.body).toContain('get_cash_position');
     expect(res.body).toContain('cashgap_forecast');
+    expect(res.body).toContain('article code { overflow-wrap: anywhere; }');
     expect(res.body).not.toMatch(/>\s*(?:aprox|Aprox)\s*</);
   });
 
