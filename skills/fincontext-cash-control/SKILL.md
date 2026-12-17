@@ -12,9 +12,11 @@ tags:
 
 Use when the user asks about a Russian company's money: "сколько денег на счетах", "пришёл ли платёж", "сойдётся ли выписка с учётом", "хватит ли денег до конца месяца".
 
-The data comes from the FinContext MCP server. Connect it as Streamable HTTP at
-`https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp`; the self-hosted
-Terraform deployment in the same repository exposes the same tools.
+The public FinContext MCP demo endpoint is Streamable HTTP at
+`https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp`.
+It returns frozen sample data, not a real company's data, and unlocks all four tools without a key.
+For real cash data, deploy the server from this repository with Terraform; your own endpoint exposes
+the same tools.
 
 ## Tools
 
@@ -28,6 +30,7 @@ Terraform deployment in the same repository exposes the same tools.
 ## Answer rules
 
 - Quote only numbers the tools returned. Never estimate a balance yourself.
+- If a result has `demo: true`, say the data is frozen sample data; never present it as real company data.
 - Amounts are minor units (kopecks). Convert: `1234500` -> `12 345,00 RUB`.
 - Include `as_of` and surface the `warnings` list (pending/hold lines, excluded currencies).
 - For `check_payment`, report `status` (`found`, `pending`, `not_found`) and the explanation; name the matching fields.

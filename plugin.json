@@ -3,7 +3,7 @@
   "name": "fincontext-mcp",
   "displayName": "FinContext MCP",
   "version": "0.1.1",
-  "description": "Self-hosted MCP for Russian SMB finance: consolidated cash across bank accounts, payment check, statement reconciliation and cash-gap forecast.",
+  "description": "Frozen demo of FinContext MCP for Russian SMB finance: cash position, payment check, reconciliation and cash-gap forecast. Self-host for live data.",
   "author": {
     "name": "alterfo",
     "url": "https://github.com/alterfo"

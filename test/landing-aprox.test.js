@@ -120,7 +120,8 @@ describe('seo routes', () => {
       expect(key.body).toBe('e51652d33e564e8d502422b50d9e6c1c');
       const wellKnown = await handler({ httpMethod: 'GET', path: '/.well-known/mcp.json' });
       expect(wellKnown.statusCode).toBe(200);
-      expect(JSON.parse(wellKnown.body).mcp).toBe('https://example.test/mcp');
+      expect(JSON.parse(wellKnown.body).mcp).toBe('https://example.test/demo/mcp');
+      expect(JSON.parse(wellKnown.body).description).toContain('frozen demo');
       const board = await handler({ httpMethod: 'GET', path: '/.well-known/agent-discovery-board.txt' });
       expect(board.statusCode).toBe(200);
       expect(board.body).toBe('adb-b3af0a088da29cedbcc11b7d552e60cbbe7ed8b6');

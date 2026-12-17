@@ -229,7 +229,8 @@ warns registry visitors to use the demo or their own Terraform endpoint. To repu
 metadata change, install `mcp-publisher` from the `modelcontextprotocol/registry` releases, run
 `mcp-publisher login github` (device flow) and `mcp-publisher publish` from the repo root. Glama
 imports streamable-HTTP servers from the registry on an hourly schedule. `GET /.well-known/mcp.json`
-serves the descriptor that the open mcpub directory checks before listing the endpoint.
+serves the descriptor that the open mcpub directory checks before listing the endpoint; it points
+at the frozen demo `/demo/mcp` and says so in its description.
 
 ## Support tickets
 

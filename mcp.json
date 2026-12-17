@@ -3,7 +3,7 @@
   "mcpServers": {
     "fincontext": {
       "type": "streamable-http",
-      "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp"
+      "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp"
     }
   }
 }

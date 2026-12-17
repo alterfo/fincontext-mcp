@@ -31,3 +31,24 @@ describe('Gemini CLI extension manifest', () => {
     expect(manifest.description).toContain('frozen data');
   });
 });
+
+describe('other public demo manifests', () => {
+  test.each([
+    ['.mcp.json', (manifest) => manifest.mcpServers.fincontext.url],
+    ['mcp.json', (manifest) => manifest.mcpServers.fincontext.url],
+    ['lhm.plugin.json', (manifest) => manifest.cloudEndpoint],
+  ])('%s advertises the frozen demo endpoint', (file, getUrl) => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+    const url = new URL(getUrl(manifest));
+    expect(url.pathname).toBe('/demo/mcp');
+    expect(url.pathname).not.toBe('/mcp');
+  });
+
+  test('the shipped skill uses the demo endpoint and tells agents its data is frozen', () => {
+    const skill = fs.readFileSync(path.join(root, 'skills/fincontext-cash-control/SKILL.md'), 'utf8');
+    expect(skill).toContain('kocrdvxt.apigw.yandexcloud.net/demo/mcp');
+    expect(skill).not.toContain('kocrdvxt.apigw.yandexcloud.net/mcp');
+    expect(skill).toContain('demo: true');
+    expect(skill).toContain('frozen sample data');
+  });
+});

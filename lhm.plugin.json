@@ -1,8 +1,8 @@
 {
   "author": "alterfo",
   "authorUrl": "https://github.com/alterfo",
-  "cloudEndpoint": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp",
-  "description": "Self-hosted MCP for Russian SMB finance: consolidated cash across bank accounts, payment check, reconciliation and a cash-gap forecast.",
+  "cloudEndpoint": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp",
+  "description": "Frozen demo of FinContext MCP for Russian SMB finance: cash position, payment check, reconciliation and cash-gap forecast. Self-host for live data.",
   "homepage": "https://github.com/alterfo/fincontext-mcp",
   "identifier": "alterfo-fincontext-mcp",
   "name": "FinContext MCP",
@@ -19,7 +19,7 @@
     {
       "name": "get_cash_position",
       "title": "Cash position",
-      "description": "Real consolidated cash position across all connected bank accounts, with per-account balances and staleness honesty fields.",
+      "description": "Consolidated cash position across all connected bank accounts, with per-account balances and staleness honesty fields.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -99,7 +99,7 @@
     {
       "locale": "ru-RU",
       "name": "FinContext MCP",
-      "description": "Self-hosted MCP для российского бизнеса: реальный остаток денег на счетах, проверка платежа, сверка выписки и прогноз кассового разрыва.",
+      "description": "Демо FinContext MCP для российского бизнеса на замороженных данных: остаток денег, проверка платежа, сверка и прогноз кассового разрыва. Для своих данных — self-hosted Terraform.",
       "tags": [
         "mcp",
         "финансы",

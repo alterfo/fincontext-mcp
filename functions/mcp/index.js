@@ -1023,8 +1023,8 @@ module.exports.handler = async function handler(event, _context) {
   if (method === 'GET' && path === '/.well-known/mcp.json') {
     const body = JSON.stringify({
       name: 'fincontext-mcp',
-      description: 'FinContext MCP — self-hosted financial context for Russian SMB',
-      mcp: `${siteBaseUrl()}/mcp`,
+      description: 'FinContext MCP — frozen demo for Russian SMB cash control; self-host for live data',
+      mcp: `${siteBaseUrl()}/demo/mcp`,
     });
     return assetResponse(200, body, 'application/json; charset=utf-8');
   }
