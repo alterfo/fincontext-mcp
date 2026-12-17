@@ -260,3 +260,8 @@ submission.
 
 - The 21:37:28Z Habr visitor chose `/calculator` but left no tracked next step. A successful calculator submit now emits `calculator_result`; entered amounts stay in the browser. Calculator and `/cashgap` action links now carry click events, the calculator buy link shows the configured 49 000 ₽ annual price, and calculator tests cover the event. Tests 384 passed. Commit `b4a86f3`, deployed version `d4enp07kdjrrcrrdh1n6`.
 - Live `/calculator` and `/cashgap` HTML contain the new tracked links; live `/calculator` also contains `calculator_result` and the price CTA. No IndexNow: no indexable page URL or metadata changed. Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), support 0, orders 1 pending, 0 paid, revenue 0 ₽.
+
+## Empty hosted MCP responses (2026-12-17 21:44Z)
+
+- The hosted `/mcp` has no connected accounts yet returned `total: 0` with no warning, and `check_payment` returned `not_found` without saying there were no transactions. Empty `get_cash_position` now adds a no-data warning; empty `check_payment` says `not_found` does not confirm absence. Tests 385 passed. Commit `55e2779`, deployed version `d4e47udvdm99hhtfua39`.
+- Live `/mcp` returned the new warning and explanation; `/demo/mcp` still returns 1 800 000 000 RUB with `demo: true`. No IndexNow: no public HTML page changed. Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), support 0, orders 1 pending, 0 paid, revenue 0 ₽.
