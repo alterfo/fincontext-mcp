@@ -40,7 +40,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <p id="msg" class="msg" role="status"></p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
 <p class="fine">На экране сырой JSON. Компания вымышленная, данные заморожены.</p>
-<h2>Подключить демо к MCP-клиенту</h2>
+<h2 id="connect">Подключить демо к MCP-клиенту</h2>
 <p>Укажите URL <code>${escapeHtml(`${base}/demo/mcp`)}</code> как Streamable HTTP без заголовков. Для клиентов с JSON-конфигом скопируйте готовый блок.</p>
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг</button></p>

@@ -68,8 +68,16 @@ describe('aprox landing', () => {
 
   test('landing sends visitors to the browser demo', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
+    const hero = home.body.match(/<p class="hero-actions">([\s\S]*?)<\/p>/)[1];
+    expect(hero.indexOf('data-track="cta_demo_hero"')).toBeLessThan(
+      hero.indexOf('data-track="cta_buy_hero"')
+    );
+    expect(hero).toContain('Открыть демо без ключа');
+    expect(home.body).toContain('FinContext MCP — MCP-сервер для AI-агентов.');
     expect(home.body).toContain('data-track="cta_demo_hero"');
     expect(home.body).toContain('data-track="cta_demo_mcp"');
+    expect(home.body).toContain('data-track="cta_demo_connect"');
+    expect(home.body).toContain('href="/demo#connect"');
     expect(home.body).toContain('href="/demo"');
     const demo = await handler({ httpMethod: 'GET', path: '/demo' });
     expect(demo.statusCode).toBe(200);

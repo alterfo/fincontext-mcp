@@ -213,6 +213,7 @@ describe('MCP FaaS handler', () => {
     try {
       const res = await handler({ httpMethod: 'GET', path: '/demo' });
       expect(res.body).toContain('Подключить демо к MCP-клиенту');
+      expect(res.body).toContain('<h2 id="connect">');
       expect(res.body).toContain('<code>https://example.test/demo/mcp</code>');
       expect(res.body).toContain('id="copy-config"');
       expect(res.body).toContain('function copyText');

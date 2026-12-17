@@ -56,6 +56,8 @@ endpoint.
 
 - The visit counter is self-hosted in the same Cloud Function and YDB as the leads. No third-party
   analytics account. Use the existing `/t` endpoint and `visits` table; do not add Yandex Metrika.
+- Every homepage link to `/buy`, `/demo`, `/calculator` or `/support` must carry `data-track`; the
+  landing test checks every matching anchor, including navigation links.
 
 ## Distribution log
 
