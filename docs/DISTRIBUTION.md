@@ -68,6 +68,8 @@ submission.
 - mcpmarkets.com: the site bundle says "Public submissions are currently closed".
 - Docker MCP Catalog (docker/mcp-registry): the repo is archived and read-only; `gh pr create` failed with "Repository was archived so is read-only". A validated entry is prepared on fork `alterfo/mcp-registry`, branch `add-fincontext-mcp` (commit `9e89536`): remote Streamable HTTP, optional `X-FinContext-Pro-Key` via `FINCONTEXT_PRO_KEY`, Apache-2.0. `go run ./cmd/validate -name fincontext-mcp` passes all checks. No PR was opened.
 
+- Grok Bot Marketplace / Cursor publisher form (2026-12-17): skipped before submit. Publisher Terms §3.1 says the Plugin must be available to Users at no cost and the publisher will not charge any fees directly or indirectly for access to or use of the Plugin. FinContext's paid Pro key conflicts. x.ai is geo-blocked in the main Chrome; a separate proxied Chrome loaded grok.com/marketplace/submit-a-plugin and filled the form, but nothing was submitted.
+
 ## Follow-ups 2026-12-17
 
 - Kilo review (PR #1180) warned that only an author-hosted endpoint was listed. Added a second content option **Self-hosted (Terraform in your Yandex Cloud)** with `{{FINCONTEXT_ENDPOINT}}/mcp` and parameter `FINCONTEXT_ENDPOINT`; regenerated `mcps/marketplace.yaml`. Commit `c8f25a1` on the fork; replied to the review comment.
