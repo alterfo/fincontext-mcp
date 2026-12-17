@@ -406,3 +406,9 @@ submission.
 - A tracker-blocked CDP render at 390×844 showed the new USDT explanation pushed the email form to `y=704` and the submit button bottom to `850.2`, below the 844px viewport. Shortening the copy alone (`9b338ad`) did not change wrapping; tightening `.steps` and list-item margins (`cef9573`) moved the form to `y=682.2` and its bottom to `828.2`.
 - Gate: 39 suites / 416 tests, lint, build. Final live function `d4eug55ktq1hirfjpve6`. Live `/buy` has `innerWidth=390`, `scrollWidth=390`, three USDT steps, and the whole pay button inside the first screen; `/tracker.js` was blocked, so this check added no visit.
 - Traffic is still 13 unique rows, 13 pageviews, only `page` events; support 0, orders 1 pending, 0 paid, revenue 0 ₽.
+
+## Monthly 5 900 ₽ plan with 30-day keys and preserved renewal term (2026-12-17 23:29Z)
+
+- Added a second manual plan: 5 900 ₽ for 30 days alongside 49 000 ₽ for 365 days. `/buy?plan=monthly` selects it; the annual page links to monthly and vice versa. Orders store `plan` and `days`, keys expire from `order.days`, and a monthly renewal extends the previous expiry before adding 30 days. Neither plan auto-charges.
+- The homepage Product JSON-LD now has two offers, the visible FAQ and FAQPage answer state both plans, and README, `/llms.txt` and MCP initialize/demo copy show monthly pricing. Gate: 39 suites / 419 tests, lint, build. Commits `2a6a3df`, `8220cb6`, `c5cc138`; live function `d4eppf0jio5bbrhm1255`. Tracker-blocked live CDP at 390×844: annual form bottom `833.2`, monthly `812.2`, `innerWidth=390`, `scrollWidth=390`. Checkout checks created no order.
+- Traffic grew from 13 to 14 unique rows and pageviews, still only `page` events. A different `habr.com` visitor opened `/calculator` at 22:40:34Z and produced no CTA event; the earlier `/buy` visitor has not returned. Sources: direct 9, habr.com 5. Paths: `/` 11, `/calculator` 2, `/buy` 1. Support 0, orders 1 pending, 0 paid, revenue 0 ₽.
