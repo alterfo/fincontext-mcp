@@ -300,5 +300,9 @@ describe('installation docs', () => {
     expect(readme).not.toContain('ко всем банкам');
     expect(readme).toContain('токены Точки и МойСклад (read-only)');
     expect(readme).not.toContain('1С-Контур');
+    expect(readme).toContain('Исходный план и контекст (исторический): [`docs/PLAN.md`](docs/PLAN.md).');
+    const plan = fs.readFileSync(path.join(root, 'docs/PLAN.md'), 'utf8');
+    expect(plan).toContain('> **Исторический документ.** Это исходный план, а не описание текущей реализации.');
+    expect(plan).toContain('Сейчас реализованы только коннекторы Точки и МойСклад. Коннекторов к 1С и Контуру нет.');
   });
 });

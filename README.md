@@ -29,7 +29,7 @@ Agent Skill для каталогов навыков — [`skills/fincontext-cas
 
 Листинг в Glama: <https://glama.ai/mcp/connectors/io.github.alterfo/fincontext-mcp>. Там можно посмотреть инструменты и оценку качества, а также протестировать сервер онлайн через [MCP Inspector](https://glama.ai/mcp/inspector).
 
-Полный план: [`docs/PLAN.md`](docs/PLAN.md).
+Исходный план и контекст (исторический): [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Деплой и модель безопасности
 
