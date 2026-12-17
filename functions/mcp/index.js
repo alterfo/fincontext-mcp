@@ -195,14 +195,24 @@ function pathOf(event) {
   return trimmed === '' ? '/' : trimmed;
 }
 
+function publicBaseUrl() {
+  return siteBaseUrl() || 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
+}
+
 function buildContext(event) {
   const modules = unlockedModules(proKeyFromEvent(event));
-  const base = siteBaseUrl() || 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
+  const base = publicBaseUrl();
   return {
     store,
     handlers: { ...openHandlers, ...premiumHandlers },
     unlockedModules: modules,
     upgradeUrl: `${base}/buy?utm_source=mcp_upgrade`,
+    instructions:
+      'FinContext MCP gives an AI agent a consolidated financial picture of a Russian SMB. ' +
+      'get_cash_position and check_payment work without a licence. ' +
+      'reconcile and cashgap_forecast require FinContext MCP Pro. ' +
+      `Try all four tools on frozen data at ${base}/demo/mcp. ` +
+      `Buy a licence at ${base}/buy?utm_source=mcp_initialize.`,
   };
 }
 

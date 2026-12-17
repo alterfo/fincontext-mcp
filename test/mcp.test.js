@@ -20,6 +20,14 @@ describe('initialize', () => {
     expect(res.result.protocolVersion).toBe(PROTOCOL_VERSION);
     expect(res.result.serverInfo).toEqual(SERVER_INFO);
     expect(res.result.capabilities.tools).toBeDefined();
+    expect(res.result.instructions).toBeUndefined();
+  });
+
+  test('includes context instructions when provided', async () => {
+    const res = await handleRequest(rpc('initialize', {}), {
+      instructions: 'Use the demo, then buy a licence.',
+    });
+    expect(res.result.instructions).toBe('Use the demo, then buy a licence.');
   });
 });
 

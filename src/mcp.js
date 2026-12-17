@@ -34,14 +34,16 @@ function visibleTools(unlockedModules) {
   return TOOLS.filter((t) => !t.premium || unlockedModules.includes(t.module));
 }
 
-async function handleInitialize(id) {
-  return makeResult(id, {
+async function handleInitialize(id, context = {}) {
+  const result = {
     protocolVersion: PROTOCOL_VERSION,
     serverInfo: SERVER_INFO,
     capabilities: {
       tools: { listChanged: false },
     },
-  });
+  };
+  if (context.instructions) result.instructions = context.instructions;
+  return makeResult(id, result);
 }
 
 async function handleToolsList(id, context) {
@@ -90,7 +92,7 @@ async function handleRequest(request, context = {}) {
   try {
     switch (method) {
       case 'initialize':
-        return await handleInitialize(id);
+        return await handleInitialize(id, context);
       case 'notifications/initialized':
       case 'initialized':
         return null;
