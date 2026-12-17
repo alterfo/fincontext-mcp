@@ -221,3 +221,8 @@ submission.
 
 - Added Open Graph and Twitter title, description and image metadata to `/demo`, `/buy`, `/support`, `/calculator`, `/cashgap` and `/privacy`; tests 378 passed. Commit `fb1c4b0`, deployed version `d4e9i85o4k0q611shkid`.
 - Live checks: every page returns 200 with one `og:title`, one `og:description`, the icon image and a Twitter card. IndexNow accepted all six changed URLs with HTTP 200 at both endpoints.
+
+## Demo connection config (2026-12-17 21:25Z)
+
+- Added a copyable `mcpServers` configuration and client instructions to `/demo`, pointing at the official `/demo/mcp` Streamable HTTP endpoint. Tests 379 passed. Commit `0288f48`, deployed version `d4e73e3pjfk460p67os3`.
+- Live check: `/demo` returns the exact gateway URL in the config and copy button; `POST /demo/mcp` initialize returns HTTP 200 with server info. IndexNow accepted `/demo` with HTTP 200 at both endpoints.
