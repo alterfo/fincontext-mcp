@@ -11,7 +11,7 @@ submission.
 | mcpub | `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net` | Registered via the `submit` tool at `https://mcpub.dev/mcp`; needs `GET /.well-known/mcp.json`. |
 | skillfoxx.ru | `https://skillfoxx.ru/en/mcp/fincontext-mcp` | Auto-created listing (outdated wording). |
 | Glama | `https://glama.ai/mcp/connectors/io.github.alterfo/fincontext-mcp` | Connector listing live 2026-12-17 (20:00 MSK); ownership claimed via GitHub (`alterfo`). Badge `/badges/score.svg`; backlink in the homepage footer. Categories Finance + ERP Systems. Test profile + Test Connection → Healthy (20:10 MSK), 2 open tools indexed with `title` + `readOnlyHint`. Support contact email saved; Publisher profile published (operator alterfo, First-party, docs, restrictions) → Discovery score 17% → 67%; Privacy policy → `/privacy` page added. |
-| LobeHub Marketplace | `https://lobehub.com/mcp/alterfo-fincontext-mcp` | Published via `lhm plugin publish` 2026-12-17: identifier `alterfo-fincontext-mcp@0.1.0`, status `published`; repo enrichment still processing. GitHub publisher connected as `alterfo`. |
+| LobeHub Marketplace | `https://lobehub.com/mcp/alterfo-fincontext-mcp` | Published via `lhm plugin publish` 2026-12-17: identifier `alterfo-fincontext-mcp@0.1.0`, status `published`. Enriched 17:30Z: display name FinContext MCP, category business, icon 💰, ru-RU localization. GitHub publisher connected as `alterfo`. |
 
 ## Waiting for review
 
@@ -32,6 +32,7 @@ submission.
 | Glama (runs from source) | 2026-12-17 | Added via Add Server → Runs from source for `alterfo/fincontext-mcp`; awaiting approval email with Dockerfile instructions. |
 | Kiro registry (kiro.dev) | 2026-12-17 | Submitted the MCP server form: use case "Russian SMB cash flow", repo URL, remote config JSON. Added the Add to Kiro install badge + privacy and support links to the README. Confirmation: "We've received your submission". Awaiting review. |
 | MobinX/awesome-mcp-list | 2026-12-17 | PR #2134 adds one bullet in Finance & Fintech, format per CONTRIBUTING.md (stars badge + repo link). Awaiting review. |
+| Cline MCP Marketplace | 2026-12-17 | Issue #4963 with repo URL, 400×400 PNG logo (fincontext-icon.png) and a tested setup: `cline mcp add … --transport streamable-http --yes --json` → installed, warnings []. Added `llms-install.md`. Awaiting maintainer review. |
 
 ## Gaps
 
