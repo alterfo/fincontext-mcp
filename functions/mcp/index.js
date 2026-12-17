@@ -1017,7 +1017,7 @@ module.exports.handler = async function handler(event, _context) {
   }
 
   if (method === 'GET' && path === '/calculator') {
-    return htmlResponse(200, calculatorPage());
+    return htmlResponse(200, calculatorPage(billingConfig().price));
   }
 
   if (method === 'GET' && path === '/.well-known/mcp.json') {

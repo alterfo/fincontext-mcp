@@ -149,6 +149,9 @@ describe('calculator', () => {
     expect(res.body).toContain('Калькулятор кассового разрыва');
     expect(res.body).toContain('href="/demo" data-track="cta_demo_calculator"');
     expect(res.body).toContain('href="/buy" data-track="cta_buy_calculator"');
+    expect(res.body).toContain('Лицензия Pro — 49 000 ₽ в год');
+    expect(res.body).toContain('href="/cashgap" data-track="cta_article_calculator"');
+    expect(res.body).toContain('href="/support" data-track="cta_support_calculator"');
     const home = await handler({ httpMethod: 'GET', path: '/' });
     expect(home.body).toContain('href="/calculator"');
   });
@@ -157,6 +160,7 @@ describe('calculator', () => {
     const res = await handler({ httpMethod: 'GET', path: '/calculator' });
     const script = res.body.match(/<script>([\s\S]*?)<\/script>/)[1];
     const run = (payout) => {
+      const events = [];
       const listeners = {};
       const form = {
         balance: { value: '60000' },
@@ -169,19 +173,21 @@ describe('calculator', () => {
       };
       const out = { hidden: true, innerHTML: '' };
       const document = { getElementById: (id) => (id === 'calcForm' ? form : out) };
-      vm.runInNewContext(script, { document });
+      const window = { aproxTrack: (event) => events.push(event) };
+      vm.runInNewContext(script, { document, window });
       listeners.submit({ preventDefault: () => {} });
-      return out;
+      return { out, events };
     };
 
     const covered = run('400000');
-    expect(covered.hidden).toBe(false);
-    expect(covered.innerHTML).toContain('на <strong>6 дн.</strong>');
-    expect(covered.innerHTML).toContain('<strong>80 000 ₽</strong>');
-    expect(covered.innerHTML).toContain('остаток составит <strong>320 000 ₽</strong>');
+    expect(covered.out.hidden).toBe(false);
+    expect(covered.out.innerHTML).toContain('на <strong>6 дн.</strong>');
+    expect(covered.out.innerHTML).toContain('<strong>80 000 ₽</strong>');
+    expect(covered.out.innerHTML).toContain('остаток составит <strong>320 000 ₽</strong>');
+    expect(covered.events).toEqual(['calculator_result']);
 
     const short = run('0');
-    expect(short.innerHTML).toContain('Выплаты не хватит: нужно ещё <strong>80 000 ₽</strong>');
+    expect(short.out.innerHTML).toContain('Выплаты не хватит: нужно ещё <strong>80 000 ₽</strong>');
   });
 });
 
@@ -206,8 +212,10 @@ describe('cashgap article', () => {
     expect(res.body).toContain('Кассовый разрыв селлера');
     expect(res.body).toContain('href="/demo" data-track="cta_demo_cashgap"');
     expect(res.body).toContain('href="/buy" data-track="cta_buy_cashgap"');
+    expect(res.body).toContain('href="/support" data-track="cta_support_cashgap"');
     const calc = await handler({ httpMethod: 'GET', path: '/calculator' });
-    expect(calc.body).toContain('href="/cashgap"');
+    expect(calc.body).toContain('href="/cashgap" data-track="cta_article_calculator"');
+    expect(res.body).toContain('href="/calculator" data-track="cta_calculator_cashgap"');
   });
 });
 

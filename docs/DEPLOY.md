@@ -106,6 +106,9 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   `/privacy`.
 - Every internal landing link to `/buy`, `/demo`, `/calculator` and `/support` carries a
   `data-track` event, so a click is recorded separately from the page view.
+- A successful calculator submission emits `calculator_result` through `window.aproxTrack`;
+  entered amounts stay in the browser and are not sent. Calculator and `/cashgap` action links
+  carry tracked events, and the calculator buy link shows the configured annual price.
 - Without `visits_token` the stats route answers 404. An unknown token gives 403.
 - The counter degrades quietly: if YDB is not configured, `POST /t` still
   answers 204 and only logs.

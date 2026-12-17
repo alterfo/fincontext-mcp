@@ -1,8 +1,8 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta } = require('./buy-page');
+const { PAGE_CSS, pageMeta, formatRub } = require('./buy-page');
 
-function calculatorPage() {
+function calculatorPage(price = '49000.00') {
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -33,9 +33,9 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
   <button type="submit">Посчитать</button>
 </form>
 <div id="result" class="result" hidden></div>
-<p class="fine"><a href="/cashgap">Как посчитать кассовый разрыв: статья</a></p>
+<p class="fine"><a href="/cashgap" data-track="cta_article_calculator">Как посчитать кассовый разрыв: статья</a></p>
 <p class="fine">Расчёт грубый: без налогов, процентов по кредитам и сезонности. Aprox считает разрыв точнее — по вашим счетам и выплатам.</p>
-<p class="fine"><a href="/demo" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · <a href="/buy" data-track="cta_buy_calculator">Лицензия Pro</a> · <a href="/support">Поддержка</a></p>
+<p class="fine"><a href="/demo" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · <a href="/buy" data-track="cta_buy_calculator">Лицензия Pro — ${formatRub(price)} в год</a> · <a href="/support" data-track="cta_support_calculator">Поддержка</a></p>
 </main>
 <script>
 (function () {
@@ -61,6 +61,7 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
     if (after < 0) html += '<p>Выплаты не хватит: нужно ещё <strong>' + money(-after) + '</strong>.</p>';
     out.innerHTML = html;
     out.hidden = false;
+    if (window.aproxTrack) window.aproxTrack('calculator_result');
   });
 })();
 </script>
