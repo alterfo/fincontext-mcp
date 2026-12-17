@@ -143,3 +143,4 @@ submission.
 
 - Published «Кассовый разрыв селлера: формула за пять минут и калькулятор»: https://habr.com/ru/articles/1121640/ (HTTP 200). Same account badattech; hubs «Финансы в IT» and «Искусственный интеллект»; audience AI и ML; format Пост; keywords: кассовый разрыв, маркетплейсы, Wildberries, Ozon, финансы, AI-агенты, MCP, самохостинг.
 - The seller-focused text uses the vc.ru article as a basis and links the calculator, `/demo/mcp`, the repo and the vc.ru original. Lead text is present in the HTML. Comments: 0.
+- 18:52Z: landing and README list both Habr articles (commit `8bcd076`); deployed, live HTML contains 1121634 and 1121640.
