@@ -22,9 +22,9 @@ describe('CI workflow', () => {
     expect(body).toMatch(/^\s*pull_request:/m);
   });
 
-  test('uses Node 18', () => {
+  test('uses Node 22 for the development toolchain', () => {
     expect(body).toMatch(/setup-node/);
-    expect(body).toMatch(/node-version:\s*['"]?18/);
+    expect(body).toMatch(/node-version:\s*['"]?22/);
   });
 
   test('runs ci, test, lint, and build steps', () => {

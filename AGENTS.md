@@ -9,15 +9,18 @@ SMB: live cash position across all bank accounts, payment status, cash-gap forec
 statement-vs-books reconciliation. Client deploys it into their own Yandex Cloud via Terraform; bank/
 accounting tokens stay in the client's Lockbox, never reach the developer. Stack: Yandex Cloud
 Functions + API Gateway + YDB + Lockbox, JS. Apache-2.0 code — base connectors free, Pro license
-unlocks reconciliation, forecast and alerts, billed via YooKassa.
+unlocks reconciliation, forecast and alerts, billed via USDT (TRC-20); YooKassa is optional.
 
-Full plan: `docs/PLAN.md`. Deploy + security model: `docs/DEPLOY.md`. Env vars/setup: `docs/SETUP.md`.
+Historical plan: `docs/PLAN.md`. Deploy + security model: `docs/DEPLOY.md`. Env vars/setup: `docs/SETUP.md`.
 
 ## How to run it
 
 Terraform deploy from `infra/` into the client's Yandex Cloud — see `docs/DEPLOY.md` and
 `docs/SETUP.md` for the full walkthrough. A frozen-fixture demo (no real tokens needed) is served at
 `GET /demo`, `POST /demo` and `POST /demo/mcp` using `src/demo-data.json`.
+
+Develop on Node 22 (CI) or >=20.19; deployed Cloud Functions remain on `nodejs18`. The dev-only
+`glob` and `minimatch` overrides clear transitive advisories; re-run `npm audit` after upgrades.
 
 ## Model / harness default
 
