@@ -59,3 +59,10 @@ describe('calculator', () => {
     expect(home.body).toContain('href="/calculator"');
   });
 });
+
+describe('support link', () => {
+  test('landing links to the support page', async () => {
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    expect(home.body).toContain('href="/support"');
+  });
+});
