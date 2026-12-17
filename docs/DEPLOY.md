@@ -118,6 +118,7 @@ and saves it in the order. `GET /license?order=<id>` returns the key; the same
 URL is the payment `return_url`. A repeat webhook is idempotent.
 The paid `/license` page shows the actual expiry date read from the signed key.
 An expired key shows a renewal link to `/buy?utm_source=license_renewal`.
+Page and email dates use `Europe/Moscow`.
 It also shows a ready MCP client config with the hosted `/mcp` URL and the Pro key header.
 The self-hosted `FINCONTEXT_PRO_KEY` instruction stays below it.
 
@@ -126,6 +127,9 @@ After a paid order is saved, the handler emails the key and the absolute `/licen
 (`LEAD_NOTIFY_FROM`) plus the service-account keys. `PUBLIC_BASE_URL` supplies the links. Without
 a sender the email is skipped with `email_not_configured`, and page delivery still works. A
 Postbox failure is logged without undoing the paid order or hiding its key.
+On success, the order stores `license_email_sent_at`. Until that marker is set, a paid page
+visit, paid status or webhook call, and the five-minute crypto timer retry the email for an
+unexpired key. The timer also retries orders whose email was skipped before a sender was set.
 
 Calling a Pro tool without an entitlement returns JSON-RPC error `-32001` with
 `data.upgrade_url = <PUBLIC_BASE_URL>/buy?utm_source=mcp_upgrade`, so the MCP

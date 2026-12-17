@@ -9,7 +9,7 @@ const { createOpenHandlers, createPremiumHandlers } = require('../../src/handler
 const { unlockedModules, licenseExpiry } = require('../../src/license');
 const { createDemoStore, demoMeta } = require('../../src/demo');
 const { recordLead } = require('../../src/leads');
-const { sendLicenseEmail } = require('../../src/license-email');
+const { licenseEmailConfigured, sendLicenseEmail } = require('../../src/license-email');
 const { visitsConfig, recordVisit, scanVisits, summarize, dayRange } = require('../../src/visits');
 const {
   billingConfig,
@@ -164,14 +164,40 @@ function htmlResponse(statusCode, html) {
   return { statusCode, headers: { ...HTML_HEADERS }, body: html };
 }
 
-async function deliverLicenseEmail(order) {
+async function deliverLicenseEmail(cfg, order) {
+  if (order.license_email_sent_at) return { sent: false, reason: 'already_sent' };
   try {
     const result = await sendLicenseEmail(order);
-    if (result.sent) console.log(`[LICENSE_EMAIL] sent for order ${order.id}`);
-    else if (result.reason) console.log(`[LICENSE_EMAIL] skipped for order ${order.id}: ${result.reason}`);
+    if (result.sent) {
+      order.license_email_sent_at = new Date().toISOString();
+      await saveOrder(cfg, order);
+      console.log(`[LICENSE_EMAIL] sent for order ${order.id}`);
+    } else if (result.reason) {
+      console.log(`[LICENSE_EMAIL] skipped for order ${order.id}: ${result.reason}`);
+    }
+    return result;
   } catch (err) {
     console.log(`[LICENSE_EMAIL] failed for order ${order.id}: ${err.message}`);
+    return { sent: false, reason: 'send_failed' };
   }
+}
+
+async function retryLicenseEmails() {
+  if (!licenseEmailConfigured()) return { attempted: 0, sent: 0 };
+  const cfg = billingConfig();
+  if (!ordersStoreConfigured(cfg)) return { attempted: 0, sent: 0 };
+  const rows = await scanOrders(cfg);
+  let attempted = 0;
+  let sent = 0;
+  for (const order of rows) {
+    if (order.status !== 'paid' || !order.license || order.license_email_sent_at) continue;
+    const expiry = licenseExpiry(order.license);
+    if (expiry && expiry.getTime() <= Date.now()) continue;
+    attempted += 1;
+    const result = await deliverLicenseEmail(cfg, order);
+    if (result.sent) sent += 1;
+  }
+  return { attempted, sent };
 }
 
 function assetResponse(statusCode, body, contentType) {
@@ -476,6 +502,7 @@ async function handleYooKassa(event) {
       return response(200, { ok: false }, CORS_HEADERS);
     }
     if (order.status === 'paid' && order.license) {
+      if (!order.license_email_sent_at && licenseEmailConfigured()) await deliverLicenseEmail(cfg, order);
       return response(200, { ok: true, idempotent: true }, CORS_HEADERS);
     }
     if (payment.amount && Number(payment.amount.value) < Number(order.amount)) {
@@ -488,7 +515,7 @@ async function handleYooKassa(event) {
     order.paid_at = new Date().toISOString();
     order.license = licenseFor(order, cfg, new Date());
     await saveOrder(cfg, order);
-    await deliverLicenseEmail(order);
+    await deliverLicenseEmail(cfg, order);
     return response(200, { ok: true }, CORS_HEADERS);
   } catch (err) {
     console.log(`[YOOKASSA] failed: ${err.message}`);
@@ -516,6 +543,7 @@ async function handleLicense(event) {
         licensePage({ status: order.status || 'pending', orderId: id, method: order.method || '' })
       );
     }
+    if (!order.license_email_sent_at && licenseEmailConfigured()) await deliverLicenseEmail(cfg, order);
     const expiry = licenseExpiry(order.license);
     return htmlResponse(
       200,
@@ -645,7 +673,10 @@ async function handleCryptoStatus(event) {
   try {
     const order = await loadOrder(cfg, id);
     if (!order) return response(404, { error: 'not_found' });
-    if (order.status === 'paid') return response(200, { status: 'paid', license: order.license || '' });
+    if (order.status === 'paid') {
+      if (!order.license_email_sent_at && licenseEmailConfigured()) await deliverLicenseEmail(cfg, order);
+      return response(200, { status: 'paid', license: order.license || '' });
+    }
     if (!order.amount_usdt) return response(400, { error: 'not_crypto_order' });
 
     let transfers;
@@ -681,7 +712,7 @@ async function handleCryptoStatus(event) {
     order.paid_at = new Date().toISOString();
     order.license = licenseFor(order, cfg, new Date());
     await saveOrder(cfg, order);
-    await deliverLicenseEmail(order);
+    await deliverLicenseEmail(cfg, order);
     return response(200, { status: 'paid', license: order.license });
   } catch (err) {
     console.log(`[CRYPTO] failed: ${err.message}`);
@@ -770,7 +801,7 @@ async function confirmPendingCrypto() {
     order.paid_at = new Date().toISOString();
     order.license = licenseFor(order, cfg, new Date());
     await saveOrder(cfg, order);
-    await deliverLicenseEmail(order);
+    await deliverLicenseEmail(cfg, order);
     paid += 1;
   }
   return { pending: pending.length, paid };
@@ -780,7 +811,13 @@ module.exports.handler = async function handler(event, _context) {
   if (event && !event.httpMethod && Array.isArray(event.messages)) {
     try {
       const result = await confirmPendingCrypto();
-      console.log(`[CRYPTO] timer pending=${result.pending} paid=${result.paid}`);
+      let emailed = 0;
+      try {
+        emailed = (await retryLicenseEmails()).sent;
+      } catch (err) {
+        console.log(`[LICENSE_EMAIL] retry failed: ${err.message}`);
+      }
+      console.log(`[CRYPTO] timer pending=${result.pending} paid=${result.paid} emailed=${emailed}`);
       return response(200, { ok: true, pending: result.pending, paid: result.paid });
     } catch (err) {
       console.log(`[CRYPTO] timer failed: ${err.message}`);

@@ -3,7 +3,9 @@
 const https = require('https');
 const { EventEmitter } = require('events');
 const { Readable } = require('stream');
-const { sendLicenseEmail } = require('../src/license-email');
+const { licenseEmailConfigured, licenseEmailMessage, sendLicenseEmail } = require('../src/license-email');
+const { licenseFor } = require('../src/billing');
+const { generateKeyPair } = require('../src/license');
 
 function capturePostbox(statusCode = 200) {
   const original = https.request;
@@ -65,6 +67,23 @@ describe('licence email', () => {
     } finally {
       fake.restore();
     }
+  });
+
+  test('shows the actual signed expiry instead of a hardcoded term', () => {
+    const { privateKeyPem } = generateKeyPair();
+    const license = licenseFor(
+      { email: 'buyer@shop.ru' },
+      { days: 365, privateKey: privateKeyPem },
+      new Date('2026-12-17T20:40:00Z')
+    );
+    const message = licenseEmailMessage({ ...order, license }, 'https://fc.example');
+    expect(message.text).toContain('Ключ действует до 17 декабря 2027.');
+    expect(message.text).not.toContain('12 месяцев');
+  });
+
+  test('reports whether Postbox delivery is configured', () => {
+    expect(licenseEmailConfigured(env)).toBe(true);
+    expect(licenseEmailConfigured({})).toBe(false);
   });
 
   test('surfaces Postbox failures so the handler can log them', async () => {

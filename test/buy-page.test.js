@@ -36,6 +36,12 @@ describe('buy page', () => {
     });
     expect(past).toContain('Срок ключа истёк 1 января 2000');
     expect(past).toContain('href="/buy?utm_source=license_renewal"');
+    const moscowDate = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      expiresAt: '2099-12-17T22:30:00.000Z',
+    });
+    expect(moscowDate).toContain('Ключ действует до 18 декабря 2099');
   });
 
   test('licensePage provides a ready hosted MCP client config with the key', () => {

@@ -129,6 +129,7 @@ function licenseExpiry(licenseKey) {
   if (parts.length !== 2) return null;
   try {
     const payload = JSON.parse(b64urlToBuffer(parts[0]).toString('utf8'));
+    if (payload.exp === null || payload.exp === undefined) return null;
     const ms = Number(payload.exp) * 1000;
     if (!Number.isFinite(ms)) return null;
     const date = new Date(ms);

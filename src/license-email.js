@@ -1,6 +1,7 @@
 'use strict';
 
 const { leadsConfig, sendPostboxEmail } = require('./leads');
+const { licenseExpiry } = require('./license');
 
 function licenseEmailMessage(order, baseUrl = '') {
   const base = String(baseUrl || '').replace(/\/+$/, '');
@@ -10,13 +11,31 @@ function licenseEmailMessage(order, baseUrl = '') {
     order.license,
     '',
     'Вставьте ключ в окружение сервера как FINCONTEXT_PRO_KEY.',
-    'Ключ действует 12 месяцев.',
   ];
+  const expiry = licenseExpiry(order.license);
+  if (expiry) {
+    const label = new Intl.DateTimeFormat('ru-RU', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'Europe/Moscow',
+    })
+      .format(expiry)
+      .replace(/\s*г\.$/, '');
+    lines.push(`Ключ действует до ${label}.`);
+  } else {
+    lines.push('Срок действия ключа указан на странице лицензии.');
+  }
   if (base) {
     lines.push('', `Страница лицензии: ${base}/license?order=${encodeURIComponent(order.id)}`);
     lines.push(`Поддержка: ${base}/support`);
   }
   return { subject: 'Ключ FinContext MCP Pro', text: lines.join('\n') };
+}
+
+function licenseEmailConfigured(env = process.env) {
+  const cfg = leadsConfig(env);
+  return Boolean(cfg.keyId && cfg.secret && cfg.from);
 }
 
 async function sendLicenseEmail(order, env = process.env, now = new Date()) {
@@ -25,4 +44,4 @@ async function sendLicenseEmail(order, env = process.env, now = new Date()) {
   return sendPostboxEmail(order.email, message.subject, message.text, leadsConfig(env), now);
 }
 
-module.exports = { licenseEmailMessage, sendLicenseEmail };
+module.exports = { licenseEmailMessage, licenseEmailConfigured, sendLicenseEmail };

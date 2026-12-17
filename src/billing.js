@@ -139,6 +139,7 @@ function orderItem(order) {
     'license',
     'created_at',
     'paid_at',
+    'license_email_sent_at',
     'amount',
     'method',
     'amount_usdt',

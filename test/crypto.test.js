@@ -307,6 +307,8 @@ describe('crypto checkout', () => {
       ORDERS_YDB_DOCAPI: 'https://docapi.test/base',
       LICENSE_PRIVATE_KEY: privateKeyPem,
       LICENSE_PRICE: '49000.00',
+      LEAD_NOTIFY_FROM: 'noreply@fc.example',
+      PUBLIC_BASE_URL: 'https://fc.example',
     };
     const saved = {};
     for (const key of Object.keys(env)) {
@@ -315,6 +317,8 @@ describe('crypto checkout', () => {
     }
     const orders = new Map();
     let transfers = [];
+    let postboxUp = false;
+    const postboxEmails = [];
     const fake = installHttps((call) => {
       if (call.hostname === 'www.cbr-xml-daily.ru') {
         return { status: 200, json: { Valute: { USD: { Value: 83.2852 } } } };
@@ -322,12 +326,20 @@ describe('crypto checkout', () => {
       if (call.hostname === 'api.trongrid.io') {
         return { status: 200, json: { data: transfers } };
       }
+      if (call.hostname === 'postbox.cloud.yandex.net') {
+        postboxEmails.push(new URLSearchParams(call.body));
+        return { status: postboxUp ? 200 : 500, json: {} };
+      }
       if (call.hostname === 'docapi.test') {
         const body = JSON.parse(call.body);
         const target = String(call.headers['x-amz-target'] || '');
         if (target.endsWith('.PutItem')) {
           orders.set(body.Item.id.S, body.Item);
           return { status: 200, json: {} };
+        }
+        if (target.endsWith('.GetItem')) {
+          const item = orders.get(body.Key.id.S);
+          return { status: 200, json: item ? { Item: item } : {} };
         }
         if (target.endsWith('.Scan')) {
           return { status: 200, json: { Items: [...orders.values()] } };
@@ -351,9 +363,37 @@ describe('crypto checkout', () => {
       expect(tick.statusCode).toBe(200);
       const item = orders.get(buy.order);
       expect(item.status.S).toBe('paid');
+      expect(item.license_email_sent_at.S).toBe('');
+      expect(postboxEmails.length).toBeGreaterThan(0);
       const check = verifyLicense(item.license.S, { publicKey: publicKeyPem });
       expect(check.valid).toBe(true);
       expect(check.payload.sub).toBe('timer@shop.ru');
+
+      postboxUp = true;
+      const retry = await handler({ messages: [{ details: { payload: '' } }] });
+      expect(retry.statusCode).toBe(200);
+      const sentItem = orders.get(buy.order);
+      expect(sentItem.license_email_sent_at.S).toBeTruthy();
+      let sentCalls = postboxEmails.length;
+      expect(postboxEmails[sentCalls - 1].get('Message.Subject.Data')).toBe('Ключ FinContext MCP Pro');
+
+      const paidLicense = await handler({
+        httpMethod: 'GET',
+        path: '/license',
+        queryStringParameters: { order: buy.order },
+      });
+      expect(paidLicense.body).toContain('Ключ действует до');
+      expect(paidLicense.body).not.toContain('г..');
+      expect(postboxEmails).toHaveLength(sentCalls);
+
+      sentItem.license_email_sent_at.S = '';
+      await handler({ httpMethod: 'GET', path: '/license', queryStringParameters: { order: buy.order } });
+      expect(postboxEmails).toHaveLength(sentCalls + 1);
+      expect(orders.get(buy.order).license_email_sent_at.S).toBeTruthy();
+      sentCalls = postboxEmails.length;
+
+      await handler({ messages: [{ details: { payload: '' } }] });
+      expect(postboxEmails).toHaveLength(sentCalls);
     } finally {
       fake.restore();
       for (const key of Object.keys(env)) {

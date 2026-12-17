@@ -94,6 +94,8 @@ describe('verifyLicense', () => {
   test('licenseExpiry reads the signed payload expiry and rejects garbage', () => {
     const key = signLicense({ sub: 'acme', exp: 1797540000 }, privateKey);
     expect(licenseExpiry(key).toISOString()).toBe('2026-12-17T20:40:00.000Z');
+    expect(licenseExpiry(signLicense({ sub: 'acme', modules: ['reconcile'] }, privateKey))).toBeNull();
+    expect(licenseExpiry(signLicense({ sub: 'acme', exp: null }, privateKey))).toBeNull();
     expect(licenseExpiry('not-a-key')).toBeNull();
     expect(licenseExpiry('e30.bad')).toBeNull();
   });

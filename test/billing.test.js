@@ -47,6 +47,7 @@ describe('billing', () => {
       license: '',
       created_at: '2026-12-17T10:00:00.000Z',
       paid_at: '',
+      license_email_sent_at: '',
       amount: '49000.00',
       method: 'yookassa',
       amount_usdt: '',

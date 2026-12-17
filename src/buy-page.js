@@ -98,8 +98,10 @@ function licensePage(info) {
         day: 'numeric',
         month: 'long',
         year: 'numeric',
-        timeZone: 'UTC',
-      }).format(expiry);
+        timeZone: 'Europe/Moscow',
+      })
+        .format(expiry)
+        .replace(/\s*г\.$/, '');
       expired = expiry.getTime() <= Date.now();
       validity = expired ? `Срок ключа истёк ${label}.` : `Ключ действует до ${label}.`;
     }
