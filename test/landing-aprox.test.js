@@ -13,6 +13,26 @@ describe('aprox landing', () => {
       const b = fs.readFileSync(path.join(root, 'functions/mcp/aprox-assets', name), 'utf8');
       expect(b).toBe(a);
     }
+    expect(
+      fs
+        .readFileSync(path.join(root, 'landing-aprox/fincontext-icon.png'))
+        .equals(fs.readFileSync(path.join(root, 'functions/mcp/aprox-assets/fincontext-icon.png')))
+    ).toBe(true);
+  });
+
+  test('landing exposes the served social preview image', async () => {
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    expect(home.body).toContain(
+      'property="og:image" content="https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/fincontext-icon.png"'
+    );
+    expect(home.body).toContain(
+      'name="twitter:image" content="https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/fincontext-icon.png"'
+    );
+    const image = await handler({ httpMethod: 'GET', path: '/fincontext-icon.png' });
+    expect(image.statusCode).toBe(200);
+    expect(image.headers['Content-Type']).toBe('image/png');
+    expect(image.isBase64Encoded).toBe(true);
+    expect(Buffer.from(image.body, 'base64').equals(fs.readFileSync(path.join(root, 'fincontext-icon.png')))).toBe(true);
   });
 
   test('landing script survives missing optional DOM nodes', () => {
