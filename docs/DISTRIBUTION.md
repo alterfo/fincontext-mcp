@@ -38,6 +38,7 @@ submission.
 | MobinX/awesome-mcp-list | 2026-12-17 | PR #2134 adds one bullet in Finance & Fintech, format per CONTRIBUTING.md (stars badge + repo link). Awaiting review. |
 | Cline MCP Marketplace | 2026-12-17 | Issue #4963 with repo URL, 400×400 PNG logo (fincontext-icon.png) and a tested setup: `cline mcp add … --transport streamable-http --yes --json` → installed, warnings []. Added `llms-install.md`. Awaiting maintainer review. |
 | grok-build.directory (ex cursor.directory) | 2026-12-17 | Signed in with GitHub; added `.mcp.json`, `mcp.json` and the Agent Plugins `plugin.json` (commit `a181e5b`); Scan repo detected the MCP server. Published → https://grok-build.directory/plugins/fincontext-mcp ("unpublished and hidden … once the security agent finishes"). Awaiting the scan. |
+| AIBase MCP Directory | 2026-12-17 | Submitted via https://mcp.aibase.com/submit after Google sign-in; `My Submitted MCP` shows FinContext MCP, type MCP Server, `Pending review` (submitted 19:00Z). |
 
 | apis.io | 2026-12-17 | Posted to its `/api/v1/submit` with the offered unverified fallback. Response: `already_queued` — the github.com URL was already in the profiling queue; "we will reply to the address you gave when it is live". |
 
@@ -143,4 +144,10 @@ submission.
 
 - Published «Кассовый разрыв селлера: формула за пять минут и калькулятор»: https://habr.com/ru/articles/1121640/ (HTTP 200). Same account badattech; hubs «Финансы в IT» and «Искусственный интеллект»; audience AI и ML; format Пост; keywords: кассовый разрыв, маркетплейсы, Wildberries, Ozon, финансы, AI-агенты, MCP, самохостинг.
 - The seller-focused text uses the vc.ru article as a basis and links the calculator, `/demo/mcp`, the repo and the vc.ru original. Lead text is present in the HTML. Comments: 0.
+
+## AIBase MCP Directory (2026-12-17 19:01Z)
+
+- Submitted FinContext MCP at https://mcp.aibase.com/submit; status page https://aibase.com/user/submitManage?tab=mcp (My Submitted MCP).
+- Fields: Name FinContext MCP, Type MCP Server, URL https://github.com/alterfo/fincontext-mcp, 400×400 `fincontext-icon.png`, Service Configuration `{type: streamableHttp, config: {mcpServers: {"FinContext MCP": {type: streamableHttp, url: https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp}}}}`.
+- Confirmation: "Submitted, we'll process it ASAP". Table row: Pending review, submission time 2026-12-18 03:00:49 (site time, UTC+8 → 19:00Z). Google account kalinon7@gmail.com.
 - 18:52Z: landing and README list both Habr articles (commit `8bcd076`); deployed, live HTML contains 1121634 and 1121640.
