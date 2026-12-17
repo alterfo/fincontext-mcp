@@ -71,9 +71,9 @@ describe('buy page', () => {
   test('the USDT buy page explains the three payment steps before the form', () => {
     const html = buyPage('49000.00', 'Оплата в USDT (TRC-20). Сумма фиксируется по курсу ЦБ.');
     expect(html).toContain('Как проходит оплата');
-    expect(html).toContain('сайт покажет точную сумму в USDT и адрес кошелька');
-    expect(html).toContain('Отправьте эту сумму в сети Tron (TRC-20), без округления.');
-    expect(html).toContain('После подтверждения сети страница сама откроет лицензию с ключом.');
+    expect(html).toContain('получите точную сумму USDT и адрес кошелька');
+    expect(html).toContain('Отправьте её в сети Tron (TRC-20), без округления.');
+    expect(html).toContain('После подтверждения сети страница откроет лицензию с ключом.');
     expect(html.indexOf('Как проходит оплата')).toBeLessThan(html.indexOf('id="buyForm"'));
     expect(buyPage('49000.00')).not.toContain('Как проходит оплата');
   });
