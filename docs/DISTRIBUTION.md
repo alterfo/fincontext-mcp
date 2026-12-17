@@ -249,3 +249,9 @@ submission.
 
 - Live probes: `/mcp` returned only `get_cash_position` and `check_payment` and an empty 0 RUB cash position; `/demo/mcp` returned all four tools with the frozen snapshot and demo marker. The Gemini extension pointed at `/mcp` while `GEMINI.md` described a demo. Changed `httpUrl` to `/demo/mcp`, clarified the manifest and guide, and added a manifest test. Tests 380 passed. Commit `3310c95`.
 - Verified the pushed default-branch manifest via `raw.githubusercontent.com`: `httpUrl` is `/demo/mcp`. No deployment or IndexNow needed: only the repo manifest, guide, README and docs changed. Traffic remains 11 total rows (5 external), 11 pageviews, support 0, orders 1 pending, 0 paid, revenue 0 ₽.
+
+## Remaining demo manifests and mcpub descriptor (2026-12-17 21:39Z)
+
+- After the Gemini fix, an endpoint audit found `.mcp.json`, `mcp.json`, `lhm.plugin.json`, the cash-control skill and `/.well-known/mcp.json` still pointing at empty `/mcp`. Changed all to `/demo/mcp`; the skill now tells agents to disclose `demo: true`, and the manifest tests cover every public client endpoint. Tests 384 passed. Commit `a7ce51e`, deployed version `d4eanncj1mp3htaeheo7`.
+- Verified the pushed default-branch manifests and live descriptor: all advertise `/demo/mcp`; the descriptor description calls it a frozen demo. No IndexNow: no public HTML page changed.
+- `/stats`: 12 uniques and 12 pageviews. Six rows remain our known headless checks at 21:28-21:31Z. External traffic is now 6 uniques and 6 pageviews (3 direct, 3 habr.com): one new at 21:37:28Z came from Habr article 1121640 to `/calculator`, page event only. Support 0, orders 1 pending, 0 paid, revenue 0 ₽.
