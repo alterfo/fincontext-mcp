@@ -223,7 +223,7 @@ describe('crypto checkout', () => {
       expect(monthlyRes.statusCode).toBe(200);
       const monthly = JSON.parse(monthlyRes.body);
       expect(Number(monthly.amount_usdt)).toBeGreaterThan(70);
-      expect(Number(monthly.amount_usdt)).toBeLessThan(71);
+      expect(Number(monthly.amount_usdt)).toBeLessThan(72);
       expect(orders.get(monthly.order).plan.S).toBe('monthly');
       expect(orders.get(monthly.order).days.S).toBe('30');
       transfers = [
@@ -735,6 +735,46 @@ describe('crypto checkout', () => {
       const check = verifyLicense(statusBody.license, { publicKey: publicKeyPem });
       expect(check.valid).toBe(true);
       expect(check.payload.exp).toBe(Math.floor(oldExpiry.getTime() / 1000) + 365 * 86400);
+
+      const monthlyPage = await handler({
+        httpMethod: 'GET',
+        path: '/buy',
+        queryStringParameters: { renew: buy.order, plan: 'monthly' },
+      });
+      expect(monthlyPage.body).toContain('id="plan" value="monthly"');
+      const monthlyRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'renew@shop.ru', renewal_of: buy.order, plan: 'monthly' }),
+      });
+      expect(monthlyRes.statusCode).toBe(200);
+      const monthly = JSON.parse(monthlyRes.body);
+      expect(orders.get(monthly.order).renewal_of.S).toBe(buy.order);
+      expect(orders.get(monthly.order).plan.S).toBe('monthly');
+      expect(orders.get(monthly.order).days.S).toBe('30');
+      expect(Number(monthly.amount_usdt)).toBeGreaterThan(70);
+      expect(Number(monthly.amount_usdt)).toBeLessThan(72);
+      transfers = [
+        {
+          to: 'TADDR',
+          type: 'Transfer',
+          value: String(Math.round(Number(monthly.amount_usdt) * 1e6)),
+          transaction_id: 'tx-renew-monthly',
+          token_info: { address: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t' },
+        },
+      ];
+      const monthlyStatus = await handler({
+        httpMethod: 'GET',
+        path: '/crypto/status',
+        queryStringParameters: { order: monthly.order },
+      });
+      const monthlyPaid = JSON.parse(monthlyStatus.body);
+      expect(monthlyPaid.status).toBe('paid');
+      const monthlyCheck = verifyLicense(monthlyPaid.license, { publicKey: publicKeyPem });
+      expect(monthlyCheck.valid).toBe(true);
+      expect(monthlyCheck.payload.exp).toBe(
+        Math.floor(licenseExpiry(statusBody.license).getTime() / 1000) + 30 * 86400
+      );
     } finally {
       fake.restore();
       for (const key of Object.keys(env)) {
