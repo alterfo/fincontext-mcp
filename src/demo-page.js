@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta } = require('./buy-page');
+const { PAGE_CSS, pageMeta, escapeHtml, COPY_HELPER } = require('./buy-page');
 
 const DEMO_CSS = `${PAGE_CSS}
   main { max-width: 820px; }
@@ -12,6 +12,12 @@ const DEMO_CSS = `${PAGE_CSS}
 `;
 
 function demoPage() {
+  const base = (process.env.PUBLIC_BASE_URL || 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net').replace(/\/+$/, '');
+  const demoConfig = JSON.stringify(
+    { mcpServers: { fincontext: { type: 'streamableHttp', url: `${base}/demo/mcp` } } },
+    null,
+    2
+  );
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -34,9 +40,15 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <p id="msg" class="msg" role="status"></p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
 <p class="fine">На экране сырой JSON. Компания вымышленная, данные заморожены.</p>
+<h2>Подключить демо к MCP-клиенту</h2>
+<p>Укажите URL <code>${escapeHtml(`${base}/demo/mcp`)}</code> как Streamable HTTP без заголовков. Для клиентов с JSON-конфигом скопируйте готовый блок.</p>
+<textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
+<p><button type="button" id="copy-config">Скопировать конфиг</button></p>
+<p class="fine">Для Cline: MCP Servers → Add Server → Remote (Streamable HTTP), имя <code>fincontext</code>, URL выше, заголовки пустые.</p>
 <p class="fine"><a href="/buy" data-track="cta_buy_demo">Купить лицензию Pro — 49 000 ₽/год</a> · <a href="/">На главную</a> · <a href="/calculator">Калькулятор</a> · <a href="/support">Поддержка</a></p>
 </main>
 <script>
+${COPY_HELPER}
 (function () {
   var out = document.getElementById('out');
   var msg = document.getElementById('msg');
@@ -58,6 +70,9 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
       .then(function () { busy = false; buttons.forEach(function (b) { b.disabled = false; }); });
   }
   buttons.forEach(function (b) { b.addEventListener('click', function () { run(b.getAttribute('data-tool')); }); });
+  document.getElementById('copy-config').addEventListener('click', function () {
+    copyText(document.getElementById('demo-config').value, null, 'Конфиг скопирован.');
+  });
   run('get_cash_position');
 })();
 </script>

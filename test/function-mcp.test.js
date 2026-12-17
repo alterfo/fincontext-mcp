@@ -207,6 +207,35 @@ describe('MCP FaaS handler', () => {
     expect(res.body).toContain('<script src="/tracker.js"></script>');
   });
 
+  test('GET /demo offers a copyable client config for the official demo MCP endpoint', async () => {
+    const prev = process.env.PUBLIC_BASE_URL;
+    process.env.PUBLIC_BASE_URL = 'https://example.test/';
+    try {
+      const res = await handler({ httpMethod: 'GET', path: '/demo' });
+      expect(res.body).toContain('Подключить демо к MCP-клиенту');
+      expect(res.body).toContain('<code>https://example.test/demo/mcp</code>');
+      expect(res.body).toContain('id="copy-config"');
+      expect(res.body).toContain('function copyText');
+      const encoded = res.body.match(/<textarea id="demo-config" readonly>([\s\S]*?)<\/textarea>/)[1];
+      const decoded = encoded
+        .replace(/&quot;/g, '"')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&');
+      expect(JSON.parse(decoded)).toEqual({
+        mcpServers: {
+          fincontext: {
+            type: 'streamableHttp',
+            url: 'https://example.test/demo/mcp',
+          },
+        },
+      });
+    } finally {
+      if (prev === undefined) delete process.env.PUBLIC_BASE_URL;
+      else process.env.PUBLIC_BASE_URL = prev;
+    }
+  });
+
   test('premium demo tools run without a Pro-key on demo data', async () => {
     const res = await demo('reconcile');
     expect(res.statusCode).toBe(200);
