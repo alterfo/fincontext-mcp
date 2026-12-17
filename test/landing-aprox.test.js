@@ -24,10 +24,17 @@ describe('aprox landing', () => {
   test('landing exposes the served social preview image', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     const description =
-      'FinContext MCP — self-hosted MCP-сервер для селлеров Wildberries и Ozon: остаток на счетах, статус платежа, сверка с учётом и прогноз кассового разрыва. Демо без ключа.';
+      'FinContext MCP — self-hosted MCP-сервер финансов компании. AI-агент видит остаток по счетам Точки, проверяет платёж, сверяет выписку с МойСклад и считает кассовый разрыв. Демо без ключа.';
     expect(home.body).toContain(`<meta name="description" content="${description}" />`);
     expect(home.body).toContain(`<meta property="og:description" content="${description}" />`);
     expect(home.body).toContain(`<meta name="twitter:description" content="${description}" />`);
+    const productLd = [...home.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((data) => data['@type'] === 'Product');
+    expect(productLd.description).toBe(description);
+    const head = home.body.match(/<head>([\s\S]*?)<\/head>/)[1];
+    expect(head).not.toContain('Wildberries');
+    expect(head).not.toContain('Ozon');
     expect(home.body).toContain(
       'property="og:image" content="https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/fincontext-icon.png"'
     );
