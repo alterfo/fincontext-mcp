@@ -24,6 +24,16 @@ describe('buy page', () => {
     expect(html).toContain('Вернуться к последнему заказу');
   });
 
+  test('buyPage answers purchase questions and links the demo and support', () => {
+    const html = buyPage('49000.00');
+    expect(html.match(/<details>/g)).toHaveLength(4);
+    expect(html).toContain('href="/demo" data-track="cta_demo_buy"');
+    expect(html).toContain('href="/privacy" data-track="cta_privacy_buy"');
+    expect(html).toContain('href="/support" data-track="cta_support_buy"');
+    expect(html).toContain('Оплата разовая за 12 месяцев');
+    expect(html).toContain('токены банков и учёта остаются в вашем Lockbox');
+  });
+
   test('licensePage shows the license for a paid order', () => {
     const html = licensePage({ status: 'paid', license: 'abc.def' });
     expect(html).toContain('abc.def');

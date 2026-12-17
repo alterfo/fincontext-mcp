@@ -71,6 +71,13 @@ ${renewal ? `<p class="fine">Если текущая лицензия ещё д�
 <p id="msg" class="msg" role="status"></p>
 <p id="resume" class="fine" hidden></p>
 <p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ и ссылку на неё.</p>
+<p class="fine">Хотите сначала проверить? <a href="/demo" data-track="cta_demo_buy">Демо всех четырёх инструментов без ключа</a>.</p>
+<h2>Вопросы перед покупкой</h2>
+<details><summary>Что входит в лицензию Pro?</summary><p>Сверка выписки с учётом, прогноз кассового разрыва, алерты и коннекторы 1С и Контур. Инструменты get_cash_position и check_payment доступны без ключа.</p></details>
+<details><summary>Как я получу ключ?</summary><p>После подтверждения оплаты откроется страница лицензии. Ключ можно скопировать или скачать резервной копией.</p></details>
+<details><summary>Это подписка с автосписанием?</summary><p>Нет. Оплата разовая за 12 месяцев. Продлить лицензию можно вручную на странице лицензии.</p></details>
+<details><summary>Где хранятся данные?</summary><p>В вашем Yandex Cloud: сервер устанавливается через Terraform, а токены банков и учёта остаются в вашем Lockbox.</p></details>
+<p class="fine"><a href="/privacy" data-track="cta_privacy_buy">Политика конфиденциальности</a> · <a href="/support" data-track="cta_support_buy">Поддержка</a></p>
 </main>
 <script>
 (function () {

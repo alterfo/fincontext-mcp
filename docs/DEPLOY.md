@@ -127,6 +127,8 @@ The page also offers a copy-link button and a JSON backup containing the key, or
 license URL and signed expiry. This keeps the key recoverable when email delivery is off.
 The checkout page stores the last created order id in localStorage and offers a resume link
 to `/license?order=<id>` on the next visit.
+It also links the demo, privacy policy and support, and answers four questions inline:
+Pro tools, key delivery, no auto-renewal, and the self-hosted data boundary.
 An active key also offers `Продлить лицензию` at
 `/buy?renew=<order_id>&utm_source=license_renewal`. `POST /buy` accepts `renewal_of`
 only for an existing paid order with an expiry and stores it on the new order.
