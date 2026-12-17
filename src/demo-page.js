@@ -44,7 +44,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <p>Укажите URL <code>${escapeHtml(`${base}/demo/mcp`)}</code> как Streamable HTTP без заголовков. Для клиентов с JSON-конфигом скопируйте готовый блок.</p>
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг</button></p>
-<p class="fine">Для Cline: MCP Servers → Add Server → Remote (Streamable HTTP), имя <code>fincontext</code>, URL выше, заголовки пустые.</p>
+<p class="fine">Для Cline: MCP Servers → Add Server → Remote (Streamable HTTP), имя <code>fincontext</code>, URL выше, заголовки пустые. <a href="/connect" data-track="cta_connect_demo">Пошаговая инструкция</a>.</p>
 <p class="fine"><a href="/buy" data-track="cta_buy_demo">Купить лицензию Pro — 49 000 ₽/год</a> · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
 </main>
 <script>

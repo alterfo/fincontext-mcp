@@ -39,6 +39,8 @@ endpoint.
   MoySklad as connectors; do not restore Wildberries/Ozon/1C API claims, setup fees or retainers.
 - Public pages use the FinContext MCP brand only. `aprox` survives in internal paths and the
   `aproxTrack` global, not in visible copy, titles or metadata.
+- `/connect` is the public Cline/Streamable HTTP guide. Keep its demo URL, JSON shape and Pro-key
+  header aligned with `llms-install.md`; it may promise only the two open and two Pro tools.
 - Never present missing data as a confirmed zero or absence. Empty `get_cash_position` must add a
   no-data warning, and empty `check_payment` must say `not_found` does not confirm a missing payment.
 - Keep dynamic HTML and JSON responses non-cacheable. `HTML_HEADERS` and `JSON_HEADERS` carry

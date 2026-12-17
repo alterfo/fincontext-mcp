@@ -12,7 +12,7 @@
 
 Расширение для Gemini CLI — [`gemini-extension.json`](gemini-extension.json): подключает публичное демо `/demo/mcp` без ключа (тема репозитория `gemini-cli-extension`).
 
-Установка для Cline и LLM-агентов — [`llms-install.md`](llms-install.md) (демо `/demo/mcp` или self-hosted Terraform).
+Установка для Cline и LLM-агентов — [`llms-install.md`](llms-install.md) (демо `/demo/mcp` или self-hosted Terraform). Короткая инструкция с готовым JSON — <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/connect>.
 Agent Skill для каталогов навыков — [`skills/fincontext-cash-control/SKILL.md`](skills/fincontext-cash-control/SKILL.md).
 
 Статьи: [Хабр: MCP-сервер](https://habr.com/ru/articles/1121634/) · [Хабр: кассовый разрыв](https://habr.com/ru/articles/1121640/) · [vc.ru](https://vc.ru/life/3330711-kak-rasschitat-kassovyy-razryv-sellera) · [dev.to](https://dev.to/amiwho/fincontext-mcp-a-self-hosted-mcp-server-for-russian-smb-cash-flow-4pn6).

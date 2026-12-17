@@ -1,0 +1,84 @@
+'use strict';
+
+const { PAGE_CSS, pageMeta, escapeHtml, publicBaseUrl } = require('./buy-page');
+
+function connectPage() {
+  const demoUrl = `${publicBaseUrl()}/demo/mcp`;
+  const config = JSON.stringify(
+    {
+      mcpServers: {
+        fincontext: {
+          type: 'streamableHttp',
+          url: demoUrl,
+        },
+      },
+    },
+    null,
+    2
+  );
+  const curl = [
+    `curl -sS '${demoUrl}'`,
+    "  -H 'Content-Type: application/json'",
+    "  -H 'Accept: application/json, text/event-stream'",
+    "  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'",
+  ].join(' \\\n');
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подключить FinContext MCP к Cline — инструкция</title>
+${pageMeta('Как подключить FinContext MCP к Cline через Streamable HTTP: демо без ключа, готовый JSON и запуск своего сервера в Yandex Cloud.', '/connect', 'Подключить FinContext MCP к Cline — инструкция')}
+<style>${PAGE_CSS}
+  article h2 { margin-top: 32px; }
+  article p, article li { line-height: 1.6; }
+  pre { overflow-x: auto; padding: 12px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: #cbd5e1; font: 13px/1.5 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+<article>
+<p class="brand">FinContext MCP</p>
+<h1>Подключить FinContext MCP к Cline</h1>
+<p class="lead">Сначала демо без ключа. В нём все четыре инструмента и обезличенные данные вымышленной компании за 2 августа 2026.</p>
+
+<h2>Демо в Cline</h2>
+<ol>
+  <li>Откройте <strong>MCP Servers → Add Server → Remote (Streamable HTTP)</strong>.</li>
+  <li>Укажите имя <code>fincontext</code>.</li>
+  <li>Вставьте адрес <code>${escapeHtml(demoUrl)}</code>.</li>
+  <li>Заголовки оставьте пустыми и сохраните сервер.</li>
+  <li>Попросите агента вызвать <code>get_cash_position</code> или <code>check_payment</code>.</li>
+</ol>
+<p>Демо возвращает остаток по счетам, статус платежа, сверку и прогноз кассового разрыва. Данные не ваши и не меняются между запросами.</p>
+
+<h2>JSON для клиента</h2>
+<p>Если ваш MCP-клиент читает секцию <code>mcpServers</code> и поле <code>type: streamableHttp</code>, подойдёт такой файл.</p>
+<pre><code>${escapeHtml(config)}</code></pre>
+
+<h2>Проверка через curl</h2>
+<p>Этот запрос должен вернуть список из четырёх инструментов. Ключ и заголовок с токеном банка не нужны.</p>
+<pre><code>${escapeHtml(curl)}</code></pre>
+
+<h2>Свои данные</h2>
+<p>Публичный <code>/demo/mcp</code> намеренно показывает обезличенные данные. Для своих счетов разверните сервер в своём Yandex Cloud.</p>
+<ol>
+  <li>Скопируйте <code>infra/terraform.tfvars.example</code> в <code>infra/terraform.tfvars</code> и заполните значения.</li>
+  <li>Выполните <code>terraform init</code> и <code>terraform apply</code> в папке <code>infra/</code>.</li>
+  <li>Возьмите адрес из <code>terraform output -raw mcp_endpoint</code>.</li>
+  <li>Передайте Pro-ключ в <code>FINCONTEXT_PRO_KEY</code> или в заголовке <code>X-FinContext-Pro-Key</code>.</li>
+</ol>
+<p>Для боевого сервера нужны аккаунт Yandex Cloud, <code>yc</code> и Terraform. Токены Точки и МойСклад остаются в вашем Lockbox.</p>
+<p><a href="https://github.com/alterfo/fincontext-mcp/blob/fincontext-mcp-engineering-build/docs/DEPLOY.md">Подробная инструкция по деплою</a></p>
+
+<h2>Что дальше</h2>
+<p>Лицензия Pro открывает <code>reconcile</code> и <code>cashgap_forecast</code>. В демо доступны оба инструмента.</p>
+<p><a href="/demo" data-track="cta_demo_connect">Открыть демо</a> · <a href="/buy" data-track="cta_buy_connect">Купить лицензию — 49 000 ₽/год</a> · <a href="/support" data-track="cta_support_connect">Поддержка</a></p>
+</article>
+</main>
+<script src="/tracker.js"></script>
+</body>
+</html>`;
+}
+
+module.exports = { connectPage };

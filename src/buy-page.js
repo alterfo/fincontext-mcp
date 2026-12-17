@@ -10,8 +10,12 @@ function escapeHtml(value) {
 
 const FALLBACK_PUBLIC_BASE_URL = 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
 
+function publicBaseUrl() {
+  return (process.env.PUBLIC_BASE_URL || FALLBACK_PUBLIC_BASE_URL).replace(/\/+$/, '');
+}
+
 function pageMeta(description, path, title = '') {
-  const base = (process.env.PUBLIC_BASE_URL || FALLBACK_PUBLIC_BASE_URL).replace(/\/+$/, '');
+  const base = publicBaseUrl();
   const url = escapeHtml(`${base}${path}`);
   const image = escapeHtml(`${base}/fincontext-icon.png`);
   const lines = [
@@ -353,4 +357,13 @@ ${cryptoPending ? `<script>
   return null;
 }
 
-module.exports = { buyPage, licensePage, formatRub, escapeHtml, pageMeta, PAGE_CSS, COPY_HELPER };
+module.exports = {
+  buyPage,
+  licensePage,
+  formatRub,
+  escapeHtml,
+  pageMeta,
+  publicBaseUrl,
+  PAGE_CSS,
+  COPY_HELPER,
+};

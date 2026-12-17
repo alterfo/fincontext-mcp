@@ -102,7 +102,7 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   `GET /stats?token=<visits_token>&days=30` returns JSON with `uniques`,
   `pageviews`, `events`, and per-day, per-source and per-path breakdowns.
   The tracker loads on the landing and all server-rendered funnel pages:
-  `/demo`, `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/support`,
+  `/demo`, `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/connect`, `/support`,
   `/privacy`.
 - Every link on a public server-rendered page to `/buy`, `/demo`, `/calculator`, `/support` and
   `/privacy` carries a `data-track` event, so a click is recorded separately from the page view.
@@ -213,7 +213,8 @@ function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
 ## SEO
 
 `GET /robots.txt` and `GET /sitemap.xml` are served by the function; the sitemap lists `/`, `/audit`,
-`/demo`, `/buy`, `/support`, `/calculator`, `/cashgap` and `/privacy` using `PUBLIC_BASE_URL`.
+`/demo`, `/buy`, `/support`, `/calculator`, `/cashgap`, `/connect` and `/privacy` using
+`PUBLIC_BASE_URL`.
 Every indexable page carries one meta description and one canonical URL built from
 `PUBLIC_BASE_URL`. The landing head also carries Open Graph and a Product JSON-LD with price
 49000 RUB. Order-specific `/license` and `/pay` pages are `noindex`. `GET
@@ -223,7 +224,8 @@ Every indexable page carries one meta description and one canonical URL built fr
 `GET /llms.txt` serves a plain-text description of both MCP
 endpoints, tools and pages for AI crawlers. The `/calculator` days-of-cash result covers
 expenses only; its closing balance after the delayed payout uses the monthly payout input and
-shows any remaining shortfall.
+shows any remaining shortfall. `/connect` mirrors the verified Cline steps in `llms-install.md`
+and prints the configured demo URL and `streamableHttp` JSON.
 
 ## MCP Registry listing
 

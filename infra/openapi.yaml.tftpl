@@ -552,6 +552,17 @@ paths:
       responses:
         "200":
           description: Calculator HTML page
+  /connect:
+    get:
+      summary: Cline and self-hosted MCP client setup guide
+      operationId: connectPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Client setup guide HTML
   /mcp:
     post:
       summary: MCP streamable-HTTP JSON-RPC endpoint
