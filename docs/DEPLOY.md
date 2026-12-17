@@ -188,8 +188,8 @@ function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
 `/demo`, `/buy`, `/support`, `/calculator`, `/cashgap` and `/privacy` using `PUBLIC_BASE_URL`. The landing head carries
 canonical + Open Graph and a Product JSON-LD with price 49000 RUB. `GET
 /e51652d33e564e8d502422b50d9e6c1c.txt` is the IndexNow key; after a deploy submit the URLs to
-`https://api.indexnow.org/indexnow`. `GET /llms.txt` serves a plain-text description of the endpoint,
-tools and pages for AI crawlers.
+`https://api.indexnow.org/indexnow`. `GET /llms.txt` serves a plain-text description of both MCP
+endpoints, tools and pages for AI crawlers.
 
 ## MCP Registry listing
 

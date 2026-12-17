@@ -74,6 +74,7 @@ describe('seo routes', () => {
       const llms = await handler({ httpMethod: 'GET', path: '/llms.txt' });
       expect(llms.statusCode).toBe(200);
       expect(llms.body).toContain('https://example.test/mcp');
+      expect(llms.body).toContain('https://example.test/demo/mcp');
       expect(llms.body).toContain('get_cash_position');
       expect(llms.body).toContain('https://example.test/demo');
       expect(llms.body).toContain('RUB/year; the key is issued after payment confirmation');

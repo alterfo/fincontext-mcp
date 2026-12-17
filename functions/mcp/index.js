@@ -759,6 +759,7 @@ function llmsTxt() {
     '## Endpoint',
     '',
     `- MCP (Streamable HTTP): ${base}/mcp`,
+    `- Demo MCP (Streamable HTTP, no key): ${base}/demo/mcp`,
     `- Website: ${base}/`,
     '- Repository: https://github.com/alterfo/fincontext-mcp',
     '- Official MCP Registry: io.github.alterfo/fincontext-mcp',
