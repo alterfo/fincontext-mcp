@@ -45,6 +45,13 @@ submission.
 
 | Sagargupta16/awesome-mcp-servers | 2026-12-17 | Add-server form issue [#1271](https://github.com/Sagargupta16/awesome-mcp-servers/issues/1271) (the API-created duplicate #1270 lacked the `addition` label and was closed) → bot opened PR [#1272](https://github.com/Sagargupta16/awesome-mcp-servers/pull/1272) and will merge it once required checks pass. Section Servers, Finance, JavaScript; starred. |
 | AIAnytime/Awesome-MCP-Servers | 2026-12-17 | Issue [#1227](https://github.com/AIAnytime/Awesome-MCP-Servers/issues/1227): transport http (hosted remote), endpoint `/mcp`, category Finance & markets; starred the repo. Both confirmations checked after verifying the README has no FinContext or domain entry. Awaiting maintainer. |
+| Appnova-EU-OU/awesome-remote-mcp-servers | 2026-12-17 | PR [#1893](https://github.com/Appnova-EU-OU/awesome-remote-mcp-servers/pull/1893) adds `servers/data-processing/fincontext-mcp.json`. Validated against its schema, `git_url` HTTP 200, Apache-2.0. Open, MERGEABLE. |
+
+## Appnova awesome-remote-mcp-servers (2026-12-17 19:28Z)
+
+- Forked Appnova-EU-OU/awesome-remote-mcp-servers, branch `add-fincontext-mcp`, commit `e362bc0`. The canonical name was already the punkpeye fork, so renamed it to `alterfo/awesome-remote-mcp-servers-punkpeye` first; PR #8918 remains open.
+- Added `servers/data-processing/fincontext-mcp.json`: no finance category, so `data-processing`; tags include finance, cash-flow, banking; optional `FINCONTEXT_PRO_KEY`; homepage the landing.
+- `npx ajv-cli validate -s schemas/server.schema.json -d … --strict=false` returned valid. `git_url` returns HTTP 200. PR #1893 is OPEN and MERGEABLE; no checks reported yet.
 
 ## Gaps
 
