@@ -22,6 +22,7 @@ submission.
 | Glama | 2026-12-17 | Signed in via GitHub (`alterfo`), submitted the hosted endpoint through Add Server → Hosted endpoint. Also syncs the official Registry's Streamable HTTP endpoints hourly. `glama.json` names the maintainer for claiming. Approval email pending. |
 | mcpserverhub.com | 2026-12-17 | Submitted its Tally form (`tally.so/r/31bzJ1`): name, endpoint, docs URL, description, email. Confirmation: "Form submitted — Done! Thanks for your submission!". Standard-priority review ("Maybe later" to the promotion question). |
 | launchmcp.co | 2026-12-17 | `submit_mcp_server` via their MCP at `https://launchmcp.co/mcp` (id `179fc294-c09c-4714-967e-d7a2d2a3bd70`). Status `pending`. Free go-live 2027-03-12, needs 3 upvotes and the finish_url; Chrome cannot open launchmcp.co (ERR_TIMED_OUT, curl works), so the finish step is not done. Account created for the contact email; newsletter declined. |
+| mcp.pub | 2026-12-17 | Submitted via a direct WPForms POST and fresh token (`wpforms[id]=56`). Confirmation: "Thanks. The repository has been queued for editorial review." Chrome could not load mcp.pub (ERR_TIMED_OUT). |
 
 ## Gaps
 
