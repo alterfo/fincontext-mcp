@@ -23,6 +23,11 @@ describe('aprox landing', () => {
 
   test('landing exposes the served social preview image', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
+    const description =
+      'FinContext MCP (Aprox) — MCP-сервер для контроля живых денег селлеров Wildberries и Ozon. Демо без ключа, self-hosted в вашей инфраструктуре.';
+    expect(home.body).toContain(`<meta name="description" content="${description}" />`);
+    expect(home.body).toContain(`<meta property="og:description" content="${description}" />`);
+    expect(home.body).toContain(`<meta name="twitter:description" content="${description}" />`);
     expect(home.body).toContain(
       'property="og:image" content="https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/fincontext-icon.png"'
     );
@@ -73,7 +78,8 @@ describe('aprox landing', () => {
       hero.indexOf('data-track="cta_buy_hero"')
     );
     expect(hero).toContain('Открыть демо без ключа');
-    expect(home.body).toContain('FinContext MCP — MCP-сервер для AI-агентов.');
+    expect(home.body).toContain('<p class="eyebrow">FinContext MCP</p>');
+    expect(home.body).toContain('<p class="lead">MCP-сервер для AI-агентов.');
     expect(home.body).toContain('data-track="cta_demo_hero"');
     expect(home.body).toContain('data-track="cta_demo_mcp"');
     expect(home.body).toContain('data-track="cta_demo_connect"');
