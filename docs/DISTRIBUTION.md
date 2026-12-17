@@ -319,3 +319,9 @@ submission.
 - Checkout now records `buy_submit`, `buy_created` and `buy_failed` without the buyer email. The USDT page tracks copy, check, confirmation, licence and support actions; the licence page tracks renewal, reminder, backup, copy, support and activation actions. No payload includes the licence key.
 - Gate: 39 suites, 412 tests, lint, build. Commit `ab5b1fc`, deployed version `d4eajlfkp7nv0ijhoq2k`. Live `/buy` has the three submit events and `no-store`; the packaged pay and licence pages contain the new event names. No public URL changed, so IndexNow was not called.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The pending order is the previously recorded smoke-test order; no new buyer appeared.
+
+## Homepage metadata matches shipped connectors (2026-12-17 22:09Z)
+
+- Replaced the stale `селлеров Wildberries и Ozon` description in the homepage `meta`, Open Graph, Twitter and Product JSON-LD fields. All four now describe Tochka accounts, payment checks, MoySklad reconciliation, forecast and the demo. A regression test ties the four fields together and rejects marketplace wording in `<head>`.
+- Gate: 39 suites, 412 tests, lint, build. Commit `a9bd9ce`, deployed version `d4e6n0l9aigg541oms05`. Verified all four live fields and that `<head>` no longer names Wildberries or Ozon. IndexNow accepted `/` at both endpoints.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. A read-only leads scan found six old test/debug rows from 2026-08-02 with no message text; no new lead, buyer or sale.
