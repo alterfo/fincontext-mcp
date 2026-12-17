@@ -21,7 +21,7 @@ function payPage(order, info) {
 <h1>Оплата лицензии</h1>
 <p class="lead">Переведите ровно <strong>${amount} USDT</strong> в сети Tron (TRC-20) на адрес ниже.</p>
 <textarea id="address" readonly>${address}</textarea>
-<p><button type="button" id="copy">Скопировать адрес</button></p>
+<p><button type="button" id="copy-amount">Скопировать сумму</button> <button type="button" id="copy">Скопировать адрес</button></p>
 <p class="fine">Дробная часть суммы нужна, чтобы найти этот платёж. Отправьте ровно <strong>${amount} USDT</strong>, без округления, до 6 знаков после точки.</p>
 <p class="fine">Заказ <code>${escapeHtml(orderId)}</code>. Сохраните <a href="${licenseUrl}">ссылку на страницу лицензии</a>: после подтверждения оплаты ключ появится там.</p>
 <p><button type="button" id="check">Проверить оплату</button></p>
@@ -31,7 +31,12 @@ function payPage(order, info) {
 <script>
 (function () {
   var orderId = ${JSON.stringify(String(order.id || ''))};
+  var amount = ${JSON.stringify(String(order.amount_usdt || ''))};
   var msg = document.getElementById('msg');
+  document.getElementById('copy-amount').addEventListener('click', function () {
+    if (navigator.clipboard) { navigator.clipboard.writeText(amount); }
+    msg.textContent = 'Сумма скопирована: ' + amount + ' USDT.';
+  });
   document.getElementById('copy').addEventListener('click', function () {
     var field = document.getElementById('address');
     field.select();
