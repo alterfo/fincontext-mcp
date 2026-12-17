@@ -63,3 +63,6 @@ endpoint.
 - The Yandex provider prints `Failed to create version` as a warning and still reports
   `Apply complete`. Treat `Error while requesting API to create version` as a failed deploy: fix it,
   re-apply and verify the live endpoint.
+- The API Gateway can keep serving the previous HTML for about a minute after `Apply complete`.
+  Re-poll the live URL (or `yc serverless function invoke fincontext-mcp --data '{"httpMethod":"GET","path":"/"}'`)
+  before concluding the deploy failed.
