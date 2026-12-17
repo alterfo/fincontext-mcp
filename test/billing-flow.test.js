@@ -119,6 +119,14 @@ describe('billing flow', () => {
       expect(payment.metadata.order_id).toBe(buy.order);
       expect(payment.amount.value).toBe('49000.00');
 
+      const pendingPay = await handler({
+        httpMethod: 'GET',
+        path: '/pay',
+        queryStringParameters: { order: buy.order },
+      });
+      expect(pendingPay.statusCode).toBe(302);
+      expect(pendingPay.headers.Location).toBe(`/license?order=${buy.order}`);
+
       const hookRes = await handler({
         httpMethod: 'POST',
         path: '/yookassa',

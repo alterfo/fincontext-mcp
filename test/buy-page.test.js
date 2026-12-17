@@ -27,10 +27,23 @@ describe('buy page', () => {
   });
 
   test('pending license page polls crypto status for its order', () => {
-    const html = licensePage({ status: 'pending', orderId: 'ord-123' });
+    const html = licensePage({ status: 'pending', orderId: 'ord-123', method: 'crypto' });
     expect(html).toContain('/crypto/status?order=');
     expect(html).toContain('ord-123');
     expect(html).toContain('setInterval');
+  });
+
+  test('pending crypto license page links back to its payment page', () => {
+    const html = licensePage({ status: 'pending', orderId: 'ord-123', method: 'crypto' });
+    expect(html).toContain('href="/pay?order=ord-123"');
+    expect(html).toContain('Вернуться к оплате');
+  });
+
+  test('pending YooKassa license page does not poll crypto or offer a pay link', () => {
+    const html = licensePage({ status: 'pending', orderId: 'ord-123', method: 'yookassa' });
+    expect(html).not.toContain('/crypto/status');
+    expect(html).not.toContain('/pay?order=');
+    expect(html).toContain('После оплаты обновите эту страницу');
   });
 
   test('GET /buy serves the checkout page', async () => {

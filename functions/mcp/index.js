@@ -496,7 +496,10 @@ async function handleLicense(event) {
       );
     }
     if (order.status !== 'paid' || !order.license) {
-      return htmlResponse(200, licensePage({ status: order.status || 'pending', orderId: id }));
+      return htmlResponse(
+        200,
+        licensePage({ status: order.status || 'pending', orderId: id, method: order.method || '' })
+      );
     }
     return htmlResponse(200, licensePage({ status: 'paid', license: order.license, email: order.email }));
   } catch (err) {
@@ -595,6 +598,9 @@ async function handlePayPage(event) {
       );
     }
     if (order.status === 'paid') {
+      return { statusCode: 302, headers: { Location: `/license?order=${id}` }, body: '' };
+    }
+    if (order.method !== 'crypto' || !order.amount_usdt) {
       return { statusCode: 302, headers: { Location: `/license?order=${id}` }, body: '' };
     }
     return htmlResponse(200, payPage(order, cryptoConfig()));

@@ -87,6 +87,8 @@ ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 
 function licensePage(info) {
   const status = info && info.status;
+  const orderId = String((info && info.orderId) || '');
+  const cryptoPending = info && info.method === 'crypto' && orderId;
   if (status === 'paid' && info.license) {
     return `<!DOCTYPE html>
 <html lang="ru">
@@ -133,18 +135,19 @@ document.getElementById('copy').addEventListener('click', function () {
 <main>
 <p class="brand">aprox</p>
 <h1>Ожидаем подтверждение оплаты</h1>
-<p class="lead">Платёж проверяется автоматически. Страница обновится сама.</p>
+<p class="lead">${cryptoPending ? 'Платёж проверяется автоматически. Страница обновится сама.' : 'После оплаты обновите эту страницу — она покажет ключ.'}</p>
+${cryptoPending ? `<p class="fine">Не отправляли платёж? <a href="/pay?order=${escapeHtml(encodeURIComponent(orderId))}">Вернуться к оплате</a>.</p>` : ''}
 <p class="fine"><a href="/support">Напишите в поддержку</a>.</p>
 </main>
-<script>
+${cryptoPending ? `<script>
 (function () {
-  var id = '${escapeHtml(String((info && info.orderId) || ""))}';
+  var id = '${escapeHtml(orderId)}';
   if (!id) return;
   setInterval(function () {
     fetch('/crypto/status?order=' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (d) { if (d && d.status === 'paid') window.location.reload(); });
   }, 15000);
 })();
-</script>
+</script>` : ''}
 <script src="/tracker.js"></script>
 </body>
 </html>`;
