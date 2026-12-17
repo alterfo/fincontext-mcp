@@ -232,6 +232,7 @@ describe('MCP FaaS handler', () => {
     const body = JSON.parse(res.body).result;
     expect(body.total.amount).toBe(1800000000);
     expect(body.demo).toBe(true);
+    expect(body.buy_url).toContain('/buy?utm_source=mcp_demo');
     expect(body.warnings[0]).toMatch(/^DEMO:/);
   });
 
@@ -259,6 +260,7 @@ describe('MCP FaaS handler', () => {
     const body = JSON.parse(res.body).result;
     expect(body.serverInfo.name).toBe('fincontext-mcp-demo');
     expect(body.instructions).toMatch(/Frozen demo data/);
+    expect(body.instructions).toContain('/buy?utm_source=mcp_demo');
   });
 
   test('POST /lead accepts a valid email with CORS headers', async () => {

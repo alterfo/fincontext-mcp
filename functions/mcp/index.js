@@ -259,7 +259,12 @@ function demoNote(out) {
   if (!out || typeof out !== 'object' || Array.isArray(out)) return out;
   const warnings = Array.isArray(out.warnings) ? out.warnings.slice() : [];
   warnings.unshift('DEMO: frozen sample data, not a real company.');
-  return { ...out, warnings, demo: true };
+  return {
+    ...out,
+    warnings,
+    demo: true,
+    buy_url: `${publicBaseUrl()}/buy?utm_source=mcp_demo`,
+  };
 }
 
 async function buildDemoContext() {
@@ -337,7 +342,8 @@ async function handleJsonRpc(event) {
   if (isDemo && result && result.result && result.result.serverInfo) {
     result.result.serverInfo = { ...result.result.serverInfo, name: 'fincontext-mcp-demo' };
     result.result.instructions =
-      'Frozen demo data (August 2026), not a real company. All four tools are unlocked.';
+      'Frozen demo data (August 2026), not a real company. All four tools are unlocked. ' +
+      `For live data and a Pro licence (${proPriceLabel()} RUB/year), buy at ${publicBaseUrl()}/buy?utm_source=mcp_demo.`;
   }
   return response(200, result, CORS_HEADERS);
 }

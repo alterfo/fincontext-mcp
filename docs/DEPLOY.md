@@ -136,6 +136,8 @@ Calling a Pro tool without an entitlement returns JSON-RPC error `-32001` with
 client lands on this checkout and the visit is attributed.
 The `initialize` result also carries the configured Pro annual price, the demo
 MCP link and the checkout link with `utm_source=mcp_initialize` in `instructions`.
+The frozen `/demo/mcp` initialize instructions and each demo tool result carry
+`/buy?utm_source=mcp_demo`, so demo-to-checkout traffic is attributed.
 
 YooKassa needs these in `terraform.tfvars` (all optional):
 `yookassa_shop_id`, `yookassa_secret_key`, `license_private_key`,
