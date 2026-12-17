@@ -9,7 +9,7 @@ function supportPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Поддержка — FinContext MCP</title>
-${pageMeta('Поддержка FinContext MCP: опишите проблему с установкой, ключом или оплатой. Укажите email для ответа.', '/support')}
+${pageMeta('Поддержка FinContext MCP: опишите проблему с установкой, ключом или оплатой. Укажите email для ответа.', '/support', 'Поддержка — FinContext MCP')}
 <style>${PAGE_CSS}</style>
 </head>
 <body>

@@ -18,7 +18,7 @@ function demoPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Демо FinContext MCP — четыре инструмента на замороженных данных</title>
-${pageMeta('Попробуйте FinContext MCP без ключа: остаток денег, статус платежа, сверка и прогноз кассового разрыва на замороженных данных.', '/demo')}
+${pageMeta('Попробуйте FinContext MCP без ключа: остаток денег, статус платежа, сверка и прогноз кассового разрыва на замороженных данных.', '/demo', 'Демо FinContext MCP — четыре инструмента на замороженных данных')}
 <style>${DEMO_CSS}</style>
 </head>
 <body>

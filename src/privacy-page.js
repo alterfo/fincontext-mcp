@@ -9,7 +9,7 @@ function privacyPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Политика конфиденциальности — FinContext MCP</title>
-${pageMeta('Политика конфиденциальности FinContext MCP: какие данные сайт собирает для заказов и поддержки и как запросить их удаление.', '/privacy')}
+${pageMeta('Политика конфиденциальности FinContext MCP: какие данные сайт собирает для заказов и поддержки и как запросить их удаление.', '/privacy', 'Политика конфиденциальности — FinContext MCP')}
 <style>${PAGE_CSS}</style>
 </head>
 <body>

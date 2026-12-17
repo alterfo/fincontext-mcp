@@ -9,7 +9,7 @@ function calculatorPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор кассового разрыва селлера — Aprox</title>
-${pageMeta('Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.', '/calculator')}
+${pageMeta('Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.', '/calculator', 'Калькулятор кассового разрыва селлера — Aprox')}
 <style>${PAGE_CSS}
   input[type=number] { width: 100%; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }

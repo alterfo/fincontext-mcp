@@ -10,10 +10,31 @@ function escapeHtml(value) {
 
 const FALLBACK_PUBLIC_BASE_URL = 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
 
-function pageMeta(description, path) {
+function pageMeta(description, path, title = '') {
   const base = (process.env.PUBLIC_BASE_URL || FALLBACK_PUBLIC_BASE_URL).replace(/\/+$/, '');
-  return `<meta name="description" content="${escapeHtml(description)}">
-<link rel="canonical" href="${escapeHtml(`${base}${path}`)}">`;
+  const url = escapeHtml(`${base}${path}`);
+  const image = escapeHtml(`${base}/fincontext-icon.png`);
+  const lines = [
+    `<meta name="description" content="${escapeHtml(description)}">`,
+    `<link rel="canonical" href="${url}">`,
+    '<meta property="og:type" content="website">',
+  ];
+  if (title) {
+    lines.push(`<meta property="og:title" content="${escapeHtml(title)}">`);
+    lines.push(`<meta name="twitter:title" content="${escapeHtml(title)}">`);
+  }
+  lines.push(
+    `<meta property="og:description" content="${escapeHtml(description)}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${image}">`,
+    '<meta property="og:image:width" content="400">',
+    '<meta property="og:image:height" content="400">',
+    '<meta property="og:image:alt" content="Aprox — FinContext MCP">',
+    '<meta name="twitter:card" content="summary">',
+    `<meta name="twitter:description" content="${escapeHtml(description)}">`,
+    `<meta name="twitter:image" content="${image}">`
+  );
+  return lines.join('\n');
 }
 
 const COPY_HELPER = `function copyText(text, sourceField, successMessage) {
@@ -119,7 +140,7 @@ function buyPage(price, paymentNote = '', renewal = '') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Купить лицензию — FinContext MCP Pro</title>
-${pageMeta('Купить лицензию FinContext MCP Pro: прогноз кассового разрыва с алертами и сверка. Оплата и выдача ключа на сайте.', '/buy')}
+${pageMeta('Купить лицензию FinContext MCP Pro: прогноз кассового разрыва с алертами и сверка. Оплата и выдача ключа на сайте.', '/buy', 'Купить лицензию — FinContext MCP Pro')}
 <style>${PAGE_CSS}</style>
 </head>
 <body>

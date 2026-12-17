@@ -31,10 +31,26 @@ describe('search metadata', () => {
 
   test('pageMeta uses the configured public base and escapes attributes', () => {
     process.env.PUBLIC_BASE_URL = 'https://shop.example/';
-    const html = pageMeta('Текст "в кавычках"', '/buy');
+    const html = pageMeta('Текст "в кавычках"', '/buy', 'Заголовок "Pro"');
     expect(html).toContain('<meta name="description" content="Текст &quot;в кавычках&quot;">');
     expect(html).toContain('<link rel="canonical" href="https://shop.example/buy">');
+    expect(html).toContain('<meta property="og:title" content="Заголовок &quot;Pro&quot;">');
+    expect(html).toContain('<meta property="og:description" content="Текст &quot;в кавычках&quot;">');
+    expect(html).toContain('<meta property="og:url" content="https://shop.example/buy">');
+    expect(html).toContain('<meta property="og:image" content="https://shop.example/fincontext-icon.png">');
   });
+
+  test.each(['/demo', '/buy', '/support', '/calculator', '/cashgap', '/privacy'])(
+    '%s has a social preview title, description and image',
+    async (path) => {
+      const res = await handler({ httpMethod: 'GET', path });
+      expect(res.statusCode).toBe(200);
+      expect(res.body.match(/property="og:title"/g)).toHaveLength(1);
+      expect(res.body.match(/property="og:description"/g)).toHaveLength(1);
+      expect(res.body).toContain(`property="og:image" content="${BASE}/fincontext-icon.png"`);
+      expect(res.body.match(/name="twitter:card"/g)).toHaveLength(1);
+    }
+  );
 
   test('order-specific pages are excluded from search indexing', () => {
     const id = '11111111-1111-4111-8111-111111111111';

@@ -9,7 +9,7 @@ function cashgapPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кассовый разрыв селлера Wildberries и Ozon: как посчитать — Aprox</title>
-${pageMeta('Кассовый разрыв селлера: формула, пример расчёта и пять способов закрыть разрыв до выплаты маркетплейса.', '/cashgap')}
+${pageMeta('Кассовый разрыв селлера: формула, пример расчёта и пять способов закрыть разрыв до выплаты маркетплейса.', '/cashgap', 'Кассовый разрыв селлера Wildberries и Ozon: как посчитать — Aprox')}
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }
