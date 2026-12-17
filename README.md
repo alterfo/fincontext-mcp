@@ -13,6 +13,7 @@
 Расширение для Gemini CLI — [`gemini-extension.json`](gemini-extension.json) (тема репозитория `gemini-cli-extension`).
 
 Установка для Cline и LLM-агентов — [`llms-install.md`](llms-install.md) (remote Streamable HTTP или self-hosted Terraform).
+Agent Skill для каталогов навыков — [`skills/fincontext-cash-control/SKILL.md`](skills/fincontext-cash-control/SKILL.md).
 
 ## Kiro
 

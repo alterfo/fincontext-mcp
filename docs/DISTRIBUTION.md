@@ -15,6 +15,8 @@ submission.
 
 | SarnAI Agent Discovery Board | `https://board.sarnai.dev/listings/c67d8551-ec14-48de-9329-cbdfbac592d6` | Posted via `POST /listings` 2026-12-17 17:41Z. State `searchable`, health `passing`. Claimed 17:43Z by domain proof (`/.well-known/agent-discovery-board.txt`; gateway route in `infra/openapi.yaml.tftpl`), wallet `0xF3CE455dd525b95b03e2F345eFCf173Ff06CeD9b` (key outside repo at `~/.config/fincontext/sarnai-wallet.json`). Signed PATCH set `payment_methods` free + subscription, `pricing_model` subscription, `pricing_amount` 49 000 RUB/year, categories finance and tax + commerce and shopping. `call_complete: true`, 2 tools held. New-listing spot until 2027-01-16. |
 
+| Awesome Skills Directory | `https://www.awesomeskills.dev/en/skill/fincontext-mcp-fincontext-cash-control` | Submitted the `skills/fincontext-cash-control/SKILL.md` (commit `318958a`); auto-indexed instantly. |
+
 ## Waiting for review
 
 | Channel | Submitted | Status |
@@ -74,3 +76,4 @@ submission.
 - Tag `v0.1.1` + GitHub release; version bumped in package.json, package-lock, server.json, lhm.plugin.json, gemini-extension.json, src/mcp.js.
 - LobeHub listing updated to 0.1.1 via `lhm plugin update`.
 - Developers Digest MCP Directory (mcp.developersdigest.tech): no visible submit form and no FinContext entry; likely fed from the official registry. Not submitted.
+- agentskills.my: form requires a specified license (MIT recommended). The repo has no LICENSE file and its license wording conflicts (README proprietary, package.json Apache-2.0), so not submitted.
