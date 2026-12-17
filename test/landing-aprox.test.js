@@ -66,3 +66,10 @@ describe('support link', () => {
     expect(home.body).toContain('href="/support"');
   });
 });
+
+describe('brand title', () => {
+  test('landing title names FinContext MCP', async () => {
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    expect(home.body).toContain('FinContext MCP');
+  });
+});
