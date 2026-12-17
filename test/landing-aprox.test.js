@@ -46,6 +46,35 @@ describe('aprox landing', () => {
     expect(home.body).not.toContain('коннекторы 1С и Контур');
   });
 
+  test('landing describes only the shipped connectors, tools and prices', async () => {
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    for (const stale of [
+      'Внедрение (пилот)',
+      '250 000 – 600 000',
+      '20 000 – 60 000',
+      'замороженного капитала',
+      'Подключаются Wildberries, Ozon и 1С',
+    ]) {
+      expect(home.body).not.toContain(stale);
+    }
+    expect(home.body).toContain('В поставке два коннектора.');
+    expect(home.body).toContain('<strong>Точка</strong> даёт счета, выписки и операции.');
+    expect(home.body).toContain('<strong>МойСклад</strong> — входящие и исходящие платежи из учёта.');
+    expect(home.body).toContain(
+      'Отдельных коннекторов к API Wildberries, Ozon, 1С или Контура сейчас нет.'
+    );
+    expect(home.body).toContain('49 000 ₽ в год.');
+    expect(home.body).not.toContain('₽/мес.');
+  });
+
+  test('every homepage in-page navigation link points at an existing section', async () => {
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    const ids = new Set([...home.body.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+    const hashLinks = [...home.body.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    expect(hashLinks.length).toBeGreaterThan(0);
+    expect(hashLinks.filter((id) => !ids.has(id))).toEqual([]);
+  });
+
   test('landing script survives missing optional DOM nodes', () => {
     const js = fs.readFileSync(path.join(root, 'landing-aprox/app.js'), 'utf8');
     expect(js).toContain("var yearEl = document.getElementById('year');");

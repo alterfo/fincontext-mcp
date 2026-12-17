@@ -35,6 +35,8 @@ endpoint.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
+- The homepage is the FinContext MCP page, not the old Aprox consulting offer. List only Tochka and
+  MoySklad as connectors; do not restore Wildberries/Ozon/1C API claims, setup fees or retainers.
 - Never present missing data as a confirmed zero or absence. Empty `get_cash_position` must add a
   no-data warning, and empty `check_payment` must say `not_found` does not confirm a missing payment.
 - Keep dynamic HTML and JSON responses non-cacheable. `HTML_HEADERS` and `JSON_HEADERS` carry
@@ -84,6 +86,9 @@ endpoint.
 - Local terraform: export `YC_TOKEN=$(yc iam create-token)` (the provider has no token in config);
   run `terraform init` and `npm test` with `HTTPS_PROXY=socks5h://127.0.0.1:3333`. Without the
   proxy the optional terraform validate test fails at init.
+- For read-only order or visit scans, map the tfvars value `yc_static_key_secret` to
+  `YC_STATIC_KEY_SECRET`; do not invent `YC_STATIC_ACCESS_KEY`. Check exact tfvars key names first:
+  a wrong mapping authenticates as a garbage signature and YDB returns 403 `signature is invalid`.
 
 ## Yandex Cloud Function deploys
 
