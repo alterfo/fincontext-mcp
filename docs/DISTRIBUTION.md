@@ -232,3 +232,9 @@ submission.
 - Source breakdown before the change: 5 uniques and 5 pageviews, all on `/`; 3 direct and 2 from habr.com, no click events. The homepage was the only observed landing path.
 - Made the no-key demo the primary hero action, named FinContext MCP in the hero lead, added a tracked `Демо` nav link and linked the demo JSON config directly. Tests 379 passed. Commit `fd0e04f`, deployed version `d4eeeeai2j66929lr4c8`.
 - Live check: `/` and `/demo` return 200; the hero shows the demo action first, and `/demo#connect` lands on the connection block. IndexNow accepted `/` and `/demo` with HTTP 200 at both endpoints.
+
+## Homepage lead refinement (2026-12-17 21:31Z)
+
+- Added the `FinContext MCP` hero eyebrow and aligned the page, Open Graph, Twitter and JSON-LD descriptions around the MCP server and no-key demo. Tests 379 passed. Commit `651ce38`, deployed version `d4eculj79lpq13mudu37`.
+- Live check: `/` returns 200 with the eyebrow and all the aligned descriptions; IndexNow accepted `/` with HTTP 200 at both endpoints.
+- Headless Chrome found no horizontal overflow at 390, 768, 900, 901, 1024, 1180 and 1280px; navigation is hidden below 901 and visible at 901. The final 1280px screenshot showed a readable hero.
