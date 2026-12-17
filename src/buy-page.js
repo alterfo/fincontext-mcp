@@ -1,5 +1,7 @@
 'use strict';
 
+const { renewalIcs } = require('./renewal-ics');
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -226,9 +228,11 @@ function licensePage(info) {
   const cryptoPending = info && info.method === 'crypto' && orderId;
   let validity = 'Ключ действует 12 месяцев.';
   let expired = false;
+  let expiryDate = null;
   if (info && info.expiresAt) {
     const expiry = new Date(info.expiresAt);
     if (!Number.isNaN(expiry.getTime())) {
+      expiryDate = expiry;
       const label = new Intl.DateTimeFormat('ru-RU', {
         day: 'numeric',
         month: 'long',
@@ -250,6 +254,13 @@ function licensePage(info) {
       : expired
         ? '<p><a href="/buy?utm_source=license_renewal">Купить новую лицензию</a></p>'
         : '';
+    const reminder = renewalHref && expiryDate
+      ? renewalIcs({
+          orderId,
+          expiresAt: info.expiresAt,
+          renewalUrl: `${publicBaseUrl()}${renewalHref}`,
+      })
+      : null;
     const clientConfig = JSON.stringify(
       {
         mcpServers: {
@@ -281,6 +292,9 @@ ${renewalLink}
 <textarea id="key" readonly>${escapeHtml(info.license)}</textarea>
 <p><button type="button" id="copy">Скопировать ключ</button></p>
 <p><button type="button" id="copy-link">Скопировать ссылку на лицензию</button> <button type="button" id="download">Скачать резервную копию</button></p>
+${reminder ? `<p><button type="button" id="remind">Скачать напоминание о продлении</button></p>
+<p class="fine">Файл для календаря напомнит за 7 дней до окончания. Он создаётся в браузере, письма не отправляются.</p>
+<textarea id="reminder-ics" hidden readonly>${escapeHtml(JSON.stringify(reminder))}</textarea>` : ''}
 <p id="msg" class="msg" role="status"></p>
 <h2>Подключение MCP-клиента</h2>
 <p class="fine">Сервер работает в вашем Yandex Cloud. Замените URL в конфиге на значение <code>terraform output -raw mcp_endpoint</code>. Публичный <code>/mcp</code> на этом сайте не содержит данных вашей компании.</p>
@@ -324,6 +338,22 @@ document.getElementById('download').addEventListener('click', function () {
   setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
   document.getElementById('msg').textContent = 'Резервная копия скачана.';
 });
+var reminderButton = document.getElementById('remind');
+if (reminderButton) {
+  reminderButton.addEventListener('click', function () {
+    var reminder = JSON.parse(document.getElementById('reminder-ics').value);
+    var blob = new Blob([reminder], { type: 'text/calendar;charset=utf-8' });
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    var slug = (new URLSearchParams(window.location.search).get('order') || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 64) || 'pro';
+    link.download = 'fincontext-renewal-' + slug + '.ics';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+    document.getElementById('msg').textContent = 'Напоминание скачано.';
+  });
+}
 </script>
 <script src="/tracker.js"></script>
 </body>

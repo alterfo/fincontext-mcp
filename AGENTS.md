@@ -80,6 +80,8 @@ endpoint.
 - For a 390px layout check, use CDP `Emulation.setDeviceMetricsOverride` and require
   `document.documentElement.scrollWidth === innerWidth`. Chrome `--window-size=390` can crop a
   wider viewport; a table with horizontal scroll inside `.table-wrap` is still page-safe.
+- The paid licence page offers a client-side `.ics` renewal reminder. Keep it local, derive its
+  date from the signed expiry, and do not describe it as an email reminder.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 

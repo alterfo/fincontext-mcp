@@ -172,6 +172,31 @@ describe('buy page', () => {
     expect(html).toContain('URL.revokeObjectURL(link.href)');
   });
 
+  test('paid licence offers an email-free renewal reminder for the calendar', () => {
+    const html = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      orderId: 'ord-123',
+      expiresAt: '2099-12-17T20:40:00.000Z',
+    });
+    expect(html).toContain('id="remind"');
+    expect(html).toContain('Скачать напоминание о продлении');
+    expect(html).toContain('напомнит за 7 дней до окончания');
+    expect(html).toContain('письма не отправляются');
+    expect(html).toContain('id="reminder-ics"');
+    expect(html).toContain('DTSTART:20991210T070000Z');
+    expect(html).toContain("JSON.parse(document.getElementById('reminder-ics').value)");
+    expect(html).toContain("link.download = 'fincontext-renewal-' + slug + '.ics'");
+    expect(html).toContain("text/calendar;charset=utf-8");
+    const expired = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      orderId: 'ord-123',
+      expiresAt: '2000-01-01T00:00:00.000Z',
+    });
+    expect(expired).not.toContain('id="remind"');
+  });
+
   test('licensePage builds an MCP client config for the own deployed endpoint', () => {
     const html = licensePage({
       status: 'paid',

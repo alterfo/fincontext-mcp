@@ -131,6 +131,9 @@ The page explicitly says the public `/mcp` at this site has no company data.
 The buyer can instead set `FINCONTEXT_PRO_KEY` in the server environment and omit the header.
 The page also offers a copy-link button and a JSON backup containing the key, order id,
 license URL and signed expiry. This keeps the key recoverable when email delivery is off.
+An active key also offers a downloadable `.ics` reminder for seven days before expiry, with the
+renewal link in the calendar event. The browser creates the file locally; this path sends no
+email and appears only when the reminder time is still in the future.
 The checkout page stores the last created order id in localStorage and offers a resume link
 to `/license?order=<id>` on the next visit.
 It also links the demo, privacy policy and support, and answers four questions inline:
