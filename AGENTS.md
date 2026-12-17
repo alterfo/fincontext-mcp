@@ -53,7 +53,8 @@ endpoint.
   attributes go in `AttributeDefinitions`. The `leads`, `visits` and `orders` tables are document
   tables.
 - Local terraform: export `YC_TOKEN=$(yc iam create-token)` (the provider has no token in config);
-  run `terraform init` with `HTTPS_PROXY=socks5h://127.0.0.1:3333`.
+  run `terraform init` and `npm test` with `HTTPS_PROXY=socks5h://127.0.0.1:3333`. Without the
+  proxy the optional terraform validate test fails at init.
 
 ## Yandex Cloud Function deploys
 
