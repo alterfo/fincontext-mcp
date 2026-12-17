@@ -2,6 +2,8 @@
 
 FinContext MCP is **neutral** by design: the whole moat is breadth of sources — banks, accounting systems, and marketplaces — all normalized into one model so `reconcile`, `get_cash_position`, and `cashgap_forecast` work source-independently.
 
+Implemented connectors are `tochka` and `moysklad`. Do not advertise 1C or Kontur until their connector files exist.
+
 The sync/store/domain core is source-agnostic (`src/sync.js` just loops over connectors). Adding a source is **one file** plus registration — the core never changes.
 
 ## The contract
@@ -84,4 +86,3 @@ The seller dev portals are behind anti-bot walls; a plain HTTP client does **not
 Practical rule for connector work: **do not scrape these portals with `curl`** — use the headless
 browser path, or read the docs from a browser. This only concerns reading *documentation*; the
 connector itself talks to the JSON API with the seller's token, which is not behind the antibot.
-

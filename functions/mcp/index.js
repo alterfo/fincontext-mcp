@@ -815,7 +815,7 @@ function llmsTxt() {
     '',
     '## Deploy',
     '',
-    'The client deploys the server into their own Yandex Cloud via Terraform from the repository. Bank and accounting tokens stay in the client Lockbox. Pro license unlocks reconciliation, forecast, 1C-Kontur and alerts.',
+    'The client deploys the server into their own Yandex Cloud via Terraform from the repository. Bank and accounting tokens stay in the client Lockbox. Pro license unlocks reconciliation, forecast and alerts.',
     '',
   ].join('\n');
 }

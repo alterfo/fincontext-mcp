@@ -36,6 +36,11 @@ describe('aprox landing', () => {
     expect(Buffer.from(image.body, 'base64').equals(fs.readFileSync(path.join(root, 'fincontext-icon.png')))).toBe(true);
   });
 
+  test('landing does not promise unimplemented 1C and Kontur connectors', async () => {
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    expect(home.body).not.toContain('коннекторы 1С и Контур');
+  });
+
   test('landing script survives missing optional DOM nodes', () => {
     const js = fs.readFileSync(path.join(root, 'landing-aprox/app.js'), 'utf8');
     expect(js).toContain("var yearEl = document.getElementById('year');");
@@ -95,6 +100,7 @@ describe('seo routes', () => {
       expect(llms.body).toContain('RUB/year; the key is issued after payment confirmation');
       expect(llms.body).toContain('how many days the cash lasts when a marketplace payout is delayed');
       expect(llms.body).not.toContain('cost of the license');
+      expect(llms.body).not.toContain('1C-Kontur');
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });
       expect(key.statusCode).toBe(200);
       expect(key.body).toBe('e51652d33e564e8d502422b50d9e6c1c');
@@ -194,5 +200,6 @@ describe('installation docs', () => {
     expect(install).toContain('d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp');
     expect(install).toContain('The public `/mcp` path has no company data');
     expect(readme).toContain('%2Fdemo%2Fmcp');
+    expect(readme).not.toContain('1С-Контур');
   });
 });

@@ -114,12 +114,12 @@ const TOOLS = [
         },
         bank_source: {
           type: 'string',
-          enum: ['tochka', 'moysklad', 'kontur', '1c'],
+          enum: ['tochka', 'moysklad'],
           description: 'Source of the bank side.',
         },
         ledger_source: {
           type: 'string',
-          enum: ['tochka', 'moysklad', 'kontur', '1c'],
+          enum: ['tochka', 'moysklad'],
           description: 'Source of the ledger side.',
         },
         tolerance: {

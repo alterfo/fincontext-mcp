@@ -5,10 +5,7 @@ const OPEN = {
   moysklad: () => require('./moysklad').createMoyskladConnector,
 };
 
-const PREMIUM = {
-  kontur: { module: 'connectors:kontur', factory: 'createKonturConnector', file: './kontur' },
-  '1c': { module: 'connectors:1c', factory: 'create1cConnector', file: './1c' },
-};
+const PREMIUM = {};
 
 function isPremiumConnector(source) {
   return Object.prototype.hasOwnProperty.call(PREMIUM, source);

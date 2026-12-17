@@ -11,8 +11,6 @@ const KNOWN_MODULES = [
   'reconcile',
   'forecast',
   'alerts',
-  'connectors:kontur',
-  'connectors:1c',
 ];
 
 const REASON = {

@@ -94,6 +94,8 @@ describe('buy page', () => {
       'Где хранятся данные?',
     ]);
     expect(ld.mainEntity[0].acceptedAnswer.text).toContain('Сверка выписки с учётом');
+    expect(html).not.toContain('1С');
+    expect(html).not.toContain('Контур');
   });
 
   test('licensePage shows the license for a paid order', () => {

@@ -13,6 +13,7 @@ const {
 const { loadConnectorFactory, connectorModule } = require('../src/connectors');
 const { handleRequest } = require('../src/mcp');
 const { ERROR } = require('../src/mcp');
+const { getTool } = require('../src/tools');
 
 const rpc = (method, params, id = 1) => ({ jsonrpc: '2.0', id, method, params });
 
@@ -120,29 +121,33 @@ describe('verifyLicense', () => {
   });
 });
 
-describe('premium connector gating', () => {
+describe('connector registry', () => {
   test('open connectors load without any modules', () => {
     expect(typeof loadConnectorFactory('tochka', { unlockedModules: [] })).toBe('function');
     expect(typeof loadConnectorFactory('moysklad', { unlockedModules: [] })).toBe('function');
   });
 
-  test('premium connectors are gated behind their module', () => {
-    expect(connectorModule('kontur')).toBe('connectors:kontur');
-    expect(connectorModule('1c')).toBe('connectors:1c');
-    let err;
-    try {
-      loadConnectorFactory('kontur', { unlockedModules: [] });
-    } catch (e) {
-      err = e;
-    }
-    expect(err).toBeDefined();
-    expect(err.code).toBe('UPGRADE_REQUIRED');
-    expect(err.module).toBe('connectors:kontur');
+  test('does not register connectors that have no implementation', () => {
+    expect(connectorModule('kontur')).toBe(null);
+    expect(connectorModule('1c')).toBe(null);
+    expect(() =>
+      loadConnectorFactory('kontur', { unlockedModules: ['connectors:kontur'] })
+    ).toThrow(/unknown connector/);
   });
 
   test('unknown connector source throws', () => {
     expect(() => loadConnectorFactory('sberbank', {})).toThrow(/unknown connector/);
   });
+});
+
+test('licence modules cover only implemented premium capabilities', () => {
+  expect(KNOWN_MODULES).toEqual(['reconcile', 'forecast', 'alerts']);
+});
+
+test('reconcile schema accepts only implemented connector sources', () => {
+  const props = getTool('reconcile').inputSchema.properties;
+  expect(props.bank_source.enum).toEqual(['tochka', 'moysklad']);
+  expect(props.ledger_source.enum).toEqual(['tochka', 'moysklad']);
 });
 
 describe('MCP premium gating end-to-end', () => {
