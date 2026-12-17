@@ -46,12 +46,18 @@ submission.
 | Sagargupta16/awesome-mcp-servers | 2026-12-17 | Add-server form issue [#1271](https://github.com/Sagargupta16/awesome-mcp-servers/issues/1271) (the API-created duplicate #1270 lacked the `addition` label and was closed) → bot opened PR [#1272](https://github.com/Sagargupta16/awesome-mcp-servers/pull/1272) and will merge it once required checks pass. Section Servers, Finance, JavaScript; starred. |
 | AIAnytime/Awesome-MCP-Servers | 2026-12-17 | Issue [#1227](https://github.com/AIAnytime/Awesome-MCP-Servers/issues/1227): transport http (hosted remote), endpoint `/mcp`, category Finance & markets; starred the repo. Both confirmations checked after verifying the README has no FinContext or domain entry. Awaiting maintainer. |
 | Appnova-EU-OU/awesome-remote-mcp-servers | 2026-12-17 | PR [#1893](https://github.com/Appnova-EU-OU/awesome-remote-mcp-servers/pull/1893) adds `servers/data-processing/fincontext-mcp.json`. Validated against its schema, `git_url` HTTP 200, Apache-2.0. Open, MERGEABLE. |
+| mcp-catalog.ru | 2026-12-17 | Emailed support@mcp-catalog.ru from kalinon7@gmail.com to add the missing FinContext card. Gmail confirmed "Сообщение отправлено." Awaiting reply. |
 
 ## Appnova awesome-remote-mcp-servers (2026-12-17 19:28Z)
 
 - Forked Appnova-EU-OU/awesome-remote-mcp-servers, branch `add-fincontext-mcp`, commit `e362bc0`. The canonical name was already the punkpeye fork, so renamed it to `alterfo/awesome-remote-mcp-servers-punkpeye` first; PR #8918 remains open.
 - Added `servers/data-processing/fincontext-mcp.json`: no finance category, so `data-processing`; tags include finance, cash-flow, banking; optional `FINCONTEXT_PRO_KEY`; homepage the landing.
 - `npx ajv-cli validate -s schemas/server.schema.json -d … --strict=false` returned valid. `git_url` returns HTTP 200. PR #1893 is OPEN and MERGEABLE; no checks reported yet.
+
+## Russian MCP catalogs (2026-12-17 19:29Z)
+
+- mcp-catalog.ru: its About says the source snapshot is 05.08.2026 from awesome-mcp-servers, so FinContext is not listed. Sent an inclusion request to support@mcp-catalog.ru from kalinon7@gmail.com; Gmail showed "Сообщение отправлено."
+- mcpdoc.ru: Russian MCP catalog, FinContext is absent. Its linked GitHub repo `kaktaknet/mcpdoc.ru` returns 404 and the site exposes no submission path. No contact sent.
 
 ## Gaps
 
@@ -143,7 +149,8 @@ submission.
 
 ## ToolsDK MCP Registry (2026-12-17 18:45Z)
 
-- Opened PR https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2215 adding `packages/finance-fintech/fincontext-mcp.json`: `@toolsdk-remote/fincontext-mcp`, streamable-http at the live `/mcp`, runtime `node`, license `Proprietary`.
+- Opened PR https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2215 adding `packages/finance-fintech/fincontext-mcp.json`: `@toolsdk-remote/fincontext-mcp`, streamable-http at the live `/mcp`, runtime `node`, license `Apache-2.0`.
+- After adding LICENSE, commit `70c8142` changed the license field from Proprietary to Apache-2.0 and PR comment 7818139754 said so.
 - Fork `alterfo/toolsdk-mcp-registry`, branch `fincontext-mcp`, commit `04c4192`. Starred the registry from alterfo and checked the Star confirmation in the PR body.
 - `node scripts/validate-registry.mjs --all`: 6852 files, 0 errors. CI: biome and Package Schema Check passed. Awaiting review.
 

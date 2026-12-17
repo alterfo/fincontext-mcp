@@ -8,7 +8,7 @@ FinContext MCP — a self-hosted MCP server giving an AI agent unified financial
 SMB: live cash position across all bank accounts, payment status, cash-gap forecasting, and
 statement-vs-books reconciliation. Client deploys it into their own Yandex Cloud via Terraform; bank/
 accounting tokens stay in the client's Lockbox, never reach the developer. Stack: Yandex Cloud
-Functions + API Gateway + YDB + Lockbox, JS. Proprietary product — base connectors free, Pro license
+Functions + API Gateway + YDB + Lockbox, JS. Apache-2.0 code — base connectors free, Pro license
 unlocks reconciliation/forecast/1C-Kontur/alerts, billed via YooKassa.
 
 Full plan: `docs/PLAN.md`. Deploy + security model: `docs/DEPLOY.md`. Env vars/setup: `docs/SETUP.md`.

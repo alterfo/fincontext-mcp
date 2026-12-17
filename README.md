@@ -4,7 +4,7 @@
 
 - **Доверие by design:** клиент разворачивает сервер у себя (Terraform → его Yandex Cloud), токены банков/учёта (read-only) лежат в его Lockbox и к разработчику не уходят. Код разворачивается у клиента и открыт для независимого аудита безопасности.
 - **Стек:** Yandex Cloud Functions + API Gateway + YDB + Lockbox; JS.
-- **Монетизация:** проприетарный продукт; базовые коннекторы (Точка/МойСклад) + Pro-лицензия разблокирует движок сверки/прогноз/1С-Контур/алерты; оплата онлайн (USDT TRC-20, либо YooKassa, если настроена).
+- **Монетизация:** код под Apache-2.0; базовые коннекторы (Точка/МойСклад) бесплатны, Pro-лицензия разблокирует движок сверки/прогноз/1С-Контур/алерты; оплата онлайн (USDT TRC-20, либо YooKassa, если настроена).
 
 **Купить Pro-лицензию:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy> · **Лендинг:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/> · **Поддержка:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/support>
 
