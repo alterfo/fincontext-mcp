@@ -331,3 +331,9 @@ submission.
 - The homepage now shows the annual licence as about 4 083 ₽ per month and says the key is issued automatically after payment confirmation, not instantly. `/buy` shows the same dynamic monthly equivalent for the configured price and states that payment is once a year.
 - Gate: 39 suites, 413 tests, lint, build. Commit `518f43c`, deployed version `d4enaqdkbrs6u57q8rmp`. CDP found no page-level overflow at 390 or 901px on `/buy`. Live `/` and `/buy` contain the new wording; IndexNow accepted both at both endpoints.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The pending order is the recorded smoke test; no new buyer appeared.
+
+## Homepage disambiguation for Russian SMB and shipped connectors (2026-12-17 22:14Z)
+
+- Search results mixed this project with the unrelated US FinContext (Plaid) MCP; one third-party directory also still claimed 1C and Kontur Pro connectors. The homepage title now names Точка and МойСклад, the visible lead says российский малый бизнес, and the description names only the shipped tools. Added matching `twitter:title` and kept title/social/Product descriptions aligned.
+- Gate: 39 suites, 413 tests, lint, build. Commit `cb921ba`, deployed version `d4ekveoi3on7v1chqmir`. Live title, OG, Twitter, Product description and lead agree. CDP found no page-level overflow at 390 or 901px with tracking blocked. IndexNow accepted `/` at both endpoints.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer or conversation appeared.
