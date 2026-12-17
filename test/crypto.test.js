@@ -106,6 +106,10 @@ describe('crypto checkout', () => {
       expect(payRes.statusCode).toBe(200);
       expect(payRes.body).toContain('TADDR');
       expect(payRes.body).toContain(buy.amount_usdt);
+      expect(payRes.body).toContain(`Заказ <code>${buy.order}</code>`);
+      expect(payRes.body).toContain(`href="/license?order=${buy.order}"`);
+      expect(payRes.body).toContain('Дробная часть суммы');
+      expect(payRes.body).not.toContain('идентификатор заказа');
 
       const pending = await handler({ httpMethod: 'GET', path: '/crypto/status', queryStringParameters: { order: buy.order } });
       expect(JSON.parse(pending.body).status).toBe('pending');
