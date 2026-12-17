@@ -290,10 +290,10 @@ submission.
 - The first 390px CDP check caught a 723px page from a long inline demo URL. Wrapped inline code while keeping `pre` blocks scrollable; the recheck found `scrollWidth === clientWidth` at 390 and 901px. The live guide matches the tested source, and `/`, `/demo`, `/sitemap.xml`, `/llms.txt` all link it. IndexNow accepted the three changed URLs at both endpoints.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
 
-## MoySklad ledger connector guide (2026-12-17 22:02Z)
+## Buyer cloud-cost objection (2026-12-17 21:58Z)
 
-- Added `/moysklad`, describing only the default `paymentin` and `paymentout` reads and explicitly saying that MoySklad is the accounting side, not a bank balance. It covers `check_payment`, Pro reconciliation, the Lockbox token, adding the connector and the Pro price. Tests 405 passed. Commit `21d127c`, deployed version `d4e3isre38418mvmv09a`.
-- Cross-linked `/moysklad` with `/tochka` and the homepage, and wired it into sitemap, `llms.txt`, OpenAPI and tracked-link tests. CDP found no page-level overflow at 390 or 901px; the live page matches the tested source. IndexNow accepted `/`, `/tochka` and `/moysklad` at both endpoints.
+- Answered the missing purchase question on `/buy`: the Yandex Cloud account is the buyer's, cloud usage is billed separately, and there is no managed service. The same fact is now in the FAQPage JSON-LD and visible FAQ; tests 395 passed. Commit `0dcc777`, deployed version `d4elnm0c18runonptfia`.
+- Added a tracked link from `/buy` to the `/connect` setup guide and widened the analytics test to require `data-track` on every `/connect` funnel link. IndexNow accepted `/buy` at both endpoints.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
 
 ## Read-only Tochka connector guide (2026-12-17 22:00Z)
@@ -302,8 +302,14 @@ submission.
 - Wired the page into the homepage, sitemap, `llms.txt`, OpenAPI and tracked-link tests. CDP found no page-level overflow at 390 or 901px, and the live page matches the tested source. IndexNow accepted `/` and `/tochka` at both endpoints.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
 
-## Buyer cloud-cost objection (2026-12-17 21:58Z)
+## MoySklad ledger connector guide (2026-12-17 22:02Z)
 
-- Answered the missing purchase question on `/buy`: the Yandex Cloud account is the buyer's, cloud usage is billed separately, and there is no managed service. The same fact is now in the FAQPage JSON-LD and visible FAQ; tests 395 passed. Commit `0dcc777`, deployed version `d4elnm0c18runonptfia`.
-- Added a tracked link from `/buy` to the `/connect` setup guide and widened the analytics test to require `data-track` on every `/connect` funnel link. IndexNow accepted `/buy` at both endpoints.
+- Added `/moysklad`, describing only the default `paymentin` and `paymentout` reads and explicitly saying that MoySklad is the accounting side, not a bank balance. It covers `check_payment`, Pro reconciliation, the Lockbox token, adding the connector and the Pro price. Tests 405 passed. Commit `21d127c`, deployed version `d4e3isre38418mvmv09a`.
+- Cross-linked `/moysklad` with `/tochka` and the homepage, and wired it into sitemap, `llms.txt`, OpenAPI and tracked-link tests. CDP found no page-level overflow at 390 or 901px; the live page matches the tested source. IndexNow accepted `/`, `/tochka` and `/moysklad` at both endpoints.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
+
+## Email-free licence renewal reminder (2026-12-17 22:04Z)
+
+- The paid `/license` page now offers a local `.ics` download. The calendar event is seven days before the signed expiry, links to the existing `renew` checkout and says that no email is sent. Tests cover a valid future expiry, expired and near-term exclusions, CRLF line folding, byte bounds and the missing-order fallback. Gate: 38 suites, 409 tests, lint, build. Commit `13e78ac`, deployed version `d4etggdf5ivp26oodus1`.
+- Chrome at 390 and 901px showed no page-level overflow. The tested page produced a 577-byte `.ics` download with CRLF and the expected event fields. A live paid page could not be rendered because there are zero paid orders and the single pending order was not touched; live `/` returned 200 and `/license` without an order returned 400 with `no-store`. No public URL changed, so IndexNow was not called.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
