@@ -72,6 +72,9 @@ endpoint.
 
 ## Yandex Cloud Function deploys
 
+- `scripts/package-functions.js` stages `src`, explicit assets and explicit runtime packages, not all
+  of `node_modules`. A new runtime `require` must be copied into the zip and covered by
+  `test/package-functions.test.js`; Jest resolves workspace packages and cannot catch a bundle gap.
 - Cloud Function env values cannot hold newlines. Base64-encode multiline secrets in Terraform
   (`base64encode(var.license_private_key)`) and decode them in code; a newline fails with
   `Illegal value of environment variable with key [...]`.
