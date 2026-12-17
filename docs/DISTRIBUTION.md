@@ -37,6 +37,8 @@ submission.
 | Cline MCP Marketplace | 2026-12-17 | Issue #4963 with repo URL, 400×400 PNG logo (fincontext-icon.png) and a tested setup: `cline mcp add … --transport streamable-http --yes --json` → installed, warnings []. Added `llms-install.md`. Awaiting maintainer review. |
 | grok-build.directory (ex cursor.directory) | 2026-12-17 | Signed in with GitHub; added `.mcp.json`, `mcp.json` and the Agent Plugins `plugin.json` (commit `a181e5b`); Scan repo detected the MCP server. Published → https://grok-build.directory/plugins/fincontext-mcp ("unpublished and hidden … once the security agent finishes"). Awaiting the scan. |
 
+| apis.io | 2026-12-17 | Posted to its `/api/v1/submit` with the offered unverified fallback. Response: `already_queued` — the github.com URL was already in the profiling queue; "we will reply to the address you gave when it is live". |
+
 ## Gaps
 
 - `GET /.well-known/mcp.json` is served for mcpub (`functions/mcp/index.js` + `infra/openapi.yaml.tftpl`).
@@ -71,3 +73,4 @@ submission.
 - `server.json` gained `title: "FinContext MCP"` and a 400×400 PNG `icons` entry; registry `io.github.alterfo/fincontext-mcp@0.1.1` published (v0.1.0 was rejected as duplicate).
 - Tag `v0.1.1` + GitHub release; version bumped in package.json, package-lock, server.json, lhm.plugin.json, gemini-extension.json, src/mcp.js.
 - LobeHub listing updated to 0.1.1 via `lhm plugin update`.
+- Developers Digest MCP Directory (mcp.developersdigest.tech): no visible submit form and no FinContext entry; likely fed from the official registry. Not submitted.
