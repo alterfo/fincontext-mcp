@@ -337,7 +337,7 @@ async function handleDemo(event) {
   }
   let out;
   try {
-    out = await runDemoTool(payload.tool);
+    out = demoNote(await runDemoTool(payload.tool));
   } catch (_err) {
     return response(500, { error: 'Demo tool failed.' }, CORS_HEADERS);
   }

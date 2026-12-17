@@ -155,6 +155,15 @@ describe('MCP FaaS handler', () => {
     expect(body.result.total.currency).toBe('RUB');
   });
 
+  test('POST /demo marks every browser result as frozen sample data', async () => {
+    for (const tool of ['get_cash_position', 'check_payment', 'reconcile', 'cashgap_forecast']) {
+      const body = JSON.parse((await demo(tool)).body);
+      expect(body.demo).toBe(true);
+      expect(body.warnings[0]).toMatch(/^DEMO:/);
+      expect(body.buy_url).toContain('/buy?utm_source=mcp_demo');
+    }
+  });
+
   test('POST /demo check_payment returns a confident found match', async () => {
     const res = await demo('check_payment');
     const body = JSON.parse(res.body);

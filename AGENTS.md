@@ -21,6 +21,8 @@ Terraform deploy from `infra/` into the client's Yandex Cloud — see `docs/DEPL
 
 Develop on Node 22 (CI) or >=20.19; deployed Cloud Functions remain on `nodejs18`. The dev-only
 `glob` and `minimatch` overrides clear transitive advisories; re-run `npm audit` after upgrades.
+The flat ESLint config intentionally removes the Web Crypto global and disables
+`no-useless-assignment` to preserve the old lint semantics.
 
 ## Model / harness default
 
@@ -62,6 +64,8 @@ endpoint.
 - Hosted `/mcp` returns an empty cash position and only the two open tools. Point every public demo
   manifest, skill and example at `/demo/mcp`, including `server.json`, `gemini-extension.json`,
   `.mcp.json`, `mcp.json`, `lhm.plugin.json`, the skill and `/.well-known/mcp.json`.
+- Both `POST /demo` and `POST /demo/mcp` must pass results through `demoNote`. Copyable browser
+  output needs the same `demo: true` and leading `DEMO:` warning as MCP output.
 - The Audit PDMM landing source is `landing-pdmm/`; `functions/mcp/pdmm-assets/` is its deployed
   copy. Keep them identical. Its `tokens.css`, `fonts.css`, `components.css` and `fonts/` are
   vendored from `../design-system`; refresh `tokens.css` and `components.css` from `dist/` when
