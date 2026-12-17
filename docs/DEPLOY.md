@@ -138,7 +138,7 @@ In the YooKassa dashboard set the HTTP notification URL to
 When YooKassa is not configured and `crypto_usdt_address` is set, `POST /buy` creates a crypto
 order: it converts `license_price` at the CBR USD rate and adds a unique cents suffix. The buyer
 gets `/pay?order=<id>` with the exact amount and address. `GET /crypto/status?order=<id>` scans
-TronGrid for the matching confirmed USDT transfer and signs the license on match. `GET /pay`
+TronGrid for the matching confirmed USDT transfer and signs the license on match. One transfer can pay at most one order: the matcher skips any `transaction_id` already stored as `payment_id` on a paid order (both in `/crypto/status` and in the timer), and a failed orders scan leaves the order `pending`. `GET /pay`
 redirects to `/license?order=<id>` after payment.
 
 `yandex_function_trigger.crypto_timer` invokes the function every 5 minutes with a timer event.
@@ -152,7 +152,7 @@ function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
 ## SEO
 
 `GET /robots.txt` and `GET /sitemap.xml` are served by the function; the sitemap lists `/`, `/audit`,
-`/buy`, `/support`, `/calculator` and `/cashgap` using `PUBLIC_BASE_URL`. The landing head carries
+`/buy`, `/support`, `/calculator`, `/cashgap` and `/privacy` using `PUBLIC_BASE_URL`. The landing head carries
 canonical + Open Graph and a Product JSON-LD with price 49000 RUB. `GET
 /e51652d33e564e8d502422b50d9e6c1c.txt` is the IndexNow key; after a deploy submit the URLs to
 `https://api.indexnow.org/indexnow`. `GET /llms.txt` serves a plain-text description of the endpoint,
