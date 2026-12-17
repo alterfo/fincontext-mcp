@@ -18,7 +18,7 @@ submission.
 | mcpservers.org (wong2 list's site) | 2026-12-17 | Free plan, accepted: "Отправка успешна". Review up to 2 weeks, email notification. Filled: Finance, registry name, remote URL and the remote-connections checkbox. |
 | mcp.directory | 2026-12-17 | "Server Submitted!", publish within 24 hours. |
 | TensorBlock/awesome-mcp-servers | 2026-12-17 | Issue #10490; bot opened draft PR #10491. Needs maintainer merge. |
-| mcpHQ/awesome-mcp-servers | 2026-12-17 | PR #1717 adds an entry to `data/servers.json`; validate, generate, check-generated and build-site pass locally. Reviews run Sun/Wed/Fri. Fork: alterfo/awesome-mcp-servers-mcphq. |
+| mcpHQ/awesome-mcp-servers | 2026-12-17 | PR #1717 adds an entry to `data/servers.json`; validate, generate, check-generated and build-site pass locally. Workflow run is `action_required` (first-time contributor approval). Reviews run Sun/Wed/Fri. Fork: alterfo/awesome-mcp-servers-mcphq. |
 | Glama | 2026-12-17 | Signed in via GitHub (`alterfo`), submitted the hosted endpoint through Add Server → Hosted endpoint. Also syncs the official Registry's Streamable HTTP endpoints hourly. `glama.json` names the maintainer for claiming. Approval email pending. |
 
 ## Gaps
