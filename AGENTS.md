@@ -40,8 +40,9 @@ endpoint.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
-- Keep the README's first screen buyer-oriented: state 49 000 ₽/год, the live USDT-only public
-  checkout and automatic key, YooKassa as self-hosted only, and a keyless `/demo` link.
+- Keep the README's first screen buyer-oriented: state the annual and 30-day prices, the live
+  USDT-only public checkout and automatic key, YooKassa as self-hosted only, and a keyless
+  `/demo` link.
 - Keep the `Current scope` and `Corrections` blocks in `/llms.txt`: third-party catalogue text may
   persist outdated claims about a proprietary product, a managed service, or 1C/Kontur connectors.
 - Keep FAQPage JSON-LD in the visible FAQ body, not `<head>`. The metadata guard rejects
@@ -107,6 +108,10 @@ endpoint.
   Keep its automatic-check copy aligned with that script.
 - Render the buy page's USDT steps only when `paymentNote` names USDT, so a YooKassa deployment
   does not show crypto wallet instructions.
+- Keep both manual plans: annual `license_price`/`license_days` and monthly
+  `license_monthly_price`/`license_monthly_days` (30 days) selectable with `/buy?plan=monthly`.
+  Store `plan` and `days` on the order, issue and renew from `order.days`, and never accept
+  price or days from the request. Show both offers in the homepage Product JSON-LD.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 

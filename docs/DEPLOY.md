@@ -141,15 +141,22 @@ renewal link in the calendar event. The browser creates the file locally; this p
 email and appears only when the reminder time is still in the future.
 The checkout page stores the last created order id in localStorage and offers a resume link
 to `/license?order=<id>` on the next visit.
-It also links the demo, privacy policy and support, and answers four questions inline:
+It also links the demo, privacy policy and support, and answers five questions inline:
 Pro tools, key delivery, no auto-renewal, and the self-hosted data boundary. The same
 questions and answers are emitted as `FAQPage` JSON-LD from one shared list.
 An active key also offers `Продлить лицензию` at
 `/buy?renew=<order_id>&utm_source=license_renewal`. `POST /buy` accepts `renewal_of`
 only for an existing paid order with an expiry and stores it on the new order.
-After payment, the new expiry is `max(now, previous expiry) + license_days`; an
+After payment, the new expiry is `max(now, previous expiry)` plus the days stored on the
+new order. Annual orders use `license_days` (default 365); monthly orders use
+`license_monthly_days` (default 30). An
 expired previous key starts from now. An invalid renewal reference returns 400
 `invalid_renewal`.
+
+`POST /buy` accepts `plan: "monthly"` for the 30-day plan; any other value selects the
+annual plan. The handler takes price and term from configuration, never from the request.
+The monthly price is `license_monthly_price` (default `5900.00`). Neither plan auto-renews
+or charges again.
 
 After a paid order is saved, the handler emails the key and the absolute `/license` link to
 `order.email`. This uses the same Postbox sender as lead alerts: `lead_notify_from`
@@ -168,7 +175,7 @@ charge or extend automatically. Without a configured Postbox sender no reminder 
 Calling a Pro tool without an entitlement returns JSON-RPC error `-32001` with
 `data.upgrade_url = <PUBLIC_BASE_URL>/buy?utm_source=mcp_upgrade`, so the MCP
 client lands on this checkout and the visit is attributed.
-The `initialize` result also carries the configured Pro annual price, the demo
+The `initialize` result also carries the configured Pro annual and monthly prices, the demo
 MCP link and the checkout link with `utm_source=mcp_initialize` in `instructions`.
 The frozen `/demo/mcp` initialize instructions and each demo tool result carry
 `/buy?utm_source=mcp_demo`, so demo-to-checkout traffic is attributed.
@@ -176,6 +183,7 @@ The frozen `/demo/mcp` initialize instructions and each demo tool result carry
 YooKassa needs these in `terraform.tfvars` (all optional):
 `yookassa_shop_id`, `yookassa_secret_key`, `license_private_key`,
 `license_price` (default `49000.00`), `license_days` (default `365`),
+`license_monthly_price` (default `5900.00`), `license_monthly_days` (default `30`),
 `orders_table` (default `orders`). `license_private_key` is a PKCS8 Ed25519 PEM;
 Terraform base64-encodes it because Cloud Function env values cannot hold
 newlines. It must match `EMBEDDED_PUBLIC_KEY_PEM` in `src/license.js`.
@@ -196,7 +204,7 @@ In the YooKassa dashboard set the HTTP notification URL to
 ### USDT (TRC-20) checkout
 
 When YooKassa is not configured and `crypto_usdt_address` is set, `POST /buy` creates a crypto
-order: it converts `license_price` at the CBR USD rate and chooses a cents suffix unused by every
+order: it converts the selected order price at the CBR USD rate and chooses a cents suffix unused by every
 pending order. When all 99 cents are taken, it falls back to an unused six-decimal amount within
 99 cents of the base amount. A failed order scan or an exhausted range returns `502 crypto_create_failed`.
 The buyer gets `/pay?order=<id>` with the exact amount, address, a scannable wallet-address QR and copy buttons for amount and address. The QR encodes only the address; the buyer enters the exact amount.
@@ -225,8 +233,9 @@ function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
 `/demo`, `/buy`, `/support`, `/calculator`, `/cashgap`, `/connect`, `/tochka`, `/moysklad` and
 `/privacy` using `PUBLIC_BASE_URL`.
 Every indexable page carries one meta description and one canonical URL built from
-`PUBLIC_BASE_URL`. The landing head also carries Open Graph and a Product JSON-LD with price
-49000 RUB. Order-specific `/license` and `/pay` pages are `noindex`. `GET
+`PUBLIC_BASE_URL`. The landing head also carries Open Graph and a Product JSON-LD with both
+offers, 49000 RUB/year and 5900 RUB for 30 days. Order-specific `/license` and `/pay` pages
+are `noindex`. `GET
 /e51652d33e564e8d502422b50d9e6c1c.txt` is the IndexNow key; after a deploy submit the URLs to
 `https://api.indexnow.org/indexnow`. If `yandex.com/indexnow` fails with curl (92) HTTP/2
 `INTERNAL_ERROR`, retry the same JSON with `--http1.1`; HTTP 200 was observed on retry.

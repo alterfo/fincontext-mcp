@@ -82,7 +82,8 @@ const BUY_FAQ = [
   },
   {
     question: 'Это подписка с автосписанием?',
-    answer: 'Нет. Оплата разовая за 12 месяцев. Продлить лицензию можно вручную на странице лицензии.',
+    answer:
+      'Нет. Автосписания нет. Лицензия разовая: на год или на месяц. Продлить можно вручную на странице лицензии.',
   },
   {
     question: 'Где хранятся данные?',
@@ -156,7 +157,28 @@ function cryptoPaymentSteps(paymentNote) {
 </ol>`;
 }
 
-function buyPage(price, paymentNote = '', renewal = '') {
+function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
+  const hasMonthly = Number(plans.monthlyPrice) > 0;
+  const selectedPlan = hasMonthly && plans.selectedPlan === 'monthly' ? 'monthly' : 'annual';
+  const monthlyDays = Number(plans.monthlyDays) > 0 ? Number(plans.monthlyDays) : 30;
+  const displayPrice = selectedPlan === 'monthly' ? plans.monthlyPrice : price;
+  const term = selectedPlan === 'monthly' ? 'в месяц' : 'в год';
+  const termLead = selectedPlan === 'monthly' ? `на ${monthlyDays} дней` : 'на 12 месяцев';
+  const termNote =
+    selectedPlan === 'monthly'
+      ? `Оплата раз в ${monthlyDays} дней, без автосписания.`
+      : `Около ${formatRub(Number(price) / 12)} в месяц при годовой оплате. Платёж один раз в год.`;
+  const altPlan = selectedPlan === 'monthly' ? 'annual' : 'monthly';
+  const altParams = new URLSearchParams();
+  altParams.set('plan', altPlan);
+  if (renewal) altParams.set('renew', renewal);
+  if (plans.source) altParams.set('utm_source', plans.source);
+  const altHref = '/buy?' + altParams.toString();
+  const altLabel = hasMonthly
+    ? altPlan === 'monthly'
+      ? `Купить на месяц — ${formatRub(plans.monthlyPrice)}`
+      : `Купить на год — ${formatRub(price)}`
+    : '';
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -170,14 +192,16 @@ ${pageMeta('Купить лицензию FinContext MCP Pro: прогноз к�
 <main>
 <p class="brand">FinContext MCP</p>
 <h1>FinContext MCP Pro</h1>
-<p class="lead">Лицензия на 12 месяцев. Открывает прогноз кассового разрыва, сверку и алерты в ответе прогноза.</p>
-<p class="price">${formatRub(price)} <span>в год</span></p>
-<p class="fine">Около ${formatRub(Number(price) / 12)} в месяц при годовой оплате. Платёж один раз в год.</p>
+<p class="lead">Лицензия ${termLead}. Открывает прогноз кассового разрыва, сверку и алерты в ответе прогноза.</p>
+<p class="price">${formatRub(displayPrice)} <span>${term}</span></p>
+<p class="fine">${termNote}</p>
+${hasMonthly ? `<p class="fine"><a href="${escapeHtml(altHref)}" data-track="buy_switch_plan">${escapeHtml(altLabel)}</a></p>` : ''}
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 ${cryptoPaymentSteps(paymentNote)}
 ${renewal ? `<p class="fine">Если текущая лицензия ещё действует, новый срок добавится к ней.</p>` : ''}
 <form id="buyForm">
 <input type="hidden" id="renewal" value="${escapeHtml(renewal)}">
+<input type="hidden" id="plan" value="${selectedPlan}">
 <label for="email">Email для связи по заказу</label>
 <input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email">
 <button type="submit">Оплатить</button>
@@ -213,7 +237,7 @@ ${buyFaqMarkup()}
     msg.textContent = '';
     if (window.aproxTrack) window.aproxTrack('buy_submit');
     btn.disabled = true;
-    fetch('/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value, renewal_of: document.getElementById('renewal').value }) })
+    fetch('/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value, renewal_of: document.getElementById('renewal').value, plan: document.getElementById('plan').value }) })
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (data && data.confirmation_url) {
@@ -267,8 +291,9 @@ function licensePage(info) {
     }
   }
   if (status === 'paid' && info.license) {
+    const planQuery = info.plan === 'monthly' ? '&plan=monthly' : '';
     const renewalHref = orderId
-      ? `/buy?renew=${encodeURIComponent(orderId)}&utm_source=license_renewal`
+      ? `/buy?renew=${encodeURIComponent(orderId)}&utm_source=license_renewal${planQuery}`
       : '';
     const renewalLink = renewalHref
       ? `<p><a href="${escapeHtml(renewalHref)}" data-track="license_renew">${expired ? 'Купить новую лицензию' : 'Продлить лицензию'}</a></p>`

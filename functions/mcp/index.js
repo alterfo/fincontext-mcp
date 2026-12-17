@@ -26,6 +26,8 @@ const {
   saveOrder,
   loadOrder,
   scanOrders,
+  normalizePlan,
+  planFor,
 } = require('../../src/billing');
 const { buyPage, licensePage } = require('../../src/buy-page');
 const { supportConfig, supportConfigured, recordTicket, scanTickets, storeTicket } = require('../../src/support');
@@ -295,7 +297,7 @@ function buildContext(event) {
     instructions:
       'FinContext MCP gives an AI agent a consolidated financial picture of a Russian SMB. ' +
       'get_cash_position and check_payment work without a licence. ' +
-      `reconcile and cashgap_forecast require FinContext MCP Pro (${proPriceLabel()} RUB/year). ` +
+      `reconcile and cashgap_forecast require FinContext MCP Pro (${proPriceLabel()} RUB/year or ${proMonthlyPriceLabel()} RUB/month for 30 days). ` +
       'The licensed cashgap_forecast response includes balance and gap alerts. ' +
       `Try all four tools on frozen data at ${base}/demo/mcp. ` +
       `Buy a licence at ${base}/buy?utm_source=mcp_initialize.`,
@@ -390,7 +392,7 @@ async function handleJsonRpc(event) {
     result.result.serverInfo = { ...result.result.serverInfo, name: 'fincontext-mcp-demo' };
     result.result.instructions =
       'Frozen demo data (August 2026), not a real company. All four tools are unlocked. ' +
-      `For live data and a Pro licence (${proPriceLabel()} RUB/year), buy at ${publicBaseUrl()}/buy?utm_source=mcp_demo.`;
+      `For live data and a Pro licence (${proPriceLabel()} RUB/year or ${proMonthlyPriceLabel()} RUB/month for 30 days), buy at ${publicBaseUrl()}/buy?utm_source=mcp_demo.`;
   }
   return response(200, result, CORS_HEADERS);
 }
@@ -497,6 +499,7 @@ async function handleBuy(event) {
     renewalOf = candidate;
   }
 
+  const plan = planFor(payload.plan, cfg);
   const order = {
     id: crypto.randomUUID(),
     email,
@@ -506,9 +509,11 @@ async function handleBuy(event) {
     created_at: new Date().toISOString(),
     paid_at: '',
     renewal_of: renewalOf,
-    amount: cfg.price,
+    amount: plan.price,
     method: useYooKassa ? 'yookassa' : 'crypto',
     amount_usdt: '',
+    plan: plan.plan,
+    days: plan.days,
   };
 
   if (useCrypto) {
@@ -626,6 +631,7 @@ async function handleLicense(event) {
         license: order.license,
         email: order.email,
         expiresAt: expiry ? expiry.toISOString() : '',
+        plan: order.plan || '',
       })
     );
   } catch (err) {
@@ -803,6 +809,12 @@ function proPriceLabel() {
   return Number.isFinite(price) ? Math.round(price).toLocaleString('en-US') : String(raw);
 }
 
+function proMonthlyPriceLabel() {
+  const raw = billingConfig().monthlyPrice;
+  const price = Number(raw);
+  return Number.isFinite(price) ? Math.round(price).toLocaleString('en-US') : String(raw);
+}
+
 function robotsTxt() {
   const base = siteBaseUrl();
   return `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`;
@@ -818,6 +830,7 @@ function sitemapXml() {
 function llmsTxt() {
   const base = siteBaseUrl();
   const price = proPriceLabel();
+  const monthlyPrice = proMonthlyPriceLabel();
   return [
     '# FinContext MCP',
     '',
@@ -853,7 +866,7 @@ function llmsTxt() {
     '',
     `- [Home](${base}/): what the server does and links to the demo.`,
     `- [Demo](${base}/demo): all four tools on frozen data without a key.`,
-    `- [Buy Pro license](${base}/buy): ${price} RUB/year; the key is issued after payment confirmation.`,
+    `- [Buy Pro license](${base}/buy): ${price} RUB/year; the key is issued after payment confirmation. Monthly plan: ${monthlyPrice} RUB/month for 30 days, no auto-renewal: ${base}/buy?plan=monthly.`,
     `- [Calculator](${base}/calculator): how many days the cash lasts when a marketplace payout is delayed.`,
     `- [Cash-gap forecast](${base}/cashgap): formula, worked example and five ways to close a gap.`,
     `- [Connect a client](${base}/connect): Cline steps, Streamable HTTP JSON and self-hosted setup.`,
@@ -998,14 +1011,23 @@ module.exports.handler = async function handler(event, _context) {
 
   if (method === 'GET' && path === '/buy') {
     const bcfg = billingConfig();
+    const q = queryOf(event);
     const paymentNote = billingReady(bcfg)
       ? ''
       : cryptoAvailable(cryptoConfig())
         ? 'Оплата в USDT (TRC-20). Сумма в USDT фиксируется на момент заказа по курсу ЦБ.'
         : '';
-    const renew = queryOf(event).renew || '';
+    const renew = q.renew || '';
     const renewal = /^[0-9a-f-]{36}$/i.test(renew) ? renew : '';
-    return htmlResponse(200, buyPage(bcfg.price, paymentNote, renewal));
+    return htmlResponse(
+      200,
+      buyPage(bcfg.price, paymentNote, renewal, {
+        selectedPlan: normalizePlan(q.plan),
+        monthlyPrice: bcfg.monthlyPrice,
+        monthlyDays: bcfg.monthlyDays,
+        source: q.utm_source || '',
+      })
+    );
   }
 
   if (path === '/buy' && method === 'POST') {

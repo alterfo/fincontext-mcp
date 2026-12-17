@@ -75,21 +75,26 @@ describe('billing flow', () => {
 
     const orders = new Map();
     let payment = null;
+    const payments = new Map();
+    let paymentSeq = 0;
     const fake = installHttps((call) => {
       if (call.hostname === 'api.test') {
         if (call.method === 'POST' && call.path === '/v3/payments') {
           const body = JSON.parse(call.body);
+          paymentSeq += 1;
           payment = {
-            id: 'pay-1',
+            id: `pay-${paymentSeq}`,
             status: 'pending',
             amount: body.amount,
             metadata: body.metadata,
             confirmation: { confirmation_url: 'https://pay.test/confirm' },
           };
+          payments.set(payment.id, payment);
           return { status: 200, json: payment };
         }
-        if (call.method === 'GET' && call.path === '/v3/payments/pay-1') {
-          return { status: 200, json: { ...payment, status: 'succeeded' } };
+        if (call.method === 'GET' && call.path.startsWith('/v3/payments/')) {
+          const pending = payments.get(call.path.split('/').pop());
+          if (pending) return { status: 200, json: { ...pending, status: 'succeeded' } };
         }
       }
       if (call.hostname === 'docapi.test') {
@@ -160,6 +165,34 @@ describe('billing flow', () => {
       });
       const match2 = second.body.match(/<textarea[^>]*>([^<]+)<\/textarea>/);
       expect(match2[1]).toBe(match[1]);
+
+      const monthlyBuyRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'monthly@shop.ru', plan: 'monthly' }),
+      });
+      expect(monthlyBuyRes.statusCode).toBe(200);
+      const monthlyBuy = JSON.parse(monthlyBuyRes.body);
+      expect(payment.id).toBe('pay-2');
+      expect(payment.amount.value).toBe('5900.00');
+      expect(payment.metadata.order_id).toBe(monthlyBuy.order);
+      const monthlyHook = await handler({
+        httpMethod: 'POST',
+        path: '/yookassa',
+        body: JSON.stringify({ event: 'payment.succeeded', object: { id: 'pay-2' } }),
+      });
+      expect(monthlyHook.statusCode).toBe(200);
+      const monthlyLicense = await handler({
+        httpMethod: 'GET',
+        path: '/license',
+        queryStringParameters: { order: monthlyBuy.order },
+      });
+      const monthlyMatch = monthlyLicense.body.match(/<textarea[^>]*>([^<]+)<\/textarea>/);
+      expect(monthlyMatch).toBeTruthy();
+      const monthlyCheck = verifyLicense(monthlyMatch[1], { publicKey: publicKeyPem });
+      expect(monthlyCheck.valid).toBe(true);
+      expect(monthlyCheck.payload.exp - monthlyCheck.payload.iat).toBe(30 * 86400);
+      expect(monthlyLicense.body).toContain('utm_source=license_renewal&amp;plan=monthly');
     } finally {
       fake.restore();
       if (prevKey === undefined) delete process.env.LICENSE_PRIVATE_KEY;

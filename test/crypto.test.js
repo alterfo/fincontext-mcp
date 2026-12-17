@@ -214,6 +214,37 @@ describe('crypto checkout', () => {
 
       const redirect = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
       expect(redirect.statusCode).toBe(302);
+
+      const monthlyRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'monthly@shop.ru', plan: 'monthly' }),
+      });
+      expect(monthlyRes.statusCode).toBe(200);
+      const monthly = JSON.parse(monthlyRes.body);
+      expect(Number(monthly.amount_usdt)).toBeGreaterThan(70);
+      expect(Number(monthly.amount_usdt)).toBeLessThan(71);
+      expect(orders.get(monthly.order).plan.S).toBe('monthly');
+      expect(orders.get(monthly.order).days.S).toBe('30');
+      transfers = [
+        {
+          to: 'TADDR',
+          type: 'Transfer',
+          value: String(Math.round(Number(monthly.amount_usdt) * 1e6)),
+          transaction_id: 'tx-crypto-monthly',
+          token_info: { address: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t' },
+        },
+      ];
+      const monthlyStatus = await handler({
+        httpMethod: 'GET',
+        path: '/crypto/status',
+        queryStringParameters: { order: monthly.order },
+      });
+      const monthlyPaid = JSON.parse(monthlyStatus.body);
+      expect(monthlyPaid.status).toBe('paid');
+      const monthlyCheck = verifyLicense(monthlyPaid.license, { publicKey: publicKeyPem });
+      expect(monthlyCheck.valid).toBe(true);
+      expect(monthlyCheck.payload.exp - monthlyCheck.payload.iat).toBe(30 * 86400);
     } finally {
       random.mockRestore();
       fake.restore();

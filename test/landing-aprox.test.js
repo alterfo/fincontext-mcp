@@ -36,6 +36,8 @@ describe('aprox landing', () => {
       .map((match) => JSON.parse(match[1]))
       .find((data) => data['@type'] === 'Product');
     expect(productLd.description).toBe(description);
+    expect(productLd.offers.map((offer) => offer.price)).toEqual(['5900', '49000']);
+    expect(productLd.offers[0].url).toContain('/buy?plan=monthly');
     expect(home.body).toContain('<p class="lead">MCP-сервер для российского малого бизнеса.');
     const head = home.body.match(/<head>([\s\S]*?)<\/head>/)[1];
     expect(head).not.toContain('Wildberries');
@@ -94,8 +96,8 @@ describe('aprox landing', () => {
     expect(home.body).toContain(
       'Отдельных коннекторов к API Wildberries, Ozon, 1С или Контура сейчас нет.'
     );
-    expect(home.body).toContain('49 000 ₽ в год.');
-    expect(home.body).toContain('Это около 4 083 ₽ в месяц.');
+    expect(home.body).toContain('49 000 ₽ в год или 5 900 ₽ на 30 дней.');
+    expect(home.body).toContain('Годовой тариф — около 4 083 ₽ в месяц.');
     expect(home.body).not.toContain('сразу после оплаты');
     expect(home.body).not.toContain('₽/мес.');
   });
@@ -188,6 +190,8 @@ describe('seo routes', () => {
       expect(llms.body).toContain('get_cash_position');
       expect(llms.body).toContain('https://example.test/demo');
       expect(llms.body).toContain('RUB/year; the key is issued after payment confirmation');
+      expect(llms.body).toContain('Monthly plan: 5,900 RUB/month for 30 days, no auto-renewal');
+      expect(llms.body).toContain('https://example.test/buy?plan=monthly');
       expect(llms.body).toContain('how many days the cash lasts when a marketplace payout is delayed');
       expect(llms.body).toContain(
         'Implemented connectors: Tochka and MoySklad only. No 1C, Kontur, Wildberries or Ozon API connectors.'
@@ -323,9 +327,9 @@ describe('installation docs', () => {
     expect(readme).toContain('токены Точки и МойСклад (read-only)');
     expect(readme).not.toContain('1С-Контур');
     expect(readme).toContain('Исходный план и контекст (исторический): [`docs/PLAN.md`](docs/PLAN.md).');
-    expect(readme).toContain('**Pro-лицензия стоит 49 000 ₽ в год.**');
+    expect(readme).toContain('**Pro-лицензия стоит 49 000 ₽ в год или 5 900 ₽ на 30 дней.**');
     expect(readme).toContain('**Попробовать демо без ключа:**');
-    expect(readme).toContain('**Купить Pro-лицензию за 49 000 ₽/год:**');
+    expect(readme).toContain('**Купить Pro-лицензию — 49 000 ₽/год или 5 900 ₽/мес:**');
     expect(readme).toContain('На публичном сайте оплата в USDT (TRC-20)');
     const plan = fs.readFileSync(path.join(root, 'docs/PLAN.md'), 'utf8');
     expect(plan).toContain('> **Исторический документ.** Это исходный план, а не описание текущей реализации.');

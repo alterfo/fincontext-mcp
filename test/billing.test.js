@@ -1,7 +1,14 @@
 'use strict';
 
 const { handler } = require('../functions/mcp/index');
-const { billingConfig, isBillingConfigured, licenseFor, orderItem, decodeItem } = require('../src/billing');
+const {
+  billingConfig,
+  isBillingConfigured,
+  planFor,
+  licenseFor,
+  orderItem,
+  decodeItem,
+} = require('../src/billing');
 const { generateKeyPair, verifyLicense } = require('../src/license');
 
 describe('billing', () => {
@@ -9,9 +16,19 @@ describe('billing', () => {
     const cfg = billingConfig({});
     expect(cfg.price).toBe('49000.00');
     expect(cfg.days).toBe(365);
+    expect(cfg.monthlyPrice).toBe('5900.00');
+    expect(cfg.monthlyDays).toBe(30);
     expect(cfg.ordersTable).toBe('orders');
     expect(cfg.shopId).toBe('');
     expect(isBillingConfigured(cfg)).toBe(false);
+  });
+
+  test('planFor keeps annual as the default and prices a monthly order separately', () => {
+    const cfg = billingConfig({});
+    expect(planFor('annual', cfg)).toEqual({ plan: 'annual', price: '49000.00', days: 365 });
+    expect(planFor('monthly', cfg)).toEqual({ plan: 'monthly', price: '5900.00', days: 30 });
+    expect(planFor('anything-else', cfg).plan).toBe('annual');
+    expect(planFor('monthly', billingConfig({ LICENSE_MONTHLY_PRICE: '7500.00', LICENSE_MONTHLY_DAYS: '31' })).days).toBe(31);
   });
 
   test('billingConfig decodes a base64 LICENSE_PRIVATE_KEY', () => {
@@ -48,6 +65,14 @@ describe('billing', () => {
     expect(check.payload.exp).toBe(Math.floor(base.getTime() / 1000) + 365 * 86400);
   });
 
+  test('licenseFor honours a monthly order term', () => {
+    const { publicKeyPem, privateKeyPem } = generateKeyPair();
+    const now = new Date('2026-12-17T10:00:00.000Z');
+    const license = licenseFor({ email: 'buyer@shop.ru', days: 30 }, { days: 365, privateKey: privateKeyPem }, now);
+    const check = verifyLicense(license, { publicKey: publicKeyPem, now: Math.floor(now.getTime() / 1000) });
+    expect(check.payload.exp).toBe(Math.floor(now.getTime() / 1000) + 30 * 86400);
+  });
+
   test('orderItem and decodeItem round-trip', () => {
     const order = {
       id: 'abc',
@@ -63,6 +88,8 @@ describe('billing', () => {
       amount: '49000.00',
       method: 'yookassa',
       amount_usdt: '',
+      plan: 'monthly',
+      days: '30',
     };
     expect(decodeItem(orderItem(order))).toEqual(order);
   });

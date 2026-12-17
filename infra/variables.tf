@@ -168,6 +168,18 @@ variable "license_days" {
   default     = 365
 }
 
+variable "license_monthly_price" {
+  type        = string
+  description = "Monthly Pro license price, RUB with two decimals."
+  default     = "5900.00"
+}
+
+variable "license_monthly_days" {
+  type        = number
+  description = "How many days a monthly Pro license stays valid."
+  default     = 30
+}
+
 variable "orders_table" {
   type        = string
   description = "YDB Document API table for paid license orders (created via DynamoDB CreateTable)."

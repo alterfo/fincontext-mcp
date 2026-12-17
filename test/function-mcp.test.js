@@ -20,6 +20,7 @@ describe('MCP FaaS handler', () => {
     expect(body.result.instructions).toContain('/demo/mcp');
     expect(body.result.instructions).toContain('/buy?utm_source=mcp_initialize');
     expect(body.result.instructions).toContain('RUB/year');
+    expect(body.result.instructions).toContain('5,900 RUB/month for 30 days');
   });
 
   test('dynamic HTML and JSON responses are not stored by caches', async () => {

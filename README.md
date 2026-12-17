@@ -4,9 +4,9 @@
 
 - **Доверие by design:** клиент разворачивает сервер у себя (Terraform → его Yandex Cloud), токены Точки и МойСклад (read-only) лежат в его Lockbox и к разработчику не уходят. Код разворачивается у клиента и открыт для независимого аудита безопасности.
 - **Стек:** Yandex Cloud Functions + API Gateway + YDB + Lockbox; JS.
-- **Pro-лицензия стоит 49 000 ₽ в год.** Код под Apache-2.0; `get_cash_position` и `check_payment` бесплатны, `reconcile`, `cashgap_forecast` и алерты открывает Pro-ключ. На публичном сайте оплата в USDT (TRC-20), ключ выдаётся автоматически после подтверждения; YooKassa можно включить в своём облаке.
+- **Pro-лицензия стоит 49 000 ₽ в год или 5 900 ₽ на 30 дней.** Оба тарифа разовые, без автосписания. Код под Apache-2.0; `get_cash_position` и `check_payment` бесплатны, `reconcile`, `cashgap_forecast` и алерты открывает Pro-ключ. На публичном сайте оплата в USDT (TRC-20), ключ выдаётся автоматически после подтверждения; YooKassa можно включить в своём облаке.
 
-**Попробовать демо без ключа:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo> · **Купить Pro-лицензию за 49 000 ₽/год:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy> · **Лендинг:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/> · **Поддержка:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/support>
+**Попробовать демо без ключа:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo> · **Купить Pro-лицензию — 49 000 ₽/год или 5 900 ₽/мес:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy> · **Лендинг:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/> · **Поддержка:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/support>
 
 Сервер опубликован в официальном MCP Registry: `io.github.alterfo/fincontext-mcp` (<https://registry.modelcontextprotocol.io/v0/servers?search=fincontext-mcp>), метаданные — [`server.json`](server.json). Опубликованная запись 0.1.1 ещё указывает на публичный `/mcp` без данных компании. Для демо используйте `/demo/mcp`, для боевых данных — свой endpoint из Terraform.
 

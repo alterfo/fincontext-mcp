@@ -6,6 +6,8 @@ const { signRequest } = require('./sigv4');
 
 const DEFAULT_PRICE = '49000.00';
 const DEFAULT_DAYS = 365;
+const DEFAULT_MONTHLY_PRICE = '5900.00';
+const DEFAULT_MONTHLY_DAYS = 30;
 
 function decodePrivateKey(raw) {
   if (!raw) return '';
@@ -20,6 +22,8 @@ function billingConfig(env = process.env) {
     apiBase: env.YOOKASSA_API_BASE || 'https://api.yookassa.ru',
     price: env.LICENSE_PRICE || DEFAULT_PRICE,
     days: Number(env.LICENSE_DAYS) > 0 ? Number(env.LICENSE_DAYS) : DEFAULT_DAYS,
+    monthlyPrice: env.LICENSE_MONTHLY_PRICE || DEFAULT_MONTHLY_PRICE,
+    monthlyDays: Number(env.LICENSE_MONTHLY_DAYS) > 0 ? Number(env.LICENSE_MONTHLY_DAYS) : DEFAULT_MONTHLY_DAYS,
     privateKey: decodePrivateKey(env.LICENSE_PRIVATE_KEY || ''),
     publicBaseUrl: (env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''),
     keyId: env.YC_STATIC_KEY_ID || '',
@@ -28,6 +32,17 @@ function billingConfig(env = process.env) {
     ydbEndpoint: env.ORDERS_YDB_DOCAPI || env.LEADS_YDB_DOCAPI || '',
     ordersTable: env.ORDERS_TABLE || 'orders',
   };
+}
+
+function normalizePlan(value) {
+  return value === 'monthly' ? 'monthly' : 'annual';
+}
+
+function planFor(plan, cfg) {
+  if (normalizePlan(plan) === 'monthly') {
+    return { plan: 'monthly', price: cfg.monthlyPrice, days: cfg.monthlyDays };
+  }
+  return { plan: 'annual', price: cfg.price, days: cfg.days };
 }
 
 function isBillingConfigured(cfg) {
@@ -74,11 +89,12 @@ function authHeader(cfg) {
 async function createPayment(cfg, order) {
   if (!isBillingConfigured(cfg)) throw new Error('yookassa_not_configured');
   const returnUrl = `${cfg.publicBaseUrl}/license?order=${order.id}`;
+  const term = order.plan === 'monthly' ? '1 месяц' : '12 месяцев';
   const payload = {
     amount: { value: order.amount, currency: 'RUB' },
     capture: true,
     confirmation: { type: 'redirect', return_url: returnUrl },
-    description: 'FinContext MCP Pro — лицензия на 12 месяцев',
+    description: `FinContext MCP Pro — лицензия на ${term}`,
     metadata: { order_id: order.id },
   };
   const res = await httpsJson(
@@ -109,7 +125,8 @@ async function fetchPayment(cfg, paymentId) {
 
 function licenseFor(order, cfg, now = new Date(), baseTime = now) {
   const start = baseTime instanceof Date && baseTime.getTime() > now.getTime() ? baseTime : now;
-  const exp = Math.floor(start.getTime() / 1000) + cfg.days * 86400;
+  const days = Number(order.days) > 0 ? Number(order.days) : cfg.days;
+  const exp = Math.floor(start.getTime() / 1000) + days * 86400;
   const payload = { sub: order.email, plan: 'pro', modules: KNOWN_MODULES.slice(), exp };
   return signLicense(payload, cfg.privateKey);
 }
@@ -146,6 +163,8 @@ function orderItem(order) {
     'amount',
     'method',
     'amount_usdt',
+    'plan',
+    'days',
   ];
   for (const field of fields) item[field] = { S: String(order[field] || '') };
   return item;
@@ -200,6 +219,8 @@ module.exports = {
   billingConfig,
   isBillingConfigured,
   ordersStoreConfigured,
+  normalizePlan,
+  planFor,
   createPayment,
   fetchPayment,
   licenseFor,

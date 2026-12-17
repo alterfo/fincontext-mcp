@@ -35,10 +35,12 @@ locals {
 
   billing_environment = merge(
     {
-      LICENSE_PRICE = var.license_price
-      LICENSE_DAYS  = tostring(var.license_days)
-      ORDERS_TABLE  = var.orders_table
-      SUPPORT_TABLE = var.support_table
+      LICENSE_PRICE         = var.license_price
+      LICENSE_DAYS          = tostring(var.license_days)
+      LICENSE_MONTHLY_PRICE = var.license_monthly_price
+      LICENSE_MONTHLY_DAYS  = tostring(var.license_monthly_days)
+      ORDERS_TABLE          = var.orders_table
+      SUPPORT_TABLE         = var.support_table
     },
     var.yookassa_shop_id != "" ? { YOOKASSA_SHOP_ID = var.yookassa_shop_id } : {},
     var.yookassa_secret_key != "" ? { YOOKASSA_SECRET_KEY = var.yookassa_secret_key } : {},

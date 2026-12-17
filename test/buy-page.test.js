@@ -98,7 +98,7 @@ describe('buy page', () => {
     expect(html).toContain('href="/privacy" data-track="cta_privacy_buy"');
     expect(html).toContain('href="/support" data-track="cta_support_buy"');
     expect(html).toContain('href="/connect" data-track="cta_connect_buy"');
-    expect(html).toContain('Оплата разовая за 12 месяцев');
+    expect(html).toContain('Автосписания нет. Лицензия разовая: на год или на месяц.');
     expect(html).toContain('токены банков и учёта остаются в вашем Lockbox');
     const ld = JSON.parse(
       html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
@@ -115,6 +115,28 @@ describe('buy page', () => {
     expect(ld.mainEntity[4].acceptedAnswer.text).toContain('Лицензия облако не оплачивает');
     expect(html).not.toContain('1С');
     expect(html).not.toContain('Контур');
+  });
+
+  test('the buy page offers a 30-day plan without changing the annual default', () => {
+    const plans = { monthlyPrice: '5900.00', monthlyDays: 30 };
+    const annual = buyPage('49000.00', 'Оплата в USDT (TRC-20).', '', {
+      ...plans,
+      selectedPlan: 'annual',
+    });
+    expect(annual).toContain('id="plan" value="annual"');
+    expect(annual).toContain('data-track="buy_switch_plan">Купить на месяц — 5 900 ₽</a>');
+    expect(annual).toContain('href="/buy?plan=monthly"');
+    const monthly = buyPage('49000.00', 'Оплата в USDT (TRC-20).', '', {
+      ...plans,
+      selectedPlan: 'monthly',
+    });
+    expect(monthly).toContain('Лицензия на 30 дней.');
+    expect(monthly).toContain('5 900 ₽ <span>в месяц</span>');
+    expect(monthly).toContain('Оплата раз в 30 дней, без автосписания.');
+    expect(monthly).toContain('data-track="buy_switch_plan">Купить на год — 49 000 ₽</a>');
+    expect(monthly).toContain('href="/buy?plan=annual"');
+    expect(monthly).toContain('id="plan" value="monthly"');
+    expect(monthly).toContain("plan: document.getElementById('plan').value");
   });
 
   test('licensePage shows the license for a paid order', () => {
@@ -155,6 +177,14 @@ describe('buy page', () => {
     });
     expect(active).toContain('Продлить лицензию');
     expect(active).toContain('href="/buy?renew=ord-123&amp;utm_source=license_renewal"');
+    const monthly = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      orderId: 'ord-123',
+      expiresAt: '2099-12-17T20:40:00.000Z',
+      plan: 'monthly',
+    });
+    expect(monthly).toContain('href="/buy?renew=ord-123&amp;utm_source=license_renewal&amp;plan=monthly"');
     const expired = licensePage({
       status: 'paid',
       license: 'abc.def',
@@ -281,5 +311,13 @@ describe('buy page', () => {
     expect(res.statusCode).toBe(200);
     expect(res.headers['Content-Type']).toContain('text/html');
     expect(res.body).toContain('FinContext MCP Pro');
+    expect(res.body).toContain('Купить на месяц — 5 900 ₽');
+    const monthly = await handler({
+      httpMethod: 'GET',
+      path: '/buy',
+      queryStringParameters: { plan: 'monthly' },
+    });
+    expect(monthly.body).toContain('5 900 ₽ <span>в месяц</span>');
+    expect(monthly.body).toContain('id="plan" value="monthly"');
   });
 });
