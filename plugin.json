@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "fincontext-mcp",
+  "displayName": "FinContext MCP",
+  "version": "0.1.1",
+  "description": "Self-hosted MCP for Russian SMB finance: consolidated cash across bank accounts, payment check, statement reconciliation and cash-gap forecast.",
+  "author": {
+    "name": "alterfo",
+    "url": "https://github.com/alterfo"
+  },
+  "homepage": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/",
+  "repository": "https://github.com/alterfo/fincontext-mcp",
+  "privacyPolicyUrl": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/privacy",
+  "keywords": ["mcp", "fintech", "cash-position", "reconciliation", "cash-gap", "yandex-cloud", "smb"]
+}
