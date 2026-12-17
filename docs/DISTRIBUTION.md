@@ -20,6 +20,8 @@ submission.
 | TensorBlock/awesome-mcp-servers | 2026-12-17 | Issue #10490; bot opened draft PR #10491. Needs maintainer merge. |
 | mcpHQ/awesome-mcp-servers | 2026-12-17 | PR #1717 adds an entry to `data/servers.json`; validate, generate, check-generated and build-site pass locally. Workflow run is `action_required` (first-time contributor approval). Reviews run Sun/Wed/Fri. Fork: alterfo/awesome-mcp-servers-mcphq. |
 | Glama | 2026-12-17 | Signed in via GitHub (`alterfo`), submitted the hosted endpoint through Add Server → Hosted endpoint. Also syncs the official Registry's Streamable HTTP endpoints hourly. `glama.json` names the maintainer for claiming. Approval email pending. |
+| mcpserverhub.com | 2026-12-17 | Submitted its Tally form (`tally.so/r/31bzJ1`): name, endpoint, docs URL, description, email. Confirmation: "Form submitted — Done! Thanks for your submission!". Standard-priority review ("Maybe later" to the promotion question). |
+| launchmcp.co | 2026-12-17 | `submit_mcp_server` via their MCP at `https://launchmcp.co/mcp` (id `179fc294-c09c-4714-967e-d7a2d2a3bd70`). Status `pending`. Free go-live 2027-03-12, needs 3 upvotes and the finish_url; Chrome cannot open launchmcp.co (ERR_TIMED_OUT, curl works), so the finish step is not done. Account created for the contact email; newsletter declined. |
 
 ## Gaps
 
@@ -37,3 +39,5 @@ submission.
 - appcypher/awesome-mcp-servers: archived; PR cannot be created.
 - Awesome lists that require an OSS license: the product is proprietary.
 - Smithery: registry shutdown announced for 2026-10-31; not attempted.
+- mcpatlas.dev: its submit form posts to Formspree id `xformid`, which does not exist (404).
+- mcpmarkets.com: the site bundle says "Public submissions are currently closed".
