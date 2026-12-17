@@ -1,10 +1,19 @@
 'use strict';
 
+const qrcode = require('qrcode-generator');
 const { PAGE_CSS, escapeHtml, COPY_HELPER } = require('./buy-page');
+
+function addressQr(address) {
+  const qr = qrcode(0, 'M');
+  qr.addData(address);
+  qr.make();
+  return qr.createSvgTag({ cellSize: 4, margin: 4 });
+}
 
 function payPage(order, info) {
   const amount = escapeHtml(order.amount_usdt || '');
-  const address = escapeHtml(info.address || '');
+  const rawAddress = String(info.address || '');
+  const address = escapeHtml(rawAddress);
   const orderId = String(order.id || '');
   const licenseUrl = `/license?order=${escapeHtml(encodeURIComponent(orderId))}`;
   return `<!DOCTYPE html>
@@ -14,7 +23,7 @@ function payPage(order, info) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оплата лицензии — FinContext MCP Pro</title>
 <meta name="robots" content="noindex, nofollow">
-<style>${PAGE_CSS}</style>
+<style>${PAGE_CSS} .qr { display: inline-block; margin: 14px 0; padding: 8px; border-radius: 12px; background: #fff; } .qr svg { display: block; width: 180px; height: 180px; }</style>
 </head>
 <body>
 <main>
@@ -22,7 +31,10 @@ function payPage(order, info) {
 <h1>Оплата лицензии</h1>
 <p class="lead">Переведите ровно <strong>${amount} USDT</strong> в сети Tron (TRC-20) на адрес ниже.</p>
 <textarea id="address" readonly>${address}</textarea>
+<div class="qr" role="img" aria-label="QR-код адреса USDT TRC-20">${addressQr(rawAddress)}</div>
+<p class="fine">QR-код содержит адрес кошелька. Сумму отправьте точно — она указана выше.</p>
 <p><button type="button" id="copy-amount">Скопировать сумму</button> <button type="button" id="copy">Скопировать адрес</button></p>
+<p class="fine">Отправляйте только USDT в сети Tron (TRC-20). Перевод в другой сети не зачислится.</p>
 <p class="fine">Дробная часть суммы нужна, чтобы найти этот платёж. Отправьте ровно <strong>${amount} USDT</strong>, без округления, до 6 знаков после точки.</p>
 <p class="fine">Заказ <code>${escapeHtml(orderId)}</code>. Сохраните <a href="${licenseUrl}">ссылку на страницу лицензии</a>: после подтверждения оплаты ключ появится там.</p>
 <p><button type="button" id="check">Проверить оплату</button></p>

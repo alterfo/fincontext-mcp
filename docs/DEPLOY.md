@@ -182,7 +182,7 @@ When YooKassa is not configured and `crypto_usdt_address` is set, `POST /buy` cr
 order: it converts `license_price` at the CBR USD rate and chooses a cents suffix unused by every
 pending order. When all 99 cents are taken, it falls back to an unused six-decimal amount within
 99 cents of the base amount. A failed order scan or an exhausted range returns `502 crypto_create_failed`.
-The buyer gets `/pay?order=<id>` with the exact amount, address and copy buttons for both.
+The buyer gets `/pay?order=<id>` with the exact amount, address, a scannable wallet-address QR and copy buttons for amount and address. The QR encodes only the address; the buyer enters the exact amount.
 The `/pay` and paid `/license` copy buttons share a helper that tries `navigator.clipboard`,
 falls back to a selected textarea and `execCommand('copy')`, and reports failure rather than
 claiming success when neither method works.

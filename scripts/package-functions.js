@@ -23,6 +23,15 @@ function packageFunction(name) {
         extraDirs += ` ${dir}`;
       }
     }
+    const qrStage = path.join(stage, 'node_modules', 'qrcode-generator');
+    fs.mkdirSync(path.join(qrStage, 'dist'), { recursive: true });
+    for (const file of ['package.json', 'dist/qrcode.js']) {
+      fs.copyFileSync(
+        path.join(root, 'node_modules', 'qrcode-generator', file),
+        path.join(qrStage, file)
+      );
+    }
+    extraDirs += ' node_modules';
   }
 
   const handlerSrc = fs.readFileSync(path.join(root, 'functions', name, 'index.js'), 'utf8');

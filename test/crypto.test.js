@@ -134,6 +134,10 @@ describe('crypto checkout', () => {
       expect(payRes.statusCode).toBe(200);
       expect(payRes.body).toContain('TADDR');
       expect(payRes.body).toContain(buy.amount_usdt);
+      expect(payRes.body).toContain('role="img" aria-label="QR-код адреса USDT TRC-20"');
+      expect(payRes.body).toContain('<svg');
+      expect(payRes.body).toContain('QR-код содержит адрес кошелька');
+      expect(payRes.body).toContain('Перевод в другой сети не зачислится.');
       expect(payRes.body).toContain('id="copy-amount"');
       expect(payRes.body).toContain('Скопировать сумму');
       expect(payRes.body).toContain('function copyText');
