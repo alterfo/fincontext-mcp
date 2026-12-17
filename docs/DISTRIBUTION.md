@@ -271,3 +271,9 @@ submission.
 - The homepage still mixed in the old Aprox consulting offer: Wildberries/Ozon/1C connector promises, 250 000–600 000 ₽ setup and 15 000–60 000 ₽/month retainers, plus adjustments for marketplace holds and frozen inventory that the shipped tools do not calculate. Replaced those sections with the four real MCP tools, only the Tochka and MoySklad connectors, self-hosted security and Terraform launch steps. Tests 387 passed. Commit `57fddd9`, deployed version `d4e6l0iu0stdd4d87a40`.
 - A local Chrome render at 1280px and a CDP 390px device check showed no page-level horizontal overflow; the tool table stays in its scroll container. Live `/` matches the tested file byte-for-byte, contains no old pricing or connector claims, and returns `Cache-Control: no-store`. IndexNow accepted `/` with HTTP 200 at both endpoints.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), pageviews 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽.
+
+## Cross-page funnel tracking (2026-12-17 21:49Z)
+
+- An audit of all public pages found five untracked funnel links: `/demo` to `/calculator` and `/support`, `/support` to `/buy`, and `/privacy` to `/support` and `/buy`. Added page-specific click events and a regression test over every public page. Tests 388 passed. Commit `8f79f7c`, deployed version `d4ebrkv3h6jg13oa2v3s`.
+- Live `/demo`, `/support` and `/privacy` now serve the new markers (`cta_calculator_demo`, `cta_support_demo`, `cta_buy_support`, `cta_buy_privacy`). IndexNow accepted the three changed URLs at both endpoints; Yandex returned 200 after one HTTP/1.1 retry of a transient HTTP/2 stream error.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽.
