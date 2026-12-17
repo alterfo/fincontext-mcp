@@ -40,6 +40,10 @@ describe('seo routes', () => {
       const sitemap = await handler({ httpMethod: 'GET', path: '/sitemap.xml' });
       expect(sitemap.statusCode).toBe(200);
       expect(sitemap.body).toContain('<loc>https://example.test/buy</loc>');
+      const llms = await handler({ httpMethod: 'GET', path: '/llms.txt' });
+      expect(llms.statusCode).toBe(200);
+      expect(llms.body).toContain('https://example.test/mcp');
+      expect(llms.body).toContain('get_cash_position');
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });
       expect(key.statusCode).toBe(200);
       expect(key.body).toBe('e51652d33e564e8d502422b50d9e6c1c');

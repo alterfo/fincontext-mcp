@@ -444,6 +444,17 @@ paths:
       responses:
         "200":
           description: sitemap.xml
+  /llms.txt:
+    get:
+      summary: llms.txt for AI crawlers
+      operationId: llmsTxt
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: llms.txt
   /e51652d33e564e8d502422b50d9e6c1c.txt:
     get:
       summary: IndexNow key file

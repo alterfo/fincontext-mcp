@@ -613,6 +613,42 @@ function sitemapXml() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
+function llmsTxt() {
+  const base = siteBaseUrl();
+  return [
+    '# FinContext MCP',
+    '',
+    '> Self-hosted MCP server giving an AI agent a consolidated financial picture of a Russian SMB: cash position across bank accounts, payment status, statement reconciliation and cash-gap forecast.',
+    '',
+    '## Endpoint',
+    '',
+    `- MCP (Streamable HTTP): ${base}/mcp`,
+    `- Website: ${base}/`,
+    '- Repository: https://github.com/alterfo/fincontext-mcp',
+    '- Official MCP Registry: io.github.alterfo/fincontext-mcp',
+    '',
+    '## Tools',
+    '',
+    '- get_cash_position — real consolidated cash across connected bank accounts, with per-account balances.',
+    '- check_payment — whether a payment cleared, is pending, or was not found.',
+    '- reconcile — reconcile a bank statement against the accounting ledger.',
+    '- cashgap_forecast — projected daily balances and any cash gap, with assumptions.',
+    '',
+    '## Pages',
+    '',
+    `- [Home](${base}/): what the server does and a live demo on frozen data.`,
+    `- [Buy Pro license](${base}/buy): checkout, license delivery after payment.`,
+    `- [Calculator](${base}/calculator): cost of the license.`,
+    `- [Cash-gap forecast](${base}/cashgap): forecast demo.`,
+    `- [Support](${base}/support): contact form.`,
+    '',
+    '## Deploy',
+    '',
+    'The client deploys the server into their own Yandex Cloud via Terraform from the repository. Bank and accounting tokens stay in the client Lockbox. Pro license unlocks reconciliation, forecast, 1C-Kontur and alerts.',
+    '',
+  ].join('\n');
+}
+
 async function confirmPendingCrypto() {
   const cfg = billingConfig();
   const ccfg = cryptoConfig();
@@ -771,6 +807,10 @@ module.exports.handler = async function handler(event, _context) {
 
   if (method === 'GET' && path === '/sitemap.xml') {
     return assetResponse(200, sitemapXml(), 'application/xml; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/llms.txt') {
+    return assetResponse(200, llmsTxt(), 'text/plain; charset=utf-8');
   }
 
   if (method === 'GET' && path === `/${INDEXNOW_KEY}.txt`) {
