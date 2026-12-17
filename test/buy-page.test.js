@@ -36,6 +36,33 @@ describe('buy page', () => {
     expect(past).toContain('Срок ключа истёк 1 января 2000');
   });
 
+  test('licensePage provides a ready hosted MCP client config with the key', () => {
+    const html = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      endpoint: 'https://fc.example/mcp',
+    });
+    expect(html).toContain('Подключение к hosted MCP');
+    expect(html).toContain('id="copy-config"');
+    const raw = html.match(/<textarea id="client-config" readonly>([\s\S]*?)<\/textarea>/)[1];
+    const config = JSON.parse(
+      raw
+        .replace(/&quot;/g, '"')
+        .replace(/&gt;/g, '>')
+        .replace(/&lt;/g, '<')
+        .replace(/&amp;/g, '&')
+    );
+    expect(config).toEqual({
+      mcpServers: {
+        fincontext: {
+          type: 'http',
+          url: 'https://fc.example/mcp',
+          headers: { 'X-FinContext-Pro-Key': 'abc.def' },
+        },
+      },
+    });
+  });
+
   test('licensePage shows a waiting state for a pending order', () => {
     const html = licensePage({ status: 'pending' });
     expect(html).toContain('Ожидаем подтверждение оплаты');

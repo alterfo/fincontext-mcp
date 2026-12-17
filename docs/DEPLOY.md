@@ -117,6 +117,8 @@ it re-reads the payment from YooKassa and, on `succeeded`, signs a Pro license
 and saves it in the order. `GET /license?order=<id>` returns the key; the same
 URL is the payment `return_url`. A repeat webhook is idempotent.
 The paid `/license` page shows the actual expiry date read from the signed key.
+It also shows a ready MCP client config with the hosted `/mcp` URL and the Pro key header.
+The self-hosted `FINCONTEXT_PRO_KEY` instruction stays below it.
 
 After a paid order is saved, the handler emails the key and the absolute `/license` link to
 `order.email`. This uses the same Postbox sender as lead alerts: `lead_notify_from`

@@ -524,6 +524,7 @@ async function handleLicense(event) {
         license: order.license,
         email: order.email,
         expiresAt: expiry ? expiry.toISOString() : '',
+        endpoint: `${publicBaseUrl()}/mcp`,
       })
     );
   } catch (err) {

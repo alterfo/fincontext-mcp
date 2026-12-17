@@ -103,6 +103,21 @@ function licensePage(info) {
     }
   }
   if (status === 'paid' && info.license) {
+    const clientConfig = info.endpoint
+      ? JSON.stringify(
+          {
+            mcpServers: {
+              fincontext: {
+                type: 'http',
+                url: info.endpoint,
+                headers: { 'X-FinContext-Pro-Key': info.license },
+              },
+            },
+          },
+          null,
+          2
+        )
+      : '';
     return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -119,7 +134,14 @@ function licensePage(info) {
 <textarea id="key" readonly>${escapeHtml(info.license)}</textarea>
 <p><button type="button" id="copy">Скопировать ключ</button></p>
 <p id="msg" class="msg" role="status"></p>
-<p class="fine">Вставьте ключ в окружение своего сервера как <code>FINCONTEXT_PRO_KEY</code> и перезапустите функцию.</p>
+${
+  clientConfig
+    ? `<h2>Подключение к hosted MCP</h2>
+<textarea id="client-config" readonly>${escapeHtml(clientConfig)}</textarea>
+<p><button type="button" id="copy-config">Скопировать конфиг клиента</button></p>`
+    : ''
+}
+<p class="fine">Для self-hosted версии вставьте ключ в окружение сервера как <code>FINCONTEXT_PRO_KEY</code> и перезапустите функцию.</p>
 <p class="fine">Что-то не работает? <a href="/support">Напишите в поддержку</a>.</p>
 </main>
 <script>
@@ -130,6 +152,16 @@ document.getElementById('copy').addEventListener('click', function () {
   if (navigator.clipboard) { navigator.clipboard.writeText(field.value).then(done); }
   else if (document.execCommand('copy')) { done(); }
 });
+var configButton = document.getElementById('copy-config');
+if (configButton) {
+  configButton.addEventListener('click', function () {
+    var config = document.getElementById('client-config');
+    config.select();
+    var done = function () { document.getElementById('msg').textContent = 'Конфиг скопирован.'; };
+    if (navigator.clipboard) { navigator.clipboard.writeText(config.value).then(done); }
+    else if (document.execCommand('copy')) { done(); }
+  });
+}
 </script>
 <script src="/tracker.js"></script>
 </body>

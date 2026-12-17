@@ -176,6 +176,13 @@ describe('crypto checkout', () => {
       expect(postboxEmails[0].get('Message.Body.Text.Data')).toContain(
         `https://fc.example/license?order=${buy.order}`
       );
+      const paidLicense = await handler({
+        httpMethod: 'GET',
+        path: '/license',
+        queryStringParameters: { order: buy.order },
+      });
+      expect(paidLicense.body).toContain('id="client-config"');
+      expect(paidLicense.body).toContain('https://fc.example/mcp');
 
       const again = await handler({ httpMethod: 'GET', path: '/crypto/status', queryStringParameters: { order: buy.order } });
       expect(JSON.parse(again.body).license).toBe(paidBody.license);
