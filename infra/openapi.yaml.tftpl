@@ -337,6 +337,17 @@ paths:
       responses:
         "200":
           description: Order status and license key
+  /privacy:
+    get:
+      summary: Privacy policy page
+      operationId: privacyPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Privacy HTML page
   /support:
     get:
       summary: Support request form
