@@ -33,7 +33,7 @@ submission.
 | punkpeye/awesome-mcp-servers | 2026-12-17 | PR #23512 adds FinContext MCP to Finance & Fintech with the Glama connector badge. `check-submission` CI passed; awaiting maintainer merge. |
 | punkpeye/awesome-remote-mcp-servers | 2026-12-17 | PR #8918 adds the three-line Finance entry (endpoint, Glama connector badge, 🔓). CI passed; labels `endpoint-ok`, `has-connector`; starred the repo. |
 | Kilo-Org/kilo-marketplace | 2026-12-17 | PR #1180 adds `mcps/fincontext-mcp/MCP.yaml` (business) + regenerated `mcps/marketplace.yaml` via `bin/generate-mcps-marketplace.ts`. Generator tests and `typecheck:mcps` pass. CI: Kilo Code Review pending. |
-| Glama (runs from source) | 2026-12-17 | Added via Add Server → Runs from source for `alterfo/fincontext-mcp`; awaiting approval email with Dockerfile instructions. |
+| Glama (runs from source) | 2026-12-17 | Add Server → Runs from source was rejected: "Reason: Add a non-empty LICENSE file to the project or a parent directory before submitting it." Added Apache-2.0 LICENSE (`ebec89b`) and resubmitted 19:16Z; confirmation "Your server has been submitted for review". |
 | Kiro registry (kiro.dev) | 2026-12-17 | Submitted the MCP server form: use case "Russian SMB cash flow", repo URL, remote config JSON. Added the Add to Kiro install badge + privacy and support links to the README. Confirmation: "We've received your submission". Awaiting review. |
 | MobinX/awesome-mcp-list | 2026-12-17 | PR #2134 adds one bullet in Finance & Fintech, format per CONTRIBUTING.md (stars badge + repo link). Awaiting review. |
 | Cline MCP Marketplace | 2026-12-17 | Issue #4963 with repo URL, 400×400 PNG logo (fincontext-icon.png) and a tested setup: `cline mcp add … --transport streamable-http --yes --json` → installed, warnings []. Added `llms-install.md`. Awaiting maintainer review. |
@@ -48,7 +48,7 @@ submission.
 - `GET /.well-known/mcp.json` is served for mcpub (`functions/mcp/index.js` + `infra/openapi.yaml.tftpl`).
 - `glama.json` at repo root names `alterfo` as maintainer.
 - mcpservers.org and mcp.directory both used the public commit email `osidorkin85@gmail.com` for notifications.
-- 2026-12-17: added `LICENSE` (Apache-2.0, commit `ebec89b`) and a README license section. `package.json` already declared Apache-2.0 and `docs/PLAN.md` chose Apache-2.0 for the open core; GitHub's license API now returns Apache-2.0. This resolves the missing LICENSE that Glama cited when rejecting its server listing; it invites a resubmit.
+- 2026-12-17: added `LICENSE` (Apache-2.0, commit `ebec89b`) and a README license section. `package.json` already declared Apache-2.0 and `docs/PLAN.md` chose Apache-2.0 for the open core; GitHub's license API now returns Apache-2.0. This resolves the missing LICENSE that Glama cited when rejecting its server listing; the listing was resubmitted 19:16Z.
 
 ## Skipped
 
