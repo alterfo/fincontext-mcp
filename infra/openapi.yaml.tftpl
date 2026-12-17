@@ -574,6 +574,17 @@ paths:
       responses:
         "200":
           description: Tochka connector guide HTML
+  /moysklad:
+    get:
+      summary: Read-only MoySklad ledger connector guide
+      operationId: moyskladPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: MoySklad connector guide HTML
   /mcp:
     post:
       summary: MCP streamable-HTTP JSON-RPC endpoint

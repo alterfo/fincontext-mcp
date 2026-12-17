@@ -23,6 +23,7 @@ describe('Tochka connector guide', () => {
   test('the guide uses the configured price and tracks every funnel link', async () => {
     const html = tochkaPage('12345.00');
     expect(html).toContain('12 345 \u20bd');
+    expect(html).toContain('href="/moysklad" data-track="cta_moysklad_tochka"');
     const funnel = html.match(/<a [^>]*href="\/(buy|demo|connect|support)(?:[?#][^"]*)?"[^>]*>/g) || [];
     expect(funnel).toHaveLength(4);
     for (const anchor of funnel) expect(anchor).toContain('data-track="');

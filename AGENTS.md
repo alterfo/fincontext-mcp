@@ -41,8 +41,9 @@ endpoint.
   `aproxTrack` global, not in visible copy, titles or metadata.
 - `/connect` is the public Cline/Streamable HTTP guide. Keep its demo URL, JSON shape and Pro-key
   header aligned with `llms-install.md`; it may promise only the two open and two Pro tools.
-- `/tochka` describes only the read-only account, balance and statement reads implemented in
-  `src/connectors/tochka.js`; do not imply payment initiation, partnership or other connectors.
+- `/tochka` and `/moysklad` describe only the read-only reads implemented in their connectors:
+  accounts, balances and statements for Tochka, and `paymentin`/`paymentout` for MoySklad. The
+  latter is accounting data, not a bank balance. Do not imply payment initiation or partnership.
 - Never present missing data as a confirmed zero or absence. Empty `get_cash_position` must add a
   no-data warning, and empty `check_payment` must say `not_found` does not confirm a missing payment.
 - Keep dynamic HTML and JSON responses non-cacheable. `HTML_HEADERS` and `JSON_HEADERS` carry
@@ -72,8 +73,8 @@ endpoint.
 - The visit counter is self-hosted in the same Cloud Function and YDB as the leads. No third-party
   analytics account. Use the existing `/t` endpoint and `visits` table; do not add Yandex Metrika.
 - Every link on a public server-rendered page to `/buy`, `/demo`, `/calculator`, `/connect`,
-  `/tochka`, `/support` or `/privacy` must carry `data-track`; the analytics test checks every
-  matching anchor.
+  `/tochka`, `/moysklad`, `/support` or `/privacy` must carry `data-track`; the analytics test
+  checks every matching anchor.
 - Headless-browser checks on the live site execute `/tracker.js` and add visit rows. Block
   `/tracker.js` or separate those rows before reporting traffic; never present them as external visits.
 - For a 390px layout check, use CDP `Emulation.setDeviceMetricsOverride` and require
