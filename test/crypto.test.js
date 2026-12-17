@@ -412,6 +412,82 @@ describe('crypto checkout', () => {
     }
   });
 
+  test('five-minute timer sends one renewal reminder and records the sent marker', async () => {
+    const { privateKeyPem } = generateKeyPair();
+    const env = {
+      CRYPTO_USDT_ADDRESS: 'TADDR',
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      ORDERS_YDB_DOCAPI: 'https://docapi.test/base',
+      LICENSE_PRIVATE_KEY: privateKeyPem,
+      LICENSE_PRICE: '49000.00',
+      LEAD_NOTIFY_FROM: 'noreply@fc.example',
+      PUBLIC_BASE_URL: 'https://fc.example',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+    const now = new Date();
+    const order = {
+      id: '11111111-2222-4333-8444-555555555555',
+      email: 'renew@shop.ru',
+      status: 'paid',
+      payment_id: 'tx-old',
+      license: licenseFor({ email: 'renew@shop.ru' }, { days: 10, privateKey: privateKeyPem }, now),
+      created_at: now.toISOString(),
+      paid_at: now.toISOString(),
+      license_email_sent_at: now.toISOString(),
+      renewal_of: '',
+      amount: '49000.00',
+      method: 'crypto',
+      amount_usdt: '',
+      renewal_reminder_sent_at: '',
+    };
+    const orders = new Map([[order.id, orderItem(order)]]);
+    const postboxEmails = [];
+    const fake = installHttps((call) => {
+      if (call.hostname === 'postbox.cloud.yandex.net') {
+        postboxEmails.push(new URLSearchParams(call.body));
+        return { status: 200, json: {} };
+      }
+      if (call.hostname === 'docapi.test') {
+        const body = JSON.parse(call.body);
+        const target = String(call.headers['x-amz-target'] || '');
+        if (target.endsWith('.PutItem')) {
+          orders.set(body.Item.id.S, body.Item);
+          return { status: 200, json: {} };
+        }
+        if (target.endsWith('.Scan')) {
+          return { status: 200, json: { Items: [...orders.values()] } };
+        }
+      }
+      return { status: 404, json: {} };
+    });
+    try {
+      const first = await handler({ messages: [{ details: { payload: '' } }] });
+      expect(first.statusCode).toBe(200);
+      expect(JSON.parse(first.body).reminders).toBe(1);
+      expect(postboxEmails).toHaveLength(1);
+      expect(postboxEmails[0].get('Message.Subject.Data')).toBe('Продлите лицензию FinContext MCP Pro');
+      expect(postboxEmails[0].get('Message.Body.Text.Data')).toContain(
+        `https://fc.example/buy?renew=${order.id}&utm_source=license_renewal`
+      );
+      expect(orders.get(order.id).renewal_reminder_sent_at.S).toBeTruthy();
+
+      const second = await handler({ messages: [{ details: { payload: '' } }] });
+      expect(JSON.parse(second.body).reminders).toBe(0);
+      expect(postboxEmails).toHaveLength(1);
+    } finally {
+      fake.restore();
+      for (const key of Object.keys(env)) {
+        if (saved[key] === undefined) delete process.env[key];
+        else process.env[key] = saved[key];
+      }
+    }
+  });
+
   test('six-decimal fallback amount survives pay page and crypto status matching', async () => {
     const { privateKeyPem, publicKeyPem } = generateKeyPair();
     const env = {

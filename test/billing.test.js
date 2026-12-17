@@ -58,6 +58,7 @@ describe('billing', () => {
       created_at: '2026-12-17T10:00:00.000Z',
       paid_at: '',
       license_email_sent_at: '',
+      renewal_reminder_sent_at: '',
       renewal_of: '',
       amount: '49000.00',
       method: 'yookassa',

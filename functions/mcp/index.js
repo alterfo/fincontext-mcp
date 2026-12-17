@@ -9,7 +9,12 @@ const { createOpenHandlers, createPremiumHandlers } = require('../../src/handler
 const { unlockedModules, licenseExpiry } = require('../../src/license');
 const { createDemoStore, demoMeta } = require('../../src/demo');
 const { recordLead } = require('../../src/leads');
-const { licenseEmailConfigured, sendLicenseEmail } = require('../../src/license-email');
+const {
+  licenseEmailConfigured,
+  sendLicenseEmail,
+  renewalRemindersDue,
+  sendRenewalReminder,
+} = require('../../src/license-email');
 const { visitsConfig, recordVisit, scanVisits, summarize, dayRange } = require('../../src/visits');
 const {
   billingConfig,
@@ -207,6 +212,33 @@ async function retryLicenseEmails() {
     attempted += 1;
     const result = await deliverLicenseEmail(cfg, order);
     if (result.sent) sent += 1;
+  }
+  return { attempted, sent };
+}
+
+async function sendRenewalReminders(now = new Date()) {
+  if (!licenseEmailConfigured()) return { attempted: 0, sent: 0 };
+  const cfg = billingConfig();
+  if (!ordersStoreConfigured(cfg)) return { attempted: 0, sent: 0 };
+  const rows = await scanOrders(cfg, now);
+  const due = renewalRemindersDue(rows, now);
+  let attempted = 0;
+  let sent = 0;
+  for (const order of due) {
+    attempted += 1;
+    try {
+      const result = await sendRenewalReminder(order, process.env, now);
+      if (result.sent) {
+        order.renewal_reminder_sent_at = now.toISOString();
+        await saveOrder(cfg, order, now);
+        sent += 1;
+        console.log(`[RENEWAL_EMAIL] sent for order ${order.id}`);
+      } else if (result.reason) {
+        console.log(`[RENEWAL_EMAIL] skipped for order ${order.id}: ${result.reason}`);
+      }
+    } catch (err) {
+      console.log(`[RENEWAL_EMAIL] failed for order ${order.id}: ${err.message}`);
+    }
   }
   return { attempted, sent };
 }
@@ -857,8 +889,14 @@ module.exports.handler = async function handler(event, _context) {
       } catch (err) {
         console.log(`[LICENSE_EMAIL] retry failed: ${err.message}`);
       }
-      console.log(`[CRYPTO] timer pending=${result.pending} paid=${result.paid} emailed=${emailed}`);
-      return response(200, { ok: true, pending: result.pending, paid: result.paid });
+      let reminders = 0;
+      try {
+        reminders = (await sendRenewalReminders()).sent;
+      } catch (err) {
+        console.log(`[RENEWAL_EMAIL] retry failed: ${err.message}`);
+      }
+      console.log(`[CRYPTO] timer pending=${result.pending} paid=${result.paid} emailed=${emailed} reminders=${reminders}`);
+      return response(200, { ok: true, pending: result.pending, paid: result.paid, reminders });
     } catch (err) {
       console.log(`[CRYPTO] timer failed: ${err.message}`);
       return response(200, { ok: false, error: 'timer_failed' });

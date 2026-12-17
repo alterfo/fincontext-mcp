@@ -141,6 +141,7 @@ function orderItem(order) {
     'created_at',
     'paid_at',
     'license_email_sent_at',
+    'renewal_reminder_sent_at',
     'renewal_of',
     'amount',
     'method',

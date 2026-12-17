@@ -3,7 +3,14 @@
 const https = require('https');
 const { EventEmitter } = require('events');
 const { Readable } = require('stream');
-const { licenseEmailConfigured, licenseEmailMessage, sendLicenseEmail } = require('../src/license-email');
+const {
+  licenseEmailConfigured,
+  licenseEmailMessage,
+  renewalEmailMessage,
+  renewalRemindersDue,
+  sendLicenseEmail,
+  sendRenewalReminder,
+} = require('../src/license-email');
 const { licenseFor } = require('../src/billing');
 const { generateKeyPair } = require('../src/license');
 
@@ -90,6 +97,61 @@ describe('licence email', () => {
     const fake = capturePostbox(500);
     try {
       await expect(sendLicenseEmail(order, env)).rejects.toThrow('postbox 500');
+    } finally {
+      fake.restore();
+    }
+  });
+
+  test('renewal message names the actual expiry and a renewal link without exposing the key', () => {
+    const { privateKeyPem } = generateKeyPair();
+    const license = licenseFor(
+      { email: 'buyer@shop.ru' },
+      { days: 365, privateKey: privateKeyPem },
+      new Date('2026-12-17T20:40:00Z')
+    );
+    const message = renewalEmailMessage({ id: 'order-1', license }, 'https://fc.example/');
+    expect(message.subject).toBe('Продлите лицензию FinContext MCP Pro');
+    expect(message.text).toContain('Она действует до 17 декабря 2027.');
+    expect(message.text).toContain('https://fc.example/buy?renew=order-1&utm_source=license_renewal');
+    expect(message.text).toContain('https://fc.example/license?order=order-1');
+    expect(message.text).not.toContain(license);
+  });
+
+  test('selects one due reminder per email from the newest active licence', () => {
+    const { privateKeyPem } = generateKeyPair();
+    const now = new Date('2026-12-01T00:00:00Z');
+    const license = (days) =>
+      licenseFor({ email: 'buyer@shop.ru' }, { days, privateKey: privateKeyPem }, now);
+    const rows = [
+      { id: 'due', email: 'due@shop.ru', status: 'paid', license: license(10) },
+      { id: 'edge', email: 'edge@shop.ru', status: 'paid', license: license(30) },
+      { id: 'far', email: 'far@shop.ru', status: 'paid', license: license(31) },
+      { id: 'sent', email: 'sent@shop.ru', status: 'paid', license: license(10), renewal_reminder_sent_at: '2026-11-30T00:00:00Z' },
+      { id: 'expired', email: 'expired@shop.ru', status: 'paid', license: license(0) },
+      { id: 'pending', email: 'pending@shop.ru', status: 'pending', license: license(10) },
+      { id: 'old', email: 'same@shop.ru', status: 'paid', license: license(5) },
+      { id: 'newest', email: 'SAME@shop.ru', status: 'paid', license: license(200) },
+    ];
+    expect(renewalRemindersDue(rows, now).map((row) => row.id)).toEqual(['due', 'edge']);
+  });
+
+  test('sends the renewal reminder with its signed link', async () => {
+    const { privateKeyPem } = generateKeyPair();
+    const license = licenseFor(
+      { email: 'buyer@shop.ru' },
+      { days: 10, privateKey: privateKeyPem },
+      new Date('2026-12-17T20:40:00Z')
+    );
+    const fake = capturePostbox();
+    try {
+      const out = await sendRenewalReminder({ id: 'order-1', email: 'buyer@shop.ru', license }, env);
+      expect(out).toEqual({ sent: true });
+      expect(fake.calls).toHaveLength(1);
+      const params = new URLSearchParams(fake.calls[0].body);
+      expect(params.get('Message.Subject.Data')).toBe('Продлите лицензию FinContext MCP Pro');
+      expect(params.get('Message.Body.Text.Data')).toContain(
+        'https://fc.example/buy?renew=order-1&utm_source=license_renewal'
+      );
     } finally {
       fake.restore();
     }

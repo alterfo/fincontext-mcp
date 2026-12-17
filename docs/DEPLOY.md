@@ -147,6 +147,11 @@ Postbox failure is logged without undoing the paid order or hiding its key.
 On success, the order stores `license_email_sent_at`. Until that marker is set, a paid page
 visit, paid status or webhook call, and the five-minute crypto timer retry the email for an
 unexpired key. The timer also retries orders whose email was skipped before a sender was set.
+The same five-minute timer sends one renewal reminder per buyer email when the licence with the
+latest expiry for that email has at most 30 days left. It records
+`renewal_reminder_sent_at` after delivery and skips expired, superseded and already-reminded
+orders. The reminder links to `/buy?renew=<order_id>&utm_source=license_renewal`; it does not
+charge or extend automatically. Without a configured Postbox sender no reminder is attempted.
 
 Calling a Pro tool without an entitlement returns JSON-RPC error `-32001` with
 `data.upgrade_url = <PUBLIC_BASE_URL>/buy?utm_source=mcp_upgrade`, so the MCP
