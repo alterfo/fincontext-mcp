@@ -1,0 +1,161 @@
+'use strict';
+
+const https = require('https');
+const { EventEmitter } = require('events');
+const { Readable } = require('stream');
+const { handler } = require('../functions/mcp/index');
+const { generateKeyPair, verifyLicense } = require('../src/license');
+
+function installHttps(router) {
+  const original = https.request;
+  const calls = [];
+  https.request = (options, cb) => {
+    let body = '';
+    const req = new EventEmitter();
+    req.setTimeout = () => req;
+    req.destroy = () => req;
+    req.write = (chunk) => {
+      body += chunk;
+      return true;
+    };
+    req.end = () => {
+      const call = {
+        method: options.method,
+        hostname: options.hostname,
+        path: options.path,
+        headers: options.headers,
+        body,
+      };
+      calls.push(call);
+      const out = router(call) || { status: 404, json: {} };
+      const res = new Readable({ read() {} });
+      res.statusCode = out.status || 200;
+      process.nextTick(() => {
+        cb(res);
+        res.push(JSON.stringify(out.json || {}));
+        res.push(null);
+      });
+    };
+    return req;
+  };
+  return { calls, restore: () => (https.request = original) };
+}
+
+describe('billing flow', () => {
+  const saved = {};
+  const env = {
+    YOOKASSA_SHOP_ID: 'shop-1',
+    YOOKASSA_SECRET_KEY: 'secret-1',
+    YOOKASSA_API_BASE: 'https://api.test',
+    PUBLIC_BASE_URL: 'https://example.test',
+    LICENSE_PRICE: '49000.00',
+    YC_STATIC_KEY_ID: 'key-1',
+    YC_STATIC_KEY_SECRET: 'secret-2',
+    ORDERS_YDB_DOCAPI: 'https://docapi.test/base',
+  };
+
+  beforeAll(() => {
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+  });
+
+  afterAll(() => {
+    for (const key of Object.keys(env)) {
+      if (saved[key] === undefined) delete process.env[key];
+      else process.env[key] = saved[key];
+    }
+  });
+
+  test('buy -> payment webhook -> license page gives a verifiable key', async () => {
+    const { privateKeyPem, publicKeyPem } = generateKeyPair();
+    const prevKey = process.env.LICENSE_PRIVATE_KEY;
+    process.env.LICENSE_PRIVATE_KEY = privateKeyPem;
+
+    const orders = new Map();
+    let payment = null;
+    const fake = installHttps((call) => {
+      if (call.hostname === 'api.test') {
+        if (call.method === 'POST' && call.path === '/v3/payments') {
+          const body = JSON.parse(call.body);
+          payment = {
+            id: 'pay-1',
+            status: 'pending',
+            amount: body.amount,
+            metadata: body.metadata,
+            confirmation: { confirmation_url: 'https://pay.test/confirm' },
+          };
+          return { status: 200, json: payment };
+        }
+        if (call.method === 'GET' && call.path === '/v3/payments/pay-1') {
+          return { status: 200, json: { ...payment, status: 'succeeded' } };
+        }
+      }
+      if (call.hostname === 'docapi.test') {
+        const body = JSON.parse(call.body);
+        const target = String(call.headers['x-amz-target'] || '');
+        if (target.endsWith('.PutItem')) {
+          orders.set(body.Item.id.S, body.Item);
+          return { status: 200, json: {} };
+        }
+        if (target.endsWith('.GetItem')) {
+          const item = orders.get(body.Key.id.S);
+          return { status: 200, json: item ? { Item: item } : {} };
+        }
+      }
+      return { status: 404, json: {} };
+    });
+
+    try {
+      const buyRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'buyer@shop.ru' }),
+      });
+      expect(buyRes.statusCode).toBe(200);
+      const buy = JSON.parse(buyRes.body);
+      expect(buy.confirmation_url).toBe('https://pay.test/confirm');
+      expect(payment.metadata.order_id).toBe(buy.order);
+      expect(payment.amount.value).toBe('49000.00');
+
+      const hookRes = await handler({
+        httpMethod: 'POST',
+        path: '/yookassa',
+        body: JSON.stringify({ event: 'payment.succeeded', object: { id: 'pay-1' } }),
+      });
+      expect(hookRes.statusCode).toBe(200);
+
+      const licenseRes = await handler({
+        httpMethod: 'GET',
+        path: '/license',
+        queryStringParameters: { order: buy.order },
+      });
+      expect(licenseRes.statusCode).toBe(200);
+      const match = licenseRes.body.match(/<textarea[^>]*>([^<]+)<\/textarea>/);
+      expect(match).toBeTruthy();
+      const check = verifyLicense(match[1], { publicKey: publicKeyPem });
+      expect(check.valid).toBe(true);
+      expect(check.payload.sub).toBe('buyer@shop.ru');
+      expect(check.payload.plan).toBe('pro');
+
+      const again = await handler({
+        httpMethod: 'POST',
+        path: '/yookassa',
+        body: JSON.stringify({ event: 'payment.succeeded', object: { id: 'pay-1' } }),
+      });
+      expect(again.statusCode).toBe(200);
+      const second = await handler({
+        httpMethod: 'GET',
+        path: '/license',
+        queryStringParameters: { order: buy.order },
+      });
+      const match2 = second.body.match(/<textarea[^>]*>([^<]+)<\/textarea>/);
+      expect(match2[1]).toBe(match[1]);
+    } finally {
+      fake.restore();
+      if (prevKey === undefined) delete process.env.LICENSE_PRIVATE_KEY;
+      else process.env.LICENSE_PRIVATE_KEY = prevKey;
+    }
+  });
+});

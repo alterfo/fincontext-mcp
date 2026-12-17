@@ -3,3 +3,8 @@ coverage/
 infra/
 dist/
 build/
+landing-pdmm/
+landing-aprox/
+functions/mcp/pdmm-assets/
+functions/mcp/aprox-assets/
+src/tracker-client.js

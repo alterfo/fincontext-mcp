@@ -5,7 +5,7 @@ info:
 paths:
   /:
     get:
-      summary: Landing page and interactive demo
+      summary: Aprox landing page
       operationId: landing
       x-yc-apigateway-integration:
         type: cloud_functions
@@ -34,6 +34,160 @@ paths:
       responses:
         "204":
           description: No content
+  /styles.css:
+    get:
+      summary: Aprox landing stylesheet
+      operationId: aproxStyles
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: CSS stylesheet
+  /app.js:
+    get:
+      summary: Aprox landing client script
+      operationId: aproxScript
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JavaScript
+  /audit:
+    get:
+      summary: Platform Maturity Audit landing page
+      operationId: audit
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: HTML landing page
+  /audit/styles.css:
+    get:
+      summary: Platform Maturity Audit stylesheet
+      operationId: auditStyles
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: CSS stylesheet
+  /audit/app.js:
+    get:
+      summary: Platform Maturity Audit client script
+      operationId: auditScript
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JavaScript
+  /audit/tokens.css:
+    get:
+      summary: Platform Maturity Audit design tokens
+      operationId: auditTokens
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: CSS custom properties
+  /audit/components.css:
+    get:
+      summary: Platform Maturity Audit shared components
+      operationId: auditComponents
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Shared component stylesheet
+  /audit/fonts.css:
+    get:
+      summary: Platform Maturity Audit font faces
+      operationId: auditFonts
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: CSS font faces
+  /audit/fonts/onest-normal-var-cyrillic.woff2:
+    get:
+      summary: Platform Maturity Audit font, Onest cyrillic
+      operationId: auditFontOnestCyrillic
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
+  /audit/fonts/onest-normal-var-latin.woff2:
+    get:
+      summary: Platform Maturity Audit font, Onest latin
+      operationId: auditFontOnestLatin
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
+  /audit/fonts/ibm-plex-mono-normal-400-cyrillic.woff2:
+    get:
+      summary: Platform Maturity Audit font, IBM Plex Mono 400 cyrillic
+      operationId: auditFontMono400Cyrillic
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
+  /audit/fonts/ibm-plex-mono-normal-400-latin.woff2:
+    get:
+      summary: Platform Maturity Audit font, IBM Plex Mono 400 latin
+      operationId: auditFontMono400Latin
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
+  /audit/fonts/ibm-plex-mono-normal-500-cyrillic.woff2:
+    get:
+      summary: Platform Maturity Audit font, IBM Plex Mono 500 cyrillic
+      operationId: auditFontMono500Cyrillic
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
+  /audit/fonts/ibm-plex-mono-normal-500-latin.woff2:
+    get:
+      summary: Platform Maturity Audit font, IBM Plex Mono 500 latin
+      operationId: auditFontMono500Latin
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
   /demo:
     post:
       summary: Run a demo tool against the frozen fixture
@@ -76,6 +230,231 @@ paths:
       responses:
         "204":
           description: No content
+  /t:
+    post:
+      summary: First-party visit counter beacon
+      operationId: track
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "204":
+          description: Accepted or ignored
+    options:
+      summary: CORS preflight for the counter endpoint
+      operationId: trackPreflight
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "204":
+          description: No content
+  /tracker.js:
+    get:
+      summary: First-party visit counter script
+      operationId: aproxTracker
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JavaScript
+  /audit/tracker.js:
+    get:
+      summary: First-party visit counter script (audit landing)
+      operationId: auditTracker
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JavaScript
+  /stats:
+    get:
+      summary: Visit statistics (requires VISITS_TOKEN)
+      operationId: visitsStats
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JSON statistics
+  /buy:
+    get:
+      summary: Checkout page for a Pro license
+      operationId: buyPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Checkout HTML page
+    post:
+      summary: Create a YooKassa payment for a Pro license
+      operationId: buy
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Payment created, confirmation URL returned
+    options:
+      summary: CORS preflight for the buy endpoint
+      operationId: buyPreflight
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "204":
+          description: No content
+  /yookassa:
+    post:
+      summary: YooKassa payment notification webhook
+      operationId: yookassaWebhook
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Notification handled
+  /license:
+    get:
+      summary: Show the license key for a paid order
+      operationId: licensePage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Order status and license key
+  /support:
+    get:
+      summary: Support request form
+      operationId: supportPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Support HTML page
+    post:
+      summary: Store a support ticket
+      operationId: supportTicket
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Ticket accepted, id returned
+    options:
+      summary: CORS preflight for the support endpoint
+      operationId: supportPreflight
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "204":
+          description: No content
+  /support/tickets:
+    get:
+      summary: List support tickets (token protected)
+      operationId: supportTickets
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Tickets JSON
+    post:
+      summary: Update a support ticket status and answer (token protected)
+      operationId: supportTicketUpdate
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Updated ticket JSON
+  /pay:
+    get:
+      summary: USDT (TRC-20) invoice page for an order
+      operationId: payPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Payment instructions HTML page
+  /crypto/status:
+    get:
+      summary: Check a USDT payment and issue the license when it lands
+      operationId: cryptoStatus
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Payment status JSON
+  /robots.txt:
+    get:
+      summary: Crawler rules and sitemap link
+      operationId: robotsTxt
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: robots.txt
+  /sitemap.xml:
+    get:
+      summary: Site sitemap
+      operationId: sitemapXml
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: sitemap.xml
+  /e51652d33e564e8d502422b50d9e6c1c.txt:
+    get:
+      summary: IndexNow key file
+      operationId: indexNowKey
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: IndexNow key
+  /calculator:
+    get:
+      summary: Seller cash-gap calculator page
+      operationId: calculatorPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Calculator HTML page
   /mcp:
     post:
       summary: MCP streamable-HTTP JSON-RPC endpoint

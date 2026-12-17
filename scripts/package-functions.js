@@ -14,13 +14,24 @@ function packageFunction(name) {
 
   fs.cpSync(path.join(root, 'src'), path.join(stage, 'src'), { recursive: true });
 
+  let extraDirs = 'src';
+  if (name === 'mcp') {
+    for (const dir of ['pdmm-assets', 'aprox-assets']) {
+      const src = path.join(root, 'functions', name, dir);
+      if (fs.existsSync(src)) {
+        fs.cpSync(src, path.join(stage, dir), { recursive: true });
+        extraDirs += ` ${dir}`;
+      }
+    }
+  }
+
   const handlerSrc = fs.readFileSync(path.join(root, 'functions', name, 'index.js'), 'utf8');
   const rewritten = handlerSrc.replace(/require\('\.\.\/\.\.\/src\//g, "require('./src/");
   fs.writeFileSync(path.join(stage, 'index.js'), rewritten);
 
   const zipPath = path.join(buildDir, `${name}.zip`);
   fs.rmSync(zipPath, { force: true });
-  execSync(`cd ${JSON.stringify(stage)} && zip -qr ${JSON.stringify(zipPath)} index.js src`);
+  execSync(`cd ${JSON.stringify(stage)} && zip -qr ${JSON.stringify(zipPath)} index.js ${extraDirs}`);
   fs.rmSync(stage, { recursive: true, force: true });
 
   const bytes = fs.statSync(zipPath).size;

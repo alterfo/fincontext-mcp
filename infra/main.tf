@@ -23,8 +23,28 @@ locals {
     var.public_base_url != "" ? { PUBLIC_BASE_URL = var.public_base_url } : {},
     var.lead_notify_from != "" ? { LEAD_NOTIFY_FROM = var.lead_notify_from } : {},
     var.lead_notify_to != "" ? { LEAD_NOTIFY_TO = var.lead_notify_to } : {},
+    var.lead_notify_to_pdmm != "" ? { LEAD_NOTIFY_TO_PDMM = var.lead_notify_to_pdmm } : {},
     var.yc_static_key_id != "" ? { YC_STATIC_KEY_ID = var.yc_static_key_id } : {},
     var.yc_static_key_secret != "" ? { YC_STATIC_KEY_SECRET = var.yc_static_key_secret } : {},
+  )
+
+  tracking_environment = merge(
+    { VISITS_TABLE = var.visits_table },
+    var.visits_token != "" ? { VISITS_TOKEN = var.visits_token } : {},
+  )
+
+  billing_environment = merge(
+    {
+      LICENSE_PRICE = var.license_price
+      LICENSE_DAYS  = tostring(var.license_days)
+      ORDERS_TABLE  = var.orders_table
+      SUPPORT_TABLE = var.support_table
+    },
+    var.yookassa_shop_id != "" ? { YOOKASSA_SHOP_ID = var.yookassa_shop_id } : {},
+    var.yookassa_secret_key != "" ? { YOOKASSA_SECRET_KEY = var.yookassa_secret_key } : {},
+    var.license_private_key != "" ? { LICENSE_PRIVATE_KEY = base64encode(var.license_private_key) } : {},
+    var.crypto_usdt_address != "" ? { CRYPTO_USDT_ADDRESS = var.crypto_usdt_address } : {},
+    var.crypto_trongrid_api_key != "" ? { CRYPTO_TRONGRID_API_KEY = var.crypto_trongrid_api_key } : {},
   )
 }
 
@@ -49,7 +69,7 @@ resource "yandex_ydb_database_iam_binding" "ydb_editor" {
 resource "yandex_function_iam_binding" "mcp_invoker" {
   function_id = yandex_function.mcp.id
   role        = "functions.functionInvoker"
-  members     = ["serviceAccount:${yandex_iam_service_account.fincontext.id}"]
+  members     = ["serviceAccount:${yandex_iam_service_account.fincontext.id}", "system:allUsers"]
 }
 
 resource "yandex_function_iam_binding" "sync_invoker" {
@@ -100,6 +120,8 @@ resource "yandex_function" "mcp" {
   environment = merge(
     local.base_environment,
     local.leads_environment,
+    local.tracking_environment,
+    local.billing_environment,
     var.pro_key != "" ? { FINCONTEXT_PRO_KEY = var.pro_key } : {},
   )
 

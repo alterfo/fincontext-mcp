@@ -1,0 +1,61 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { handler } = require('../functions/mcp/index');
+
+const root = path.join(__dirname, '..');
+
+describe('aprox landing', () => {
+  test('landing and deployed assets are identical', () => {
+    for (const name of ['index.html', 'app.js', 'styles.css']) {
+      const a = fs.readFileSync(path.join(root, 'landing-aprox', name), 'utf8');
+      const b = fs.readFileSync(path.join(root, 'functions/mcp/aprox-assets', name), 'utf8');
+      expect(b).toBe(a);
+    }
+  });
+
+  test('landing script survives missing optional DOM nodes', () => {
+    const js = fs.readFileSync(path.join(root, 'landing-aprox/app.js'), 'utf8');
+    expect(js).toContain("var yearEl = document.getElementById('year');");
+    expect(js).toContain("var bookBtn = document.getElementById('bookBtn');");
+    expect(js).toContain('if (!form || !msgBox || !submitBtn) return;');
+  });
+
+  test('landing links to the checkout page', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/' });
+    expect(res.body).toContain('href="/buy"');
+    expect(res.body).toContain('Лицензия Pro');
+  });
+});
+
+describe('seo routes', () => {
+  test('robots.txt, sitemap.xml and the IndexNow key are served', async () => {
+    const prev = process.env.PUBLIC_BASE_URL;
+    process.env.PUBLIC_BASE_URL = 'https://example.test';
+    try {
+      const robots = await handler({ httpMethod: 'GET', path: '/robots.txt' });
+      expect(robots.statusCode).toBe(200);
+      expect(robots.body).toContain('Sitemap: https://example.test/sitemap.xml');
+      const sitemap = await handler({ httpMethod: 'GET', path: '/sitemap.xml' });
+      expect(sitemap.statusCode).toBe(200);
+      expect(sitemap.body).toContain('<loc>https://example.test/buy</loc>');
+      const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });
+      expect(key.statusCode).toBe(200);
+      expect(key.body).toBe('e51652d33e564e8d502422b50d9e6c1c');
+    } finally {
+      if (prev === undefined) delete process.env.PUBLIC_BASE_URL;
+      else process.env.PUBLIC_BASE_URL = prev;
+    }
+  });
+});
+
+describe('calculator', () => {
+  test('calculator page is served and linked from the landing', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/calculator' });
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('Калькулятор кассового разрыва');
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    expect(home.body).toContain('href="/calculator"');
+  });
+});

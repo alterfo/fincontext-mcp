@@ -1,0 +1,66 @@
+'use strict';
+
+const { PAGE_CSS } = require('./buy-page');
+
+function calculatorPage() {
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор кассового разрыва селлера — Aprox</title>
+<meta name="description" content="Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.">
+<style>${PAGE_CSS}
+  input[type=number] { width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .result { margin-top: 24px; padding: 20px; border: 1px solid #2a3444; border-radius: 12px; background: #11151c; }
+  .result strong { color: #38bdf8; font-size: 24px; }
+</style>
+</head>
+<body>
+<main>
+<p class="brand">aprox</p>
+<h1>Калькулятор кассового разрыва</h1>
+<p class="lead">Посчитайте, на сколько дней хватит денег на счетах, если выплата Wildberries или Ozon задержится.</p>
+<form id="calcForm">
+  <div class="grid">
+    <div><label for="balance">Остаток на счетах, ₽</label><input id="balance" name="balance" type="number" min="0" step="1000" required></div>
+    <div><label for="monthly">Обязательные расходы в месяц, ₽</label><input id="monthly" name="monthly" type="number" min="0" step="1000" required></div>
+    <div><label for="payout">Выплата маркетплейса в месяц, ₽</label><input id="payout" name="payout" type="number" min="0" step="1000" required></div>
+    <div><label for="delay">Задержка выплаты, дней</label><input id="delay" name="delay" type="number" min="0" max="120" value="14" required></div>
+  </div>
+  <button type="submit">Посчитать</button>
+</form>
+<div id="result" class="result" hidden></div>
+<p class="fine">Расчёт грубый: без налогов, процентов по кредитам и сезонности. Aprox считает разрыв точнее — по вашим счетам и выплатам.</p>
+<p class="fine"><a href="/buy">Лицензия Pro</a> · <a href="/support">Поддержка</a></p>
+</main>
+<script>
+(function () {
+  var form = document.getElementById('calcForm');
+  var out = document.getElementById('result');
+  var money = function (n) { return Math.round(n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' ') + ' ₽'; };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var balance = Number(form.balance.value) || 0;
+    var monthly = Number(form.monthly.value) || 0;
+    var delay = Math.max(0, Number(form.delay.value) || 0);
+    var daily = monthly / 30;
+    if (daily <= 0) { out.hidden = false; out.textContent = 'Заполните расходы в месяц.'; return; }
+    var days = Math.floor(balance / daily);
+    var gap = Math.max(0, daily * delay - balance);
+    var html = '';
+    html += '<p>Денег на счетах хватит примерно на <strong>' + days + ' дн.</strong> без новых поступлений.</p>';
+    if (gap > 0) html += '<p>При задержке выплаты на ' + delay + ' дн. нехватка составит <strong>' + money(gap) + '</strong>.</p>';
+    else html += '<p>Задержка ' + delay + ' дн. разрыва не даст.</p>';
+    out.innerHTML = html;
+    out.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>`;
+}
+
+module.exports = { calculatorPage };

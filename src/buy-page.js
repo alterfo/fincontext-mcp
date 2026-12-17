@@ -1,0 +1,152 @@
+'use strict';
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatRub(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return escapeHtml(value);
+  const whole = Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return `${whole} \u20bd`;
+}
+
+const PAGE_CSS = `
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0a0a0c; color: #e8edf5; font: 16px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 56px 24px 80px; }
+  .brand { margin: 0 0 28px; color: #38bdf8; font-weight: 700; letter-spacing: .02em; }
+  h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.2; }
+  .lead { margin: 0 0 24px; color: #b6c2d4; }
+  .price { margin: 0 0 24px; font-size: 36px; font-weight: 700; }
+  .price span { font-size: 16px; font-weight: 400; color: #8fa0b5; }
+  label { display: block; margin: 0 0 8px; color: #b6c2d4; }
+  input { width: 100%; padding: 12px 14px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: inherit; font: inherit; }
+  button { margin-top: 16px; padding: 12px 22px; border: 0; border-radius: 10px; background: #38bdf8; color: #06121a; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .msg { min-height: 24px; color: #f87171; }
+  .fine { margin-top: 28px; color: #8fa0b5; font-size: 14px; }
+  textarea { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: inherit; font: 13px/1.5 ui-monospace, monospace; }
+  code { color: #38bdf8; }
+  a { color: #38bdf8; }
+`;
+
+function buyPage(price, paymentNote = '') {
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Купить лицензию — FinContext MCP Pro</title>
+<style>${PAGE_CSS}</style>
+</head>
+<body>
+<main>
+<p class="brand">aprox</p>
+<h1>FinContext MCP Pro</h1>
+<p class="lead">Лицензия на 12 месяцев. Открывает прогноз кассового разрыва, сверку, алерты и коннекторы 1С и Контур.</p>
+<p class="price">${formatRub(price)} <span>в год</span></p>
+${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
+<form id="buyForm">
+<label for="email">Email для чека и поддержки</label>
+<input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email">
+<button type="submit">Оплатить</button>
+</form>
+<p id="msg" class="msg" role="status"></p>
+<p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ: письмо со ссылкой не отправляется.</p>
+</main>
+<script>
+(function () {
+  var form = document.getElementById('buyForm');
+  var msg = document.getElementById('msg');
+  var btn = form.querySelector('button');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+    btn.disabled = true;
+    fetch('/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.confirmation_url) { window.location.href = data.confirmation_url; return; }
+        msg.textContent = 'Не удалось создать платёж. Попробуйте ещё раз.';
+        btn.disabled = false;
+      })
+      .catch(function () { msg.textContent = 'Сеть недоступна. Попробуйте ещё раз.'; btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>`;
+}
+
+function licensePage(info) {
+  const status = info && info.status;
+  if (status === 'paid' && info.license) {
+    return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ключ FinContext MCP Pro</title>
+<style>${PAGE_CSS}</style>
+</head>
+<body>
+<main>
+<p class="brand">aprox</p>
+<h1>Оплата получена</h1>
+<p class="lead">Ключ действует 12 месяцев. Сохраните его: письмо со ссылкой не отправляется.</p>
+<textarea id="key" readonly>${escapeHtml(info.license)}</textarea>
+<p><button type="button" id="copy">Скопировать ключ</button></p>
+<p id="msg" class="msg" role="status"></p>
+<p class="fine">Вставьте ключ в окружение своего сервера как <code>FINCONTEXT_PRO_KEY</code> и перезапустите функцию.</p>
+<p class="fine">Что-то не работает? <a href="/support">Напишите в поддержку</a>.</p>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var field = document.getElementById('key');
+  field.select();
+  var done = function () { document.getElementById('msg').textContent = 'Ключ скопирован.'; };
+  if (navigator.clipboard) { navigator.clipboard.writeText(field.value).then(done); }
+  else if (document.execCommand('copy')) { done(); }
+});
+</script>
+</body>
+</html>`;
+  }
+  if (status === 'pending') {
+    return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ожидаем оплату — FinContext MCP Pro</title>
+<style>${PAGE_CSS}</style>
+</head>
+<body>
+<main>
+<p class="brand">aprox</p>
+<h1>Ожидаем подтверждение оплаты</h1>
+<p class="lead">Платёж проверяется автоматически. Страница обновится сама.</p>
+<p class="fine"><a href="/support">Напишите в поддержку</a>.</p>
+</main>
+<script>
+(function () {
+  var id = '${escapeHtml(String((info && info.orderId) || ""))}';
+  if (!id) return;
+  setInterval(function () {
+    fetch('/crypto/status?order=' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (d) { if (d && d.status === 'paid') window.location.reload(); });
+  }, 15000);
+})();
+</script>
+</body>
+</html>`;
+  }
+  return null;
+}
+
+module.exports = { buyPage, licensePage, formatRub, escapeHtml, PAGE_CSS };

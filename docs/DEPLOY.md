@@ -78,6 +78,88 @@ own database — nothing more.
 
    Repeat for `moysklad`.
 
+## First-party visit counter
+
+The landings load `/tracker.js` (or `/audit/tracker.js`) and send pageviews and
+`lead` events to `POST /t`. The function stores rows in the `visits` YDB table.
+No third-party analytics account is involved.
+
+`visits` is a Document API table, not a `yandex_ydb_table`. Create it once after
+`terraform apply` (the Document API rejects column tables):
+
+```bash
+curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
+  -H 'X-Amz-Target: DynamoDB_20120810.CreateTable' \
+  -H "Authorization: Bearer $(yc iam create-token)" \
+  -H 'Content-Type: application/json' \
+  --data '{"TableName":"visits","AttributeDefinitions":[{"AttributeName":"id","AttributeType":"S"}],"KeySchema":[{"AttributeName":"id","KeyType":"HASH"}]}'
+```
+
+- The visitor id is a random value in `localStorage` (`aprox_vid`). No IP, cookie
+  or email is stored in a visit row.
+- Set `visits_token` in `terraform.tfvars` to read the numbers:
+  `GET /stats?token=<visits_token>&days=30` returns JSON with `uniques`,
+  `pageviews`, `events`, per-day and per-source breakdowns.
+- Without `visits_token` the stats route answers 404. An unknown token gives 403.
+- The counter degrades quietly: if YDB is not configured, `POST /t` still
+  answers 204 and only logs.
+
+## License billing (YooKassa)
+
+`GET /buy` is the checkout page: it shows the price and posts the buyer email to
+`POST /buy`, which creates a pending order in the `orders` table and a YooKassa
+payment; it returns `confirmation_url`. `POST /yookassa` is the payment webhook:
+it re-reads the payment from YooKassa and, on `succeeded`, signs a Pro license
+and saves it in the order. `GET /license?order=<id>` returns the key; the same
+URL is the payment `return_url`. A repeat webhook is idempotent.
+
+Set in `terraform.tfvars` (all optional — without them `/buy` answers 503):
+`yookassa_shop_id`, `yookassa_secret_key`, `license_private_key`,
+`license_price` (default `49000.00`), `license_days` (default `365`),
+`orders_table` (default `orders`). `license_private_key` is a PKCS8 Ed25519 PEM;
+Terraform base64-encodes it because Cloud Function env values cannot hold
+newlines. It must match `EMBEDDED_PUBLIC_KEY_PEM` in `src/license.js`.
+
+Create `orders` as a Document API table, like `visits`:
+
+```bash
+curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
+  -H 'X-Amz-Target: DynamoDB_20120810.CreateTable' \
+  -H "Authorization: Bearer $(yc iam create-token)" \
+  -H 'Content-Type: application/json' \
+  --data '{"TableName":"orders","AttributeDefinitions":[{"AttributeName":"id","AttributeType":"S"}],"KeySchema":[{"AttributeName":"id","KeyType":"HASH"}]}'
+```
+
+In the YooKassa dashboard set the HTTP notification URL to
+`https://<gateway>/yookassa` with the `payment.succeeded` event.
+
+### USDT (TRC-20) checkout
+
+When YooKassa is not configured and `crypto_usdt_address` is set, `POST /buy` creates a crypto
+order: it converts `license_price` at the CBR USD rate and adds a unique cents suffix. The buyer
+gets `/pay?order=<id>` with the exact amount and address. `GET /crypto/status?order=<id>` scans
+TronGrid for the matching confirmed USDT transfer and signs the license on match. `GET /pay`
+redirects to `/license?order=<id>` after payment.
+
+The wallet is a self-custody Tron account from `node scripts/crypto-wallet.js new`. The private key
+lives in `infra/crypto-wallet.key` (gitignored, never deployed); only the address goes to the
+function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
+
+## SEO
+
+`GET /robots.txt` and `GET /sitemap.xml` are served by the function; the sitemap lists `/`, `/audit`,
+`/buy` and `/support` using `PUBLIC_BASE_URL`. The landing head carries canonical + Open Graph and a
+Product JSON-LD with price 49000 RUB. `GET /e51652d33e564e8d502422b50d9e6c1c.txt` is the IndexNow
+key; after a deploy submit the URLs to `https://api.indexnow.org/indexnow`.
+
+## Support tickets
+
+`GET /support` is the customer form; `POST /support {email, message}` stores a ticket in the
+`tickets` table and returns its `id`. `GET /support/tickets?token=<visits_token>` lists tickets for
+the support agent; add `&status=new` to filter. `support_table` (default `tickets`) names the table;
+create it as a Document API table with the same `CreateTable` body as `orders`. The list endpoint
+uses the same token as `/stats` (`visits_token`).
+
 ## Connect an MCP client
 
 The `mcp_endpoint` output is the URL your MCP client points at:

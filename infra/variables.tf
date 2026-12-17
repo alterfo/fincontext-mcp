@@ -123,6 +123,12 @@ variable "lead_notify_to" {
   default     = ""
 }
 
+variable "lead_notify_to_pdmm" {
+  type        = string
+  description = "Recipient override for leads with source=pdmm-audit (PDMM landing). Falls back to lead_notify_to when empty."
+  default     = ""
+}
+
 variable "yc_static_key_id" {
   type        = string
   description = "Static access key id (SA with ydb.editor + Postbox rights) for Document API and Postbox. Empty leaves lead persistence/email off."
@@ -133,6 +139,76 @@ variable "yc_static_key_id" {
 variable "yc_static_key_secret" {
   type        = string
   description = "Static access key secret paired with yc_static_key_id."
+  default     = ""
+  sensitive   = true
+}
+
+variable "visits_table" {
+  type        = string
+  description = "YDB Document API table name for the first-party visit counter. Created by the module."
+  default     = "visits"
+}
+
+variable "visits_token" {
+  type        = string
+  description = "Shared secret for GET /stats. Empty hides the stats endpoint."
+  default     = ""
+  sensitive   = true
+}
+
+variable "license_price" {
+  type        = string
+  description = "YooKassa payment amount for one Pro license, RUB with two decimals."
+  default     = "49000.00"
+}
+
+variable "license_days" {
+  type        = number
+  description = "How many days a paid Pro license stays valid."
+  default     = 365
+}
+
+variable "orders_table" {
+  type        = string
+  description = "YDB Document API table for paid license orders (created via DynamoDB CreateTable)."
+  default     = "orders"
+}
+
+variable "yookassa_shop_id" {
+  type        = string
+  description = "YooKassa shopId. Empty disables POST /buy with 503."
+  default     = ""
+}
+
+variable "yookassa_secret_key" {
+  type        = string
+  description = "YooKassa secret key, paired with yookassa_shop_id."
+  default     = ""
+  sensitive   = true
+}
+
+variable "license_private_key" {
+  type        = string
+  description = "Ed25519 PKCS8 PEM that signs Pro licenses. Matches EMBEDDED_PUBLIC_KEY_PEM in src/license.js."
+  default     = ""
+  sensitive   = true
+}
+
+variable "support_table" {
+  type        = string
+  description = "YDB Document API table for support tickets (created via DynamoDB CreateTable)."
+  default     = "tickets"
+}
+
+variable "crypto_usdt_address" {
+  type        = string
+  description = "USDT TRC-20 wallet address for license payments. Empty disables crypto checkout."
+  default     = ""
+}
+
+variable "crypto_trongrid_api_key" {
+  type        = string
+  description = "Optional TronGrid API key for payment lookups."
   default     = ""
   sensitive   = true
 }

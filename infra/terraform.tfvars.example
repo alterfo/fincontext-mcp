@@ -32,3 +32,6 @@ lockbox_token_key = "token"
 # lead_notify_from = "noreply@yourdomain.ru"   # подтверждённый отправитель Postbox
 # yc_static_key_id     = "aje..."
 # yc_static_key_secret = "YC...."
+
+# Счётчик посещений: своя таблица YDB, без внешней аналитики.
+# visits_token = "long-random-string"  # без него GET /stats отвечает 404

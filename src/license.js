@@ -3,7 +3,7 @@
 const crypto = require('crypto');
 
 const EMBEDDED_PUBLIC_KEY_PEM = `-----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEA18Xj6JMe5XCLDknAdL7lP6xkd2TXPYgRyGPwmius+aM=
+MCowBQYDK2VwAyEA/xdnqqx7tLObxppPMEvRjIusENuLWTpnzBqGQBDeKgY=
 -----END PUBLIC KEY-----
 `;
 

@@ -28,3 +28,38 @@ See `~/dev/ROUTING.md`. Personal project → opencode (`big-pickle`) by default.
 Security-sensitive by design — bank/accounting tokens are read-only and client-side only. Never
 introduce a path that sends those tokens or derived financial data back to a developer-controlled
 endpoint.
+- The Audit PDMM landing source is `landing-pdmm/`; `functions/mcp/pdmm-assets/` is its deployed
+  copy. Keep them identical. Its `tokens.css`, `fonts.css`, `components.css` and `fonts/` are
+  vendored from `../design-system`; refresh `tokens.css` and `components.css` from `dist/` when
+  upstream changes.
+
+## Support
+
+- The customer form `GET /support` posts to `POST /support` and stores a ticket in the `tickets`
+  Document API table. Admin routes: `GET /support/tickets?token=<visits_token>` (add `&status=new`)
+  and `POST /support/tickets` with `{id, status, answer}`; the token is `VISITS_TOKEN`.
+- A daily 10:00 MSK scheduled task reads new tickets, fixes and deploys, files GitHub issues in
+  `alterfo/fincontext-mcp`, and writes the answer back to the ticket.
+
+## Analytics
+
+- The visit counter is self-hosted in the same Cloud Function and YDB as the leads. No third-party
+  analytics account. Use the existing `/t` endpoint and `visits` table; do not add Yandex Metrika.
+
+## YDB Document API tables
+
+- `yandex_ydb_table` creates a column table; the Document API rejects it with `Unsupported API
+  version`. Create document tables with DynamoDB `CreateTable` (see `docs/DEPLOY.md`); only key
+  attributes go in `AttributeDefinitions`. The `leads`, `visits` and `orders` tables are document
+  tables.
+- Local terraform: export `YC_TOKEN=$(yc iam create-token)` (the provider has no token in config);
+  run `terraform init` with `HTTPS_PROXY=socks5h://127.0.0.1:3333`.
+
+## Yandex Cloud Function deploys
+
+- Cloud Function env values cannot hold newlines. Base64-encode multiline secrets in Terraform
+  (`base64encode(var.license_private_key)`) and decode them in code; a newline fails with
+  `Illegal value of environment variable with key [...]`.
+- The Yandex provider prints `Failed to create version` as a warning and still reports
+  `Apply complete`. Treat `Error while requesting API to create version` as a failed deploy: fix it,
+  re-apply and verify the live endpoint.

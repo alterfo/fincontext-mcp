@@ -35,3 +35,14 @@ output "sync_function_id" {
   description = "Id of the timer-triggered incremental sync function."
   value       = yandex_function.sync.id
 }
+
+output "visits_stats_url" {
+  description = "Token-protected JSON endpoint with the first-party visit stats."
+  value       = "https://${yandex_api_gateway.mcp.domain}/stats?token=${var.visits_token}&days=30"
+  sensitive   = true
+}
+
+output "ydb_document_api_endpoint" {
+  description = "YDB Document API endpoint used by the leads and visits tables."
+  value       = yandex_ydb_database_serverless.fincontext.document_api_endpoint
+}

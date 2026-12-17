@@ -1,20 +1,75 @@
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
 const { handleMessage, makeError, ERROR } = require('../../src/mcp');
 const { createStore } = require('../../src/ydb');
 const { createOpenHandlers, createPremiumHandlers } = require('../../src/handlers');
 const { unlockedModules } = require('../../src/license');
 const { createDemoStore, demoMeta } = require('../../src/demo');
-const { landingHtml } = require('../../src/landing');
 const { recordLead } = require('../../src/leads');
+const { visitsConfig, recordVisit, scanVisits, summarize, dayRange } = require('../../src/visits');
+const {
+  billingConfig,
+  isBillingConfigured,
+  ordersStoreConfigured,
+  createPayment,
+  fetchPayment,
+  licenseFor,
+  saveOrder,
+  loadOrder,
+} = require('../../src/billing');
+const { buyPage, licensePage } = require('../../src/buy-page');
+const { supportConfig, supportConfigured, recordTicket, scanTickets, storeTicket } = require('../../src/support');
+const { supportPage } = require('../../src/support-page');
+const {
+  cryptoConfig,
+  cryptoAvailable,
+  fetchRubPerUsd,
+  cryptoAmount,
+  scanTransfers,
+  findMatchingTransfer,
+} = require('../../src/crypto');
+const { payPage } = require('../../src/pay-page');
+const { calculatorPage } = require('../../src/calculator-page');
 
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 const HTML_HEADERS = { 'Content-Type': 'text/html; charset=utf-8' };
+const INDEXNOW_KEY = 'e51652d33e564e8d502422b50d9e6c1c';
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, Mcp-Session-Id',
 };
+
+const PDMM_DIR = path.join(__dirname, 'pdmm-assets');
+const PDMM_HTML = fs.readFileSync(path.join(PDMM_DIR, 'index.html'), 'utf8');
+const PDMM_CSS = fs.readFileSync(path.join(PDMM_DIR, 'styles.css'), 'utf8');
+const PDMM_JS = fs.readFileSync(path.join(PDMM_DIR, 'app.js'), 'utf8');
+const PDMM_TOKENS = fs.readFileSync(path.join(PDMM_DIR, 'tokens.css'), 'utf8');
+const PDMM_COMPONENTS = fs.readFileSync(path.join(PDMM_DIR, 'components.css'), 'utf8');
+const PDMM_FONTS_CSS = fs.readFileSync(path.join(PDMM_DIR, 'fonts.css'), 'utf8');
+const PDMM_FONTS = Object.fromEntries(
+  fs
+    .readdirSync(path.join(PDMM_DIR, 'fonts'))
+    .filter((name) => name.endsWith('.woff2'))
+    .map((name) => [name, fs.readFileSync(path.join(PDMM_DIR, 'fonts', name))])
+);
+
+const APROX_DIR = path.join(__dirname, 'aprox-assets');
+const APROX_HTML = fs.readFileSync(path.join(APROX_DIR, 'index.html'), 'utf8');
+const APROX_CSS = fs.readFileSync(path.join(APROX_DIR, 'styles.css'), 'utf8');
+const APROX_JS = fs.readFileSync(path.join(APROX_DIR, 'app.js'), 'utf8');
+
+const TRACKER_JS = (() => {
+  const candidates = [
+    path.join(__dirname, 'src', 'tracker-client.js'),
+    path.join(__dirname, '..', '..', 'src', 'tracker-client.js'),
+  ];
+  const file = candidates.find((p) => fs.existsSync(p));
+  return file ? fs.readFileSync(file, 'utf8') : '';
+})();
 
 const store = createStore();
 const openHandlers = createOpenHandlers(store);
@@ -71,22 +126,6 @@ async function runDemoTool(tool) {
   return { tool, result };
 }
 
-const DEMO_TOOLS = ['get_cash_position', 'check_payment', 'reconcile', 'cashgap_forecast'];
-
-async function collectDemo() {
-  const demo = await getDemo();
-  const results = {};
-  for (const tool of DEMO_TOOLS) {
-    try {
-      const out = await runDemoTool(tool);
-      if (out) results[tool] = out.result;
-    } catch (_err) {
-      continue;
-    }
-  }
-  return { meta: demo.meta, results };
-}
-
 function isEmail(value) {
   return typeof value === 'string' && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
@@ -115,6 +154,19 @@ function response(statusCode, bodyObj, extraHeaders) {
 
 function htmlResponse(statusCode, html) {
   return { statusCode, headers: { ...HTML_HEADERS }, body: html };
+}
+
+function assetResponse(statusCode, body, contentType) {
+  return { statusCode, headers: { 'Content-Type': contentType }, body };
+}
+
+function binaryAssetResponse(statusCode, body, contentType) {
+  return {
+    statusCode,
+    headers: { 'Content-Type': contentType },
+    isBase64Encoded: true,
+    body: body.toString('base64'),
+  };
 }
 
 function decodeBody(event) {
@@ -208,6 +260,357 @@ async function handleJsonRpc(event) {
   return response(200, result);
 }
 
+function queryOf(event) {
+  return (event && event.queryStringParameters) || {};
+}
+
+function tokenMatches(given, expected) {
+  const a = Buffer.from(String(given || ''));
+  const b = Buffer.from(String(expected || ''));
+  return a.length === b.length && a.length > 0 && crypto.timingSafeEqual(a, b);
+}
+
+async function handleTrack(event) {
+  let payload = {};
+  try {
+    const raw = decodeBody(event);
+    payload = raw ? JSON.parse(raw) : {};
+  } catch (_err) {
+    payload = {};
+  }
+  try {
+    const outcome = await recordVisit(payload);
+    if (outcome.stored) {
+      console.log(
+        `[VISIT] ${JSON.stringify({
+          event: outcome.visit.event,
+          path: outcome.visit.path,
+          source: outcome.visit.source,
+        })}`
+      );
+    }
+  } catch (err) {
+    console.log(`[VISIT] store failed: ${err.message}`);
+  }
+  return response(204, null, CORS_HEADERS);
+}
+
+async function handleStats(event) {
+  const cfg = visitsConfig();
+  if (!cfg.token) return response(404, { error: 'not_found' });
+  const headers = (event && event.headers) || {};
+  const given = queryOf(event).token || headers['X-Visits-Token'] || headers['x-visits-token'] || '';
+  if (!tokenMatches(given, cfg.token)) return response(403, { error: 'forbidden' });
+
+  const q = queryOf(event);
+  const range = dayRange(new Date(), Number(q.days) > 0 ? Math.min(Number(q.days), 365) : 30);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(q.from || '')) range.from = q.from;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(q.to || '')) range.to = q.to;
+
+  try {
+    const scanned = await scanVisits();
+    if (!scanned.configured) return response(503, { error: 'ydb_not_configured' });
+    return response(200, summarize(scanned.rows, range));
+  } catch (err) {
+    return response(500, { error: err.message });
+  }
+}
+
+function billingReady(cfg) {
+  return (
+    isBillingConfigured(cfg) &&
+    ordersStoreConfigured(cfg) &&
+    Boolean(cfg.privateKey) &&
+    Boolean(cfg.publicBaseUrl)
+  );
+}
+
+async function handleBuy(event) {
+  let payload;
+  try {
+    payload = JSON.parse(decodeBody(event) || '{}');
+  } catch (_err) {
+    return response(400, { ok: false, error: 'invalid_json' }, CORS_HEADERS);
+  }
+  const email = clampStr(payload.email, 254);
+  if (!isEmail(email)) return response(400, { ok: false, error: 'invalid_email' }, CORS_HEADERS);
+  const cfg = billingConfig();
+  const ccfg = cryptoConfig();
+  const wantsCrypto = payload.method === 'crypto';
+  const useYooKassa = billingReady(cfg) && !wantsCrypto;
+  const useCrypto = !useYooKassa && cryptoAvailable(ccfg);
+  if (!useYooKassa && !useCrypto) {
+    return response(503, { ok: false, error: 'billing_not_configured' }, CORS_HEADERS);
+  }
+
+  const order = {
+    id: crypto.randomUUID(),
+    email,
+    status: 'pending',
+    payment_id: '',
+    license: '',
+    created_at: new Date().toISOString(),
+    paid_at: '',
+    amount: cfg.price,
+    method: useYooKassa ? 'yookassa' : 'crypto',
+    amount_usdt: '',
+  };
+
+  if (useCrypto) {
+    try {
+      const rate = await fetchRubPerUsd(ccfg);
+      order.amount_usdt = cryptoAmount(order.amount, rate);
+      await saveOrder(cfg, order);
+      return response(
+        200,
+        {
+          ok: true,
+          order: order.id,
+          method: 'crypto',
+          confirmation_url: `/pay?order=${order.id}`,
+          address: ccfg.address,
+          amount_usdt: order.amount_usdt,
+        },
+        CORS_HEADERS
+      );
+    } catch (err) {
+      console.log(`[BUY] crypto failed: ${err.message}`);
+      return response(502, { ok: false, error: 'crypto_create_failed' }, CORS_HEADERS);
+    }
+  }
+
+  try {
+    await saveOrder(cfg, order);
+    const payment = await createPayment(cfg, order);
+    order.payment_id = payment.paymentId || '';
+    await saveOrder(cfg, order);
+    return response(200, { ok: true, order: order.id, confirmation_url: payment.confirmationUrl }, CORS_HEADERS);
+  } catch (err) {
+    console.log(`[BUY] failed: ${err.message}`);
+    return response(502, { ok: false, error: 'payment_create_failed' }, CORS_HEADERS);
+  }
+}
+
+async function handleYooKassa(event) {
+  let body;
+  try {
+    body = JSON.parse(decodeBody(event) || '{}');
+  } catch (_err) {
+    return response(400, { ok: false }, CORS_HEADERS);
+  }
+  if (body.event !== 'payment.succeeded' || !body.object || !body.object.id) {
+    return response(200, { ok: true }, CORS_HEADERS);
+  }
+
+  const cfg = billingConfig();
+  if (!billingReady(cfg)) {
+    console.log('[YOOKASSA] billing not configured');
+    return response(503, { ok: false }, CORS_HEADERS);
+  }
+
+  try {
+    const payment = await fetchPayment(cfg, body.object.id);
+    if (!payment || payment.status !== 'succeeded') return response(200, { ok: true }, CORS_HEADERS);
+    const orderId = (payment.metadata && payment.metadata.order_id) || '';
+    const order = orderId ? await loadOrder(cfg, orderId) : null;
+    if (!order) {
+      console.log(`[YOOKASSA] order not found for payment ${payment.id}`);
+      return response(200, { ok: false }, CORS_HEADERS);
+    }
+    if (order.status === 'paid' && order.license) {
+      return response(200, { ok: true, idempotent: true }, CORS_HEADERS);
+    }
+    if (payment.amount && Number(payment.amount.value) < Number(order.amount)) {
+      console.log(`[YOOKASSA] amount mismatch ${payment.id}`);
+      return response(200, { ok: false }, CORS_HEADERS);
+    }
+
+    order.status = 'paid';
+    order.payment_id = payment.id;
+    order.paid_at = new Date().toISOString();
+    order.license = licenseFor(order, cfg, new Date());
+    await saveOrder(cfg, order);
+    return response(200, { ok: true }, CORS_HEADERS);
+  } catch (err) {
+    console.log(`[YOOKASSA] failed: ${err.message}`);
+    return response(500, { ok: false }, CORS_HEADERS);
+  }
+}
+
+async function handleLicense(event) {
+  const id = queryOf(event).order || '';
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return response(400, { error: 'bad_order' }, CORS_HEADERS);
+  const cfg = billingConfig();
+  if (!ordersStoreConfigured(cfg)) return response(503, { error: 'billing_not_configured' }, CORS_HEADERS);
+  try {
+    const order = await loadOrder(cfg, id);
+    if (!order) {
+      return htmlResponse(
+        404,
+        '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Заказ не найден</title></head>' +
+          '<body><h1>Заказ не найден</h1><p>Проверьте ссылку или напишите на почту поддержки.</p></body></html>'
+      );
+    }
+    if (order.status !== 'paid' || !order.license) {
+      return htmlResponse(200, licensePage({ status: order.status || 'pending', orderId: id }));
+    }
+    return htmlResponse(200, licensePage({ status: 'paid', license: order.license, email: order.email }));
+  } catch (err) {
+    console.log(`[LICENSE] failed: ${err.message}`);
+    return response(500, { error: 'lookup_failed' }, CORS_HEADERS);
+  }
+}
+
+async function handleSupport(event) {
+  let payload;
+  try {
+    payload = JSON.parse(decodeBody(event) || '{}');
+  } catch (_err) {
+    return response(400, { ok: false, error: 'invalid_json' });
+  }
+  const email = clampStr(payload.email, 254).trim().toLowerCase();
+  if (!isEmail(email)) return response(400, { ok: false, error: 'invalid_email' });
+  const message = String(payload.message || '').trim();
+  if (message.length < 10) return response(400, { ok: false, error: 'message_too_short' });
+  if (message.length > 4000) return response(400, { ok: false, error: 'message_too_long' });
+
+  const cfg = supportConfig();
+  if (!supportConfigured(cfg)) return response(503, { ok: false, error: 'support_not_configured' });
+  try {
+    const out = await recordTicket({ email, message });
+    if (!out.stored) return response(503, { ok: false, error: 'support_not_configured' });
+    return response(200, { ok: true, id: out.ticket.id });
+  } catch (err) {
+    console.log(`[SUPPORT] failed: ${err.message}`);
+    return response(500, { ok: false, error: 'support_failed' });
+  }
+}
+
+async function handleSupportTickets(event) {
+  const cfg = supportConfig();
+  if (!cfg.token) return response(404, { error: 'not_found' });
+  const q = queryOf(event);
+  if (!tokenMatches(q.token || '', cfg.token)) return response(403, { error: 'forbidden' });
+  if (!supportConfigured(cfg)) return response(503, { error: 'support_not_configured' });
+  try {
+    const scanned = await scanTickets();
+    const tickets = q.status ? scanned.rows.filter((t) => t.status === q.status) : scanned.rows;
+    return response(200, { count: tickets.length, tickets });
+  } catch (err) {
+    console.log(`[SUPPORT] scan failed: ${err.message}`);
+    return response(500, { error: 'scan_failed' });
+  }
+}
+
+async function handleSupportTicketUpdate(event) {
+  const cfg = supportConfig();
+  if (!cfg.token) return response(404, { error: 'not_found' });
+  const q = queryOf(event);
+  if (!tokenMatches(q.token || '', cfg.token)) return response(403, { error: 'forbidden' });
+
+  let payload;
+  try {
+    payload = JSON.parse(decodeBody(event) || '{}');
+  } catch (_err) {
+    return response(400, { error: 'invalid_json' });
+  }
+  const id = String(payload.id || '');
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return response(400, { error: 'bad_id' });
+  const status = payload.status || '';
+  if (status && !['new', 'answered', 'closed'].includes(status)) {
+    return response(400, { error: 'bad_status' });
+  }
+
+  try {
+    const scanned = await scanTickets();
+    const ticket = scanned.rows.find((t) => t.id === id);
+    if (!ticket) return response(404, { error: 'not_found' });
+    if (status) ticket.status = status;
+    if (payload.answer !== undefined) ticket.answer = String(payload.answer).slice(0, 4000);
+    ticket.answered_at = new Date().toISOString();
+    await storeTicket(ticket, cfg);
+    return response(200, { ok: true, ticket });
+  } catch (err) {
+    console.log(`[SUPPORT] update failed: ${err.message}`);
+    return response(500, { error: 'update_failed' });
+  }
+}
+
+async function handlePayPage(event) {
+  const id = queryOf(event).order || '';
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return response(400, { error: 'bad_order' });
+  const cfg = billingConfig();
+  if (!ordersStoreConfigured(cfg)) return response(503, { error: 'billing_not_configured' });
+  try {
+    const order = await loadOrder(cfg, id);
+    if (!order) {
+      return htmlResponse(
+        404,
+        '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Заказ не найден</title></head>' +
+          '<body><h1>Заказ не найден</h1></body></html>'
+      );
+    }
+    if (order.status === 'paid') {
+      return { statusCode: 302, headers: { Location: `/license?order=${id}` }, body: '' };
+    }
+    return htmlResponse(200, payPage(order, cryptoConfig()));
+  } catch (err) {
+    console.log(`[PAY] failed: ${err.message}`);
+    return response(500, { error: 'lookup_failed' });
+  }
+}
+
+async function handleCryptoStatus(event) {
+  const id = queryOf(event).order || '';
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return response(400, { error: 'bad_order' });
+  const cfg = billingConfig();
+  const ccfg = cryptoConfig();
+  if (!cryptoAvailable(ccfg)) return response(503, { error: 'crypto_not_configured' });
+  if (!ordersStoreConfigured(cfg)) return response(503, { error: 'billing_not_configured' });
+  try {
+    const order = await loadOrder(cfg, id);
+    if (!order) return response(404, { error: 'not_found' });
+    if (order.status === 'paid') return response(200, { status: 'paid', license: order.license || '' });
+    if (!order.amount_usdt) return response(400, { error: 'not_crypto_order' });
+
+    let transfers;
+    try {
+      transfers = await scanTransfers(ccfg, Date.parse(order.created_at) - 60000);
+    } catch (err) {
+      console.log(`[CRYPTO] scan failed: ${err.message}`);
+      return response(200, { status: 'pending' });
+    }
+    const tx = findMatchingTransfer(transfers, ccfg.address, order.amount_usdt);
+    if (!tx) return response(200, { status: 'pending' });
+
+    order.status = 'paid';
+    order.payment_id = tx.transaction_id || '';
+    order.paid_at = new Date().toISOString();
+    order.license = licenseFor(order, cfg, new Date());
+    await saveOrder(cfg, order);
+    return response(200, { status: 'paid', license: order.license });
+  } catch (err) {
+    console.log(`[CRYPTO] failed: ${err.message}`);
+    return response(500, { error: 'lookup_failed' });
+  }
+}
+
+function siteBaseUrl() {
+  return (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '');
+}
+
+function robotsTxt() {
+  const base = siteBaseUrl();
+  return `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`;
+}
+
+function sitemapXml() {
+  const base = siteBaseUrl();
+  const paths = ['/', '/audit', '/buy', '/support', '/calculator'];
+  const urls = paths.map((p) => `  <url><loc>${base}${p}</loc></url>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
 module.exports.handler = async function handler(event, _context) {
   const method = (event && event.httpMethod) || 'POST';
   const path = pathOf(event);
@@ -217,8 +620,50 @@ module.exports.handler = async function handler(event, _context) {
   }
 
   if (method === 'GET' && path === '/') {
-    const demo = await collectDemo();
-    return htmlResponse(200, landingHtml({ ...demo, baseUrl: process.env.PUBLIC_BASE_URL || '' }));
+    return htmlResponse(200, APROX_HTML);
+  }
+
+  if (method === 'GET' && path === '/styles.css') {
+    return assetResponse(200, APROX_CSS, 'text/css; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/app.js') {
+    return assetResponse(200, APROX_JS, 'application/javascript; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/audit') {
+    return htmlResponse(200, PDMM_HTML);
+  }
+
+  if (method === 'GET' && path === '/audit/styles.css') {
+    return assetResponse(200, PDMM_CSS, 'text/css; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/audit/app.js') {
+    return assetResponse(200, PDMM_JS, 'application/javascript; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/audit/tokens.css') {
+    return assetResponse(200, PDMM_TOKENS, 'text/css; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/audit/components.css') {
+    return assetResponse(200, PDMM_COMPONENTS, 'text/css; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/audit/fonts.css') {
+    return assetResponse(200, PDMM_FONTS_CSS, 'text/css; charset=utf-8');
+  }
+
+  if (method === 'GET' && path.startsWith('/audit/fonts/')) {
+    const font = path.slice('/audit/fonts/'.length);
+    if (Object.prototype.hasOwnProperty.call(PDMM_FONTS, font)) {
+      return binaryAssetResponse(200, PDMM_FONTS[font], 'font/woff2');
+    }
+  }
+
+  if (method === 'GET' && (path === '/tracker.js' || path === '/audit/tracker.js')) {
+    return assetResponse(200, TRACKER_JS, 'application/javascript; charset=utf-8');
   }
 
   if (path === '/demo' && method === 'POST') {
@@ -227,6 +672,76 @@ module.exports.handler = async function handler(event, _context) {
 
   if (path === '/lead' && method === 'POST') {
     return handleLead(event);
+  }
+
+  if (path === '/t' && method === 'POST') {
+    return handleTrack(event);
+  }
+
+  if (path === '/stats' && method === 'GET') {
+    return handleStats(event);
+  }
+
+  if (method === 'GET' && path === '/buy') {
+    const bcfg = billingConfig();
+    const paymentNote = billingReady(bcfg)
+      ? ''
+      : cryptoAvailable(cryptoConfig())
+        ? 'Оплата в USDT (TRC-20). Сумма в USDT фиксируется на момент заказа по курсу ЦБ.'
+        : '';
+    return htmlResponse(200, buyPage(bcfg.price, paymentNote));
+  }
+
+  if (path === '/buy' && method === 'POST') {
+    return handleBuy(event);
+  }
+
+  if (path === '/yookassa' && method === 'POST') {
+    return handleYooKassa(event);
+  }
+
+  if (path === '/license' && method === 'GET') {
+    return handleLicense(event);
+  }
+
+  if (path === '/pay' && method === 'GET') {
+    return handlePayPage(event);
+  }
+
+  if (path === '/crypto/status' && method === 'GET') {
+    return handleCryptoStatus(event);
+  }
+
+  if (method === 'GET' && path === '/calculator') {
+    return htmlResponse(200, calculatorPage());
+  }
+
+  if (method === 'GET' && path === '/robots.txt') {
+    return assetResponse(200, robotsTxt(), 'text/plain; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/sitemap.xml') {
+    return assetResponse(200, sitemapXml(), 'application/xml; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === `/${INDEXNOW_KEY}.txt`) {
+    return assetResponse(200, INDEXNOW_KEY, 'text/plain; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/support') {
+    return htmlResponse(200, supportPage());
+  }
+
+  if (path === '/support' && method === 'POST') {
+    return handleSupport(event);
+  }
+
+  if (method === 'GET' && path === '/support/tickets') {
+    return handleSupportTickets(event);
+  }
+
+  if (path === '/support/tickets' && method === 'POST') {
+    return handleSupportTicketUpdate(event);
   }
 
   if (method === 'POST') {

@@ -58,18 +58,27 @@ describe('MCP FaaS handler', () => {
     const res = await handler({ httpMethod: 'GET', path: '/' });
     expect(res.statusCode).toBe(200);
     expect(res.headers['Content-Type']).toMatch(/text\/html/);
-    expect(res.body).toContain('FinContext');
-    expect(res.body).toContain('data-tool="get_cash_position"');
-    expect(res.body).toContain('data-tool="check_payment"');
-    expect(res.body).toContain('data-tool="reconcile"');
-    expect(res.body).toContain('data-tool="cashgap_forecast"');
+    expect(res.body).toContain('Aprox');
+    expect(res.body).toContain('Wildberries');
+    expect(res.body).toContain('/styles.css');
+    expect(res.body).toContain('/app.js');
+  });
+
+  test('GET /styles.css and /app.js serve the landing assets', async () => {
+    const css = await handler({ httpMethod: 'GET', path: '/styles.css' });
+    expect(css.statusCode).toBe(200);
+    expect(css.headers['Content-Type']).toMatch(/text\/css/);
+
+    const js = await handler({ httpMethod: 'GET', path: '/app.js' });
+    expect(js.statusCode).toBe(200);
+    expect(js.headers['Content-Type']).toMatch(/javascript/);
   });
 
   test('GET / with a query string still serves the landing HTML', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/?utm=x' });
     expect(res.statusCode).toBe(200);
     expect(res.headers['Content-Type']).toMatch(/text\/html/);
-    expect(res.body).toContain('FinContext');
+    expect(res.body).toContain('Aprox');
   });
 
   test('routes via requestContext.path when event.path is absent', async () => {

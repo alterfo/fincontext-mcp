@@ -1,0 +1,191 @@
+'use strict';
+
+const https = require('https');
+const { signLicense, KNOWN_MODULES } = require('./license');
+const { signRequest } = require('./sigv4');
+
+const DEFAULT_PRICE = '49000.00';
+const DEFAULT_DAYS = 365;
+
+function decodePrivateKey(raw) {
+  if (!raw) return '';
+  if (raw.includes('BEGIN PRIVATE KEY')) return raw;
+  return Buffer.from(raw, 'base64').toString('utf8');
+}
+
+function billingConfig(env = process.env) {
+  return {
+    shopId: env.YOOKASSA_SHOP_ID || '',
+    secret: env.YOOKASSA_SECRET_KEY || '',
+    apiBase: env.YOOKASSA_API_BASE || 'https://api.yookassa.ru',
+    price: env.LICENSE_PRICE || DEFAULT_PRICE,
+    days: Number(env.LICENSE_DAYS) > 0 ? Number(env.LICENSE_DAYS) : DEFAULT_DAYS,
+    privateKey: decodePrivateKey(env.LICENSE_PRIVATE_KEY || ''),
+    publicBaseUrl: (env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''),
+    keyId: env.YC_STATIC_KEY_ID || '',
+    secretKey: env.YC_STATIC_KEY_SECRET || '',
+    region: env.YC_REGION || 'ru-central1',
+    ydbEndpoint: env.ORDERS_YDB_DOCAPI || env.LEADS_YDB_DOCAPI || '',
+    ordersTable: env.ORDERS_TABLE || 'orders',
+  };
+}
+
+function isBillingConfigured(cfg) {
+  return Boolean(cfg.shopId && cfg.secret);
+}
+
+function httpsJson(method, url, headers, body) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(url);
+    const payload = body === undefined ? null : JSON.stringify(body);
+    const req = https.request(
+      {
+        method,
+        hostname: u.hostname,
+        port: u.port || 443,
+        path: u.pathname + u.search,
+        headers: { ...headers, ...(payload ? { 'content-length': Buffer.byteLength(payload) } : {}) },
+      },
+      (res) => {
+        let data = '';
+        res.on('data', (c) => (data += c));
+        res.on('end', () => {
+          let json = null;
+          try {
+            json = data ? JSON.parse(data) : null;
+          } catch (_err) {
+            json = null;
+          }
+          resolve({ status: res.statusCode, body: data, json });
+        });
+      }
+    );
+    req.on('error', reject);
+    req.setTimeout(15000, () => req.destroy(new Error('timeout')));
+    if (payload) req.write(payload);
+    req.end();
+  });
+}
+
+function authHeader(cfg) {
+  return 'Basic ' + Buffer.from(`${cfg.shopId}:${cfg.secret}`).toString('base64');
+}
+
+async function createPayment(cfg, order) {
+  if (!isBillingConfigured(cfg)) throw new Error('yookassa_not_configured');
+  const returnUrl = `${cfg.publicBaseUrl}/license?order=${order.id}`;
+  const payload = {
+    amount: { value: order.amount, currency: 'RUB' },
+    capture: true,
+    confirmation: { type: 'redirect', return_url: returnUrl },
+    description: 'FinContext MCP Pro — лицензия на 12 месяцев',
+    metadata: { order_id: order.id },
+  };
+  const res = await httpsJson(
+    'POST',
+    `${cfg.apiBase}/v3/payments`,
+    { Authorization: authHeader(cfg), 'Idempotence-Key': order.id, 'Content-Type': 'application/json' },
+    payload
+  );
+  if (res.status < 200 || res.status >= 300 || !res.json) {
+    throw new Error(`yookassa ${res.status}: ${res.body.slice(0, 200)}`);
+  }
+  return {
+    paymentId: res.json.id,
+    status: res.json.status,
+    confirmationUrl: res.json.confirmation && res.json.confirmation.confirmation_url,
+  };
+}
+
+async function fetchPayment(cfg, paymentId) {
+  const res = await httpsJson('GET', `${cfg.apiBase}/v3/payments/${encodeURIComponent(paymentId)}`, {
+    Authorization: authHeader(cfg),
+  });
+  if (res.status < 200 || res.status >= 300 || !res.json) {
+    throw new Error(`yookassa ${res.status}: ${res.body.slice(0, 200)}`);
+  }
+  return res.json;
+}
+
+function licenseFor(order, cfg, now = new Date()) {
+  const exp = Math.floor(now.getTime() / 1000) + cfg.days * 86400;
+  const payload = { sub: order.email, plan: 'pro', modules: KNOWN_MODULES.slice(), exp };
+  return signLicense(payload, cfg.privateKey);
+}
+
+function ydbRequest(cfg, target, payload, now) {
+  const body = JSON.stringify(payload);
+  const signed = signRequest({
+    method: 'POST',
+    url: cfg.ydbEndpoint,
+    service: 'dynamodb',
+    region: cfg.region,
+    accessKeyId: cfg.keyId,
+    secretAccessKey: cfg.secretKey,
+    headers: { 'content-type': 'application/x-amz-json-1.0', 'x-amz-target': `DynamoDB_20120810.${target}` },
+    body,
+    now,
+  });
+  return { headers: signed.headers, body };
+}
+
+function orderItem(order) {
+  const item = {};
+  const fields = [
+    'id',
+    'email',
+    'status',
+    'payment_id',
+    'license',
+    'created_at',
+    'paid_at',
+    'amount',
+    'method',
+    'amount_usdt',
+  ];
+  for (const field of fields) item[field] = { S: String(order[field] || '') };
+  return item;
+}
+
+async function saveOrder(cfg, order, now = new Date()) {
+  const req = ydbRequest(cfg, 'PutItem', { TableName: cfg.ordersTable, Item: orderItem(order) }, now);
+  const res = await httpsJson('POST', cfg.ydbEndpoint, req.headers, JSON.parse(req.body));
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`ydb ${res.status}: ${res.body.slice(0, 200)}`);
+  }
+  return true;
+}
+
+function decodeItem(item) {
+  const out = {};
+  for (const [key, value] of Object.entries(item || {})) out[key] = value && value.S ? value.S : '';
+  return out;
+}
+
+async function loadOrder(cfg, id, now = new Date()) {
+  const req = ydbRequest(cfg, 'GetItem', { TableName: cfg.ordersTable, Key: { id: { S: id } } }, now);
+  const res = await httpsJson('POST', cfg.ydbEndpoint, req.headers, JSON.parse(req.body));
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`ydb ${res.status}: ${res.body.slice(0, 200)}`);
+  }
+  if (!res.json || !res.json.Item) return null;
+  return decodeItem(res.json.Item);
+}
+
+function ordersStoreConfigured(cfg) {
+  return Boolean(cfg.keyId && cfg.secretKey && cfg.ydbEndpoint);
+}
+
+module.exports = {
+  billingConfig,
+  isBillingConfigured,
+  ordersStoreConfigured,
+  createPayment,
+  fetchPayment,
+  licenseFor,
+  saveOrder,
+  loadOrder,
+  orderItem,
+  decodeItem,
+  httpsJson,
+};

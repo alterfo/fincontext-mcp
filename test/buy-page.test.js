@@ -1,0 +1,42 @@
+'use strict';
+
+const { handler } = require('../functions/mcp/index');
+const { buyPage, licensePage, formatRub } = require('../src/buy-page');
+
+describe('buy page', () => {
+  test('formatRub renders a ruble amount', () => {
+    expect(formatRub('49000.00')).toBe('49 000 \u20bd');
+  });
+
+  test('buyPage shows the price and posts email to /buy', () => {
+    const html = buyPage('49000.00');
+    expect(html).toContain('49 000 \u20bd');
+    expect(html).toContain("fetch('/buy'");
+    expect(html).toContain('type="email"');
+  });
+
+  test('licensePage shows the license for a paid order', () => {
+    const html = licensePage({ status: 'paid', license: 'abc.def' });
+    expect(html).toContain('abc.def');
+    expect(html).toContain('FINCONTEXT_PRO_KEY');
+  });
+
+  test('licensePage shows a waiting state for a pending order', () => {
+    const html = licensePage({ status: 'pending' });
+    expect(html).toContain('Ожидаем подтверждение оплаты');
+  });
+
+  test('pending license page polls crypto status for its order', () => {
+    const html = licensePage({ status: 'pending', orderId: 'ord-123' });
+    expect(html).toContain('/crypto/status?order=');
+    expect(html).toContain('ord-123');
+    expect(html).toContain('setInterval');
+  });
+
+  test('GET /buy serves the checkout page', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/buy' });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['Content-Type']).toContain('text/html');
+    expect(res.body).toContain('FinContext MCP Pro');
+  });
+});

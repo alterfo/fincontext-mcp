@@ -14,6 +14,7 @@ function leadsConfig(env = process.env) {
     postboxEndpoint: env.POSTBOX_ENDPOINT || 'https://postbox.cloud.yandex.net',
     from: env.LEAD_NOTIFY_FROM || '',
     to: env.LEAD_NOTIFY_TO || '',
+    pdmmTo: env.LEAD_NOTIFY_TO_PDMM || '',
   };
 }
 
@@ -69,12 +70,13 @@ async function storeLead(lead, cfg, now) {
 }
 
 async function notifyLead(lead, cfg, now) {
-  if (!cfg.keyId || !cfg.secret || !cfg.from || !cfg.to) return { notified: false, reason: 'email_not_configured' };
+  const to = (lead.source === 'pdmm-audit' && cfg.pdmmTo) || cfg.to;
+  if (!cfg.keyId || !cfg.secret || !cfg.from || !to) return { notified: false, reason: 'email_not_configured' };
   const params = new URLSearchParams();
   params.set('Action', 'SendEmail');
   params.set('Source', cfg.from);
-  params.set('Destination.ToAddresses.member.1', cfg.to);
-  params.set('Message.Subject.Data', `Новый лид FinContext: ${lead.email}`);
+  params.set('Destination.ToAddresses.member.1', to);
+  params.set('Message.Subject.Data', `Новый лид (${lead.source || 'landing'}): ${lead.email}`);
   params.set(
     'Message.Body.Text.Data',
     `Email: ${lead.email}\nИсточник: ${lead.source || '—'}\nКомпания: ${lead.company || '—'}\nСообщение: ${lead.message || '—'}\nВремя: ${lead.created_at}`

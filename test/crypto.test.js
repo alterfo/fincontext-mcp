@@ -1,0 +1,139 @@
+'use strict';
+
+const https = require('https');
+const { EventEmitter } = require('events');
+const { Readable } = require('stream');
+const { handler } = require('../functions/mcp/index');
+const { cryptoAmount, findMatchingTransfer } = require('../src/crypto');
+const { generateKeyPair, verifyLicense } = require('../src/license');
+
+function installHttps(router) {
+  const original = https.request;
+  https.request = (options, cb) => {
+    let body = '';
+    const req = new EventEmitter();
+    req.setTimeout = () => req;
+    req.destroy = () => req;
+    req.write = (chunk) => {
+      body += chunk;
+      return true;
+    };
+    req.end = () => {
+      const call = { method: options.method, hostname: options.hostname, path: options.path, headers: options.headers, body };
+      const out = router(call) || { status: 404, json: {} };
+      const res = new Readable({ read() {} });
+      res.statusCode = out.status || 200;
+      process.nextTick(() => {
+        cb(res);
+        res.push(JSON.stringify(out.json || {}));
+        res.push(null);
+      });
+    };
+    return req;
+  };
+  return { restore: () => (https.request = original) };
+}
+
+describe('crypto checkout', () => {
+  test('cryptoAmount adds a unique cents suffix', () => {
+    expect(cryptoAmount('49000.00', 83.2852, () => 0)).toBe('588.35');
+    expect(cryptoAmount('49000.00', 83.2852, () => 0.99)).toBe('589.33');
+  });
+
+  test('findMatchingTransfer matches only the exact incoming transfer', () => {
+    const transfer = { to: 'TADDR', type: 'Transfer', value: '588350000', transaction_id: 'tx1' };
+    expect(findMatchingTransfer([transfer], 'TADDR', '588.35').transaction_id).toBe('tx1');
+    expect(findMatchingTransfer([transfer], 'TOTHER', '588.35')).toBeNull();
+    expect(findMatchingTransfer([{ ...transfer, value: '588360000' }], 'TADDR', '588.35')).toBeNull();
+  });
+
+  test('buy -> pay page -> crypto status -> license', async () => {
+    const { privateKeyPem, publicKeyPem } = generateKeyPair();
+    const env = {
+      CRYPTO_USDT_ADDRESS: 'TADDR',
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      ORDERS_YDB_DOCAPI: 'https://docapi.test/base',
+      LICENSE_PRIVATE_KEY: privateKeyPem,
+      LICENSE_PRICE: '49000.00',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+
+    const orders = new Map();
+    let transfers = [];
+    const fake = installHttps((call) => {
+      if (call.hostname === 'www.cbr-xml-daily.ru') {
+        return { status: 200, json: { Valute: { USD: { Value: 83.2852 } } } };
+      }
+      if (call.hostname === 'api.trongrid.io') {
+        return { status: 200, json: { data: transfers } };
+      }
+      if (call.hostname === 'docapi.test') {
+        const body = JSON.parse(call.body);
+        const target = String(call.headers['x-amz-target'] || '');
+        if (target.endsWith('.PutItem')) {
+          orders.set(body.Item.id.S, body.Item);
+          return { status: 200, json: {} };
+        }
+        if (target.endsWith('.GetItem')) {
+          const item = orders.get(body.Key.id.S);
+          return { status: 200, json: item ? { Item: item } : {} };
+        }
+      }
+      return { status: 404, json: {} };
+    });
+
+    try {
+      const buyRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'buyer@shop.ru' }),
+      });
+      expect(buyRes.statusCode).toBe(200);
+      const buy = JSON.parse(buyRes.body);
+      expect(buy.method).toBe('crypto');
+      expect(buy.confirmation_url).toBe(`/pay?order=${buy.order}`);
+      expect(Number(buy.amount_usdt)).toBeGreaterThan(588);
+
+      const payRes = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
+      expect(payRes.statusCode).toBe(200);
+      expect(payRes.body).toContain('TADDR');
+      expect(payRes.body).toContain(buy.amount_usdt);
+
+      const pending = await handler({ httpMethod: 'GET', path: '/crypto/status', queryStringParameters: { order: buy.order } });
+      expect(JSON.parse(pending.body).status).toBe('pending');
+
+      transfers = [
+        {
+          to: 'TADDR',
+          type: 'Transfer',
+          value: String(Math.round(Number(buy.amount_usdt) * 1e6)),
+          transaction_id: 'tx-crypto-1',
+          token_info: { address: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t' },
+        },
+      ];
+      const paid = await handler({ httpMethod: 'GET', path: '/crypto/status', queryStringParameters: { order: buy.order } });
+      const paidBody = JSON.parse(paid.body);
+      expect(paidBody.status).toBe('paid');
+      const check = verifyLicense(paidBody.license, { publicKey: publicKeyPem });
+      expect(check.valid).toBe(true);
+      expect(check.payload.sub).toBe('buyer@shop.ru');
+
+      const again = await handler({ httpMethod: 'GET', path: '/crypto/status', queryStringParameters: { order: buy.order } });
+      expect(JSON.parse(again.body).license).toBe(paidBody.license);
+
+      const redirect = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
+      expect(redirect.statusCode).toBe(302);
+    } finally {
+      fake.restore();
+      for (const key of Object.keys(env)) {
+        if (saved[key] === undefined) delete process.env[key];
+        else process.env[key] = saved[key];
+      }
+    }
+  });
+});
