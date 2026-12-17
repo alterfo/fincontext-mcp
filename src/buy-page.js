@@ -16,6 +16,32 @@ function pageMeta(description, path) {
 <link rel="canonical" href="${escapeHtml(`${base}${path}`)}">`;
 }
 
+const COPY_HELPER = `function copyText(text, sourceField, successMessage) {
+  var msg = document.getElementById('msg');
+  function fallback() {
+    var field = sourceField;
+    var temporary = !field;
+    if (temporary) {
+      field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+    }
+    field.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (_err) {}
+    if (temporary) { field.remove(); }
+    msg.textContent = copied ? successMessage : 'Не удалось скопировать. Скопируйте текст вручную.';
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { msg.textContent = successMessage; }, fallback);
+  } else {
+    fallback();
+  }
+}`;
+
 const BUY_FAQ = [
   {
     question: 'Что входит в лицензию Pro?',
@@ -233,34 +259,20 @@ ${renewalLink}
 <p class="fine">Что-то не работает? <a href="/support">Напишите в поддержку</a>.</p>
 </main>
 <script>
+${COPY_HELPER}
 document.getElementById('copy').addEventListener('click', function () {
   var field = document.getElementById('key');
-  field.select();
-  var done = function () { document.getElementById('msg').textContent = 'Ключ скопирован.'; };
-  if (navigator.clipboard) { navigator.clipboard.writeText(field.value).then(done); }
-  else if (document.execCommand('copy')) { done(); }
+  copyText(field.value, field, 'Ключ скопирован.');
 });
 var configButton = document.getElementById('copy-config');
 if (configButton) {
   configButton.addEventListener('click', function () {
     var config = document.getElementById('client-config');
-    config.select();
-    var done = function () { document.getElementById('msg').textContent = 'Конфиг скопирован.'; };
-    if (navigator.clipboard) { navigator.clipboard.writeText(config.value).then(done); }
-    else if (document.execCommand('copy')) { done(); }
+    copyText(config.value, config, 'Конфиг скопирован.');
   });
 }
 document.getElementById('copy-link').addEventListener('click', function () {
-  var done = function () { document.getElementById('msg').textContent = 'Ссылка на лицензию скопирована.'; };
-  if (navigator.clipboard) { navigator.clipboard.writeText(window.location.href).then(done); }
-  else {
-    var area = document.createElement('textarea');
-    area.value = window.location.href;
-    document.body.appendChild(area);
-    area.select();
-    if (document.execCommand('copy')) { done(); }
-    area.remove();
-  }
+  copyText(window.location.href, null, 'Ссылка на лицензию скопирована.');
 });
 document.getElementById('download').addEventListener('click', function () {
   var order = new URLSearchParams(window.location.search).get('order') || '';
@@ -319,4 +331,4 @@ ${cryptoPending ? `<script>
   return null;
 }
 
-module.exports = { buyPage, licensePage, formatRub, escapeHtml, pageMeta, PAGE_CSS };
+module.exports = { buyPage, licensePage, formatRub, escapeHtml, pageMeta, PAGE_CSS, COPY_HELPER };

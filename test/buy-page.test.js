@@ -1,7 +1,58 @@
 'use strict';
 
+const vm = require('vm');
 const { handler } = require('../functions/mcp/index');
-const { buyPage, licensePage, formatRub } = require('../src/buy-page');
+const { buyPage, licensePage, formatRub, COPY_HELPER } = require('../src/buy-page');
+
+describe('clipboard fallback', () => {
+  function setup({ rejectClipboard, execResult }) {
+    const msg = { textContent: '' };
+    let execCalls = 0;
+    const field = {
+      value: 'secret',
+      selected: false,
+      select() {
+        this.selected = true;
+      },
+    };
+    const context = {
+      document: {
+        getElementById: (id) => (id === 'msg' ? msg : null),
+        execCommand: () => {
+          execCalls += 1;
+          return execResult;
+        },
+      },
+      navigator: {
+        clipboard: {
+          writeText: () =>
+            rejectClipboard
+              ? Promise.reject(new Error('denied'))
+              : Promise.resolve(),
+        },
+      },
+    };
+    vm.runInNewContext(COPY_HELPER, context);
+    return { context, msg, field, execCalls: () => execCalls };
+  }
+
+  test('uses the legacy copy command when the clipboard promise rejects', async () => {
+    const { context, msg, field } = setup({ rejectClipboard: true, execResult: true });
+    context.copyText(field.value, field, 'Скопировано.');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(field.selected).toBe(true);
+    expect(msg.textContent).toBe('Скопировано.');
+  });
+
+  test('reports failure instead of false success when both copy methods fail', async () => {
+    const { context, msg, field } = setup({ rejectClipboard: true, execResult: false });
+    context.copyText(field.value, field, 'Скопировано.');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(msg.textContent).toBe('Не удалось скопировать. Скопируйте текст вручную.');
+  });
+});
 
 describe('buy page', () => {
   test('formatRub renders a ruble amount', () => {
@@ -109,7 +160,7 @@ describe('buy page', () => {
     });
     expect(html).toContain('id="copy-link"');
     expect(html).toContain('id="download"');
-    expect(html).toContain('navigator.clipboard.writeText(window.location.href)');
+    expect(html).toContain('copyText(window.location.href, null,');
     expect(html).toContain('expires_at: "2099-12-17T20:40:00.000Z"');
     expect(html).toContain('order.replace(/[^A-Za-z0-9-]/g');
     expect(html).toContain('URL.createObjectURL(blob)');

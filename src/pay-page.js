@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, escapeHtml } = require('./buy-page');
+const { PAGE_CSS, escapeHtml, COPY_HELPER } = require('./buy-page');
 
 function payPage(order, info) {
   const amount = escapeHtml(order.amount_usdt || '');
@@ -30,19 +30,17 @@ function payPage(order, info) {
 <p class="fine">После подтверждения сети страница лицензии обновится сама. <a href="/support">Поддержка</a></p>
 </main>
 <script>
+${COPY_HELPER}
 (function () {
   var orderId = ${JSON.stringify(String(order.id || ''))};
   var amount = ${JSON.stringify(String(order.amount_usdt || ''))};
   var msg = document.getElementById('msg');
   document.getElementById('copy-amount').addEventListener('click', function () {
-    if (navigator.clipboard) { navigator.clipboard.writeText(amount); }
-    msg.textContent = 'Сумма скопирована: ' + amount + ' USDT.';
+    copyText(amount, null, 'Сумма скопирована: ' + amount + ' USDT.');
   });
   document.getElementById('copy').addEventListener('click', function () {
     var field = document.getElementById('address');
-    field.select();
-    if (navigator.clipboard) { navigator.clipboard.writeText(field.value); }
-    msg.textContent = 'Адрес скопирован.';
+    copyText(field.value, field, 'Адрес скопирован.');
   });
   function check() {
     fetch('/crypto/status?order=' + encodeURIComponent(orderId))

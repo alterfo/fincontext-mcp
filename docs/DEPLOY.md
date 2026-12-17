@@ -181,6 +181,9 @@ order: it converts `license_price` at the CBR USD rate and chooses a cents suffi
 pending order. When all 99 cents are taken, it falls back to an unused six-decimal amount within
 99 cents of the base amount. A failed order scan or an exhausted range returns `502 crypto_create_failed`.
 The buyer gets `/pay?order=<id>` with the exact amount, address and copy buttons for both.
+The `/pay` and paid `/license` copy buttons share a helper that tries `navigator.clipboard`,
+falls back to a selected textarea and `execCommand('copy')`, and reports failure rather than
+claiming success when neither method works.
 `GET /crypto/status?order=<id>`
 scans TronGrid for the matching confirmed USDT transfer and signs the license on match. One
 transfer can pay at most one order: the matcher skips any `transaction_id` already stored as

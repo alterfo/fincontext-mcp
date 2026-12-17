@@ -136,6 +136,8 @@ describe('crypto checkout', () => {
       expect(payRes.body).toContain(buy.amount_usdt);
       expect(payRes.body).toContain('id="copy-amount"');
       expect(payRes.body).toContain('Скопировать сумму');
+      expect(payRes.body).toContain('function copyText');
+      expect(payRes.body).toContain('copyText(amount, null,');
       expect(payRes.body).toContain(`var amount = ${JSON.stringify(buy.amount_usdt)};`);
       expect(payRes.body).toContain(`Заказ <code>${buy.order}</code>`);
       expect(payRes.body).toContain(`href="/license?order=${buy.order}"`);
