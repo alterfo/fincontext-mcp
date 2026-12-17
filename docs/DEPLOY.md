@@ -141,6 +141,10 @@ gets `/pay?order=<id>` with the exact amount and address. `GET /crypto/status?or
 TronGrid for the matching confirmed USDT transfer and signs the license on match. `GET /pay`
 redirects to `/license?order=<id>` after payment.
 
+`yandex_function_trigger.crypto_timer` invokes the function every 5 minutes with a timer event.
+It scans pending orders and signs licenses without a page hit. The pending `/license` page also
+polls `/crypto/status` every 15 seconds.
+
 The wallet is a self-custody Tron account from `node scripts/crypto-wallet.js new`. The private key
 lives in `infra/crypto-wallet.key` (gitignored, never deployed); only the address goes to the
 function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
