@@ -350,3 +350,9 @@ submission.
 - README linked `docs/PLAN.md` as the "full plan", but that file still described 1C/Kontur connectors, all banks and YooKassa as current. Added a prominent historical-document banner with the shipped Точка/МойСклад scope and renamed the README link to "исходный план и контекст (исторический)".
 - Gate: 39 suites, 413 tests, lint, build. Commit `8a01ccf`, no function deploy needed. Verified the pushed plan starts with the banner and the current-branch README still states the limited connector scope.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared.
+
+## Dev dependency advisories cleared (2026-12-17 22:21Z)
+
+- Upgraded Jest 29 to 30.5.2 and ESLint 8 to 10.17.0, migrated to flat `eslint.config.cjs`, moved CI from Node 18 to 22, and raised the development engine floor to >=20.19. Deployed functions stay on `nodejs18`. Dev-only `glob@14.0.6` and `minimatch@11.0.15` overrides clear the remaining transitive advisories.
+- Gate: clean `npm ci`, `npm audit` 0 vulnerabilities, 39 suites / 413 tests, lint and build. Node 22 passed targeted Jest, lint and build checks. Commit `7650d1a`; no function deploy. GitHub marks Dependabot alert 7 fixed at 2026-12-17T22:20:57Z and the open-alert list is empty.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared.
