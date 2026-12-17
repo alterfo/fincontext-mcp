@@ -820,6 +820,10 @@ module.exports.handler = async function handler(event, _context) {
     return assetResponse(200, body, 'application/json; charset=utf-8');
   }
 
+  if (method === 'GET' && path === '/.well-known/agent-discovery-board.txt') {
+    return assetResponse(200, 'adb-b3af0a088da29cedbcc11b7d552e60cbbe7ed8b6', 'text/plain; charset=utf-8');
+  }
+
   if (method === 'GET' && path === '/robots.txt') {
     return assetResponse(200, robotsTxt(), 'text/plain; charset=utf-8');
   }

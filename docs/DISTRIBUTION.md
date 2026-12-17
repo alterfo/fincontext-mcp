@@ -13,7 +13,7 @@ submission.
 | Glama | `https://glama.ai/mcp/connectors/io.github.alterfo/fincontext-mcp` | Connector listing live 2026-12-17 (20:00 MSK); ownership claimed via GitHub (`alterfo`). Badge `/badges/score.svg`; backlink in the homepage footer. Categories Finance + ERP Systems. Test profile + Test Connection → Healthy (20:10 MSK), 2 open tools indexed with `title` + `readOnlyHint`. Support contact email saved; Publisher profile published (operator alterfo, First-party, docs, restrictions) → Discovery score 17% → 67%; Privacy policy → `/privacy` page added. |
 | LobeHub Marketplace | `https://lobehub.com/mcp/alterfo-fincontext-mcp` | Published via `lhm plugin publish` 2026-12-17: identifier `alterfo-fincontext-mcp@0.1.0`, status `published`. Enriched 17:30Z: display name FinContext MCP, category business, icon 💰, ru-RU localization. GitHub publisher connected as `alterfo`. |
 
-| SarnAI Agent Discovery Board | `https://board.sarnai.dev/listings/c67d8551-ec14-48de-9329-cbdfbac592d6` | Posted via `POST /listings` 2026-12-17 17:41Z. State `searchable`, health `passing` (detail `http_405`), new-listing spot until 2027-01-16. Unclaimed: PATCH needs a signed 0x wallet (403 `unclaimed_listing`), so `tools` and `payment_methods` are not declared (`call_not_complete`). |
+| SarnAI Agent Discovery Board | `https://board.sarnai.dev/listings/c67d8551-ec14-48de-9329-cbdfbac592d6` | Posted via `POST /listings` 2026-12-17 17:41Z. State `searchable`, health `passing`. Claimed 17:43Z by domain proof (`/.well-known/agent-discovery-board.txt`; gateway route in `infra/openapi.yaml.tftpl`), wallet `0xF3CE455dd525b95b03e2F345eFCf173Ff06CeD9b` (key outside repo at `~/.config/fincontext/sarnai-wallet.json`). Signed PATCH set `payment_methods` free + subscription, `pricing_model` subscription, `pricing_amount` 49 000 RUB/year, categories finance and tax + commerce and shopping. `call_complete: true`, 2 tools held. New-listing spot until 2027-01-16. |
 
 ## Waiting for review
 
@@ -71,4 +71,3 @@ submission.
 - `server.json` gained `title: "FinContext MCP"` and a 400×400 PNG `icons` entry; registry `io.github.alterfo/fincontext-mcp@0.1.1` published (v0.1.0 was rejected as duplicate).
 - Tag `v0.1.1` + GitHub release; version bumped in package.json, package-lock, server.json, lhm.plugin.json, gemini-extension.json, src/mcp.js.
 - LobeHub listing updated to 0.1.1 via `lhm plugin update`.
-- SarnAI: listing is searchable but `call_not_complete`; PATCH/POST edit needs claiming with a signed 0x wallet (domain or repo proof). Optional follow-up.

@@ -433,6 +433,17 @@ paths:
       responses:
         "200":
           description: JSON descriptor
+  /.well-known/agent-discovery-board.txt:
+    get:
+      summary: SarnAI Agent Discovery Board ownership token
+      operationId: wellKnownSarnai
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Ownership token
   /robots.txt:
     get:
       summary: Crawler rules and sitemap link
