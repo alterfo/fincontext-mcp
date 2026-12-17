@@ -15,6 +15,15 @@ describe('buy page', () => {
     expect(html).toContain('type="email"');
   });
 
+  test('buyPage remembers the last order and offers to resume it', () => {
+    const html = buyPage('49000.00');
+    expect(html).toContain('id="resume"');
+    expect(html).toContain('fincontext_last_order');
+    expect(html).toContain('localStorage.setItem');
+    expect(html).toContain("'/license?order=' + encodeURIComponent(saved.id)");
+    expect(html).toContain('Вернуться к последнему заказу');
+  });
+
   test('licensePage shows the license for a paid order', () => {
     const html = licensePage({ status: 'paid', license: 'abc.def' });
     expect(html).toContain('abc.def');

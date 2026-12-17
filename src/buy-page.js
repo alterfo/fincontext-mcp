@@ -69,6 +69,7 @@ ${renewal ? `<p class="fine">Если текущая лицензия ещё д�
 <button type="submit">Оплатить</button>
 </form>
 <p id="msg" class="msg" role="status"></p>
+<p id="resume" class="fine" hidden></p>
 <p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ и ссылку на неё.</p>
 </main>
 <script>
@@ -76,6 +77,17 @@ ${renewal ? `<p class="fine">Если текущая лицензия ещё д�
   var form = document.getElementById('buyForm');
   var msg = document.getElementById('msg');
   var btn = form.querySelector('button');
+  var resume = document.getElementById('resume');
+  try {
+    var saved = JSON.parse(localStorage.getItem('fincontext_last_order') || 'null');
+    if (saved && /^[0-9a-f-]{36}$/i.test(saved.id || '')) {
+      var last = document.createElement('a');
+      last.href = '/license?order=' + encodeURIComponent(saved.id);
+      last.textContent = 'Вернуться к последнему заказу';
+      resume.appendChild(last);
+      resume.hidden = false;
+    }
+  } catch (_err) {}
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     msg.textContent = '';
@@ -83,7 +95,15 @@ ${renewal ? `<p class="fine">Если текущая лицензия ещё д�
     fetch('/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value, renewal_of: document.getElementById('renewal').value }) })
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        if (data && data.confirmation_url) { window.location.href = data.confirmation_url; return; }
+        if (data && data.confirmation_url) {
+          try {
+            if (data.order) {
+              localStorage.setItem('fincontext_last_order', JSON.stringify({ id: data.order, at: Date.now() }));
+            }
+          } catch (_err) {}
+          window.location.href = data.confirmation_url;
+          return;
+        }
         msg.textContent = 'Не удалось создать платёж. Попробуйте ещё раз.';
         btn.disabled = false;
       })

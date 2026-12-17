@@ -125,6 +125,8 @@ The page explicitly says the public `/mcp` at this site has no company data.
 The buyer can instead set `FINCONTEXT_PRO_KEY` in the server environment and omit the header.
 The page also offers a copy-link button and a JSON backup containing the key, order id,
 license URL and signed expiry. This keeps the key recoverable when email delivery is off.
+The checkout page stores the last created order id in localStorage and offers a resume link
+to `/license?order=<id>` on the next visit.
 An active key also offers `Продлить лицензию` at
 `/buy?renew=<order_id>&utm_source=license_renewal`. `POST /buy` accepts `renewal_of`
 only for an existing paid order with an expiry and stores it on the new order.
