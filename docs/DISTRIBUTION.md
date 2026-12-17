@@ -289,3 +289,9 @@ submission.
 - Added the indexable `/connect` guide: verified Cline menu steps, copyable `mcpServers` JSON with `type: streamableHttp`, a live-tested `tools/list` curl call, self-hosted Terraform steps, the Pro header and links to demo, buy and support. Tests 395 passed. Commits `0c5587d` and `1fdf67b`, final deployed version `d4e49ots3ocip230ld9k`.
 - The first 390px CDP check caught a 723px page from a long inline demo URL. Wrapped inline code while keeping `pre` blocks scrollable; the recheck found `scrollWidth === clientWidth` at 390 and 901px. The live guide matches the tested source, and `/`, `/demo`, `/sitemap.xml`, `/llms.txt` all link it. IndexNow accepted the three changed URLs at both endpoints.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
+
+## Buyer cloud-cost objection (2026-12-17 21:58Z)
+
+- Answered the missing purchase question on `/buy`: the Yandex Cloud account is the buyer's, cloud usage is billed separately, and there is no managed service. The same fact is now in the FAQPage JSON-LD and visible FAQ; tests 395 passed. Commit `0dcc777`, deployed version `d4elnm0c18runonptfia`.
+- Added a tracked link from `/buy` to the `/connect` setup guide and widened the analytics test to require `data-track` on every `/connect` funnel link. IndexNow accepted `/buy` at both endpoints.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
