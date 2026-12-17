@@ -132,6 +132,8 @@ describe('calculator', () => {
     const res = await handler({ httpMethod: 'GET', path: '/calculator' });
     expect(res.statusCode).toBe(200);
     expect(res.body).toContain('Калькулятор кассового разрыва');
+    expect(res.body).toContain('href="/demo" data-track="cta_demo_calculator"');
+    expect(res.body).toContain('href="/buy" data-track="cta_buy_calculator"');
     const home = await handler({ httpMethod: 'GET', path: '/' });
     expect(home.body).toContain('href="/calculator"');
   });
@@ -187,6 +189,8 @@ describe('cashgap article', () => {
     const res = await handler({ httpMethod: 'GET', path: '/cashgap' });
     expect(res.statusCode).toBe(200);
     expect(res.body).toContain('Кассовый разрыв селлера');
+    expect(res.body).toContain('href="/demo" data-track="cta_demo_cashgap"');
+    expect(res.body).toContain('href="/buy" data-track="cta_buy_cashgap"');
     const calc = await handler({ httpMethod: 'GET', path: '/calculator' });
     expect(calc.body).toContain('href="/cashgap"');
   });

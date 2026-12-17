@@ -35,7 +35,7 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
 <div id="result" class="result" hidden></div>
 <p class="fine"><a href="/cashgap">Как посчитать кассовый разрыв: статья</a></p>
 <p class="fine">Расчёт грубый: без налогов, процентов по кредитам и сезонности. Aprox считает разрыв точнее — по вашим счетам и выплатам.</p>
-<p class="fine"><a href="/buy">Лицензия Pro</a> · <a href="/support">Поддержка</a></p>
+<p class="fine"><a href="/demo" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · <a href="/buy" data-track="cta_buy_calculator">Лицензия Pro</a> · <a href="/support">Поддержка</a></p>
 </main>
 <script>
 (function () {
