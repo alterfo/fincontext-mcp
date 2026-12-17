@@ -58,6 +58,8 @@ endpoint.
   analytics account. Use the existing `/t` endpoint and `visits` table; do not add Yandex Metrika.
 - Every homepage link to `/buy`, `/demo`, `/calculator` or `/support` must carry `data-track`; the
   landing test checks every matching anchor, including navigation links.
+- Headless-browser checks on the live site execute `/tracker.js` and add visit rows. Block
+  `/tracker.js` or separate those rows before reporting traffic; never present them as external visits.
 
 ## Distribution log
 

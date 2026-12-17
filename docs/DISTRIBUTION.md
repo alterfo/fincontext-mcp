@@ -238,3 +238,4 @@ submission.
 - Added the `FinContext MCP` hero eyebrow and aligned the page, Open Graph, Twitter and JSON-LD descriptions around the MCP server and no-key demo. Tests 379 passed. Commit `651ce38`, deployed version `d4eculj79lpq13mudu37`.
 - Live check: `/` returns 200 with the eyebrow and all the aligned descriptions; IndexNow accepted `/` with HTTP 200 at both endpoints.
 - Headless Chrome found no horizontal overflow at 390, 768, 900, 901, 1024, 1180 and 1280px; navigation is hidden below 901 and visible at 901. The final 1280px screenshot showed a readable hero.
+- Analytics after the checks: 11 uniques and 11 pageviews, but six rows from 21:28-21:31Z were our headless Chrome sessions, each with a fresh visitor id. Excluding them, external traffic remains 5 uniques, 5 pageviews, all `/`, with zero click events; support 0, orders one pending, 0 paid.
