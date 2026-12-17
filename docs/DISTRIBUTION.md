@@ -206,3 +206,13 @@ submission.
 - Added the optional buyer licence email via Postbox and an exact-amount copy button.
 - After these changes resubmitted all 8 sitemap URLs to IndexNow: both endpoints returned HTTP 200.
 - `/stats`: 4 uniques, 4 pageviews, no click events; support tickets 0; orders one pending, 0 paid, revenue 0 ₽.
+
+## Checkout and renewal funnel (2026-12-17 21:21Z)
+
+- Account-based distribution stayed paused: no posts, emails, submissions, stars or new accounts.
+- Round 89 made dynamic HTML and JSON responses non-cacheable, including licence and payment pages.
+- Round 90 added a scannable USDT address QR to `/pay` and bundled its generator so production had it.
+- Round 91 added a one-shot renewal reminder 30 days before expiry; email remains disabled because `LEAD_NOTIFY_FROM` is unset.
+- Round 92 linked `/calculator` and `/cashgap` to `/demo` and `/buy` with tracked CTAs. Commit `c08dbe5`; deployed version `d4eknicti7p1c9i252ic`.
+- Live checks: both pages return 200 with the new `data-track` values and `Cache-Control: no-store`. IndexNow accepted both changed URLs with HTTP 200 at api.indexnow.org and yandex.com.
+- `/stats`: 5 uniques, 5 pageviews, 5 page events; support tickets 0; orders one pending, 0 paid; revenue 0 ₽.
