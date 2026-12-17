@@ -226,3 +226,9 @@ submission.
 
 - Added a copyable `mcpServers` configuration and client instructions to `/demo`, pointing at the official `/demo/mcp` Streamable HTTP endpoint. Tests 379 passed. Commit `0288f48`, deployed version `d4e73e3pjfk460p67os3`.
 - Live check: `/demo` returns the exact gateway URL in the config and copy button; `POST /demo/mcp` initialize returns HTTP 200 with server info. IndexNow accepted `/demo` with HTTP 200 at both endpoints.
+
+## Demo-first homepage (2026-12-17 21:27Z)
+
+- Source breakdown before the change: 5 uniques and 5 pageviews, all on `/`; 3 direct and 2 from habr.com, no click events. The homepage was the only observed landing path.
+- Made the no-key demo the primary hero action, named FinContext MCP in the hero lead, added a tracked `Демо` nav link and linked the demo JSON config directly. Tests 379 passed. Commit `fd0e04f`, deployed version `d4eeeeai2j66929lr4c8`.
+- Live check: `/` and `/demo` return 200; the hero shows the demo action first, and `/demo#connect` lands on the connection block. IndexNow accepted `/` and `/demo` with HTTP 200 at both endpoints.
