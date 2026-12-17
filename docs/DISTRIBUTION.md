@@ -216,3 +216,8 @@ submission.
 - Round 92 linked `/calculator` and `/cashgap` to `/demo` and `/buy` with tracked CTAs. Commit `c08dbe5`; deployed version `d4eknicti7p1c9i252ic`.
 - Live checks: both pages return 200 with the new `data-track` values and `Cache-Control: no-store`. IndexNow accepted both changed URLs with HTTP 200 at api.indexnow.org and yandex.com.
 - `/stats`: 5 uniques, 5 pageviews, 5 page events; support tickets 0; orders one pending, 0 paid; revenue 0 ₽.
+
+## Social previews (2026-12-17 21:23Z)
+
+- Added Open Graph and Twitter title, description and image metadata to `/demo`, `/buy`, `/support`, `/calculator`, `/cashgap` and `/privacy`; tests 378 passed. Commit `fb1c4b0`, deployed version `d4e9i85o4k0q611shkid`.
+- Live checks: every page returns 200 with one `og:title`, one `og:description`, the icon image and a Twitter card. IndexNow accepted all six changed URLs with HTTP 200 at both endpoints.
