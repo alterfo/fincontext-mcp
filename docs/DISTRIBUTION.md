@@ -362,3 +362,9 @@ submission.
 - The four browser demo buttons returned copyable JSON without the `demo: true` marker and leading `DEMO:` warning that `/demo/mcp` adds. Wrapped `POST /demo` results through the same `demoNote` helper and documented it in README and AGENTS.
 - Gate: 39 suites / 414 tests, lint, build. Commit `efbdc9e`; live function `d4e49rll8982n5t6hdhm`. All four live `POST /demo` tools now return `demo: true`, the warning and `buy_url`; response has `Cache-Control: no-store`.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared. No IndexNow: public HTML unchanged.
+
+## Retired old-scope landing prototype removed (2026-12-17 22:25Z)
+
+- The unused `src/landing.js` still shipped in both function bundles and described other banks, Wildberries/Ozon and 1C as roadmap. Deleted it, recorded the live homepage source in AGENTS, and added a bundle test that rejects the retired file.
+- Gate: 39 suites / 414 tests, lint, build. Commit `12b7e60`; live function `d4eb6tuto1fnf51q9v48`. Bundles shrank from 212000 to 197845 bytes (mcp) and 87037 to 72882 (sync); live `/`, `/demo` and `/buy` checked.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared. No IndexNow: public HTML unchanged.
