@@ -62,8 +62,14 @@ describe('buy page', () => {
   test('buyPage shows the price and posts email to /buy', () => {
     const html = buyPage('49000.00');
     expect(html).toContain('49 000 \u20bd');
+    expect(html).toContain('Около 4 083 \u20bd в месяц при годовой оплате');
+    expect(html).toContain('Платёж один раз в год.');
     expect(html).toContain("fetch('/buy'");
     expect(html).toContain('type="email"');
+  });
+
+  test('the monthly equivalent follows the configured annual price', () => {
+    expect(buyPage('60000.00')).toContain('Около 5 000 \u20bd в месяц');
   });
 
   test('buyPage remembers the last order and offers to resume it', () => {

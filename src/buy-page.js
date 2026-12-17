@@ -160,6 +160,7 @@ ${pageMeta('Купить лицензию FinContext MCP Pro: прогноз к�
 <h1>FinContext MCP Pro</h1>
 <p class="lead">Лицензия на 12 месяцев. Открывает прогноз кассового разрыва, сверку и алерты в ответе прогноза.</p>
 <p class="price">${formatRub(price)} <span>в год</span></p>
+<p class="fine">Около ${formatRub(Number(price) / 12)} в месяц при годовой оплате. Платёж один раз в год.</p>
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 ${renewal ? `<p class="fine">Если текущая лицензия ещё действует, новый срок добавится к ней.</p>` : ''}
 <form id="buyForm">

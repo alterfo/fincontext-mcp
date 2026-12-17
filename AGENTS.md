@@ -96,6 +96,8 @@ endpoint.
 - Append a new `docs/DISTRIBUTION.md` entry after the current last section, using a unique tail
   heading. The repeated traffic paragraph once matched an older round and put four entries out of
   order.
+- Copy the commit hash and function version id directly from tool output; a retyped id and a
+  made-up duration were caught only in the pre-commit diff check.
 
 ## YDB Document API tables
 

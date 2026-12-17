@@ -71,6 +71,8 @@ describe('aprox landing', () => {
       'Отдельных коннекторов к API Wildberries, Ozon, 1С или Контура сейчас нет.'
     );
     expect(home.body).toContain('49 000 ₽ в год.');
+    expect(home.body).toContain('Это около 4 083 ₽ в месяц.');
+    expect(home.body).not.toContain('сразу после оплаты');
     expect(home.body).not.toContain('₽/мес.');
   });
 
