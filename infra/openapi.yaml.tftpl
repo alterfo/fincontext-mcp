@@ -34,6 +34,27 @@ paths:
       responses:
         "204":
           description: No content
+  /demo/mcp:
+    post:
+      summary: MCP JSON-RPC endpoint on frozen demo data
+      operationId: mcpDemo
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JSON-RPC response
+    options:
+      summary: CORS preflight for the demo MCP endpoint
+      operationId: mcpDemoPreflight
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "204":
+          description: No content
   /styles.css:
     get:
       summary: Aprox landing stylesheet

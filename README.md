@@ -37,6 +37,8 @@ Agent Skill для каталогов навыков — [`skills/fincontext-cas
 
 Функция `mcp` отдаёт лендинг на `GET /` с интерактивным демо: четыре инструмента (`get_cash_position`, `check_payment`, `reconcile`, `cashgap_forecast`) вызываются на замороженной фикстуре `src/demo-data.json` (эндпоинт `POST /demo`), реальные токены не нужны.
 
+Те же четыре инструмента доступны как MCP-сервер на `POST /demo/mcp` (Streamable HTTP, без Pro-ключа). Ответы помечены `demo: true` и предупреждением `DEMO: frozen sample data, not a real company.`.
+
 ## Статус
 
 Релиз [v0.1.1](https://github.com/alterfo/fincontext-mcp/releases/tag/v0.1.1): защита USDT-оплаты от повторного использования перевода.

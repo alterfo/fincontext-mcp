@@ -171,6 +171,63 @@ describe('MCP FaaS handler', () => {
     expect(JSON.parse(res.body).result.summary).toBeDefined();
   });
 
+  const demoRpc = (message) =>
+    handler({
+      httpMethod: 'POST',
+      path: '/demo/mcp',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(message),
+    });
+
+  test('POST /demo/mcp tools/list exposes all four tools without a Pro-key', async () => {
+    const res = await demoRpc({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} });
+    expect(res.statusCode).toBe(200);
+    const names = JSON.parse(res.body).result.tools.map((t) => t.name).sort();
+    expect(names).toEqual(['cashgap_forecast', 'check_payment', 'get_cash_position', 'reconcile']);
+  });
+
+  test('POST /demo/mcp get_cash_position returns the frozen total marked as demo', async () => {
+    const res = await demoRpc({
+      jsonrpc: '2.0',
+      id: 2,
+      method: 'tools/call',
+      params: {
+        name: 'get_cash_position',
+        arguments: { as_of: '2026-08-02', currency: 'RUB' },
+      },
+    });
+    const body = JSON.parse(res.body).result;
+    expect(body.total.amount).toBe(1800000000);
+    expect(body.demo).toBe(true);
+    expect(body.warnings[0]).toMatch(/^DEMO:/);
+  });
+
+  test('POST /demo/mcp reconcile runs the premium tool on demo data', async () => {
+    const res = await demoRpc({
+      jsonrpc: '2.0',
+      id: 3,
+      method: 'tools/call',
+      params: {
+        name: 'reconcile',
+        arguments: {
+          period: { from: '2026-06-03', to: '2026-08-02' },
+          bank_source: 'tochka',
+          ledger_source: 'moysklad',
+        },
+      },
+    });
+    const body = JSON.parse(res.body).result;
+    expect(body.summary.matched).toBe(6);
+    expect(body.demo).toBe(true);
+  });
+
+  test('POST /demo/mcp initialize names the demo server and explains the data', async () => {
+    const res = await demoRpc({ jsonrpc: '2.0', id: 4, method: 'initialize', params: {} });
+    const body = JSON.parse(res.body).result;
+    expect(body.serverInfo.name).toBe('fincontext-mcp-demo');
+    expect(body.instructions).toMatch(/Frozen demo data/);
+  });
+
   test('POST /lead accepts a valid email with CORS headers', async () => {
     const res = await handler({
       httpMethod: 'POST',

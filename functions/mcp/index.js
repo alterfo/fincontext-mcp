@@ -84,6 +84,7 @@ async function getDemo() {
   if (!demoState) {
     const demoStore = await createDemoStore();
     demoState = {
+      store: demoStore,
       handlers: {
         ...createOpenHandlers(demoStore),
         ...createPremiumHandlers(demoStore),
@@ -202,6 +203,26 @@ function buildContext(event) {
   };
 }
 
+function demoNote(out) {
+  if (!out || typeof out !== 'object' || Array.isArray(out)) return out;
+  const warnings = Array.isArray(out.warnings) ? out.warnings.slice() : [];
+  warnings.unshift('DEMO: frozen sample data, not a real company.');
+  return { ...out, warnings, demo: true };
+}
+
+async function buildDemoContext() {
+  const demo = await getDemo();
+  const handlers = {};
+  for (const [name, fn] of Object.entries(demo.handlers)) {
+    handlers[name] = async (args, ctx) => demoNote(await fn(args, ctx));
+  }
+  return {
+    store: demo.store,
+    handlers,
+    unlockedModules: ['forecast', 'reconcile'],
+  };
+}
+
 async function handleDemo(event) {
   let payload;
   try {
@@ -254,11 +275,17 @@ async function handleJsonRpc(event) {
     return response(200, makeError(null, ERROR.PARSE, 'Parse error: invalid JSON.'));
   }
 
-  const ctx = buildContext(event);
+  const isDemo = pathOf(event) === '/demo/mcp';
+  const ctx = isDemo ? await buildDemoContext() : buildContext(event);
   const result = await handleMessage(message, ctx);
 
   if (result === null) {
     return response(202, null);
+  }
+  if (isDemo && result && result.result && result.result.serverInfo) {
+    result.result.serverInfo = { ...result.result.serverInfo, name: 'fincontext-mcp-demo' };
+    result.result.instructions =
+      'Frozen demo data (August 2026), not a real company. All four tools are unlocked.';
   }
   return response(200, result);
 }

@@ -95,6 +95,12 @@ submission.
 
 - Created the Reddit account `u/fincontext` via Google sign-in (osidorkin85@gmail.com). The optional birthday, pronouns and interest steps were skipped or filled with Technology, Finance, Computer Science and AI topics.
 - r/mcp rules shown in the submit form: no waitlists, no AI-generated slop, no astroturfing, use the `showcase` flair. The post carries the `showcase` flair and a visible disclosure line.
-- Posted to r/mcp: https://www.reddit.com/r/mcp/comments/1yn9ese/fincontext_mcp_selfhosted_mcp_server_for_russian/ — \"FinContext MCP: self-hosted MCP server for Russian SMB cash flow (Tochka + MoySklad)\".
+- Posted to r/mcp: https://www.reddit.com/r/mcp/comments/1yn9ese/fincontext_mcp_selfhosted_mcp_server_for_russian/ — "FinContext MCP: self-hosted MCP server for Russian SMB cash flow (Tochka + MoySklad)".
 - The body links the GitHub repo, the public MCP endpoint, the four tools, the Terraform deployment, the 49 000 ₽/year Pro license, and says the public instance returns zeros without a connected data source.
 - Status after publishing: live, 0 comments. One post only; no cross-posting.
+
+## Demo MCP (2026-12-17 18:16Z)
+
+- Added `POST /demo/mcp` (Streamable HTTP, stateless) — the same JSON-RPC handler on the frozen demo store, all four tools unlocked without a key. Tool results get `demo: true` and a leading `DEMO: frozen sample data, not a real company.` warning; `initialize` returns `serverInfo.name: fincontext-mcp-demo` and an instructions note.
+- Added the path to `infra/openapi.yaml.tftpl` and mentioned it in the landing MCP block and the README. Tests: 314 passed, eslint clean.
+- Live: `initialize` 200; `tools/list` returns get_cash_position, check_payment, cashgap_forecast, reconcile; `get_cash_position` → 1 800 000 000 RUB with `demo: true`; `reconcile` → 6 matches; `OPTIONS /demo/mcp` → 204. `/mcp` without a licence still lists only the two open tools.

@@ -159,6 +159,13 @@ describe('infra Terraform module — referential integrity', () => {
       expect(supplied.has(p)).toBe(true);
     }
   });
+
+  test('openapi exposes the demo MCP path with POST and OPTIONS', () => {
+    const tpl = read('openapi.yaml.tftpl');
+    expect(tpl).toMatch(/^ {2}\/demo\/mcp:\s*$/m);
+    expect(tpl).toMatch(/operationId: mcpDemo\b/);
+    expect(tpl).toMatch(/operationId: mcpDemoPreflight\b/);
+  });
 });
 
 describe('infra Terraform module — terraform CLI (optional)', () => {
