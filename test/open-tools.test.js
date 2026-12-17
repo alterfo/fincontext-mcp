@@ -117,6 +117,19 @@ describe('get_cash_position wired to cached connector data', () => {
     const res = await rpc('get_cash_position', { accounts: ['does-not-exist'] }, { handlers, store });
     expect(res.result.by_account).toHaveLength(0);
     expect(res.result.total.amount).toBe(0);
+    expect(res.result.warnings.some((w) => w.includes('no data'))).toBe(true);
+  });
+
+  test('an empty store warns that zero is not a confirmed balance', async () => {
+    const store = createStore();
+    const handlers = createOpenHandlers(store);
+    const position = await rpc('get_cash_position', {}, { handlers, store });
+    expect(position.result.total.amount).toBe(0);
+    expect(position.result.warnings.some((w) => w.includes('not a confirmed cash balance'))).toBe(true);
+
+    const payment = await rpc('check_payment', { amount: 100000 }, { handlers, store });
+    expect(payment.result.status).toBe('not_found');
+    expect(payment.result.explanation).toMatch(/No transactions are available/);
   });
 });
 

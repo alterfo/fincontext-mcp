@@ -277,6 +277,9 @@ Without a Pro-key the server exposes the open tools (`get_cash_position`,
 `check_payment`). With a valid Pro-key the premium tools (`reconcile`,
 `cashgap_forecast`) appear in `tools/list` and become callable — verified
 entirely offline.
+An empty store is explicit: `get_cash_position` adds a warning that total 0 means
+no data, not a confirmed balance, and `check_payment` says `not_found` does not
+confirm that a payment is absent when no transactions are available.
 
 For a no-deploy local smoke test, drive the same server over stdio with MCP
 Inspector: `npm run inspect`.

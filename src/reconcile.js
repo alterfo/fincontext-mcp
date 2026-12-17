@@ -19,6 +19,9 @@ function computeCashPosition(input = {}) {
   const currency = input.currency || DEFAULT_CURRENCY;
   const accounts = input.accounts || [];
   const warnings = [];
+  if (accounts.length === 0) {
+    warnings.push('No accounts available for this request: total 0 means no data, not a confirmed cash balance.');
+  }
 
   let asOf = input.as_of || null;
   if (!asOf) {
@@ -271,7 +274,9 @@ function checkPayment(transactions = [], query = {}) {
   }
 
   let explanation;
-  if (providedFields.length === 0) {
+  if (transactions.length === 0) {
+    explanation = 'No transactions are available yet; not_found does not confirm that a payment is absent.';
+  } else if (providedFields.length === 0) {
     explanation = 'No search criteria supplied; nothing to match.';
   } else if (status === 'found') {
     const top = strong[0];

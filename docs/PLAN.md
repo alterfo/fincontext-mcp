@@ -149,11 +149,13 @@ JSON-RPC поверх streamable-HTTP. Ниже — контракты; `tools/l
 - **in:** `{ as_of?: date, accounts?: string[], currency?: string="RUB" }`
 - **out:** `{ as_of, total: {amount, currency}, by_account: [{account_id, bank, amount, currency, updated_at, staleness_sec}], warnings: [] }`
 - `staleness_sec` и `warnings` — честность про свежесть кеша (например, «Точка не синкалась 3ч»), критично для доверия к цифре.
+- Пустой список счетов добавляет warning: `total.amount = 0` означает отсутствие данных, а не подтверждённый нулевой баланс.
 
 ### `check_payment` (open)
 - **in:** `{ amount?: int64, counterparty_inn?: string, purpose_contains?: string, doc_number?: string, uin?: string, date_from?: date, date_to?: date }`
 - **out:** `{ status: "found"|"pending"|"not_found", matches: [{transaction, account_id, confidence}], explanation }`
 - Разводит «прошёл» (`posted`) vs «висит» (`pending`/`hold`) — прямой ответ на живой вопрос «деньги пришли?».
+- Без загруженных транзакций `explanation` явно говорит, что `not_found` не подтверждает отсутствие платежа.
 
 ### `cashgap_forecast` (premium)
 - **in:** `{ horizon_days: int=30, scenario?: "base"|"conservative"="base", include_recurring?: bool=true }`

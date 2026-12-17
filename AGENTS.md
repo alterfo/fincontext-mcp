@@ -35,6 +35,8 @@ endpoint.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
+- Never present missing data as a confirmed zero or absence. Empty `get_cash_position` must add a
+  no-data warning, and empty `check_payment` must say `not_found` does not confirm a missing payment.
 - Keep dynamic HTML and JSON responses non-cacheable. `HTML_HEADERS` and `JSON_HEADERS` carry
   `Cache-Control: no-store`; never expose a licence key or MCP data through a cacheable helper.
 - Server-rendered public content pages share `pageMeta`; pass the exact page title so canonical,
