@@ -7,12 +7,22 @@
     "source": "github",
     "id": "1320054680"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp"
+    }
+  ],
+  "title": "FinContext MCP",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/alterfo/fincontext-mcp/fincontext-mcp-engineering-build/fincontext-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "400x400"
+      ]
     }
   ]
 }

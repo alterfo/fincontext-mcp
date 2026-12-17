@@ -1,6 +1,6 @@
 {
   "name": "fincontext-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Finance context for a Russian SMB: cash position, payment check, statement reconciliation, cash-gap forecast.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

@@ -38,6 +38,6 @@
 
 ## Статус
 
-Релиз [v0.1.0](https://github.com/alterfo/fincontext-mcp/releases/tag/v0.1.0).
+Релиз [v0.1.1](https://github.com/alterfo/fincontext-mcp/releases/tag/v0.1.1): защита USDT-оплаты от повторного использования перевода.
 
 Инженерная сборка M1–M5: четыре MCP-инструмента, open/premium-разделение, offline Pro-ключ и деплой-модуль Terraform. Плюс лендинг с интерактивным демо на `GET /` и CI (тесты + lint + сборка пакетов). Локальная проверка — `npm test` и `npm run inspect` (MCP Inspector, без деплоя).
