@@ -70,13 +70,14 @@ describe('buy page', () => {
     expect(html).toContain('новый срок добавится к ней');
   });
 
-  test('licensePage provides a ready hosted MCP client config with the key', () => {
+  test('licensePage builds an MCP client config for the own deployed endpoint', () => {
     const html = licensePage({
       status: 'paid',
       license: 'abc.def',
       endpoint: 'https://fc.example/mcp',
     });
-    expect(html).toContain('Подключение к hosted MCP');
+    expect(html).toContain('Подключение MCP-клиента');
+    expect(html).not.toContain('hosted MCP');
     expect(html).toContain('id="copy-config"');
     const raw = html.match(/<textarea id="client-config" readonly>([\s\S]*?)<\/textarea>/)[1];
     const config = JSON.parse(
@@ -95,6 +96,15 @@ describe('buy page', () => {
         },
       },
     });
+  });
+
+  test('licensePage points buyers to self-hosting instead of the empty public endpoint', () => {
+    const html = licensePage({ status: 'paid', license: 'abc.def' });
+    expect(html).toContain('https://YOUR_API_GATEWAY.apigw.yandexcloud.net/mcp');
+    expect(html).toContain('terraform output -raw mcp_endpoint');
+    expect(html).toContain('Публичный <code>/mcp</code> на этом сайте не содержит данных вашей компании.');
+    expect(html).not.toContain('https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp');
+    expect(html).toContain('FINCONTEXT_PRO_KEY');
   });
 
   test('licensePage shows a waiting state for a pending order', () => {

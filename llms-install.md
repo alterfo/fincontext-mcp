@@ -2,13 +2,13 @@
 
 FinContext MCP gives an AI agent a consolidated view of a Russian SMB's money: live cash across bank accounts, payment status, statement reconciliation and a cash-gap forecast.
 
-## Option 1 — connect the hosted endpoint (fastest, no setup)
+## Option 1 — try the demo endpoint (no setup)
 
-The public demo endpoint is a Streamable HTTP MCP server and needs no key for its two open tools.
+The public demo endpoint is a Streamable HTTP MCP server. It exposes all four tools on frozen sample data and needs no key.
 
 1. In Cline open **MCP Servers → Add Server → Remote (Streamable HTTP)**.
 2. Name: `fincontext`.
-3. URL: `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp`
+3. URL: `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp`
 4. Leave headers empty. Save, then ask Cline to call `get_cash_position` and `check_payment`.
 
 Equivalent JSON for clients that use an `mcpServers` file:
@@ -18,13 +18,14 @@ Equivalent JSON for clients that use an `mcpServers` file:
   "mcpServers": {
     "fincontext": {
       "type": "streamableHttp",
-      "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp"
+      "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp"
     }
   }
 }
 ```
 
-A Pro key is optional: add the header `X-FinContext-Pro-Key: <key>` to unlock `reconcile` and `cashgap_forecast`. Without a key the server exposes only `get_cash_position` and `check_payment`.
+The public `/mcp` path has no company data and is not a production service.
+Use the self-hosted path below for data from your own accounts.
 
 ## Option 2 — self-host in the client's own Yandex Cloud (production)
 
@@ -37,7 +38,9 @@ terraform apply
 terraform output -raw mcp_endpoint   # => https://<gateway>.apigw.yandexcloud.net/mcp
 ```
 
-Fill `infra/terraform.tfvars` from `infra/terraform.tfvars.example` first. The full walkthrough is in [docs/SETUP.md](docs/SETUP.md) and [docs/DEPLOY.md](docs/DEPLOY.md). Then use the printed URL as the remote MCP server URL in Cline, exactly as in Option 1.
+Fill `infra/terraform.tfvars` from `infra/terraform.tfvars.example` first. The full walkthrough is in [docs/SETUP.md](docs/SETUP.md) and [docs/DEPLOY.md](docs/DEPLOY.md). Then use the printed URL as the remote MCP server URL in Cline.
+Set the paid key as `FINCONTEXT_PRO_KEY` in the function environment, or send it as the
+`X-FinContext-Pro-Key` header from the client. Use the endpoint printed above, not the public `/mcp` URL.
 
 ## Tools
 

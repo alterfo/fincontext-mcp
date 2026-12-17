@@ -119,8 +119,10 @@ URL is the payment `return_url`. A repeat webhook is idempotent.
 The paid `/license` page shows the actual expiry date read from the signed key.
 An expired key shows a renewal link to `/buy?utm_source=license_renewal`.
 Page and email dates use `Europe/Moscow`.
-It also shows a ready MCP client config with the hosted `/mcp` URL and the Pro key header.
-The self-hosted `FINCONTEXT_PRO_KEY` instruction stays below it.
+It also shows an MCP client config for the buyer's own deployment, with the Pro key header.
+The placeholder URL must be replaced with `terraform output -raw mcp_endpoint`.
+The page explicitly says the public `/mcp` at this site has no company data.
+The buyer can instead set `FINCONTEXT_PRO_KEY` in the server environment and omit the header.
 An active key also offers `Продлить лицензию` at
 `/buy?renew=<order_id>&utm_source=license_renewal`. `POST /buy` accepts `renewal_of`
 only for an existing paid order with an expiry and stores it on the new order.

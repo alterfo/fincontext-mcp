@@ -75,6 +75,8 @@ describe('seo routes', () => {
       expect(llms.statusCode).toBe(200);
       expect(llms.body).toContain('https://example.test/mcp');
       expect(llms.body).toContain('https://example.test/demo/mcp');
+      expect(llms.body).toContain('mcp_endpoint');
+      expect(llms.body).toContain('no company data');
       expect(llms.body).toContain('get_cash_position');
       expect(llms.body).toContain('https://example.test/demo');
       expect(llms.body).toContain('RUB/year; the key is issued after payment confirmation');
@@ -137,5 +139,16 @@ describe('cashgap article', () => {
     expect(res.body).toContain('Кассовый разрыв селлера');
     const calc = await handler({ httpMethod: 'GET', path: '/calculator' });
     expect(calc.body).toContain('href="/cashgap"');
+  });
+});
+
+describe('installation docs', () => {
+  test('Cline and Kiro start with the demo endpoint, not the empty public /mcp', () => {
+    const install = fs.readFileSync(path.join(root, 'llms-install.md'), 'utf8');
+    const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+    expect(install).toContain('## Option 1 — try the demo endpoint (no setup)');
+    expect(install).toContain('d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp');
+    expect(install).toContain('The public `/mcp` path has no company data');
+    expect(readme).toContain('%2Fdemo%2Fmcp');
   });
 });

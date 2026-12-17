@@ -166,6 +166,9 @@ path:
    # => https://<gateway>.apigw.yandexcloud.net/mcp
    ```
 
+Use this output as the client URL. The public `/mcp` at the project site is an empty
+protocol-check instance and has no company accounts; `/demo/mcp` serves frozen sample data.
+
 ### Service-account roles
 
 The module grants its runtime identity exactly (see `infra/main.tf`):

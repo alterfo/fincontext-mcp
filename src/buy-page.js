@@ -126,21 +126,19 @@ function licensePage(info) {
       : expired
         ? '<p><a href="/buy?utm_source=license_renewal">Купить новую лицензию</a></p>'
         : '';
-    const clientConfig = info.endpoint
-      ? JSON.stringify(
-          {
-            mcpServers: {
-              fincontext: {
-                type: 'http',
-                url: info.endpoint,
-                headers: { 'X-FinContext-Pro-Key': info.license },
-              },
-            },
+    const clientConfig = JSON.stringify(
+      {
+        mcpServers: {
+          fincontext: {
+            type: 'http',
+            url: info.endpoint || 'https://YOUR_API_GATEWAY.apigw.yandexcloud.net/mcp',
+            headers: { 'X-FinContext-Pro-Key': info.license },
           },
-          null,
-          2
-        )
-      : '';
+        },
+      },
+      null,
+      2
+    );
     return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -159,14 +157,11 @@ ${renewalLink}
 <textarea id="key" readonly>${escapeHtml(info.license)}</textarea>
 <p><button type="button" id="copy">Скопировать ключ</button></p>
 <p id="msg" class="msg" role="status"></p>
-${
-  clientConfig
-    ? `<h2>Подключение к hosted MCP</h2>
+<h2>Подключение MCP-клиента</h2>
+<p class="fine">Сервер работает в вашем Yandex Cloud. Замените URL в конфиге на значение <code>terraform output -raw mcp_endpoint</code>. Публичный <code>/mcp</code> на этом сайте не содержит данных вашей компании.</p>
 <textarea id="client-config" readonly>${escapeHtml(clientConfig)}</textarea>
-<p><button type="button" id="copy-config">Скопировать конфиг клиента</button></p>`
-    : ''
-}
-<p class="fine">Для self-hosted версии вставьте ключ в окружение сервера как <code>FINCONTEXT_PRO_KEY</code> и перезапустите функцию.</p>
+<p><button type="button" id="copy-config">Скопировать конфиг клиента</button></p>
+<p class="fine">Ключ также можно положить в окружение функции как <code>FINCONTEXT_PRO_KEY</code>. Тогда заголовок в конфиге клиента не нужен.</p>
 <p class="fine">Что-то не работает? <a href="/support">Напишите в поддержку</a>.</p>
 </main>
 <script>

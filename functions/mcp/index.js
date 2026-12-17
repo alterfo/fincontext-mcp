@@ -590,7 +590,6 @@ async function handleLicense(event) {
         license: order.license,
         email: order.email,
         expiresAt: expiry ? expiry.toISOString() : '',
-        endpoint: `${publicBaseUrl()}/mcp`,
       })
     );
   } catch (err) {
@@ -790,7 +789,8 @@ function llmsTxt() {
     '',
     '## Endpoint',
     '',
-    `- MCP (Streamable HTTP): ${base}/mcp`,
+    '- MCP (Streamable HTTP): use the `mcp_endpoint` Terraform output from your own deployment.',
+    `- Public /mcp instance (${base}/mcp): protocol checks only, no company data.`,
     `- Demo MCP (Streamable HTTP, no key): ${base}/demo/mcp`,
     `- Website: ${base}/`,
     '- Repository: https://github.com/alterfo/fincontext-mcp',
@@ -809,7 +809,7 @@ function llmsTxt() {
     `- [Demo](${base}/demo): all four tools on frozen data without a key.`,
     `- [Buy Pro license](${base}/buy): ${price} RUB/year; the key is issued after payment confirmation.`,
     `- [Calculator](${base}/calculator): how many days the cash lasts when a marketplace payout is delayed.`,
-    `- [Cash-gap forecast](${base}/cashgap): forecast demo.`,
+    `- [Cash-gap forecast](${base}/cashgap): formula, worked example and five ways to close a gap.`,
     `- [Support](${base}/support): contact form.`,
     `- [Privacy policy](${base}/privacy): what data the site stores.`,
     '',

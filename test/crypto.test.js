@@ -183,7 +183,9 @@ describe('crypto checkout', () => {
         queryStringParameters: { order: buy.order },
       });
       expect(paidLicense.body).toContain('id="client-config"');
-      expect(paidLicense.body).toContain('https://fc.example/mcp');
+      expect(paidLicense.body).toContain('https://YOUR_API_GATEWAY.apigw.yandexcloud.net/mcp');
+      expect(paidLicense.body).not.toContain('https://fc.example/mcp');
+      expect(paidLicense.body).toContain('terraform output -raw mcp_endpoint');
 
       const again = await handler({ httpMethod: 'GET', path: '/crypto/status', queryStringParameters: { order: buy.order } });
       expect(JSON.parse(again.body).license).toBe(paidBody.license);
