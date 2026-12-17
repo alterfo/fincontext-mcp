@@ -43,7 +43,10 @@ describe('crypto checkout', () => {
   test('uniqueCryptoAmount skips amounts already quoted to pending orders', () => {
     expect(uniqueCryptoAmount('49000.00', 83.2852, ['588.35'], () => 0)).toBe('588.36');
     const all = Array.from({ length: 99 }, (_, i) => ((58834 + i + 1) / 100).toFixed(2));
-    expect(() => uniqueCryptoAmount('49000.00', 83.2852, all, () => 0)).toThrow('crypto_amount_exhausted');
+    const fallback = uniqueCryptoAmount('49000.00', 83.2852, all, () => 0);
+    expect(fallback).toBe('588.339826');
+    expect(all).not.toContain(fallback);
+    expect(uniqueCryptoAmount('49000.00', 83.2852, [...all, fallback], () => 0)).toBe('588.339827');
   });
 
   test('findMatchingTransfer matches only the exact incoming transfer', () => {
@@ -126,6 +129,7 @@ describe('crypto checkout', () => {
       expect(payRes.body).toContain(`Заказ <code>${buy.order}</code>`);
       expect(payRes.body).toContain(`href="/license?order=${buy.order}"`);
       expect(payRes.body).toContain('Дробная часть суммы');
+      expect(payRes.body).toContain('до 6 знаков после точки');
       expect(payRes.body).not.toContain('идентификатор заказа');
 
       const pendingLicense = await handler({

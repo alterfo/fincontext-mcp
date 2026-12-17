@@ -22,7 +22,7 @@ function payPage(order, info) {
 <p class="lead">Переведите ровно <strong>${amount} USDT</strong> в сети Tron (TRC-20) на адрес ниже.</p>
 <textarea id="address" readonly>${address}</textarea>
 <p><button type="button" id="copy">Скопировать адрес</button></p>
-<p class="fine">Дробная часть суммы нужна, чтобы найти этот платёж. Отправьте ровно <strong>${amount} USDT</strong>, без округления.</p>
+<p class="fine">Дробная часть суммы нужна, чтобы найти этот платёж. Отправьте ровно <strong>${amount} USDT</strong>, без округления, до 6 знаков после точки.</p>
 <p class="fine">Заказ <code>${escapeHtml(orderId)}</code>. Сохраните <a href="${licenseUrl}">ссылку на страницу лицензии</a>: после подтверждения оплаты ключ появится там.</p>
 <p><button type="button" id="check">Проверить оплату</button></p>
 <p id="msg" class="msg" role="status"></p>
