@@ -6,6 +6,7 @@ const { Readable } = require('stream');
 const { handler } = require('../functions/mcp/index');
 const { cryptoAmount, uniqueCryptoAmount, findMatchingTransfer } = require('../src/crypto');
 const { generateKeyPair, verifyLicense } = require('../src/license');
+const { orderItem } = require('../src/billing');
 
 function installHttps(router) {
   const original = https.request;
@@ -395,6 +396,105 @@ describe('crypto checkout', () => {
       await handler({ messages: [{ details: { payload: '' } }] });
       expect(postboxEmails).toHaveLength(sentCalls);
     } finally {
+      fake.restore();
+      for (const key of Object.keys(env)) {
+        if (saved[key] === undefined) delete process.env[key];
+        else process.env[key] = saved[key];
+      }
+    }
+  });
+
+  test('six-decimal fallback amount survives pay page and crypto status matching', async () => {
+    const { privateKeyPem, publicKeyPem } = generateKeyPair();
+    const env = {
+      CRYPTO_USDT_ADDRESS: 'TADDR',
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      ORDERS_YDB_DOCAPI: 'https://docapi.test/base',
+      LICENSE_PRIVATE_KEY: privateKeyPem,
+      LICENSE_PRICE: '49000.00',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+    const orders = new Map();
+    for (let i = 0; i < 99; i += 1) {
+      const id = `quote-${i}`;
+      const amountUsdt = ((58834 + i + 1) / 100).toFixed(2);
+      orders.set(
+        id,
+        orderItem({
+          id,
+          email: 'quoted@shop.ru',
+          status: 'pending',
+          created_at: '2026-12-17T20:00:00.000Z',
+          amount: '49000.00',
+          method: 'crypto',
+          amount_usdt: amountUsdt,
+        })
+      );
+    }
+    let transfers = [];
+    const fake = installHttps((call) => {
+      if (call.hostname === 'www.cbr-xml-daily.ru') {
+        return { status: 200, json: { Valute: { USD: { Value: 83.2852 } } } };
+      }
+      if (call.hostname === 'api.trongrid.io') {
+        return { status: 200, json: { data: transfers } };
+      }
+      if (call.hostname === 'docapi.test') {
+        const body = JSON.parse(call.body);
+        const target = String(call.headers['x-amz-target'] || '');
+        if (target.endsWith('.PutItem')) {
+          orders.set(body.Item.id.S, body.Item);
+          return { status: 200, json: {} };
+        }
+        if (target.endsWith('.GetItem')) {
+          const item = orders.get(body.Key.id.S);
+          return { status: 200, json: item ? { Item: item } : {} };
+        }
+        if (target.endsWith('.Scan')) {
+          return { status: 200, json: { Items: [...orders.values()] } };
+        }
+      }
+      return { status: 404, json: {} };
+    });
+    const originalRandom = Math.random;
+    Math.random = () => 0;
+    try {
+      const res = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'micro@shop.ru' }),
+      });
+      expect(res.statusCode).toBe(200);
+      const buy = JSON.parse(res.body);
+      expect(buy.method).toBe('crypto');
+      expect(buy.amount_usdt).toBe('588.339826');
+      expect(orders.get(buy.order).amount_usdt.S).toBe('588.339826');
+      const pay = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
+      expect(pay.body).toContain('var amount = "588.339826";');
+      transfers = [
+        {
+          to: 'TADDR',
+          type: 'Transfer',
+          value: '588339826',
+          transaction_id: 'tx-micro-1',
+          token_info: { address: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t' },
+        },
+      ];
+      const status = await handler({
+        httpMethod: 'GET',
+        path: '/crypto/status',
+        queryStringParameters: { order: buy.order },
+      });
+      const statusBody = JSON.parse(status.body);
+      expect(statusBody.status).toBe('paid');
+      expect(verifyLicense(statusBody.license, { publicKey: publicKeyPem }).valid).toBe(true);
+    } finally {
+      Math.random = originalRandom;
       fake.restore();
       for (const key of Object.keys(env)) {
         if (saved[key] === undefined) delete process.env[key];
