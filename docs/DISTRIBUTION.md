@@ -30,6 +30,7 @@ submission.
 | Kilo-Org/kilo-marketplace | 2026-12-17 | PR #1180 adds `mcps/fincontext-mcp/MCP.yaml` (business) + regenerated `mcps/marketplace.yaml` via `bin/generate-mcps-marketplace.ts`. Generator tests and `typecheck:mcps` pass. CI: Kilo Code Review pending. |
 | Glama (runs from source) | 2026-12-17 | Added via Add Server → Runs from source for `alterfo/fincontext-mcp`; awaiting approval email with Dockerfile instructions. |
 | Kiro registry (kiro.dev) | 2026-12-17 | Submitted the MCP server form: use case "Russian SMB cash flow", repo URL, remote config JSON. Added the Add to Kiro install badge + privacy and support links to the README. Confirmation: "We've received your submission". Awaiting review. |
+| MobinX/awesome-mcp-list | 2026-12-17 | PR #2134 adds one bullet in Finance & Fintech, format per CONTRIBUTING.md (stars badge + repo link). Awaiting review. |
 
 ## Gaps
 
@@ -48,6 +49,7 @@ submission.
 - Awesome lists that require an OSS license: the product is proprietary.
 - Smithery: registry shutdown announced for 2026-10-31; not attempted.
 - mcpatlas.dev: its submit form posts to Formspree id `xformid`, which does not exist (404).
+- mcpserver.space: /submit redirects to login; GitHub OAuth ends at `/api/auth/error?error=Configuration` (server misconfigured). Not listed.
 - mcpmarkets.com: the site bundle says "Public submissions are currently closed".
 
 ## Follow-ups 2026-12-17
