@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fincontext": {
+      "type": "http",
+      "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp"
+    }
+  }
+}
