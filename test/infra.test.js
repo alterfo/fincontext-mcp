@@ -166,6 +166,14 @@ describe('infra Terraform module — referential integrity', () => {
     expect(tpl).toMatch(/operationId: mcpDemo\b/);
     expect(tpl).toMatch(/operationId: mcpDemoPreflight\b/);
   });
+
+  test('openapi exposes the browser demo path with GET, POST and OPTIONS', () => {
+    const tpl = read('openapi.yaml.tftpl');
+    expect(tpl).toMatch(/^ {2}\/demo:\s*$/m);
+    expect(tpl).toMatch(/operationId: demoPage\b/);
+    expect(tpl).toMatch(/operationId: demo\b/);
+    expect(tpl).toMatch(/operationId: demoPreflight\b/);
+  });
 });
 
 describe('infra Terraform module — terraform CLI (optional)', () => {

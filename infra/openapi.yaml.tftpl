@@ -210,6 +210,16 @@ paths:
         "200":
           description: WOFF2 font
   /demo:
+    get:
+      summary: Browser demo for all four tools on frozen data
+      operationId: demoPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Demo HTML page
     post:
       summary: Run a demo tool against the frozen fixture
       operationId: demo
