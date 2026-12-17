@@ -283,3 +283,9 @@ submission.
 - Public page chrome, headings, titles and metadata still said Aprox and the homepage title led with it. Renamed the visible brand to FinContext MCP across all public templates and made the homepage title say self-hosted, which also distinguishes it from the unrelated fincontext.ai service. Tests 389 passed. Commit `9960816`, deployed version `d4e9ku8arm62p4q64iqi`.
 - CDP checks at 390, 901 and 1280px found no header overlap and no page-level overflow with the longer brand. All seven live public pages contain no visible Aprox text; calculator and cashgap titles now end with FinContext MCP. The live homepage matches the tested file byte-for-byte.
 - IndexNow accepted all seven changed indexable URLs at both endpoints using HTTP/1.1. Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽.
+
+## Cline and Streamable HTTP setup guide (2026-12-17 21:56Z)
+
+- Added the indexable `/connect` guide: verified Cline menu steps, copyable `mcpServers` JSON with `type: streamableHttp`, a live-tested `tools/list` curl call, self-hosted Terraform steps, the Pro header and links to demo, buy and support. Tests 395 passed. Commits `0c5587d` and `1fdf67b`, final deployed version `d4e49ots3ocip230ld9k`.
+- The first 390px CDP check caught a 723px page from a long inline demo URL. Wrapped inline code while keeping `pre` blocks scrollable; the recheck found `scrollWidth === clientWidth` at 390 and 901px. The live guide matches the tested source, and `/`, `/demo`, `/sitemap.xml`, `/llms.txt` all link it. IndexNow accepted the three changed URLs at both endpoints.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
