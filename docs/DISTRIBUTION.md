@@ -265,3 +265,9 @@ submission.
 
 - The hosted `/mcp` has no connected accounts yet returned `total: 0` with no warning, and `check_payment` returned `not_found` without saying there were no transactions. Empty `get_cash_position` now adds a no-data warning; empty `check_payment` says `not_found` does not confirm absence. Tests 385 passed. Commit `55e2779`, deployed version `d4e47udvdm99hhtfua39`.
 - Live `/mcp` returned the new warning and explanation; `/demo/mcp` still returns 1 800 000 000 RUB with `demo: true`. No IndexNow: no public HTML page changed. Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), support 0, orders 1 pending, 0 paid, revenue 0 ₽.
+
+## Homepage product truth (2026-12-17 21:47Z)
+
+- The homepage still mixed in the old Aprox consulting offer: Wildberries/Ozon/1C connector promises, 250 000–600 000 ₽ setup and 15 000–60 000 ₽/month retainers, plus adjustments for marketplace holds and frozen inventory that the shipped tools do not calculate. Replaced those sections with the four real MCP tools, only the Tochka and MoySklad connectors, self-hosted security and Terraform launch steps. Tests 387 passed. Commit `57fddd9`, deployed version `d4e6l0iu0stdd4d87a40`.
+- A local Chrome render at 1280px and a CDP 390px device check showed no page-level horizontal overflow; the tool table stays in its scroll container. Live `/` matches the tested file byte-for-byte, contains no old pricing or connector claims, and returns `Cache-Control: no-store`. IndexNow accepted `/` with HTTP 200 at both endpoints.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), pageviews 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽.
