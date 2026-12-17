@@ -255,3 +255,8 @@ submission.
 - After the Gemini fix, an endpoint audit found `.mcp.json`, `mcp.json`, `lhm.plugin.json`, the cash-control skill and `/.well-known/mcp.json` still pointing at empty `/mcp`. Changed all to `/demo/mcp`; the skill now tells agents to disclose `demo: true`, and the manifest tests cover every public client endpoint. Tests 384 passed. Commit `a7ce51e`, deployed version `d4eanncj1mp3htaeheo7`.
 - Verified the pushed default-branch manifests and live descriptor: all advertise `/demo/mcp`; the descriptor description calls it a frozen demo. No IndexNow: no public HTML page changed.
 - `/stats`: 12 uniques and 12 pageviews. Six rows remain our known headless checks at 21:28-21:31Z. External traffic is now 6 uniques and 6 pageviews (3 direct, 3 habr.com): one new at 21:37:28Z came from Habr article 1121640 to `/calculator`, page event only. Support 0, orders 1 pending, 0 paid, revenue 0 ₽.
+
+## Calculator follow-through (2026-12-17 21:41Z)
+
+- The 21:37:28Z Habr visitor chose `/calculator` but left no tracked next step. A successful calculator submit now emits `calculator_result`; entered amounts stay in the browser. Calculator and `/cashgap` action links now carry click events, the calculator buy link shows the configured 49 000 ₽ annual price, and calculator tests cover the event. Tests 384 passed. Commit `b4a86f3`, deployed version `d4enp07kdjrrcrrdh1n6`.
+- Live `/calculator` and `/cashgap` HTML contain the new tracked links; live `/calculator` also contains `calculator_result` and the price CTA. No IndexNow: no indexable page URL or metadata changed. Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), support 0, orders 1 pending, 0 paid, revenue 0 ₽.
