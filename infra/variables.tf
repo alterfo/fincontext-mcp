@@ -107,13 +107,13 @@ variable "leads_table" {
 
 variable "postbox_endpoint" {
   type        = string
-  description = "Yandex Cloud Postbox (SES-compatible) endpoint for lead notification emails."
+  description = "Yandex Cloud Postbox (SES-compatible) endpoint for lead and buyer licence emails."
   default     = "https://postbox.cloud.yandex.net"
 }
 
 variable "lead_notify_from" {
   type        = string
-  description = "Verified Postbox sender address for lead notifications. Empty disables email."
+  description = "Verified Postbox sender for lead and buyer licence emails. Empty disables email."
   default     = ""
 }
 

@@ -69,18 +69,14 @@ async function storeLead(lead, cfg, now) {
   throw new Error(`ydb ${res.status}: ${res.body.slice(0, 200)}`);
 }
 
-async function notifyLead(lead, cfg, now) {
-  const to = (lead.source === 'pdmm-audit' && cfg.pdmmTo) || cfg.to;
-  if (!cfg.keyId || !cfg.secret || !cfg.from || !to) return { notified: false, reason: 'email_not_configured' };
+async function sendPostboxEmail(to, subject, text, cfg, now) {
+  if (!cfg.keyId || !cfg.secret || !cfg.from || !to) return { sent: false, reason: 'email_not_configured' };
   const params = new URLSearchParams();
   params.set('Action', 'SendEmail');
   params.set('Source', cfg.from);
   params.set('Destination.ToAddresses.member.1', to);
-  params.set('Message.Subject.Data', `Новый лид (${lead.source || 'landing'}): ${lead.email}`);
-  params.set(
-    'Message.Body.Text.Data',
-    `Email: ${lead.email}\nИсточник: ${lead.source || '—'}\nКомпания: ${lead.company || '—'}\nСообщение: ${lead.message || '—'}\nВремя: ${lead.created_at}`
-  );
+  params.set('Message.Subject.Data', subject);
+  params.set('Message.Body.Text.Data', text);
   const body = params.toString();
   const signed = signRequest({
     method: 'POST',
@@ -94,8 +90,20 @@ async function notifyLead(lead, cfg, now) {
     now,
   });
   const res = await httpsPost(cfg.postboxEndpoint, signed.headers, body);
-  if (res.status >= 200 && res.status < 300) return { notified: true };
+  if (res.status >= 200 && res.status < 300) return { sent: true };
   throw new Error(`postbox ${res.status}: ${res.body.slice(0, 200)}`);
+}
+
+async function notifyLead(lead, cfg, now) {
+  const to = (lead.source === 'pdmm-audit' && cfg.pdmmTo) || cfg.to;
+  const result = await sendPostboxEmail(
+    to,
+    `Новый лид (${lead.source || 'landing'}): ${lead.email}`,
+    `Email: ${lead.email}\nИсточник: ${lead.source || '—'}\nКомпания: ${lead.company || '—'}\nСообщение: ${lead.message || '—'}\nВремя: ${lead.created_at}`,
+    cfg,
+    now
+  );
+  return result.sent ? { notified: true } : { notified: false, reason: result.reason };
 }
 
 async function recordLead(input, env = process.env, now = new Date()) {
@@ -129,4 +137,4 @@ async function recordLead(input, env = process.env, now = new Date()) {
   return out;
 }
 
-module.exports = { recordLead, leadsConfig, storeLead, notifyLead };
+module.exports = { recordLead, leadsConfig, storeLead, notifyLead, sendPostboxEmail };

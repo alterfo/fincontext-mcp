@@ -9,6 +9,7 @@ const { createOpenHandlers, createPremiumHandlers } = require('../../src/handler
 const { unlockedModules } = require('../../src/license');
 const { createDemoStore, demoMeta } = require('../../src/demo');
 const { recordLead } = require('../../src/leads');
+const { sendLicenseEmail } = require('../../src/license-email');
 const { visitsConfig, recordVisit, scanVisits, summarize, dayRange } = require('../../src/visits');
 const {
   billingConfig,
@@ -161,6 +162,16 @@ function response(statusCode, bodyObj, extraHeaders) {
 
 function htmlResponse(statusCode, html) {
   return { statusCode, headers: { ...HTML_HEADERS }, body: html };
+}
+
+async function deliverLicenseEmail(order) {
+  try {
+    const result = await sendLicenseEmail(order);
+    if (result.sent) console.log(`[LICENSE_EMAIL] sent for order ${order.id}`);
+    else if (result.reason) console.log(`[LICENSE_EMAIL] skipped for order ${order.id}: ${result.reason}`);
+  } catch (err) {
+    console.log(`[LICENSE_EMAIL] failed for order ${order.id}: ${err.message}`);
+  }
 }
 
 function assetResponse(statusCode, body, contentType) {
@@ -477,6 +488,7 @@ async function handleYooKassa(event) {
     order.paid_at = new Date().toISOString();
     order.license = licenseFor(order, cfg, new Date());
     await saveOrder(cfg, order);
+    await deliverLicenseEmail(order);
     return response(200, { ok: true }, CORS_HEADERS);
   } catch (err) {
     console.log(`[YOOKASSA] failed: ${err.message}`);
@@ -659,6 +671,7 @@ async function handleCryptoStatus(event) {
     order.paid_at = new Date().toISOString();
     order.license = licenseFor(order, cfg, new Date());
     await saveOrder(cfg, order);
+    await deliverLicenseEmail(order);
     return response(200, { status: 'paid', license: order.license });
   } catch (err) {
     console.log(`[CRYPTO] failed: ${err.message}`);
@@ -747,6 +760,7 @@ async function confirmPendingCrypto() {
     order.paid_at = new Date().toISOString();
     order.license = licenseFor(order, cfg, new Date());
     await saveOrder(cfg, order);
+    await deliverLicenseEmail(order);
     paid += 1;
   }
   return { pending: pending.length, paid };

@@ -117,6 +117,12 @@ it re-reads the payment from YooKassa and, on `succeeded`, signs a Pro license
 and saves it in the order. `GET /license?order=<id>` returns the key; the same
 URL is the payment `return_url`. A repeat webhook is idempotent.
 
+After a paid order is saved, the handler emails the key and the absolute `/license` link to
+`order.email`. This uses the same Postbox sender as lead alerts: `lead_notify_from`
+(`LEAD_NOTIFY_FROM`) plus the service-account keys. `PUBLIC_BASE_URL` supplies the links. Without
+a sender the email is skipped with `email_not_configured`, and page delivery still works. A
+Postbox failure is logged without undoing the paid order or hiding its key.
+
 Calling a Pro tool without an entitlement returns JSON-RPC error `-32001` with
 `data.upgrade_url = <PUBLIC_BASE_URL>/buy?utm_source=mcp_upgrade`, so the MCP
 client lands on this checkout and the visit is attributed.

@@ -65,6 +65,8 @@ describe('crypto checkout', () => {
       ORDERS_YDB_DOCAPI: 'https://docapi.test/base',
       LICENSE_PRIVATE_KEY: privateKeyPem,
       LICENSE_PRICE: '49000.00',
+      LEAD_NOTIFY_FROM: 'noreply@fc.example',
+      PUBLIC_BASE_URL: 'https://fc.example',
     };
     const saved = {};
     for (const key of Object.keys(env)) {
@@ -74,12 +76,17 @@ describe('crypto checkout', () => {
 
     const orders = new Map();
     let transfers = [];
+    const postboxEmails = [];
     const fake = installHttps((call) => {
       if (call.hostname === 'www.cbr-xml-daily.ru') {
         return { status: 200, json: { Valute: { USD: { Value: 83.2852 } } } };
       }
       if (call.hostname === 'api.trongrid.io') {
         return { status: 200, json: { data: transfers } };
+      }
+      if (call.hostname === 'postbox.cloud.yandex.net') {
+        postboxEmails.push(new URLSearchParams(call.body));
+        return { status: 200, json: {} };
       }
       if (call.hostname === 'docapi.test') {
         const body = JSON.parse(call.body);
@@ -159,9 +166,17 @@ describe('crypto checkout', () => {
       const check = verifyLicense(paidBody.license, { publicKey: publicKeyPem });
       expect(check.valid).toBe(true);
       expect(check.payload.sub).toBe('buyer@shop.ru');
+      expect(postboxEmails).toHaveLength(1);
+      expect(postboxEmails[0].get('Destination.ToAddresses.member.1')).toBe('buyer@shop.ru');
+      expect(postboxEmails[0].get('Message.Subject.Data')).toBe('Ключ FinContext MCP Pro');
+      expect(postboxEmails[0].get('Message.Body.Text.Data')).toContain(paidBody.license);
+      expect(postboxEmails[0].get('Message.Body.Text.Data')).toContain(
+        `https://fc.example/license?order=${buy.order}`
+      );
 
       const again = await handler({ httpMethod: 'GET', path: '/crypto/status', queryStringParameters: { order: buy.order } });
       expect(JSON.parse(again.body).license).toBe(paidBody.license);
+      expect(postboxEmails).toHaveLength(1);
 
       orders.get(secondBuy.order).amount_usdt.S = buy.amount_usdt;
       transfers = [...transfers, { ...transfers[0], transaction_id: 'tx-crypto-2' }];
@@ -175,6 +190,8 @@ describe('crypto checkout', () => {
       const secondCheck = verifyLicense(reusedBody.license, { publicKey: publicKeyPem });
       expect(secondCheck.valid).toBe(true);
       expect(secondCheck.payload.sub).toBe('second-buyer@shop.ru');
+      expect(postboxEmails).toHaveLength(2);
+      expect(postboxEmails[1].get('Destination.ToAddresses.member.1')).toBe('second-buyer@shop.ru');
 
       const redirect = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
       expect(redirect.statusCode).toBe(302);

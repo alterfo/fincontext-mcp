@@ -53,12 +53,12 @@ function buyPage(price, paymentNote = '') {
 <p class="price">${formatRub(price)} <span>в год</span></p>
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 <form id="buyForm">
-<label for="email">Email для чека и поддержки</label>
+<label for="email">Email для связи по заказу</label>
 <input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email">
 <button type="submit">Оплатить</button>
 </form>
 <p id="msg" class="msg" role="status"></p>
-<p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ: письмо со ссылкой не отправляется.</p>
+<p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ и ссылку на неё.</p>
 </main>
 <script>
 (function () {
@@ -102,7 +102,7 @@ function licensePage(info) {
 <main>
 <p class="brand">aprox</p>
 <h1>Оплата получена</h1>
-<p class="lead">Ключ действует 12 месяцев. Сохраните его: письмо со ссылкой не отправляется.</p>
+<p class="lead">Ключ действует 12 месяцев. Сохраните ключ и ссылку на эту страницу.</p>
 <textarea id="key" readonly>${escapeHtml(info.license)}</textarea>
 <p><button type="button" id="copy">Скопировать ключ</button></p>
 <p id="msg" class="msg" role="status"></p>
