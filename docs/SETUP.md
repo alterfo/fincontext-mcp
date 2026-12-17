@@ -46,7 +46,7 @@ connector default.
 
 | Variable | Purpose | Where |
 | --- | --- | --- |
-| `FINCONTEXT_PRO_KEY` | Offline Pro-key `base64url(payload).base64url(sig)`. Unlocks premium tools (`reconcile`, `cashgap_forecast`). Empty ⇒ open-core only. Verified offline against an embedded Ed25519 key — no telemetry, no license server. | `functions/mcp/index.js`, `functions/sync/index.js`, `scripts/stdio-server.js`; verified in `src/license.js` |
+| `FINCONTEXT_PRO_KEY` | Offline Pro-key `base64url(payload).base64url(sig)`. Unlocks premium tools (`reconcile`, `cashgap_forecast`) and adds balance/gap `alerts` to the forecast. Empty ⇒ open-core only. Verified offline against an embedded Ed25519 key — no telemetry, no license server. | `functions/mcp/index.js`, `functions/sync/index.js`, `scripts/stdio-server.js`; verified in `src/license.js` |
 | `REPORT_CURRENCY` | Reporting currency for cash position and forecast. Defaults to `RUB`. | `functions/sync/index.js` |
 
 For the MCP endpoint the Pro-key may also arrive per-request as the

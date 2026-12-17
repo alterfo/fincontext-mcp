@@ -67,7 +67,7 @@ const TOOLS = [
     premium: true,
     module: 'forecast',
     description:
-      'Project daily cash balances over a horizon and flag any cash gap (deficit), with an explicit list of assumptions.',
+      'Project daily cash balances over a horizon, flag any cash gap (deficit), and list balance and gap alerts when licensed for alerts.',
     inputSchema: {
       type: 'object',
       properties: {

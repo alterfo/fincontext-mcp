@@ -1,6 +1,7 @@
 'use strict';
 
 const { handler } = require('../functions/mcp/index');
+const { demoMeta } = require('../src/demo');
 
 const post = (bodyObj, extra = {}) => ({
   httpMethod: 'POST',
@@ -168,6 +169,7 @@ describe('MCP FaaS handler', () => {
     expect(body.result.gap.will_occur).toBe(true);
     expect(body.result.gap.first_gap_date).toBe('2026-08-12');
     expect(body.result.gap.deficit_amount).toBe(1000000000);
+    expect(body.result.alerts.map((alert) => alert.type)).toContain('cash_gap');
   });
 
   test('POST /demo rejects an unknown tool with 404', async () => {
@@ -253,6 +255,28 @@ describe('MCP FaaS handler', () => {
     const body = JSON.parse(res.body).result;
     expect(body.summary.matched).toBe(6);
     expect(body.demo).toBe(true);
+  });
+
+  test('POST /demo/mcp cashgap_forecast includes its balance and gap alerts', async () => {
+    const meta = demoMeta();
+    const res = await demoRpc({
+      jsonrpc: '2.0',
+      id: 5,
+      method: 'tools/call',
+      params: {
+        name: 'cashgap_forecast',
+        arguments: {
+          as_of: meta.forecast.as_of,
+          currency: meta.forecast.currency,
+          horizon_days: meta.forecast.horizon_days,
+          scenario: 'base',
+          scheduled: meta.forecast.scheduled,
+        },
+      },
+    });
+    const body = JSON.parse(res.body).result;
+    expect(body.gap.will_occur).toBe(true);
+    expect(body.alerts.map((alert) => alert.type)).toContain('cash_gap');
   });
 
   test('POST /demo/mcp initialize names the demo server and explains the data', async () => {

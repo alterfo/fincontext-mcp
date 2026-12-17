@@ -163,6 +163,20 @@ describe('cashgap_forecast wired through the MCP router', () => {
     expect(res.result.current_position).toEqual({ amount: 150050, currency: 'RUB' });
     expect(res.result.daily).toHaveLength(14);
     expect(res.result.gap.will_occur).toBe(false);
+    expect(res.result.alerts).toBeUndefined();
+  });
+
+  test('adds balance and gap alerts when the alerts module is unlocked', async () => {
+    const store = await seededStore();
+    const handlers = createPremiumHandlers(store);
+    const res = await rpc(
+      'cashgap_forecast',
+      { as_of: '2026-08-01T10:00:00Z', currency: 'RUB', horizon_days: 14 },
+      { handlers, store, unlockedModules: ['forecast', 'alerts'] }
+    );
+
+    expect(res.error).toBeUndefined();
+    expect(Array.isArray(res.result.alerts)).toBe(true);
   });
 
   test('is gated with UPGRADE_REQUIRED when the forecast module is locked', async () => {

@@ -261,6 +261,7 @@ function buildContext(event) {
       'FinContext MCP gives an AI agent a consolidated financial picture of a Russian SMB. ' +
       'get_cash_position and check_payment work without a licence. ' +
       `reconcile and cashgap_forecast require FinContext MCP Pro (${proPriceLabel()} RUB/year). ` +
+      'The licensed cashgap_forecast response includes balance and gap alerts. ' +
       `Try all four tools on frozen data at ${base}/demo/mcp. ` +
       `Buy a licence at ${base}/buy?utm_source=mcp_initialize.`,
   };
@@ -287,7 +288,7 @@ async function buildDemoContext() {
   return {
     store: demo.store,
     handlers,
-    unlockedModules: ['forecast', 'reconcile'],
+    unlockedModules: ['forecast', 'reconcile', 'alerts'],
   };
 }
 
@@ -801,7 +802,7 @@ function llmsTxt() {
     '- get_cash_position — real consolidated cash across connected bank accounts, with per-account balances.',
     '- check_payment — whether a payment cleared, is pending, or was not found.',
     '- reconcile — reconcile a bank statement against the accounting ledger.',
-    '- cashgap_forecast — projected daily balances and any cash gap, with assumptions.',
+    '- cashgap_forecast — projected daily balances and any cash gap, with assumptions and balance/gap alerts.',
     '',
     '## Pages',
     '',

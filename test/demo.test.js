@@ -45,5 +45,6 @@ describe('frozen demo fixture', () => {
     expect(fc.gap.will_occur).toBe(true);
     expect(fc.gap.first_gap_date).toBe('2026-08-12');
     expect(fc.gap.deficit_amount).toBe(1000000000);
+    expect(fc.alerts.map((alert) => alert.type)).toContain('cash_gap');
   });
 });

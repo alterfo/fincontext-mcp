@@ -46,7 +46,7 @@ const BUY_FAQ = [
   {
     question: 'Что входит в лицензию Pro?',
     answer:
-      'Сверка выписки с учётом, прогноз кассового разрыва и алерты. Инструменты get_cash_position и check_payment доступны без ключа.',
+      'Сверка выписки с учётом, прогноз кассового разрыва и алерты по балансам и разрыву в ответе прогноза. Инструменты get_cash_position и check_payment доступны без ключа.',
   },
   {
     question: 'Как я получу ключ?',
@@ -119,14 +119,14 @@ function buyPage(price, paymentNote = '', renewal = '') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Купить лицензию — FinContext MCP Pro</title>
-${pageMeta('Купить лицензию FinContext MCP Pro: прогноз кассового разрыва, сверка и алерты. Оплата и выдача ключа на сайте.', '/buy')}
+${pageMeta('Купить лицензию FinContext MCP Pro: прогноз кассового разрыва с алертами и сверка. Оплата и выдача ключа на сайте.', '/buy')}
 <style>${PAGE_CSS}</style>
 </head>
 <body>
 <main>
 <p class="brand">aprox</p>
 <h1>FinContext MCP Pro</h1>
-<p class="lead">Лицензия на 12 месяцев. Открывает прогноз кассового разрыва, сверку и алерты.</p>
+<p class="lead">Лицензия на 12 месяцев. Открывает прогноз кассового разрыва, сверку и алерты в ответе прогноза.</p>
 <p class="price">${formatRub(price)} <span>в год</span></p>
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 ${renewal ? `<p class="fine">Если текущая лицензия ещё действует, новый срок добавится к ней.</p>` : ''}

@@ -2,6 +2,7 @@
 
 const { computeCashPosition, checkPayment, reconcile } = require('./reconcile');
 const { cashgapForecast } = require('./forecast');
+const { evaluateAlerts, isUnlocked } = require('./alerts');
 const { DEFAULT_CURRENCY, hashParts } = require('./model');
 
 async function buildAccountInputs(store, filterIds) {
@@ -99,11 +100,11 @@ function createReconcileHandler(store) {
 }
 
 function createForecastHandler(store) {
-  return async (args = {}) => {
+  return async (args = {}, context = {}) => {
     const currency = args.currency || DEFAULT_CURRENCY;
     const agg = await store.materializePositions({ as_of: args.as_of || null, currency });
     const inputs = agg.forecast_inputs || {};
-    return cashgapForecast({
+    const forecast = cashgapForecast({
       as_of: args.as_of || inputs.as_of || null,
       current_position: inputs.current_position,
       currency,
@@ -113,6 +114,8 @@ function createForecastHandler(store) {
       scheduled: args.scheduled || [],
       recurring: args.recurring || [],
     });
+    if (!isUnlocked(context.unlockedModules)) return forecast;
+    return { ...forecast, alerts: evaluateAlerts({ position: agg.position, forecast }) };
   };
 }
 
