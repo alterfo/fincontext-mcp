@@ -394,3 +394,9 @@ submission.
 - The README linked from both Habr articles never stated the licence price. Replaced the vague monetisation line with `49 000 ₽/год`, the two open and two Pro tools, literal public USDT-only checkout with automatic key delivery, and self-hosted-only YooKassa. Added a keyless demo CTA next to the priced buy CTA.
 - Gate: 39 suites / 415 tests, lint, build. Commit `56d8df4`; the GitHub README API returned the new price, demo link and payment terms. GitHub traffic API still reports 2 views / 1 unique from December 9–10; repo has 0 stars and 0 forks.
 - New attributed traffic: 13 unique rows, 13 pageviews, only `page` events. A new `habr.com` visit opened `/buy` at 22:32:37Z and produced no order or click event. The earlier 12 rows remain. Support 0, orders 1 pending, 0 paid, revenue 0 ₽.
+
+## Buy page explains the USDT flow before the form (2026-12-17 22:36Z)
+
+- The Habr `/buy` visitor saw only a one-line USDT note before the email form. Added a visible three-step block before the form: the site returns the exact USDT amount and wallet address, the buyer sends that amount on Tron (TRC-20) without rounding, and the page redirects to the licence after network confirmation. The block renders only when `paymentNote` names USDT, not in YooKassa mode.
+- Gate: 39 suites / 416 tests, lint, build. Commit `eb735cd`; live function `d4ekv8kjdc2437f1nip7`. Polled `/buy`: one heading, one ordered list, one email form, all three steps present.
+- Traffic is still 13 unique rows, 13 pageviews, only `page` events; support 0, orders 1 pending, 0 paid, revenue 0 ₽. The `/buy` reader has not returned or converted.
