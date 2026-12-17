@@ -10,7 +10,7 @@ submission.
 | Official MCP Registry | `io.github.alterfo/fincontext-mcp`, `https://registry.modelcontextprotocol.io/v0/servers?search=fincontext-mcp` | `server.json` at repo root; republish with `mcp-publisher`. |
 | mcpub | `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net` | Registered via the `submit` tool at `https://mcpub.dev/mcp`; needs `GET /.well-known/mcp.json`. |
 | skillfoxx.ru | `https://skillfoxx.ru/en/mcp/fincontext-mcp` | Auto-created listing (outdated wording). |
-| Glama | `https://glama.ai/mcp/connectors/io.github.alterfo/fincontext-mcp` | Connector listing live 2026-12-17 (20:00 MSK); ownership claimed via GitHub (`alterfo`). Badge `/badges/score.svg`; backlink in the homepage footer. |
+| Glama | `https://glama.ai/mcp/connectors/io.github.alterfo/fincontext-mcp` | Connector listing live 2026-12-17 (20:00 MSK); ownership claimed via GitHub (`alterfo`). Badge `/badges/score.svg`; backlink in the homepage footer. Categories Finance + ERP Systems. Test profile + Test Connection → Healthy (20:10 MSK), 2 open tools indexed with `title` + `readOnlyHint`. |
 
 ## Waiting for review
 
