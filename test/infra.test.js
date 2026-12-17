@@ -180,6 +180,13 @@ describe('infra Terraform module — referential integrity', () => {
     expect(tpl).toMatch(/^ {2}\/fincontext-icon.png:\s*$/m);
     expect(tpl).toMatch(/operationId: aproxIcon\b/);
   });
+
+  test('openapi exposes every literal handler path', () => {
+    const src = fs.readFileSync(path.join(__dirname, '..', 'functions', 'mcp', 'index.js'), 'utf8');
+    const declared = new Set([...read('openapi.yaml.tftpl').matchAll(/^ {2}(\/[^:\s]*):\s*$/gm)].map((m) => m[1]));
+    const handlerPaths = [...new Set([...src.matchAll(/path === '([^']+)'/g)].map((m) => m[1]))];
+    for (const p of handlerPaths) expect(declared.has(p)).toBe(true);
+  });
 });
 
 describe('infra Terraform module — terraform CLI (optional)', () => {

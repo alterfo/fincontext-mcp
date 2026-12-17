@@ -73,5 +73,6 @@ endpoint.
   Re-poll the live URL (or `yc serverless function invoke fincontext-mcp --data '{"httpMethod":"GET","path":"/"}'`)
   before concluding the deploy failed.
 - API Gateway routes only methods declared in `infra/openapi.yaml.tftpl`. A new function method
-  returns 405 until the gateway spec gets that path and method and is applied separately. `HEAD`
-  still returns 405 when `GET` works.
+  returns 405, and a new path returns 404, until the gateway spec gets that path and method and is
+  applied separately. `test/infra.test.js` checks every literal handler path against OpenAPI.
+  `HEAD` still returns 405 when `GET` works.
