@@ -24,6 +24,7 @@ submission.
 | launchmcp.co | 2026-12-17 | `submit_mcp_server` via their MCP at `https://launchmcp.co/mcp` (id `179fc294-c09c-4714-967e-d7a2d2a3bd70`). Status `pending`. Free go-live 2027-03-12, needs 3 upvotes and the finish_url; Chrome cannot open launchmcp.co (ERR_TIMED_OUT, curl works), so the finish step is not done. Account created for the contact email; newsletter declined. |
 | mcp.pub | 2026-12-17 | Submitted via a direct WPForms POST and fresh token (`wpforms[id]=56`). Confirmation: "Thanks. The repository has been queued for editorial review." Chrome could not load mcp.pub (ERR_TIMED_OUT). |
 | mcpharbor.dev | 2026-12-17 | POSTed the official `server.json` to `https://ai.mcpharbor.dev/api/v0/servers` → 202 accepted, status `pending` (maintainer review). |
+| Gemini CLI extension gallery | 2026-12-17 | Added `gemini-extension.json` (httpUrl → the MCP endpoint), `GEMINI.md`, and the repo topic `gemini-cli-extension`. The gallery crawler picks tagged repos daily. |
 
 ## Gaps
 
