@@ -35,6 +35,8 @@ endpoint.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
+- Keep dynamic HTML and JSON responses non-cacheable. `HTML_HEADERS` and `JSON_HEADERS` carry
+  `Cache-Control: no-store`; never expose a licence key or MCP data through a cacheable helper.
 - The Audit PDMM landing source is `landing-pdmm/`; `functions/mcp/pdmm-assets/` is its deployed
   copy. Keep them identical. Its `tokens.css`, `fonts.css`, `components.css` and `fonts/` are
   vendored from `../design-system`; refresh `tokens.css` and `components.css` from `dist/` when
