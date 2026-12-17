@@ -16,6 +16,48 @@ function pageMeta(description, path) {
 <link rel="canonical" href="${escapeHtml(`${base}${path}`)}">`;
 }
 
+const BUY_FAQ = [
+  {
+    question: 'Что входит в лицензию Pro?',
+    answer:
+      'Сверка выписки с учётом, прогноз кассового разрыва, алерты и коннекторы 1С и Контур. Инструменты get_cash_position и check_payment доступны без ключа.',
+  },
+  {
+    question: 'Как я получу ключ?',
+    answer:
+      'После подтверждения оплаты откроется страница лицензии. Ключ можно скопировать или скачать резервной копией.',
+  },
+  {
+    question: 'Это подписка с автосписанием?',
+    answer: 'Нет. Оплата разовая за 12 месяцев. Продлить лицензию можно вручную на странице лицензии.',
+  },
+  {
+    question: 'Где хранятся данные?',
+    answer:
+      'В вашем Yandex Cloud: сервер устанавливается через Terraform, а токены банков и учёта остаются в вашем Lockbox.',
+  },
+];
+
+function buyFaqMarkup() {
+  return BUY_FAQ.map(
+    (item) =>
+      `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`
+  ).join('\n');
+}
+
+function buyFaqJsonLd() {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'ru-RU',
+    mainEntity: BUY_FAQ.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  }).replace(/</g, '\\u003c');
+}
+
 function formatRub(value) {
   const n = Number(value);
   if (!Number.isFinite(n)) return escapeHtml(value);
@@ -73,10 +115,8 @@ ${renewal ? `<p class="fine">Если текущая лицензия ещё д�
 <p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ и ссылку на неё.</p>
 <p class="fine">Хотите сначала проверить? <a href="/demo" data-track="cta_demo_buy">Демо всех четырёх инструментов без ключа</a>.</p>
 <h2>Вопросы перед покупкой</h2>
-<details><summary>Что входит в лицензию Pro?</summary><p>Сверка выписки с учётом, прогноз кассового разрыва, алерты и коннекторы 1С и Контур. Инструменты get_cash_position и check_payment доступны без ключа.</p></details>
-<details><summary>Как я получу ключ?</summary><p>После подтверждения оплаты откроется страница лицензии. Ключ можно скопировать или скачать резервной копией.</p></details>
-<details><summary>Это подписка с автосписанием?</summary><p>Нет. Оплата разовая за 12 месяцев. Продлить лицензию можно вручную на странице лицензии.</p></details>
-<details><summary>Где хранятся данные?</summary><p>В вашем Yandex Cloud: сервер устанавливается через Terraform, а токены банков и учёта остаются в вашем Lockbox.</p></details>
+${buyFaqMarkup()}
+<script type="application/ld+json">${buyFaqJsonLd()}</script>
 <p class="fine"><a href="/privacy" data-track="cta_privacy_buy">Политика конфиденциальности</a> · <a href="/support" data-track="cta_support_buy">Поддержка</a></p>
 </main>
 <script>

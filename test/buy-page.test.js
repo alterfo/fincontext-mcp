@@ -32,6 +32,17 @@ describe('buy page', () => {
     expect(html).toContain('href="/support" data-track="cta_support_buy"');
     expect(html).toContain('Оплата разовая за 12 месяцев');
     expect(html).toContain('токены банков и учёта остаются в вашем Lockbox');
+    const ld = JSON.parse(
+      html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
+    );
+    expect(ld['@type']).toBe('FAQPage');
+    expect(ld.mainEntity.map((item) => item.name)).toEqual([
+      'Что входит в лицензию Pro?',
+      'Как я получу ключ?',
+      'Это подписка с автосписанием?',
+      'Где хранятся данные?',
+    ]);
+    expect(ld.mainEntity[0].acceptedAnswer.text).toContain('Сверка выписки с учётом');
   });
 
   test('licensePage shows the license for a paid order', () => {
