@@ -117,6 +117,10 @@ it re-reads the payment from YooKassa and, on `succeeded`, signs a Pro license
 and saves it in the order. `GET /license?order=<id>` returns the key; the same
 URL is the payment `return_url`. A repeat webhook is idempotent.
 
+Calling a Pro tool without an entitlement returns JSON-RPC error `-32001` with
+`data.upgrade_url = <PUBLIC_BASE_URL>/buy?utm_source=mcp_upgrade`, so the MCP
+client lands on this checkout and the visit is attributed.
+
 Set in `terraform.tfvars` (all optional — without them `/buy` answers 503):
 `yookassa_shop_id`, `yookassa_secret_key`, `license_private_key`,
 `license_price` (default `49000.00`), `license_days` (default `365`),
