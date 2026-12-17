@@ -103,8 +103,8 @@ endpoint.
 - Take a `docs/DISTRIBUTION.md` heading timestamp from the `date -u` output, not from memory; a
   guessed time needed an amend twice.
 - Append a new `docs/DISTRIBUTION.md` entry after the current last section, using a unique tail
-  heading. The repeated traffic paragraph once matched an older round and put four entries out of
-  order.
+  heading, then confirm `grep` finds one new heading and `tail` shows it last. The repeated traffic
+  paragraph once matched an older round and put four entries out of order.
 - Copy the commit hash and function version id directly from tool output; a retyped id and a
   made-up duration were caught only in the pre-commit diff check.
 
