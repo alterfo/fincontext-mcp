@@ -36,6 +36,7 @@ const {
 const { payPage } = require('../../src/pay-page');
 const { calculatorPage } = require('../../src/calculator-page');
 const { cashgapPage } = require('../../src/cashgap-page');
+const { demoPage } = require('../../src/demo-page');
 
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 const HTML_HEADERS = { 'Content-Type': 'text/html; charset=utf-8' };
@@ -651,7 +652,7 @@ function robotsTxt() {
 
 function sitemapXml() {
   const base = siteBaseUrl();
-  const paths = ['/', '/audit', '/buy', '/support', '/calculator', '/cashgap', '/privacy'];
+  const paths = ['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/privacy'];
   const urls = paths.map((p) => `  <url><loc>${base}${p}</loc></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
@@ -679,7 +680,8 @@ function llmsTxt() {
     '',
     '## Pages',
     '',
-    `- [Home](${base}/): what the server does and a live demo on frozen data.`,
+    `- [Home](${base}/): what the server does and links to the demo.`,
+    `- [Demo](${base}/demo): all four tools on frozen data without a key.`,
     `- [Buy Pro license](${base}/buy): checkout, license delivery after payment.`,
     `- [Calculator](${base}/calculator): cost of the license.`,
     `- [Cash-gap forecast](${base}/cashgap): forecast demo.`,
@@ -782,6 +784,10 @@ module.exports.handler = async function handler(event, _context) {
 
   if (method === 'GET' && (path === '/tracker.js' || path === '/audit/tracker.js')) {
     return assetResponse(200, TRACKER_JS, 'application/javascript; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/demo') {
+    return htmlResponse(200, demoPage());
   }
 
   if (path === '/demo' && method === 'POST') {

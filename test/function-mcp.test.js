@@ -160,9 +160,15 @@ describe('MCP FaaS handler', () => {
     expect(res.headers['Access-Control-Allow-Origin']).toBe('*');
   });
 
-  test('GET /demo is not routed to the demo handler', async () => {
+  test('GET /demo serves the browser demo wired to all four tools', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/demo' });
-    expect(res.statusCode).toBe(405);
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['Content-Type']).toContain('text/html');
+    for (const tool of ['get_cash_position', 'check_payment', 'reconcile', 'cashgap_forecast']) {
+      expect(res.body).toContain(`data-tool="${tool}"`);
+    }
+    expect(res.body).toContain("fetch('/demo'");
+    expect(res.body).toContain('<script src="/tracker.js"></script>');
   });
 
   test('premium demo tools run without a Pro-key on demo data', async () => {

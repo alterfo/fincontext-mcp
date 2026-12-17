@@ -9,6 +9,7 @@ const { calculatorPage } = require('../src/calculator-page');
 const { cashgapPage } = require('../src/cashgap-page');
 const { supportPage } = require('../src/support-page');
 const { privacyPage } = require('../src/privacy-page');
+const { demoPage } = require('../src/demo-page');
 
 const TRACKER = fs.readFileSync(path.join(__dirname, '..', 'src', 'tracker-client.js'), 'utf8');
 
@@ -60,6 +61,7 @@ describe('analytics coverage', () => {
       cashgapPage(),
       supportPage(),
       privacyPage(),
+      demoPage(),
     ];
     for (const html of pages) expect(html).toContain('<script src="/tracker.js"></script>');
   });

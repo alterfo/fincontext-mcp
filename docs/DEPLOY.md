@@ -80,9 +80,9 @@ own database — nothing more.
 
 ## First-party visit counter
 
-The landings load `/tracker.js` (or `/audit/tracker.js`) and send pageviews and
-`lead` events to `POST /t`. The function stores rows in the `visits` YDB table.
-No third-party analytics account is involved.
+The landings load `/tracker.js` (or `/audit/tracker.js`) and send pageviews,
+`data-track` click events and `lead` events to `POST /t`. The function stores
+rows in the `visits` YDB table. No third-party analytics account is involved.
 
 `visits` is a Document API table, not a `yandex_ydb_table`. Create it once after
 `terraform apply` (the Document API rejects column tables):
@@ -102,7 +102,8 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   `GET /stats?token=<visits_token>&days=30` returns JSON with `uniques`,
   `pageviews`, `events`, and per-day, per-source and per-path breakdowns.
   The tracker loads on the landing and all server-rendered funnel pages:
-  `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/support`, `/privacy`.
+  `/demo`, `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/support`,
+  `/privacy`.
 - Without `visits_token` the stats route answers 404. An unknown token gives 403.
 - The counter degrades quietly: if YDB is not configured, `POST /t` still
   answers 204 and only logs.

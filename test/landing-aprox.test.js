@@ -27,6 +27,16 @@ describe('aprox landing', () => {
     expect(res.body).toContain('href="/buy"');
     expect(res.body).toContain('Лицензия Pro');
   });
+
+  test('landing sends visitors to the browser demo', async () => {
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    expect(home.body).toContain('data-track="cta_demo_hero"');
+    expect(home.body).toContain('data-track="cta_demo_mcp"');
+    expect(home.body).toContain('href="/demo"');
+    const demo = await handler({ httpMethod: 'GET', path: '/demo' });
+    expect(demo.statusCode).toBe(200);
+    expect(demo.body).toContain('data-tool="get_cash_position"');
+  });
 });
 
 describe('seo routes', () => {
@@ -40,10 +50,12 @@ describe('seo routes', () => {
       const sitemap = await handler({ httpMethod: 'GET', path: '/sitemap.xml' });
       expect(sitemap.statusCode).toBe(200);
       expect(sitemap.body).toContain('<loc>https://example.test/buy</loc>');
+      expect(sitemap.body).toContain('<loc>https://example.test/demo</loc>');
       const llms = await handler({ httpMethod: 'GET', path: '/llms.txt' });
       expect(llms.statusCode).toBe(200);
       expect(llms.body).toContain('https://example.test/mcp');
       expect(llms.body).toContain('get_cash_position');
+      expect(llms.body).toContain('https://example.test/demo');
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });
       expect(key.statusCode).toBe(200);
       expect(key.body).toBe('e51652d33e564e8d502422b50d9e6c1c');
