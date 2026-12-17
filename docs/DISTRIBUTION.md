@@ -400,3 +400,9 @@ submission.
 - The Habr `/buy` visitor saw only a one-line USDT note before the email form. Added a visible three-step block before the form: the site returns the exact USDT amount and wallet address, the buyer sends that amount on Tron (TRC-20) without rounding, and the page redirects to the licence after network confirmation. The block renders only when `paymentNote` names USDT, not in YooKassa mode.
 - Gate: 39 suites / 416 tests, lint, build. Commit `eb735cd`; live function `d4ekv8kjdc2437f1nip7`. Polled `/buy`: one heading, one ordered list, one email form, all three steps present.
 - Traffic is still 13 unique rows, 13 pageviews, only `page` events; support 0, orders 1 pending, 0 paid, revenue 0 ₽. The `/buy` reader has not returned or converted.
+
+## USDT checkout CTA fits a 390px first screen (2026-12-17 22:39Z)
+
+- A tracker-blocked CDP render at 390×844 showed the new USDT explanation pushed the email form to `y=704` and the submit button bottom to `850.2`, below the 844px viewport. Shortening the copy alone (`9b338ad`) did not change wrapping; tightening `.steps` and list-item margins (`cef9573`) moved the form to `y=682.2` and its bottom to `828.2`.
+- Gate: 39 suites / 416 tests, lint, build. Final live function `d4eug55ktq1hirfjpve6`. Live `/buy` has `innerWidth=390`, `scrollWidth=390`, three USDT steps, and the whole pay button inside the first screen; `/tracker.js` was blocked, so this check added no visit.
+- Traffic is still 13 unique rows, 13 pageviews, only `page` events; support 0, orders 1 pending, 0 paid, revenue 0 ₽.
