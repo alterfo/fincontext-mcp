@@ -73,3 +73,13 @@ describe('brand title', () => {
     expect(home.body).toContain('FinContext MCP');
   });
 });
+
+describe('cashgap article', () => {
+  test('serves the article and links it from the calculator', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/cashgap' });
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('Кассовый разрыв селлера');
+    const calc = await handler({ httpMethod: 'GET', path: '/calculator' });
+    expect(calc.body).toContain('href="/cashgap"');
+  });
+});

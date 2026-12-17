@@ -33,6 +33,7 @@ function calculatorPage() {
   <button type="submit">Посчитать</button>
 </form>
 <div id="result" class="result" hidden></div>
+<p class="fine"><a href="/cashgap">Как посчитать кассовый разрыв: статья</a></p>
 <p class="fine">Расчёт грубый: без налогов, процентов по кредитам и сезонности. Aprox считает разрыв точнее — по вашим счетам и выплатам.</p>
 <p class="fine"><a href="/buy">Лицензия Pro</a> · <a href="/support">Поддержка</a></p>
 </main>

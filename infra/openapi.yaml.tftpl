@@ -444,6 +444,17 @@ paths:
       responses:
         "200":
           description: IndexNow key
+  /cashgap:
+    get:
+      summary: Cash-gap article page
+      operationId: cashgapPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Cash-gap article HTML
   /calculator:
     get:
       summary: Seller cash-gap calculator page
