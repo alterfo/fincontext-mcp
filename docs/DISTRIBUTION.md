@@ -11,6 +11,7 @@ submission.
 | mcpub | `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net` | Registered via the `submit` tool at `https://mcpub.dev/mcp`; needs `GET /.well-known/mcp.json`. |
 | skillfoxx.ru | `https://skillfoxx.ru/en/mcp/fincontext-mcp` | Auto-created listing (outdated wording). |
 | Glama | `https://glama.ai/mcp/connectors/io.github.alterfo/fincontext-mcp` | Connector listing live 2026-12-17 (20:00 MSK); ownership claimed via GitHub (`alterfo`). Badge `/badges/score.svg`; backlink in the homepage footer. Categories Finance + ERP Systems. Test profile + Test Connection → Healthy (20:10 MSK), 2 open tools indexed with `title` + `readOnlyHint`. Support contact email saved; Publisher profile published (operator alterfo, First-party, docs, restrictions) → Discovery score 17% → 67%; Privacy policy → `/privacy` page added. |
+| LobeHub Marketplace | `https://lobehub.com/mcp/alterfo-fincontext-mcp` | Published via `lhm plugin publish` 2026-12-17: identifier `alterfo-fincontext-mcp@0.1.0`, status `published`; repo enrichment still processing. GitHub publisher connected as `alterfo`. |
 
 ## Waiting for review
 
