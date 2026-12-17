@@ -111,3 +111,9 @@ submission.
 - Published the Russian article "Кассовый разрыв селлера. Как посчитать за пять минут" under the already signed-in vc.ru account `alterfo`, topic «Личный опыт»: https://vc.ru/life/3330711-kak-rasschitat-kassovyy-razryv-sellera (200, title matches). It redirects from `/life/3330711-kassovyi-razryv-sellera-kak-poschitat-za-pyat-minut`.
 - The text repeats the Telegraph article: the formula, a worked example, the calculator link, five ways to close the gap, then FinContext MCP with the demo `/demo/mcp` link, the 49 000 ₽/year Pro license and the GitHub repo. URLs render as plain text, not as hyperlinks.
 - vc.ru uses Editor.js blocks. A clipboard paste arrived as cp1251 mojibake; `typeText` gave correct Cyrillic with one corrupted phrase («считают. вExcel») fixed via Cmd+F and verified by checksum. The first corrupted draft `3330708` was deleted.
+
+## Reddit removal check (2026-12-17 18:27Z)
+
+- The r/mcp post is hidden: the post page and the u/fincontext profile both say «Сожалеем, этот пост был удалён фильтрами Reddit». Account has 1 karma, age 0 days. Likely the new-account spam filter; the showcase flair and disclosure did not help.
+- Modmail to r/mcp was rejected twice with «You can't message that user.»: once from the encoded-link compose URL, once from the canonical sidebar link. No removal notice in the inbox.
+- Treat the Reddit showcase as not live. Plan: build karma through real participation before another post.
