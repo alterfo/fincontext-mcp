@@ -25,6 +25,7 @@ submission.
 | mcp.pub | 2026-12-17 | Submitted via a direct WPForms POST and fresh token (`wpforms[id]=56`). Confirmation: "Thanks. The repository has been queued for editorial review." Chrome could not load mcp.pub (ERR_TIMED_OUT). |
 | mcpharbor.dev | 2026-12-17 | POSTed the official `server.json` to `https://ai.mcpharbor.dev/api/v0/servers` → 202 accepted, status `pending` (maintainer review). |
 | Gemini CLI extension gallery | 2026-12-17 | Added `gemini-extension.json` (httpUrl → the MCP endpoint), `GEMINI.md`, and the repo topic `gemini-cli-extension`. The gallery crawler picks tagged repos daily. |
+| punkpeye/awesome-mcp-servers | 2026-12-17 | PR #23512 adds FinContext MCP to Finance & Fintech with the Glama connector badge. `check-submission` CI passed; awaiting maintainer merge. |
 
 ## Gaps
 
