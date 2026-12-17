@@ -59,6 +59,12 @@ submission.
 - mcp-catalog.ru: its About says the source snapshot is 05.08.2026 from awesome-mcp-servers, so FinContext is not listed. Sent an inclusion request to support@mcp-catalog.ru from kalinon7@gmail.com; Gmail showed "Сообщение отправлено."
 - mcpdoc.ru: Russian MCP catalog, FinContext is absent. Its linked GitHub repo `kaktaknet/mcpdoc.ru` returns 404 and the site exposes no submission path. No contact sent.
 
+## vc.ru comment (2026-12-17 19:33Z)
+
+- Commented as `alterfo` on the active self-promo thread «Поделитесь проектами, которые навайбкодили! ч.3»: https://vc.ru/marketplace/3295954-kassovyy-razryv-platezhnyy-kalendar?comment=9994233 (comment link in Chrome tree; page HTTP 200).
+- Followed its required template: «Юзеры: 3 уникальных посетителя лендинга, 0 платящих. Заработано: 0 ₽. Как продвигали: Хабр, vc.ru, Reddit, каталоги MCP, awesome-list. Подтверждаю, что вручную код не писался.»
+- Added the no-key demo, the calculator and the repo links. Comment count went 2 → 3; the new comment is visible as alterfo at 22:33 MSK with all links.
+
 ## Gaps
 
 - `GET /.well-known/mcp.json` is served for mcpub (`functions/mcp/index.js` + `infra/openapi.yaml.tftpl`).
