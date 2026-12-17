@@ -28,9 +28,10 @@ See `~/dev/ROUTING.md`. Personal project → opencode (`big-pickle`) by default.
 Security-sensitive by design — bank/accounting tokens are read-only and client-side only. Never
 introduce a path that sends those tokens or derived financial data back to a developer-controlled
 endpoint.
-- For a small hunk inside a repeated HTML template literal, use `edit` with a unique adjacent line;
-  a multi-file `apply_patch` needs a separate `*** Update File` header per file. A rejected patch
-  changes nothing, so split and retry with the exact current lines.
+- For a small hunk inside a repeated HTML template literal or test block, anchor on a unique adjacent
+  line or the test title and verify the change landed in the intended block. A multi-file
+  `apply_patch` needs a separate `*** Update File` header per file. A rejected patch changes
+  nothing, so split and retry with the exact current lines.
 - The Audit PDMM landing source is `landing-pdmm/`; `functions/mcp/pdmm-assets/` is its deployed
   copy. Keep them identical. Its `tokens.css`, `fonts.css`, `components.css` and `fonts/` are
   vendored from `../design-system`; refresh `tokens.css` and `components.css` from `dist/` when
