@@ -43,6 +43,9 @@ submission.
 | Perplexity Connectors | 2026-12-17 | Submitted the 8-page Perplexity Connector Submission form (Google Forms, 19:09Z). Confirmation: "Thank you for submitting your connector for evaluation." No personal follow-ups; email only if the connector goes live. Company: FinContext, individual developer; auth: API key `X-FinContext-Pro-Key`; Streamable HTTP; protocol 2025-06-18; endpoint `/mcp`; SVG logo + headline submitted. |
 | GitHub MCP Registry | 2026-12-17 | Sent the inclusion request email to partnerships@github.com at 19:14Z from kalinon7@gmail.com (Gmail confirms "Сообщение отправлено"). Official registry record `io.github.alterfo/fincontext-mcp` 0.1.1 active/isLatest; endpoint `/mcp`; API key via `X-FinContext-Pro-Key`; repo, docs and demo links included. Per the GitHub blog, this manual request is the step after publishing to the official MCP Registry. |
 
+| Sagargupta16/awesome-mcp-servers | 2026-12-17 | Issue [#1270](https://github.com/Sagargupta16/awesome-mcp-servers/issues/1270), Section Servers, Category Finance, Language JavaScript; starred the repo. All five quality checkboxes are true after the Apache-2.0 LICENSE. Awaiting the add-server bot/maintainer. |
+| AIAnytime/Awesome-MCP-Servers | 2026-12-17 | Issue [#1227](https://github.com/AIAnytime/Awesome-MCP-Servers/issues/1227): transport http (hosted remote), endpoint `/mcp`, category Finance & markets; starred the repo. Both confirmations checked after verifying the README has no FinContext or domain entry. Awaiting maintainer. |
+
 ## Gaps
 
 - `GET /.well-known/mcp.json` is served for mcpub (`functions/mcp/index.js` + `infra/openapi.yaml.tftpl`).
@@ -58,7 +61,6 @@ submission.
 - mcp.so, mcpfinder.org: paid.
 - PulseMCP: submissions paused; imports the official Registry when they reopen.
 - appcypher/awesome-mcp-servers: archived; PR cannot be created.
-- Awesome lists that require an OSS license: the product is proprietary.
 - Smithery: registry shutdown announced for 2026-10-31; not attempted.
 - mcpatlas.dev: its submit form posts to Formspree id `xformid`, which does not exist (404).
 - thedailyworkflow.com: /ru/mcp/submit redirects to Google sign-in (no account in the browser). Not listed.
