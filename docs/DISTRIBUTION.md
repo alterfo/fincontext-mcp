@@ -239,3 +239,8 @@ submission.
 - Live check: `/` returns 200 with the eyebrow and all the aligned descriptions; IndexNow accepted `/` with HTTP 200 at both endpoints.
 - Headless Chrome found no horizontal overflow at 390, 768, 900, 901, 1024, 1180 and 1280px; navigation is hidden below 901 and visible at 901. The final 1280px screenshot showed a readable hero.
 - Analytics after the checks: 11 uniques and 11 pageviews, but six rows from 21:28-21:31Z were our headless Chrome sessions, each with a fresh visitor id. Excluding them, external traffic remains 5 uniques, 5 pageviews, all `/`, with zero click events; support 0, orders one pending, 0 paid.
+
+## Licence client transport (2026-12-17 21:34Z)
+
+- [Cline's docs](https://docs.cline.bot/mcp/mcp-overview) require `type: "streamableHttp"` for remote JSON configs; the paid licence page and `docs/DEPLOY.md` example used `http`. Changed both, labelled the config for Cline and added regression assertions. Tests 379 passed. Commit `e5d1957`, deployed version `d4eeem7nar9v4ue9iekh`.
+- Built `mcp.zip` contains the corrected type and Cline note. Live `/buy` and the pending licence page return 200; the paid-page rendering is unit-tested because no paid order exists. No IndexNow submission: only a noindex licence page and docs changed.
