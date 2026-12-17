@@ -388,3 +388,9 @@ submission.
 - Gate: 39 suites / 415 tests, lint, build. Commit `ed1da71`; live function `d4el1m6qu1cnj2kh09et`. Read the existing pending order’s pay page without mutating it: new copy, polling script and `noindex` are present.
 - Presence-only payment check: `crypto_usdt_address` is set; `yookassa_shop_id` and `yookassa_secret_key` are empty. Live checkout therefore offers USDT only; card acquiring needs merchant credentials.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared. No IndexNow: pay page is `noindex`.
+
+## README first screen states price and live checkout (2026-12-17 22:34Z)
+
+- The README linked from both Habr articles never stated the licence price. Replaced the vague monetisation line with `49 000 ₽/год`, the two open and two Pro tools, literal public USDT-only checkout with automatic key delivery, and self-hosted-only YooKassa. Added a keyless demo CTA next to the priced buy CTA.
+- Gate: 39 suites / 415 tests, lint, build. Commit `56d8df4`; the GitHub README API returned the new price, demo link and payment terms. GitHub traffic API still reports 2 views / 1 unique from December 9–10; repo has 0 stars and 0 forks.
+- New attributed traffic: 13 unique rows, 13 pageviews, only `page` events. A new `habr.com` visit opened `/buy` at 22:32:37Z and produced no order or click event. The earlier 12 rows remain. Support 0, orders 1 pending, 0 paid, revenue 0 ₽.
