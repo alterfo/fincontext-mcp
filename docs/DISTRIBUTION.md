@@ -199,3 +199,10 @@ submission.
 - Verified live: `/demo` 200 HTML with four tool buttons and tracker; each `POST /demo` tool returned 200; `/demo/mcp` tools/list still returns four tools. Tests: 318 passed, lint clean.
 - `/stats`: 4 uniques, 4 pageviews, paths only `/`; the new visitor came from habr.com. Support: 0 new tickets. Orders: 1 pending smoke-test order, 0 paid, revenue 0 ₽.
 - 19:58Z: submitted all 8 live sitemap URLs, including `/demo`, to IndexNow. `api.indexnow.org` → HTTP 200, `yandex.com/indexnow` → HTTP 200.
+
+## Payment funnel hardening (2026-12-17 20:26Z)
+
+- Fixed browser CORS for `/mcp`, reused-USDT-transfer matching and six-decimal quote fallback.
+- Added the optional buyer licence email via Postbox and an exact-amount copy button.
+- After these changes resubmitted all 8 sitemap URLs to IndexNow: both endpoints returned HTTP 200.
+- `/stats`: 4 uniques, 4 pageviews, no click events; support tickets 0; orders one pending, 0 paid, revenue 0 ₽.

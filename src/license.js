@@ -123,6 +123,21 @@ function unlockedModules(licenseKey, opts = {}) {
   return result.valid ? result.modules : [];
 }
 
+function licenseExpiry(licenseKey) {
+  if (typeof licenseKey !== 'string') return null;
+  const parts = licenseKey.trim().split('.');
+  if (parts.length !== 2) return null;
+  try {
+    const payload = JSON.parse(b64urlToBuffer(parts[0]).toString('utf8'));
+    const ms = Number(payload.exp) * 1000;
+    if (!Number.isFinite(ms)) return null;
+    const date = new Date(ms);
+    return Number.isNaN(date.getTime()) ? null : date;
+  } catch (_err) {
+    return null;
+  }
+}
+
 function generateKeyPair() {
   const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
   return {
@@ -138,6 +153,7 @@ module.exports = {
   signLicense,
   verifyLicense,
   unlockedModules,
+  licenseExpiry,
   generateKeyPair,
   b64urlEncode,
 };

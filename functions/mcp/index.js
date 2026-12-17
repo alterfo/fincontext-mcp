@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const { handleMessage, makeError, ERROR } = require('../../src/mcp');
 const { createStore } = require('../../src/ydb');
 const { createOpenHandlers, createPremiumHandlers } = require('../../src/handlers');
-const { unlockedModules } = require('../../src/license');
+const { unlockedModules, licenseExpiry } = require('../../src/license');
 const { createDemoStore, demoMeta } = require('../../src/demo');
 const { recordLead } = require('../../src/leads');
 const { sendLicenseEmail } = require('../../src/license-email');
@@ -516,7 +516,16 @@ async function handleLicense(event) {
         licensePage({ status: order.status || 'pending', orderId: id, method: order.method || '' })
       );
     }
-    return htmlResponse(200, licensePage({ status: 'paid', license: order.license, email: order.email }));
+    const expiry = licenseExpiry(order.license);
+    return htmlResponse(
+      200,
+      licensePage({
+        status: 'paid',
+        license: order.license,
+        email: order.email,
+        expiresAt: expiry ? expiry.toISOString() : '',
+      })
+    );
   } catch (err) {
     console.log(`[LICENSE] failed: ${err.message}`);
     return response(500, { error: 'lookup_failed' }, CORS_HEADERS);

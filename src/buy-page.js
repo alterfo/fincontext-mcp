@@ -89,6 +89,19 @@ function licensePage(info) {
   const status = info && info.status;
   const orderId = String((info && info.orderId) || '');
   const cryptoPending = info && info.method === 'crypto' && orderId;
+  let validity = 'Ключ действует 12 месяцев.';
+  if (info && info.expiresAt) {
+    const expiry = new Date(info.expiresAt);
+    if (!Number.isNaN(expiry.getTime())) {
+      const label = new Intl.DateTimeFormat('ru-RU', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(expiry);
+      validity = expiry.getTime() <= Date.now() ? `Срок ключа истёк ${label}.` : `Ключ действует до ${label}.`;
+    }
+  }
   if (status === 'paid' && info.license) {
     return `<!DOCTYPE html>
 <html lang="ru">
@@ -102,7 +115,7 @@ function licensePage(info) {
 <main>
 <p class="brand">aprox</p>
 <h1>Оплата получена</h1>
-<p class="lead">Ключ действует 12 месяцев. Сохраните ключ и ссылку на эту страницу.</p>
+<p class="lead">${validity} Сохраните ключ и ссылку на эту страницу.</p>
 <textarea id="key" readonly>${escapeHtml(info.license)}</textarea>
 <p><button type="button" id="copy">Скопировать ключ</button></p>
 <p id="msg" class="msg" role="status"></p>

@@ -21,6 +21,21 @@ describe('buy page', () => {
     expect(html).toContain('FINCONTEXT_PRO_KEY');
   });
 
+  test('licensePage shows the actual key expiry date', () => {
+    const future = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      expiresAt: '2099-12-17T20:40:00.000Z',
+    });
+    expect(future).toContain('Ключ действует до 17 декабря 2099');
+    const past = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      expiresAt: '2000-01-01T00:00:00.000Z',
+    });
+    expect(past).toContain('Срок ключа истёк 1 января 2000');
+  });
+
   test('licensePage shows a waiting state for a pending order', () => {
     const html = licensePage({ status: 'pending' });
     expect(html).toContain('Ожидаем подтверждение оплаты');
