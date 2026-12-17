@@ -4,11 +4,11 @@ const { handler } = require('../functions/mcp/index');
 const { normalizeVisit, summarize, visitorId, ydbRequest } = require('../src/visits');
 
 const ROWS = [
-  { day: '2026-12-17', visitor: 'v1', event: 'page', source: 'habr' },
-  { day: '2026-12-17', visitor: 'v2', event: 'page', source: 'habr' },
-  { day: '2026-12-17', visitor: 'v1', event: 'page', source: 'tg' },
+  { day: '2026-12-17', visitor: 'v1', event: 'page', source: 'habr', path: '/' },
+  { day: '2026-12-17', visitor: 'v2', event: 'page', source: 'habr', path: '/' },
+  { day: '2026-12-17', visitor: 'v1', event: 'page', source: 'tg', path: '/buy' },
   { day: '2026-12-17', visitor: 'v1', event: 'lead' },
-  { day: '2026-12-16', visitor: 'v3', event: 'page', source: '' },
+  { day: '2026-12-16', visitor: 'v3', event: 'page', source: '', path: '/' },
 ];
 
 function post(body, extra = {}) {
@@ -52,6 +52,10 @@ describe('visit counter', () => {
     ]);
     expect(out.sources[0]).toEqual({ source: 'habr', uniques: 2, pageviews: 2 });
     expect(out.sources).toContainEqual({ source: '(direct)', uniques: 1, pageviews: 1 });
+    expect(out.paths).toEqual([
+      { path: '/', uniques: 3, pageviews: 3 },
+      { path: '/buy', uniques: 1, pageviews: 1 },
+    ]);
   });
 
   test('summarize filters by day range', () => {

@@ -56,6 +56,7 @@ function cashgapPage() {
 <p>Лицензия Pro — <strong>49 000 ₽ в год</strong>. <a href="/buy">Купить лицензию</a> · <a href="/support">Поддержка</a></p>
 </article>
 </main>
+<script src="/tracker.js"></script>
 </body>
 </html>`;
 }

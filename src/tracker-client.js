@@ -2,6 +2,7 @@
   'use strict';
 
   var KEY = 'aprox_vid';
+  var SOURCE_KEY = 'aprox_src';
   var ENDPOINT = '/t';
 
   function uuid() {
@@ -32,11 +33,20 @@
     try {
       var params = new URLSearchParams(window.location.search);
       var fromUtm = params.get('utm_source');
-      if (fromUtm) return fromUtm.slice(0, 60);
-      if (!document.referrer) return '';
-      var ref = new URL(document.referrer);
-      if (ref.hostname === window.location.hostname) return '';
-      return ref.hostname.slice(0, 60);
+      if (fromUtm) {
+        fromUtm = fromUtm.slice(0, 60);
+        window.sessionStorage.setItem(SOURCE_KEY, fromUtm);
+        return fromUtm;
+      }
+      if (document.referrer) {
+        var ref = new URL(document.referrer);
+        if (ref.hostname !== window.location.hostname) {
+          var host = ref.hostname.slice(0, 60);
+          window.sessionStorage.setItem(SOURCE_KEY, host);
+          return host;
+        }
+      }
+      return window.sessionStorage.getItem(SOURCE_KEY) || '';
     } catch (_err) {
       return '';
     }

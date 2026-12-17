@@ -95,11 +95,14 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   --data '{"TableName":"visits","AttributeDefinitions":[{"AttributeName":"id","AttributeType":"S"}],"KeySchema":[{"AttributeName":"id","KeyType":"HASH"}]}'
 ```
 
-- The visitor id is a random value in `localStorage` (`aprox_vid`). No IP, cookie
-  or email is stored in a visit row.
+- The visitor id is a random value in `localStorage` (`aprox_vid`). The tab session's
+  first external source is kept in `sessionStorage` (`aprox_src`) across internal
+  funnel page views. No IP, cookie or email is stored in a visit row.
 - Set `visits_token` in `terraform.tfvars` to read the numbers:
   `GET /stats?token=<visits_token>&days=30` returns JSON with `uniques`,
-  `pageviews`, `events`, per-day and per-source breakdowns.
+  `pageviews`, `events`, and per-day, per-source and per-path breakdowns.
+  The tracker loads on the landing and all server-rendered funnel pages:
+  `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/support`, `/privacy`.
 - Without `visits_token` the stats route answers 404. An unknown token gives 403.
 - The counter degrades quietly: if YDB is not configured, `POST /t` still
   answers 204 and only logs.

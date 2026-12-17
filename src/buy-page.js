@@ -80,6 +80,7 @@ ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
   });
 })();
 </script>
+<script src="/tracker.js"></script>
 </body>
 </html>`;
 }
@@ -115,6 +116,7 @@ document.getElementById('copy').addEventListener('click', function () {
   else if (document.execCommand('copy')) { done(); }
 });
 </script>
+<script src="/tracker.js"></script>
 </body>
 </html>`;
   }
@@ -143,6 +145,7 @@ document.getElementById('copy').addEventListener('click', function () {
   }, 15000);
 })();
 </script>
+<script src="/tracker.js"></script>
 </body>
 </html>`;
   }

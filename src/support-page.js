@@ -55,6 +55,7 @@ function supportPage() {
   });
 })();
 </script>
+<script src="/tracker.js"></script>
 </body>
 </html>`;
 }

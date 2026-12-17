@@ -159,6 +159,7 @@ function summarize(rows, range = {}) {
   const visitorsByDay = new Map();
   const pageviewsByDay = new Map();
   const bySource = new Map();
+  const byPath = new Map();
   const events = {};
   let pageviews = 0;
 
@@ -180,6 +181,10 @@ function summarize(rows, range = {}) {
       if (!bySource.has(source)) bySource.set(source, { source, uniques: new Set(), pageviews: 0 });
       bySource.get(source).pageviews += 1;
       if (visitor) bySource.get(source).uniques.add(visitor);
+      const pagePath = row.path || '(unknown)';
+      if (!byPath.has(pagePath)) byPath.set(pagePath, { path: pagePath, uniques: new Set(), pageviews: 0 });
+      byPath.get(pagePath).pageviews += 1;
+      if (visitor) byPath.get(pagePath).uniques.add(visitor);
     }
   }
 
@@ -198,6 +203,9 @@ function summarize(rows, range = {}) {
     sources: [...bySource.values()]
       .map((s) => ({ source: s.source, uniques: s.uniques.size, pageviews: s.pageviews }))
       .sort((a, b) => b.uniques - a.uniques),
+    paths: [...byPath.values()]
+      .map((p) => ({ path: p.path, uniques: p.uniques.size, pageviews: p.pageviews }))
+      .sort((a, b) => b.pageviews - a.pageviews || a.path.localeCompare(b.path)),
   };
 }
 

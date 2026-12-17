@@ -60,6 +60,7 @@ function calculatorPage() {
   });
 })();
 </script>
+<script src="/tracker.js"></script>
 </body>
 </html>`;
 }

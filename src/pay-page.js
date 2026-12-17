@@ -48,6 +48,7 @@ function payPage(order, info) {
   setInterval(check, 30000);
 })();
 </script>
+<script src="/tracker.js"></script>
 </body>
 </html>`;
 }
