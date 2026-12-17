@@ -1,0 +1,23 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+
+describe('MCP registry manifest', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'server.json'), 'utf8'));
+
+  test('public remote points to the frozen demo, not the empty production MCP', () => {
+    expect(manifest.remotes).toHaveLength(1);
+    expect(new URL(manifest.remotes[0].url).pathname).toBe('/demo/mcp');
+    expect(new URL(manifest.remotes[0].url).pathname).not.toBe('/mcp');
+    expect(manifest.description).toContain('frozen demo');
+  });
+
+  test('README warns that the published 0.1.1 record still names the empty endpoint', () => {
+    const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+    expect(readme).toContain('Опубликованная запись 0.1.1 ещё указывает на публичный `/mcp`');
+    expect(readme).toContain('Для демо используйте `/demo/mcp`');
+  });
+});

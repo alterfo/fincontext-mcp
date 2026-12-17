@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.alterfo/fincontext-mcp",
-  "description": "Self-hosted MCP for Russian SMB: cash position, payment check, reconciliation, cash-gap forecast.",
+  "description": "Self-hosted MCP for Russian SMB cash control; the public remote is a frozen demo, not company data.",
   "repository": {
     "url": "https://github.com/alterfo/fincontext-mcp",
     "source": "github",
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp"
+      "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp"
     }
   ],
   "title": "FinContext MCP",
