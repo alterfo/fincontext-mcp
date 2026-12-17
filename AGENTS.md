@@ -66,6 +66,8 @@ endpoint.
   version`. Create document tables with DynamoDB `CreateTable` (see `docs/DEPLOY.md`); only key
   attributes go in `AttributeDefinitions`. The `leads`, `visits` and `orders` tables are document
   tables.
+- `saveOrder` writes only whitelisted `orderItem` fields. Add every new order marker there and to
+  the `decodeItem(orderItem(...))` round-trip test; otherwise persistence silently drops it.
 - Local terraform: export `YC_TOKEN=$(yc iam create-token)` (the provider has no token in config);
   run `terraform init` and `npm test` with `HTTPS_PROXY=socks5h://127.0.0.1:3333`. Without the
   proxy the optional terraform validate test fails at init.
