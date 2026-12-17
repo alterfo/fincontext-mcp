@@ -8,6 +8,14 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
+const FALLBACK_PUBLIC_BASE_URL = 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
+
+function pageMeta(description, path) {
+  const base = (process.env.PUBLIC_BASE_URL || FALLBACK_PUBLIC_BASE_URL).replace(/\/+$/, '');
+  return `<meta name="description" content="${escapeHtml(description)}">
+<link rel="canonical" href="${escapeHtml(`${base}${path}`)}">`;
+}
+
 function formatRub(value) {
   const n = Number(value);
   if (!Number.isFinite(n)) return escapeHtml(value);
@@ -43,6 +51,7 @@ function buyPage(price, paymentNote = '', renewal = '') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Купить лицензию — FinContext MCP Pro</title>
+${pageMeta('Купить лицензию FinContext MCP Pro: прогноз кассового разрыва, сверка, алерты и коннекторы 1С и Контур. Оплата и выдача ключа на сайте.', '/buy')}
 <style>${PAGE_CSS}</style>
 </head>
 <body>
@@ -138,6 +147,7 @@ function licensePage(info) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ключ FinContext MCP Pro</title>
+<meta name="robots" content="noindex, nofollow">
 <style>${PAGE_CSS}</style>
 </head>
 <body>
@@ -189,6 +199,7 @@ if (configButton) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ожидаем оплату — FinContext MCP Pro</title>
+<meta name="robots" content="noindex, nofollow">
 <style>${PAGE_CSS}</style>
 </head>
 <body>
@@ -215,4 +226,4 @@ ${cryptoPending ? `<script>
   return null;
 }
 
-module.exports = { buyPage, licensePage, formatRub, escapeHtml, PAGE_CSS };
+module.exports = { buyPage, licensePage, formatRub, escapeHtml, pageMeta, PAGE_CSS };

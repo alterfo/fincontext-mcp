@@ -13,6 +13,7 @@ function payPage(order, info) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оплата лицензии — FinContext MCP Pro</title>
+<meta name="robots" content="noindex, nofollow">
 <style>${PAGE_CSS}</style>
 </head>
 <body>

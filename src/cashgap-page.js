@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS } = require('./buy-page');
+const { PAGE_CSS, pageMeta } = require('./buy-page');
 
 function cashgapPage() {
   return `<!DOCTYPE html>
@@ -9,8 +9,7 @@ function cashgapPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кассовый разрыв селлера Wildberries и Ozon: как посчитать — Aprox</title>
-<meta name="description" content="Кассовый разрыв селлера: формула, пример расчёта и пять способов закрыть разрыв до выплаты маркетплейса.">
-<link rel="canonical" href="https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/cashgap">
+${pageMeta('Кассовый разрыв селлера: формула, пример расчёта и пять способов закрыть разрыв до выплаты маркетплейса.', '/cashgap')}
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }

@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS } = require('./buy-page');
+const { PAGE_CSS, pageMeta } = require('./buy-page');
 
 const DEMO_CSS = `${PAGE_CSS}
   main { max-width: 820px; }
@@ -18,6 +18,7 @@ function demoPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Демо FinContext MCP — четыре инструмента на замороженных данных</title>
+${pageMeta('Попробуйте FinContext MCP без ключа: остаток денег, статус платежа, сверка и прогноз кассового разрыва на замороженных данных.', '/demo')}
 <style>${DEMO_CSS}</style>
 </head>
 <body>

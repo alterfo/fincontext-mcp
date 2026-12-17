@@ -191,8 +191,10 @@ function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
 ## SEO
 
 `GET /robots.txt` and `GET /sitemap.xml` are served by the function; the sitemap lists `/`, `/audit`,
-`/demo`, `/buy`, `/support`, `/calculator`, `/cashgap` and `/privacy` using `PUBLIC_BASE_URL`. The landing head carries
-canonical + Open Graph and a Product JSON-LD with price 49000 RUB. `GET
+`/demo`, `/buy`, `/support`, `/calculator`, `/cashgap` and `/privacy` using `PUBLIC_BASE_URL`.
+Every indexable page carries one meta description and one canonical URL built from
+`PUBLIC_BASE_URL`. The landing head also carries Open Graph and a Product JSON-LD with price
+49000 RUB. Order-specific `/license` and `/pay` pages are `noindex`. `GET
 /e51652d33e564e8d502422b50d9e6c1c.txt` is the IndexNow key; after a deploy submit the URLs to
 `https://api.indexnow.org/indexnow`. `GET /llms.txt` serves a plain-text description of both MCP
 endpoints, tools and pages for AI crawlers.

@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS } = require('./buy-page');
+const { PAGE_CSS, pageMeta } = require('./buy-page');
 
 function calculatorPage() {
   return `<!DOCTYPE html>
@@ -9,7 +9,7 @@ function calculatorPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор кассового разрыва селлера — Aprox</title>
-<meta name="description" content="Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.">
+${pageMeta('Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.', '/calculator')}
 <style>${PAGE_CSS}
   input[type=number] { width: 100%; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
