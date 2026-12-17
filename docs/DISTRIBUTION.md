@@ -131,3 +131,9 @@ submission.
 - Opened PR https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2215 adding `packages/finance-fintech/fincontext-mcp.json`: `@toolsdk-remote/fincontext-mcp`, streamable-http at the live `/mcp`, runtime `node`, license `Proprietary`.
 - Fork `alterfo/toolsdk-mcp-registry`, branch `fincontext-mcp`, commit `04c4192`. Starred the registry from alterfo and checked the Star confirmation in the PR body.
 - `node scripts/validate-registry.mjs --all`: 6852 files, 0 errors. CI: biome and Package Schema Check passed. Awaiting review.
+
+## AgentSkillz Directory (2026-12-17 18:47Z)
+
+- Submitted `skills/fincontext-cash-control/SKILL.md` (2.3 KB) at https://www.agentskillz.directory/submit. Source URL: the SKILL.md blob on the branch.
+- Signed in with GitHub (alterfo), read-only profile scope. The dashboard `/dashboard/skills` shows submission `fincontext-cash-control` with status `pending`; auto tags: AI & Machine Learning, finance, cash-flow, mcp, russian-smb.
+- The upload was attached through a `javascript:` URL that sets the file input's `files` from the real SKILL.md; the submit modal's OAuth state expired once (`please_restart_the_process`), then the sign-in flow worked.
