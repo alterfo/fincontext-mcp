@@ -381,3 +381,10 @@ submission.
 - Gate: 39 suites / 415 tests, lint, build. Commit `3ce01fe`; live function `d4ed60kaoc92h4m62ns6`. Live homepage has both `Product` and `FAQPage` schema; CDP at 390px shows `innerWidth=390`, `scrollWidth=390`, six visible FAQ questions and no added tracker visit. IndexNow accepted `/` at both endpoints (200/200).
 - Added repository topics `tochka`, `moysklad`, `cash-flow`, `financial-data`; all ten existing topics remain.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared.
+
+## Payment confirmation copy matches polling behavior (2026-12-17 22:31Z)
+
+- The USDT pay page said the licence page would refresh itself, but this page actually polls `/crypto/status` every 30 seconds and redirects. Reworded it to state the actual polling and redirect, and added regression assertions for both the copy and `setInterval(check, 30000)`.
+- Gate: 39 suites / 415 tests, lint, build. Commit `ed1da71`; live function `d4el1m6qu1cnj2kh09et`. Read the existing pending order’s pay page without mutating it: new copy, polling script and `noindex` are present.
+- Presence-only payment check: `crypto_usdt_address` is set; `yookassa_shop_id` and `yookassa_secret_key` are empty. Live checkout therefore offers USDT only; card acquiring needs merchant credentials.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared. No IndexNow: pay page is `noindex`.
