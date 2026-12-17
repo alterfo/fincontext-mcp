@@ -11,4 +11,5 @@ test('the MCP bundle includes its QR runtime dependency', () => {
   const zip = fs.readFileSync(path.join(root, 'infra', 'build', 'mcp.zip')).toString('latin1');
   expect(zip).toContain('node_modules/qrcode-generator/package.json');
   expect(zip).toContain('node_modules/qrcode-generator/dist/qrcode.js');
+  expect(zip).not.toContain('src/landing.js');
 });

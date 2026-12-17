@@ -42,6 +42,8 @@ endpoint.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
 - The homepage is the FinContext MCP page, not the old Aprox consulting offer. List only Tochka and
   MoySklad as connectors; do not restore Wildberries/Ozon/1C API claims, setup fees or retainers.
+- The homepage source is `landing-aprox/index.html`, copied to `functions/mcp/aprox-assets`.
+  `src/landing.js` was the retired prototype and was deleted; do not restore it.
 - Keep the static homepage meta, Open Graph, Twitter and Product JSON-LD descriptions identical.
   The old "селлеров Wildberries и Ozon" wording survived a visible-copy update in those four fields.
 - Change a homepage title or description by replacing the shared literal across all fields; the
