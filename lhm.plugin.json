@@ -2,10 +2,10 @@
   "author": "alterfo",
   "authorUrl": "https://github.com/alterfo",
   "cloudEndpoint": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp",
-  "description": "Neutral, self-hosted, open-core MCP server giving an AI agent a consolidated financial picture of a Russian SMB across banks and accounting.",
+  "description": "Self-hosted MCP for Russian SMB finance: consolidated cash across bank accounts, payment check, reconciliation and a cash-gap forecast.",
   "homepage": "https://github.com/alterfo/fincontext-mcp",
   "identifier": "alterfo-fincontext-mcp",
-  "name": "fincontext-mcp",
+  "name": "FinContext MCP",
   "prompts": [],
   "resources": [],
   "tags": [
@@ -92,5 +92,21 @@
       }
     }
   ],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "icon": "💰",
+  "category": "business",
+  "localizations": [
+    {
+      "locale": "ru-RU",
+      "name": "FinContext MCP",
+      "description": "Self-hosted MCP для российского бизнеса: реальный остаток денег на счетах, проверка платежа, сверка выписки и прогноз кассового разрыва.",
+      "tags": [
+        "mcp",
+        "финансы",
+        "кассовый разрыв",
+        "сверка",
+        "яндекс-облако"
+      ]
+    }
+  ]
 }
