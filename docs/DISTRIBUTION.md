@@ -104,3 +104,4 @@ submission.
 - Added `POST /demo/mcp` (Streamable HTTP, stateless) — the same JSON-RPC handler on the frozen demo store, all four tools unlocked without a key. Tool results get `demo: true` and a leading `DEMO: frozen sample data, not a real company.` warning; `initialize` returns `serverInfo.name: fincontext-mcp-demo` and an instructions note.
 - Added the path to `infra/openapi.yaml.tftpl` and mentioned it in the landing MCP block and the README. Tests: 314 passed, eslint clean.
 - Live: `initialize` 200; `tools/list` returns get_cash_position, check_payment, cashgap_forecast, reconcile; `get_cash_position` → 1 800 000 000 RUB with `demo: true`; `reconcile` → 6 matches; `OPTIONS /demo/mcp` → 204. `/mcp` without a licence still lists only the two open tools.
+- Commented the demo link on the r/mcp post: https://www.reddit.com/r/mcp/comments/1yn9ese/comment/19u9rg2i53lt1/
