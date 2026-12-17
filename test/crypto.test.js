@@ -4,7 +4,7 @@ const https = require('https');
 const { EventEmitter } = require('events');
 const { Readable } = require('stream');
 const { handler } = require('../functions/mcp/index');
-const { cryptoAmount, findMatchingTransfer } = require('../src/crypto');
+const { cryptoAmount, uniqueCryptoAmount, findMatchingTransfer } = require('../src/crypto');
 const { generateKeyPair, verifyLicense } = require('../src/license');
 
 function installHttps(router) {
@@ -38,6 +38,12 @@ describe('crypto checkout', () => {
   test('cryptoAmount adds a unique cents suffix', () => {
     expect(cryptoAmount('49000.00', 83.2852, () => 0)).toBe('588.35');
     expect(cryptoAmount('49000.00', 83.2852, () => 0.99)).toBe('589.33');
+  });
+
+  test('uniqueCryptoAmount skips amounts already quoted to pending orders', () => {
+    expect(uniqueCryptoAmount('49000.00', 83.2852, ['588.35'], () => 0)).toBe('588.36');
+    const all = Array.from({ length: 99 }, (_, i) => ((58834 + i + 1) / 100).toFixed(2));
+    expect(() => uniqueCryptoAmount('49000.00', 83.2852, all, () => 0)).toThrow('crypto_amount_exhausted');
   });
 
   test('findMatchingTransfer matches only the exact incoming transfer', () => {
@@ -90,6 +96,7 @@ describe('crypto checkout', () => {
       return { status: 404, json: {} };
     });
 
+    const random = jest.spyOn(Math, 'random').mockReturnValue(0);
     try {
       const buyRes = await handler({
         httpMethod: 'POST',
@@ -101,6 +108,16 @@ describe('crypto checkout', () => {
       expect(buy.method).toBe('crypto');
       expect(buy.confirmation_url).toBe(`/pay?order=${buy.order}`);
       expect(Number(buy.amount_usdt)).toBeGreaterThan(588);
+
+      const secondBuyRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'second-buyer@shop.ru' }),
+      });
+      expect(secondBuyRes.statusCode).toBe(200);
+      const secondBuy = JSON.parse(secondBuyRes.body);
+      expect(secondBuy.amount_usdt).not.toBe(buy.amount_usdt);
+      expect(Number(secondBuy.amount_usdt) - Number(buy.amount_usdt)).toBeCloseTo(0.01, 8);
 
       const payRes = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
       expect(payRes.statusCode).toBe(200);
@@ -145,6 +162,7 @@ describe('crypto checkout', () => {
       const redirect = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
       expect(redirect.statusCode).toBe(302);
     } finally {
+      random.mockRestore();
       fake.restore();
       for (const key of Object.keys(env)) {
         if (saved[key] === undefined) delete process.env[key];
@@ -203,8 +221,9 @@ describe('crypto checkout', () => {
       const buyB = JSON.parse(
         (await handler({ httpMethod: 'POST', path: '/buy', body: JSON.stringify({ email: 'b@shop.ru' }) })).body
       );
-      expect(buyA.amount_usdt).toBe(buyB.amount_usdt);
+      expect(buyA.amount_usdt).not.toBe(buyB.amount_usdt);
       expect(buyA.order).not.toBe(buyB.order);
+      orders.get(buyB.order).amount_usdt.S = buyA.amount_usdt;
 
       transfers = [
         {

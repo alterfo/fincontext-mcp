@@ -32,6 +32,18 @@ function cryptoAmount(priceRub, rubPerUsd, random = Math.random) {
   return ((cents + suffix) / 100).toFixed(2);
 }
 
+function uniqueCryptoAmount(priceRub, rubPerUsd, taken = [], random = Math.random) {
+  const cents = Math.round((Number(priceRub) / rubPerUsd) * 100);
+  const used = new Set(Array.from(taken, String));
+  const start = Math.floor(random() * 99);
+  for (let i = 0; i < 99; i += 1) {
+    const suffix = 1 + ((start + i) % 99);
+    const amount = ((cents + suffix) / 100).toFixed(2);
+    if (!used.has(amount)) return amount;
+  }
+  throw new Error('crypto_amount_exhausted');
+}
+
 async function scanTransfers(cfg, sinceMs) {
   const url =
     `${cfg.tronGridBase}/v1/accounts/${cfg.address}/transactions/trc20` +
@@ -60,6 +72,7 @@ module.exports = {
   cryptoAvailable,
   fetchRubPerUsd,
   cryptoAmount,
+  uniqueCryptoAmount,
   scanTransfers,
   findMatchingTransfer,
   USDT_CONTRACT,

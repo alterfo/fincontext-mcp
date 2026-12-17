@@ -146,8 +146,9 @@ In the YooKassa dashboard set the HTTP notification URL to
 ### USDT (TRC-20) checkout
 
 When YooKassa is not configured and `crypto_usdt_address` is set, `POST /buy` creates a crypto
-order: it converts `license_price` at the CBR USD rate and adds a unique cents suffix. The buyer
-gets `/pay?order=<id>` with the exact amount and address. `GET /crypto/status?order=<id>` scans
+order: it converts `license_price` at the CBR USD rate and chooses a cents suffix unused by every
+pending order. A failed order scan or an exhausted suffix range returns `502 crypto_create_failed`.
+The buyer gets `/pay?order=<id>` with the exact amount and address. `GET /crypto/status?order=<id>` scans
 TronGrid for the matching confirmed USDT transfer and signs the license on match. One transfer can pay at most one order: the matcher skips any `transaction_id` already stored as `payment_id` on a paid order (both in `/crypto/status` and in the timer), and a failed orders scan leaves the order `pending`. `GET /pay`
 redirects to `/license?order=<id>` after payment.
 

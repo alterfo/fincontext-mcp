@@ -29,7 +29,7 @@ const {
   cryptoConfig,
   cryptoAvailable,
   fetchRubPerUsd,
-  cryptoAmount,
+  uniqueCryptoAmount,
   scanTransfers,
   findMatchingTransfer,
 } = require('../../src/crypto');
@@ -403,7 +403,9 @@ async function handleBuy(event) {
   if (useCrypto) {
     try {
       const rate = await fetchRubPerUsd(ccfg);
-      order.amount_usdt = cryptoAmount(order.amount, rate);
+      const pending = await scanOrders(cfg);
+      const taken = pending.filter((o) => o.status !== 'paid' && o.amount_usdt).map((o) => o.amount_usdt);
+      order.amount_usdt = uniqueCryptoAmount(order.amount, rate, taken);
       await saveOrder(cfg, order);
       return response(
         200,
