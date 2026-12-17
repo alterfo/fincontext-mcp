@@ -8,8 +8,8 @@ function cashgapPage() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кассовый разрыв селлера Wildberries и Ozon: как посчитать — Aprox</title>
-${pageMeta('Кассовый разрыв селлера: формула, пример расчёта и пять способов закрыть разрыв до выплаты маркетплейса.', '/cashgap', 'Кассовый разрыв селлера Wildberries и Ozon: как посчитать — Aprox')}
+<title>Кассовый разрыв селлера Wildberries и Ozon: как посчитать — FinContext MCP</title>
+${pageMeta('Кассовый разрыв селлера: формула, пример расчёта и пять способов закрыть разрыв до выплаты маркетплейса.', '/cashgap', 'Кассовый разрыв селлера Wildberries и Ozon: как посчитать — FinContext MCP')}
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }
@@ -18,7 +18,7 @@ ${pageMeta('Кассовый разрыв селлера: формула, при
 <body>
 <main>
 <article>
-<p class="brand">aprox</p>
+<p class="brand">FinContext MCP</p>
 <h1>Кассовый разрыв селлера: как посчитать и закрыть</h1>
 <p class="lead">Деньги на закупку и налоги нужны сейчас. Выплата Wildberries придёт через две недели. Вот как посчитать разрыв и что с ним делать.</p>
 

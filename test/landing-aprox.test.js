@@ -24,7 +24,7 @@ describe('aprox landing', () => {
   test('landing exposes the served social preview image', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     const description =
-      'FinContext MCP (Aprox) — MCP-сервер для контроля живых денег селлеров Wildberries и Ozon. Демо без ключа, self-hosted в вашей инфраструктуре.';
+      'FinContext MCP — self-hosted MCP-сервер для селлеров Wildberries и Ozon: остаток на счетах, статус платежа, сверка с учётом и прогноз кассового разрыва. Демо без ключа.';
     expect(home.body).toContain(`<meta name="description" content="${description}" />`);
     expect(home.body).toContain(`<meta property="og:description" content="${description}" />`);
     expect(home.body).toContain(`<meta name="twitter:description" content="${description}" />`);
@@ -73,6 +73,20 @@ describe('aprox landing', () => {
     const hashLinks = [...home.body.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
     expect(hashLinks.length).toBeGreaterThan(0);
     expect(hashLinks.filter((id) => !ids.has(id))).toEqual([]);
+  });
+
+  test('every public page carries only the FinContext MCP brand', async () => {
+    const paths = ['/', '/demo', '/calculator', '/cashgap', '/buy', '/support', '/privacy'];
+    for (const pagePath of paths) {
+      const res = await handler({ httpMethod: 'GET', path: pagePath });
+      expect(res.body).not.toMatch(/>\s*(?:aprox|Aprox)\s*</);
+      expect(res.body).not.toContain('(Aprox)');
+      expect(res.body).not.toContain('— Aprox');
+    }
+    const calculator = await handler({ httpMethod: 'GET', path: '/calculator' });
+    expect(calculator.body).toContain('<title>Калькулятор кассового разрыва селлера — FinContext MCP</title>');
+    const cashgap = await handler({ httpMethod: 'GET', path: '/cashgap' });
+    expect(cashgap.body).toContain('<title>Кассовый разрыв селлера Wildberries и Ozon: как посчитать — FinContext MCP</title>');
   });
 
   test('landing script survives missing optional DOM nodes', () => {

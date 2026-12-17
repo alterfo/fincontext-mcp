@@ -92,7 +92,7 @@ describe('MCP FaaS handler', () => {
     const res = await handler({ httpMethod: 'GET', path: '/' });
     expect(res.statusCode).toBe(200);
     expect(res.headers['Content-Type']).toMatch(/text\/html/);
-    expect(res.body).toContain('Aprox');
+    expect(res.body).toContain('FinContext MCP');
     expect(res.body).toContain('Wildberries');
     expect(res.body).toContain('/styles.css');
     expect(res.body).toContain('/app.js');
@@ -112,7 +112,7 @@ describe('MCP FaaS handler', () => {
     const res = await handler({ httpMethod: 'GET', path: '/?utm=x' });
     expect(res.statusCode).toBe(200);
     expect(res.headers['Content-Type']).toMatch(/text\/html/);
-    expect(res.body).toContain('Aprox');
+    expect(res.body).toContain('FinContext MCP');
   });
 
   test('routes via requestContext.path when event.path is absent', async () => {

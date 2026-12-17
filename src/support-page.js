@@ -14,7 +14,7 @@ ${pageMeta('Поддержка FinContext MCP: опишите проблему �
 </head>
 <body>
 <main>
-<p class="brand">aprox</p>
+<p class="brand">FinContext MCP</p>
 <h1>Поддержка FinContext MCP</h1>
 <p class="lead">Опишите, что не работает: версию, шаг установки и текст ошибки.</p>
 <form id="supportForm">

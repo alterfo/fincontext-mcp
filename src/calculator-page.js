@@ -8,8 +8,8 @@ function calculatorPage(price = '49000.00') {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Калькулятор кассового разрыва селлера — Aprox</title>
-${pageMeta('Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.', '/calculator', 'Калькулятор кассового разрыва селлера — Aprox')}
+<title>Калькулятор кассового разрыва селлера — FinContext MCP</title>
+${pageMeta('Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.', '/calculator', 'Калькулятор кассового разрыва селлера — FinContext MCP')}
 <style>${PAGE_CSS}
   input[type=number] { width: 100%; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -20,7 +20,7 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
 </head>
 <body>
 <main>
-<p class="brand">aprox</p>
+<p class="brand">FinContext MCP</p>
 <h1>Калькулятор кассового разрыва</h1>
 <p class="lead">Посчитайте, на сколько дней хватит денег на счетах, если выплата Wildberries или Ozon задержится.</p>
 <form id="calcForm">
@@ -34,7 +34,7 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
 </form>
 <div id="result" class="result" hidden></div>
 <p class="fine"><a href="/cashgap" data-track="cta_article_calculator">Как посчитать кассовый разрыв: статья</a></p>
-<p class="fine">Расчёт грубый: без налогов, процентов по кредитам и сезонности. Aprox считает разрыв точнее — по вашим счетам и выплатам.</p>
+<p class="fine">Расчёт грубый: без налогов, процентов по кредитам и сезонности. FinContext MCP считает разрыв точнее — по вашим счетам и выплатам.</p>
 <p class="fine"><a href="/demo" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · <a href="/buy" data-track="cta_buy_calculator">Лицензия Pro — ${formatRub(price)} в год</a> · <a href="/support" data-track="cta_support_calculator">Поддержка</a></p>
 </main>
 <script>

@@ -29,7 +29,7 @@ function pageMeta(description, path, title = '') {
     `<meta property="og:image" content="${image}">`,
     '<meta property="og:image:width" content="400">',
     '<meta property="og:image:height" content="400">',
-    '<meta property="og:image:alt" content="Aprox — FinContext MCP">',
+    '<meta property="og:image:alt" content="FinContext MCP">',
     '<meta name="twitter:card" content="summary">',
     `<meta name="twitter:description" content="${escapeHtml(description)}">`,
     `<meta name="twitter:image" content="${image}">`
@@ -145,7 +145,7 @@ ${pageMeta('Купить лицензию FinContext MCP Pro: прогноз к�
 </head>
 <body>
 <main>
-<p class="brand">aprox</p>
+<p class="brand">FinContext MCP</p>
 <h1>FinContext MCP Pro</h1>
 <p class="lead">Лицензия на 12 месяцев. Открывает прогноз кассового разрыва, сверку и алерты в ответе прогноза.</p>
 <p class="price">${formatRub(price)} <span>в год</span></p>
@@ -264,7 +264,7 @@ function licensePage(info) {
 </head>
 <body>
 <main>
-<p class="brand">aprox</p>
+<p class="brand">FinContext MCP</p>
 <h1>Оплата получена</h1>
 <p class="lead">${validity} Сохраните ключ и ссылку на эту страницу.</p>
 ${renewalLink}
@@ -331,7 +331,7 @@ document.getElementById('download').addEventListener('click', function () {
 </head>
 <body>
 <main>
-<p class="brand">aprox</p>
+<p class="brand">FinContext MCP</p>
 <h1>Ожидаем подтверждение оплаты</h1>
 <p class="lead">${cryptoPending ? 'Платёж проверяется автоматически. Страница обновится сама.' : 'После оплаты обновите эту страницу — она покажет ключ.'}</p>
 ${cryptoPending ? `<p class="fine">Не отправляли платёж? <a href="/pay?order=${escapeHtml(encodeURIComponent(orderId))}">Вернуться к оплате</a>.</p>` : ''}

@@ -29,7 +29,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 </head>
 <body>
 <main>
-<p class="brand"><a href="/" style="color:inherit;text-decoration:none">aprox</a></p>
+<p class="brand"><a href="/" style="color:inherit;text-decoration:none">FinContext MCP</a></p>
 <h1>Демо FinContext MCP</h1>
 <p class="lead">Вымышленная компания, данные за 2 августа 2026. Ключ не нужен: все четыре инструмента открыты.</p>
 <p>Нажмите кнопку. Ответ вернёт тот же обработчик, который доступен MCP-клиенту на <code>POST /demo/mcp</code>.</p>

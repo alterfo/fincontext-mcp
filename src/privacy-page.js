@@ -14,9 +14,9 @@ ${pageMeta('Политика конфиденциальности FinContext MCP
 </head>
 <body>
 <main>
-<p class="brand">aprox</p>
+<p class="brand">FinContext MCP</p>
 <h1>Политика конфиденциальности</h1>
-<p class="lead">Сайт FinContext MCP (Aprox) и его серверные функции.</p>
+<p class="lead">Сайт FinContext MCP и его серверные функции.</p>
 
 <h2>Что собираем</h2>
 <ul>

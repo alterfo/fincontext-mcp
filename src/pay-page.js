@@ -27,7 +27,7 @@ function payPage(order, info) {
 </head>
 <body>
 <main>
-<p class="brand">aprox</p>
+<p class="brand">FinContext MCP</p>
 <h1>Оплата лицензии</h1>
 <p class="lead">Переведите ровно <strong>${amount} USDT</strong> в сети Tron (TRC-20) на адрес ниже.</p>
 <textarea id="address" readonly>${address}</textarea>
