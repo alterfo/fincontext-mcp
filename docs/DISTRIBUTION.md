@@ -137,3 +137,4 @@ submission.
 - Submitted `skills/fincontext-cash-control/SKILL.md` (2.3 KB) at https://www.agentskillz.directory/submit. Source URL: the SKILL.md blob on the branch.
 - Signed in with GitHub (alterfo), read-only profile scope. The dashboard `/dashboard/skills` shows submission `fincontext-cash-control` with status `pending`; auto tags: AI & Machine Learning, finance, cash-flow, mcp, russian-smb.
 - The upload was attached through a `javascript:` URL that sets the file input's `files` from the real SKILL.md; the submit modal's OAuth state expired once (`please_restart_the_process`), then the sign-in flow worked.
+- 18:49Z: first referral visit from the article — `/stats` now has uniques 3, pageviews 3, source `habr.com` 1 (before: 2 direct).
