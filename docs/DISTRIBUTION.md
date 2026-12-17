@@ -337,3 +337,10 @@ submission.
 - Search results mixed this project with the unrelated US FinContext (Plaid) MCP; one third-party directory also still claimed 1C and Kontur Pro connectors. The homepage title now names Точка and МойСклад, the visible lead says российский малый бизнес, and the description names only the shipped tools. Added matching `twitter:title` and kept title/social/Product descriptions aligned.
 - Gate: 39 suites, 413 tests, lint, build. Commit `cb921ba`, deployed version `d4ekveoi3on7v1chqmir`. Live title, OG, Twitter, Product description and lead agree. CDP found no page-level overflow at 390 or 901px with tracking blocked. IndexNow accepted `/` at both endpoints.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer or conversation appeared.
+
+## Corrected public connector scope in README and llms.txt (2026-12-17 22:16Z)
+
+- The third-party SkillFoxx catalog claimed a proprietary product, YooKassa and 1C/Kontur Pro connectors. The public README still said "ко всем банкам" and "токены банков", which fed that overclaim. Replaced both with Точка and МойСклад only and an explicit no-1C/Kontur/Wildberries/Ozon statement.
+- Added a `Current scope` section to `/llms.txt`: only Tochka and MoySklad connectors, Apache-2.0 code with two free tools, Pro reconcile/forecast/alerts, and self-hosted-only hosting. Regression tests now lock these facts and reject the all-banks wording.
+- Gate: 39 suites, 413 tests, lint, build. Commit `3dd2627`, deployed version `d4e8g63eqt2tnfgrog7j`. Live `/llms.txt` contains all four scope facts; the pushed README at that commit has the corrected wording. IndexNow accepted `/llms.txt` at both endpoints.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared.
