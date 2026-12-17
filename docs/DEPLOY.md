@@ -104,6 +104,8 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   The tracker loads on the landing and all server-rendered funnel pages:
   `/demo`, `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/support`,
   `/privacy`.
+- Every internal landing link to `/buy`, `/demo`, `/calculator` and `/support` carries a
+  `data-track` event, so a click is recorded separately from the page view.
 - Without `visits_token` the stats route answers 404. An unknown token gives 403.
 - The counter degrades quietly: if YDB is not configured, `POST /t` still
   answers 204 and only logs.

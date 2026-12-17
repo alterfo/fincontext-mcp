@@ -49,6 +49,18 @@ describe('aprox landing', () => {
     expect(res.body).toContain('Лицензия Pro');
   });
 
+  test('landing tracks every link into the funnel pages', async () => {
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    for (const pathName of ['/buy', '/demo', '/calculator', '/support']) {
+      const links = home.body.match(new RegExp(`<a\\b[^>]*href="${pathName}"[^>]*>`, 'g')) || [];
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) expect(link).toContain('data-track="');
+    }
+    for (const event of ['cta_buy_mcp', 'cta_buy_license', 'cta_calculator_license', 'cta_support_license']) {
+      expect(home.body).toContain(`data-track="${event}"`);
+    }
+  });
+
   test('landing sends visitors to the browser demo', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     expect(home.body).toContain('data-track="cta_demo_hero"');
