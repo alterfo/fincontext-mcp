@@ -39,6 +39,8 @@ endpoint.
   MoySklad as connectors; do not restore Wildberries/Ozon/1C API claims, setup fees or retainers.
 - Keep the static homepage meta, Open Graph, Twitter and Product JSON-LD descriptions identical.
   The old "селлеров Wildberries и Ozon" wording survived a visible-copy update in those four fields.
+- Change a homepage title or description by replacing the shared literal across all fields; the
+  Product JSON-LD key order differs, so a multi-field hunk with that long line fails to match.
 - Public pages use the FinContext MCP brand only. `aprox` survives in internal paths and the
   `aproxTrack` global, not in visible copy, titles or metadata.
 - `/connect` is the public Cline/Streamable HTTP guide. Keep its demo URL, JSON shape and Pro-key

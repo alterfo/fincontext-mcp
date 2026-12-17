@@ -170,6 +170,13 @@ describe('seo routes', () => {
       expect(llms.body).toContain('https://example.test/demo');
       expect(llms.body).toContain('RUB/year; the key is issued after payment confirmation');
       expect(llms.body).toContain('how many days the cash lasts when a marketplace payout is delayed');
+      expect(llms.body).toContain(
+        'Implemented connectors: Tochka and MoySklad only. No 1C, Kontur, Wildberries or Ozon API connectors.'
+      );
+      expect(llms.body).toContain(
+        'Code: Apache-2.0. Pro license unlocks reconcile, cashgap_forecast and alerts; get_cash_position and check_payment need no key.'
+      );
+      expect(llms.body).toContain('Hosting: self-hosted in the customer Yandex Cloud. No managed production service.');
       expect(llms.body).not.toContain('cost of the license');
       expect(llms.body).not.toContain('1C-Kontur');
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });
@@ -288,6 +295,10 @@ describe('installation docs', () => {
     expect(deploy).toContain('"type": "streamableHttp"');
     expect(deploy).not.toContain('"type": "http"');
     expect(readme).toContain('%2Fdemo%2Fmcp');
+    expect(readme).toContain('подключает AI-агента к Точке и МойСклад');
+    expect(readme).toContain('Других коннекторов пока нет: к 1С, Контуру, Wildberries и Ozon API-подключений нет.');
+    expect(readme).not.toContain('ко всем банкам');
+    expect(readme).toContain('токены Точки и МойСклад (read-only)');
     expect(readme).not.toContain('1С-Контур');
   });
 });
