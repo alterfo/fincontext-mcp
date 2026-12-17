@@ -45,7 +45,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг</button></p>
 <p class="fine">Для Cline: MCP Servers → Add Server → Remote (Streamable HTTP), имя <code>fincontext</code>, URL выше, заголовки пустые.</p>
-<p class="fine"><a href="/buy" data-track="cta_buy_demo">Купить лицензию Pro — 49 000 ₽/год</a> · <a href="/">На главную</a> · <a href="/calculator">Калькулятор</a> · <a href="/support">Поддержка</a></p>
+<p class="fine"><a href="/buy" data-track="cta_buy_demo">Купить лицензию Pro — 49 000 ₽/год</a> · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
 </main>
 <script>
 ${COPY_HELPER}

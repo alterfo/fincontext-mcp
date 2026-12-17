@@ -84,4 +84,17 @@ describe('analytics coverage', () => {
     });
     expect(checkout[0]).toMatchObject({ t: 'page', p: '/buy', s: 'habr.com' });
   });
+
+  test('every funnel link on every public content page carries a click event', async () => {
+    const { handler } = require('../functions/mcp/index');
+    for (const pagePath of ['/', '/demo', '/calculator', '/cashgap', '/buy', '/support', '/privacy']) {
+      const res = await handler({ httpMethod: 'GET', path: pagePath });
+      const anchors = [...res.body.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+      const funnel = anchors.filter((a) =>
+        /href="\/(buy|demo|calculator|support|privacy)(?:[?#][^"]*)?"/.test(a)
+      );
+      expect(funnel.length).toBeGreaterThan(0);
+      for (const anchor of funnel) expect(anchor).toContain('data-track="');
+    }
+  });
 });

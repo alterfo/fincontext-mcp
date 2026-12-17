@@ -36,7 +36,7 @@ ${pageMeta('Политика конфиденциальности FinContext MCP
 
 <h2>Изменения</h2>
 <p>Актуальная версия всегда на этой странице. Обновлено 17 декабря 2026.</p>
-<p class="fine"><a href="/">На главную</a> · <a href="/support">Поддержка</a> · <a href="/buy">Купить лицензию</a></p>
+<p class="fine"><a href="/">На главную</a> · <a href="/support" data-track="cta_support_privacy">Поддержка</a> · <a href="/buy" data-track="cta_buy_privacy">Купить лицензию</a></p>
 </main>
 <script src="/tracker.js"></script>
 </body>

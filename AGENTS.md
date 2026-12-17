@@ -65,10 +65,13 @@ endpoint.
 
 - The visit counter is self-hosted in the same Cloud Function and YDB as the leads. No third-party
   analytics account. Use the existing `/t` endpoint and `visits` table; do not add Yandex Metrika.
-- Every homepage link to `/buy`, `/demo`, `/calculator` or `/support` must carry `data-track`; the
-  landing test checks every matching anchor, including navigation links.
+- Every link on a public server-rendered page to `/buy`, `/demo`, `/calculator`, `/support` or
+  `/privacy` must carry `data-track`; the analytics test checks every matching anchor.
 - Headless-browser checks on the live site execute `/tracker.js` and add visit rows. Block
   `/tracker.js` or separate those rows before reporting traffic; never present them as external visits.
+- For a 390px layout check, use CDP `Emulation.setDeviceMetricsOverride` and require
+  `document.documentElement.scrollWidth === innerWidth`. Chrome `--window-size=390` can crop a
+  wider viewport; a table with horizontal scroll inside `.table-wrap` is still page-safe.
 
 ## Distribution log
 
