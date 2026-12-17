@@ -9,7 +9,7 @@ SMB: live cash position across all bank accounts, payment status, cash-gap forec
 statement-vs-books reconciliation. Client deploys it into their own Yandex Cloud via Terraform; bank/
 accounting tokens stay in the client's Lockbox, never reach the developer. Stack: Yandex Cloud
 Functions + API Gateway + YDB + Lockbox, JS. Apache-2.0 code — base connectors free, Pro license
-unlocks reconciliation/forecast/1C-Kontur/alerts, billed via YooKassa.
+unlocks reconciliation, forecast and alerts, billed via YooKassa.
 
 Full plan: `docs/PLAN.md`. Deploy + security model: `docs/DEPLOY.md`. Env vars/setup: `docs/SETUP.md`.
 
@@ -32,6 +32,8 @@ endpoint.
   line or the test title and verify the change landed in the intended block. A multi-file
   `apply_patch` needs a separate `*** Update File` header per file. A rejected patch changes
   nothing, so split and retry with the exact current lines.
+- Only advertise connectors that exist under `src/connectors/` (currently `tochka` and `moysklad`).
+  Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync with that registry.
 - The Audit PDMM landing source is `landing-pdmm/`; `functions/mcp/pdmm-assets/` is its deployed
   copy. Keep them identical. Its `tokens.css`, `fonts.css`, `components.css` and `fonts/` are
   vendored from `../design-system`; refresh `tokens.css` and `components.css` from `dist/` when
