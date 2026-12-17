@@ -80,3 +80,9 @@ endpoint.
   returns 405, and a new path returns 404, until the gateway spec gets that path and method and is
   applied separately. `test/infra.test.js` checks every literal handler path against OpenAPI.
   `HEAD` still returns 405 when `GET` works.
+
+## MCP Registry metadata
+
+- Official Registry search returns every active version. Pick the record whose
+  `_meta["io.modelcontextprotocol.registry/official"].isLatest` is true; the first matching
+  name can be an older active release.
