@@ -198,3 +198,4 @@ submission.
 - Commits `6409d3a` and `d6d6bed`. The first deploy left `GET /demo` at 405 because `infra/openapi.yaml.tftpl` only declared POST; the gateway fix was applied separately.
 - Verified live: `/demo` 200 HTML with four tool buttons and tracker; each `POST /demo` tool returned 200; `/demo/mcp` tools/list still returns four tools. Tests: 318 passed, lint clean.
 - `/stats`: 4 uniques, 4 pageviews, paths only `/`; the new visitor came from habr.com. Support: 0 new tickets. Orders: 1 pending smoke-test order, 0 paid, revenue 0 ₽.
+- 19:58Z: submitted all 8 live sitemap URLs, including `/demo`, to IndexNow. `api.indexnow.org` → HTTP 200, `yandex.com/indexnow` → HTTP 200.
