@@ -1,0 +1,42 @@
+'use strict';
+
+const { buyPage, licensePage } = require('../src/buy-page');
+const { payPage } = require('../src/pay-page');
+
+describe('checkout funnel events', () => {
+  test('checkout reports submit, creation and failure without sending the email', () => {
+    const html = buyPage('49000.00');
+    expect(html).toContain("window.aproxTrack('buy_submit')");
+    expect(html).toContain("window.aproxTrack('buy_created')");
+    expect(html).toContain("window.aproxTrack('buy_failed')");
+    expect(html).not.toContain("aproxTrack(form.email.value");
+  });
+
+  test('USDT payment page tracks copy, check, successful confirmation and license link', () => {
+    const html = payPage({ id: 'ord-1', amount_usdt: '500.00' }, { address: 'T-address' });
+    expect(html).toContain('data-track="pay_copy_amount"');
+    expect(html).toContain('data-track="pay_copy_address"');
+    expect(html).toContain('data-track="pay_check"');
+    expect(html).toContain('data-track="pay_open_license"');
+    expect(html).toContain("window.aproxTrack('pay_confirmed')");
+    expect(html).toContain('if (window.aproxTrack) window.aproxTrack');
+  });
+
+  test('paid and pending licence pages track renewal and support actions', () => {
+    const paid = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      orderId: 'ord-1',
+      expiresAt: '2099-12-17T20:40:00.000Z',
+    });
+    expect(paid).toContain('data-track="license_renew"');
+    expect(paid).toContain('data-track="license_reminder_ics"');
+    expect(paid).toContain('data-track="license_backup"');
+    expect(paid).toContain('data-track="license_support"');
+    expect(paid).toContain('data-track="license_copy_key"');
+    expect(paid).toContain('data-track="license_copy_url"');
+    const pending = licensePage({ status: 'pending', orderId: 'ord-1', method: 'crypto' });
+    expect(pending).toContain('data-track="license_back_to_pay"');
+    expect(pending).toContain("window.aproxTrack('license_activated')");
+  });
+});

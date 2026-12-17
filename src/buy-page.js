@@ -197,11 +197,13 @@ ${buyFaqMarkup()}
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     msg.textContent = '';
+    if (window.aproxTrack) window.aproxTrack('buy_submit');
     btn.disabled = true;
     fetch('/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value, renewal_of: document.getElementById('renewal').value }) })
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (data && data.confirmation_url) {
+          if (window.aproxTrack) window.aproxTrack('buy_created');
           try {
             if (data.order) {
               localStorage.setItem('fincontext_last_order', JSON.stringify({ id: data.order, at: Date.now() }));
@@ -211,9 +213,14 @@ ${buyFaqMarkup()}
           return;
         }
         msg.textContent = 'Не удалось создать платёж. Попробуйте ещё раз.';
+        if (window.aproxTrack) window.aproxTrack('buy_failed');
         btn.disabled = false;
       })
-      .catch(function () { msg.textContent = 'Сеть недоступна. Попробуйте ещё раз.'; btn.disabled = false; });
+      .catch(function () {
+        msg.textContent = 'Сеть недоступна. Попробуйте ещё раз.';
+        if (window.aproxTrack) window.aproxTrack('buy_failed');
+        btn.disabled = false;
+      });
   });
 })();
 </script>
@@ -250,9 +257,9 @@ function licensePage(info) {
       ? `/buy?renew=${encodeURIComponent(orderId)}&utm_source=license_renewal`
       : '';
     const renewalLink = renewalHref
-      ? `<p><a href="${escapeHtml(renewalHref)}">${expired ? 'Купить новую лицензию' : 'Продлить лицензию'}</a></p>`
+      ? `<p><a href="${escapeHtml(renewalHref)}" data-track="license_renew">${expired ? 'Купить новую лицензию' : 'Продлить лицензию'}</a></p>`
       : expired
-        ? '<p><a href="/buy?utm_source=license_renewal">Купить новую лицензию</a></p>'
+        ? '<p><a href="/buy?utm_source=license_renewal" data-track="license_renew">Купить новую лицензию</a></p>'
         : '';
     const reminder = renewalHref && expiryDate
       ? renewalIcs({
@@ -290,9 +297,9 @@ function licensePage(info) {
 <p class="lead">${validity} Сохраните ключ и ссылку на эту страницу.</p>
 ${renewalLink}
 <textarea id="key" readonly>${escapeHtml(info.license)}</textarea>
-<p><button type="button" id="copy">Скопировать ключ</button></p>
-<p><button type="button" id="copy-link">Скопировать ссылку на лицензию</button> <button type="button" id="download">Скачать резервную копию</button></p>
-${reminder ? `<p><button type="button" id="remind">Скачать напоминание о продлении</button></p>
+<p><button type="button" id="copy" data-track="license_copy_key">Скопировать ключ</button></p>
+<p><button type="button" id="copy-link" data-track="license_copy_url">Скопировать ссылку на лицензию</button> <button type="button" id="download" data-track="license_backup">Скачать резервную копию</button></p>
+${reminder ? `<p><button type="button" id="remind" data-track="license_reminder_ics">Скачать напоминание о продлении</button></p>
 <p class="fine">Файл для календаря напомнит за 7 дней до окончания. Он создаётся в браузере, письма не отправляются.</p>
 <textarea id="reminder-ics" hidden readonly>${escapeHtml(JSON.stringify(reminder))}</textarea>` : ''}
 <p id="msg" class="msg" role="status"></p>
@@ -302,7 +309,7 @@ ${reminder ? `<p><button type="button" id="remind">Скачать напомин
 <textarea id="client-config" readonly>${escapeHtml(clientConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг клиента</button></p>
 <p class="fine">Ключ также можно положить в окружение функции как <code>FINCONTEXT_PRO_KEY</code>. Тогда заголовок в конфиге клиента не нужен.</p>
-<p class="fine">Что-то не работает? <a href="/support">Напишите в поддержку</a>.</p>
+<p class="fine">Что-то не работает? <a href="/support" data-track="license_support">Напишите в поддержку</a>.</p>
 </main>
 <script>
 ${COPY_HELPER}
@@ -374,15 +381,15 @@ if (reminderButton) {
 <p class="brand">FinContext MCP</p>
 <h1>Ожидаем подтверждение оплаты</h1>
 <p class="lead">${cryptoPending ? 'Платёж проверяется автоматически. Страница обновится сама.' : 'После оплаты обновите эту страницу — она покажет ключ.'}</p>
-${cryptoPending ? `<p class="fine">Не отправляли платёж? <a href="/pay?order=${escapeHtml(encodeURIComponent(orderId))}">Вернуться к оплате</a>.</p>` : ''}
-<p class="fine"><a href="/support">Напишите в поддержку</a>.</p>
+${cryptoPending ? `<p class="fine">Не отправляли платёж? <a href="/pay?order=${escapeHtml(encodeURIComponent(orderId))}" data-track="license_back_to_pay">Вернуться к оплате</a>.</p>` : ''}
+<p class="fine"><a href="/support" data-track="license_support">Напишите в поддержку</a>.</p>
 </main>
 ${cryptoPending ? `<script>
 (function () {
   var id = '${escapeHtml(orderId)}';
   if (!id) return;
   setInterval(function () {
-    fetch('/crypto/status?order=' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (d) { if (d && d.status === 'paid') window.location.reload(); });
+    fetch('/crypto/status?order=' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (d) { if (d && d.status === 'paid') { if (window.aproxTrack) window.aproxTrack('license_activated'); window.location.reload(); } });
   }, 15000);
 })();
 </script>` : ''}

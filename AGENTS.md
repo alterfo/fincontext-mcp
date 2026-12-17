@@ -75,6 +75,8 @@ endpoint.
 - Every link on a public server-rendered page to `/buy`, `/demo`, `/calculator`, `/connect`,
   `/tochka`, `/moysklad`, `/support` or `/privacy` must carry `data-track`; the analytics test
   checks every matching anchor.
+- Instrument checkout actions with `window.aproxTrack` or `data-track`; never include the buyer
+  email or licence key in an event payload.
 - Headless-browser checks on the live site execute `/tracker.js` and add visit rows. Block
   `/tracker.js` or separate those rows before reporting traffic; never present them as external visits.
 - For a 390px layout check, use CDP `Emulation.setDeviceMetricsOverride` and require
@@ -89,6 +91,9 @@ endpoint.
 
 - Take a `docs/DISTRIBUTION.md` heading timestamp from the `date -u` output, not from memory; a
   guessed time needed an amend twice.
+- Append a new `docs/DISTRIBUTION.md` entry after the current last section, using a unique tail
+  heading. The repeated traffic paragraph once matched an older round and put four entries out of
+  order.
 
 ## YDB Document API tables
 

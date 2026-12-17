@@ -110,6 +110,11 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
 - A successful calculator submission emits `calculator_result` through `window.aproxTrack`;
   entered amounts stay in the browser and are not sent. Calculator and `/cashgap` action links
   carry tracked events, and the calculator buy link shows the configured annual price.
+- Checkout emits `buy_submit`, `buy_created` or `buy_failed` without sending the buyer email.
+  The USDT page tracks `pay_copy_amount`, `pay_copy_address`, `pay_check`, `pay_open_license`,
+  `pay_confirmed` and `pay_support`. The licence page tracks `license_renew`,
+  `license_reminder_ics`, `license_copy_key`, `license_copy_url`, `license_backup`,
+  `license_support`, `license_back_to_pay` and `license_activated`.
 - Without `visits_token` the stats route answers 404. An unknown token gives 403.
 - The counter degrades quietly: if YDB is not configured, `POST /t` still
   answers 204 and only logs.

@@ -33,13 +33,13 @@ function payPage(order, info) {
 <textarea id="address" readonly>${address}</textarea>
 <div class="qr" role="img" aria-label="QR-код адреса USDT TRC-20">${addressQr(rawAddress)}</div>
 <p class="fine">QR-код содержит адрес кошелька. Сумму отправьте точно — она указана выше.</p>
-<p><button type="button" id="copy-amount">Скопировать сумму</button> <button type="button" id="copy">Скопировать адрес</button></p>
+<p><button type="button" id="copy-amount" data-track="pay_copy_amount">Скопировать сумму</button> <button type="button" id="copy" data-track="pay_copy_address">Скопировать адрес</button></p>
 <p class="fine">Отправляйте только USDT в сети Tron (TRC-20). Перевод в другой сети не зачислится.</p>
 <p class="fine">Дробная часть суммы нужна, чтобы найти этот платёж. Отправьте ровно <strong>${amount} USDT</strong>, без округления, до 6 знаков после точки.</p>
-<p class="fine">Заказ <code>${escapeHtml(orderId)}</code>. Сохраните <a href="${licenseUrl}">ссылку на страницу лицензии</a>: после подтверждения оплаты ключ появится там.</p>
-<p><button type="button" id="check">Проверить оплату</button></p>
+<p class="fine">Заказ <code>${escapeHtml(orderId)}</code>. Сохраните <a href="${licenseUrl}" data-track="pay_open_license">ссылку на страницу лицензии</a>: после подтверждения оплаты ключ появится там.</p>
+<p><button type="button" id="check" data-track="pay_check">Проверить оплату</button></p>
 <p id="msg" class="msg" role="status"></p>
-<p class="fine">После подтверждения сети страница лицензии обновится сама. <a href="/support">Поддержка</a></p>
+<p class="fine">После подтверждения сети страница лицензии обновится сама. <a href="/support" data-track="pay_support">Поддержка</a></p>
 </main>
 <script>
 ${COPY_HELPER}
@@ -58,7 +58,11 @@ ${COPY_HELPER}
     fetch('/crypto/status?order=' + encodeURIComponent(orderId))
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        if (data && data.status === 'paid') { window.location.href = '/license?order=' + encodeURIComponent(orderId); return; }
+        if (data && data.status === 'paid') {
+          if (window.aproxTrack) window.aproxTrack('pay_confirmed');
+          window.location.href = '/license?order=' + encodeURIComponent(orderId);
+          return;
+        }
         msg.textContent = 'Платёж пока не найден. Проверьте через минуту.';
       })
       .catch(function () { msg.textContent = 'Сеть недоступна. Попробуйте ещё раз.'; });
