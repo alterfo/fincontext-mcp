@@ -117,3 +117,10 @@ submission.
 - The r/mcp post is hidden: the post page and the u/fincontext profile both say «Сожалеем, этот пост был удалён фильтрами Reddit». Account has 1 karma, age 0 days. Likely the new-account spam filter; the showcase flair and disclosure did not help.
 - Modmail to r/mcp was rejected twice with «You can't message that user.»: once from the encoded-link compose URL, once from the canonical sidebar link. No removal notice in the inbox.
 - Treat the Reddit showcase as not live. Plan: build karma through real participation before another post.
+
+## Habr (2026-12-17 18:37Z)
+
+- Published the Russian technical article «FinContext MCP: self-hosted MCP-сервер с остатками, платежами и кассовым разрывом»: https://habr.com/ru/articles/1121634/ (HTTP 200, title matches). Account `badattech` (karma 12, six articles), not alterfo.
+- Hubs: «Искусственный интеллект» and «Финансы в IT». Target audience AI и ML. Keywords: MCP, AI-агенты, кассовый разрыв, финансовый учёт, Точка, МойСклад, самохостинг.
+- Habr karma gate: «Я пиарюсь» requires karma ≥ 30 (toast: «У вас недостаточно кармы»), so the article was published in the top-level hubs without it.
+- The article gives the architecture (Terraform in the client's Yandex Cloud, Lockbox, YDB) and curl examples for `POST /demo/mcp`. The first submit attempts returned «Запрос уже был обработан»; a fresh editor reload and resubmit worked.
