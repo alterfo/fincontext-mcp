@@ -19,6 +19,7 @@ const {
   licenseFor,
   saveOrder,
   loadOrder,
+  scanOrders,
 } = require('../../src/billing');
 const { buyPage, licensePage } = require('../../src/buy-page');
 const { supportConfig, supportConfigured, recordTicket, scanTickets, storeTicket } = require('../../src/support');
@@ -611,7 +612,41 @@ function sitemapXml() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
+async function confirmPendingCrypto() {
+  const cfg = billingConfig();
+  const ccfg = cryptoConfig();
+  if (!cryptoAvailable(ccfg) || !ordersStoreConfigured(cfg)) return { pending: 0, paid: 0 };
+  const rows = await scanOrders(cfg);
+  const pending = rows.filter((o) => o.status !== 'paid' && o.amount_usdt);
+  if (!pending.length) return { pending: 0, paid: 0 };
+  const since = Math.min(...pending.map((o) => Date.parse(o.created_at) || 0)) - 60000;
+  const transfers = await scanTransfers(ccfg, since);
+  let paid = 0;
+  for (const order of pending) {
+    const tx = findMatchingTransfer(transfers, ccfg.address, order.amount_usdt);
+    if (!tx) continue;
+    order.status = 'paid';
+    order.payment_id = tx.transaction_id || '';
+    order.paid_at = new Date().toISOString();
+    order.license = licenseFor(order, cfg, new Date());
+    await saveOrder(cfg, order);
+    paid += 1;
+  }
+  return { pending: pending.length, paid };
+}
+
 module.exports.handler = async function handler(event, _context) {
+  if (event && !event.httpMethod && Array.isArray(event.messages)) {
+    try {
+      const result = await confirmPendingCrypto();
+      console.log(`[CRYPTO] timer pending=${result.pending} paid=${result.paid}`);
+      return response(200, { ok: true, pending: result.pending, paid: result.paid });
+    } catch (err) {
+      console.log(`[CRYPTO] timer failed: ${err.message}`);
+      return response(200, { ok: false, error: 'timer_failed' });
+    }
+  }
+
   const method = (event && event.httpMethod) || 'POST';
   const path = pathOf(event);
 

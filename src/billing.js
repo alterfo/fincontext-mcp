@@ -172,6 +172,22 @@ async function loadOrder(cfg, id, now = new Date()) {
   return decodeItem(res.json.Item);
 }
 
+async function scanOrders(cfg, now = new Date()) {
+  const rows = [];
+  let startKey = null;
+  for (let page = 0; page < 50; page += 1) {
+    const payload = { TableName: cfg.ordersTable };
+    if (startKey) payload.ExclusiveStartKey = startKey;
+    const req = ydbRequest(cfg, 'Scan', payload, now);
+    const res = await httpsJson('POST', cfg.ydbEndpoint, req.headers, JSON.parse(req.body));
+    if (res.status < 200 || res.status >= 300) throw new Error(`ydb ${res.status}: ${res.body.slice(0, 200)}`);
+    for (const item of (res.json && res.json.Items) || []) rows.push(decodeItem(item));
+    startKey = (res.json && res.json.LastEvaluatedKey) || null;
+    if (!startKey) break;
+  }
+  return rows;
+}
+
 function ordersStoreConfigured(cfg) {
   return Boolean(cfg.keyId && cfg.secretKey && cfg.ydbEndpoint);
 }
@@ -185,6 +201,7 @@ module.exports = {
   licenseFor,
   saveOrder,
   loadOrder,
+  scanOrders,
   orderItem,
   decodeItem,
   httpsJson,

@@ -136,4 +136,69 @@ describe('crypto checkout', () => {
       }
     }
   });
+
+  test('timer trigger confirms a pending crypto order without a page hit', async () => {
+    const { privateKeyPem, publicKeyPem } = generateKeyPair();
+    const env = {
+      CRYPTO_USDT_ADDRESS: 'TADDR',
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      ORDERS_YDB_DOCAPI: 'https://docapi.test/base',
+      LICENSE_PRIVATE_KEY: privateKeyPem,
+      LICENSE_PRICE: '49000.00',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+    const orders = new Map();
+    let transfers = [];
+    const fake = installHttps((call) => {
+      if (call.hostname === 'www.cbr-xml-daily.ru') {
+        return { status: 200, json: { Valute: { USD: { Value: 83.2852 } } } };
+      }
+      if (call.hostname === 'api.trongrid.io') {
+        return { status: 200, json: { data: transfers } };
+      }
+      if (call.hostname === 'docapi.test') {
+        const body = JSON.parse(call.body);
+        const target = String(call.headers['x-amz-target'] || '');
+        if (target.endsWith('.PutItem')) {
+          orders.set(body.Item.id.S, body.Item);
+          return { status: 200, json: {} };
+        }
+        if (target.endsWith('.Scan')) {
+          return { status: 200, json: { Items: [...orders.values()] } };
+        }
+      }
+      return { status: 404, json: {} };
+    });
+    try {
+      const buyRes = await handler({ httpMethod: 'POST', path: '/buy', body: JSON.stringify({ email: 'timer@shop.ru' }) });
+      const buy = JSON.parse(buyRes.body);
+      transfers = [
+        {
+          to: 'TADDR',
+          type: 'Transfer',
+          value: String(Math.round(Number(buy.amount_usdt) * 1e6)),
+          transaction_id: 'tx-timer-1',
+          token_info: { address: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t' },
+        },
+      ];
+      const tick = await handler({ messages: [{ details: { payload: '' } }] });
+      expect(tick.statusCode).toBe(200);
+      const item = orders.get(buy.order);
+      expect(item.status.S).toBe('paid');
+      const check = verifyLicense(item.license.S, { publicKey: publicKeyPem });
+      expect(check.valid).toBe(true);
+      expect(check.payload.sub).toBe('timer@shop.ru');
+    } finally {
+      fake.restore();
+      for (const key of Object.keys(env)) {
+        if (saved[key] === undefined) delete process.env[key];
+        else process.env[key] = saved[key];
+      }
+    }
+  });
 });

@@ -171,6 +171,22 @@ resource "yandex_function_trigger" "sync_timer" {
   }
 }
 
+resource "yandex_function_trigger" "crypto_timer" {
+  folder_id   = var.folder_id
+  name        = "${var.function_name}-crypto-timer"
+  description = "Confirms pending USDT checkout orders on a schedule."
+  labels      = local.common_labels
+
+  timer {
+    cron_expression = "0 */5 * * ? *"
+  }
+
+  function {
+    id                 = yandex_function.mcp.id
+    service_account_id = yandex_iam_service_account.fincontext.id
+  }
+}
+
 resource "yandex_api_gateway" "mcp" {
   folder_id = var.folder_id
   name      = "${var.function_name}-gw"
