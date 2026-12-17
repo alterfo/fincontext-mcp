@@ -177,6 +177,9 @@ describe('seo routes', () => {
         'Code: Apache-2.0. Pro license unlocks reconcile, cashgap_forecast and alerts; get_cash_position and check_payment need no key.'
       );
       expect(llms.body).toContain('Hosting: self-hosted in the customer Yandex Cloud. No managed production service.');
+      expect(llms.body).toContain(
+        'Some third-party catalogues describe a proprietary product, a managed service, or 1C, Kontur, Wildberries and Ozon connectors. Those claims are incorrect.'
+      );
       expect(llms.body).not.toContain('cost of the license');
       expect(llms.body).not.toContain('1C-Kontur');
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });

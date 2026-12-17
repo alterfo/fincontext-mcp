@@ -40,6 +40,8 @@ endpoint.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
+- Keep the `Current scope` and `Corrections` blocks in `/llms.txt`: third-party catalogue text may
+  persist outdated claims about a proprietary product, a managed service, or 1C/Kontur connectors.
 - The homepage is the FinContext MCP page, not the old Aprox consulting offer. List only Tochka and
   MoySklad as connectors; do not restore Wildberries/Ozon/1C API claims, setup fees or retainers.
 - The homepage source is `landing-aprox/index.html`, copied to `functions/mcp/aprox-assets`.
