@@ -120,8 +120,8 @@ URL is the payment `return_url`. A repeat webhook is idempotent.
 Calling a Pro tool without an entitlement returns JSON-RPC error `-32001` with
 `data.upgrade_url = <PUBLIC_BASE_URL>/buy?utm_source=mcp_upgrade`, so the MCP
 client lands on this checkout and the visit is attributed.
-The `initialize` result also carries the demo MCP link and the checkout link
-with `utm_source=mcp_initialize` in `instructions`.
+The `initialize` result also carries the configured Pro annual price, the demo
+MCP link and the checkout link with `utm_source=mcp_initialize` in `instructions`.
 
 YooKassa needs these in `terraform.tfvars` (all optional):
 `yookassa_shop_id`, `yookassa_secret_key`, `license_private_key`,

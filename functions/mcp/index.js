@@ -211,7 +211,7 @@ function buildContext(event) {
     instructions:
       'FinContext MCP gives an AI agent a consolidated financial picture of a Russian SMB. ' +
       'get_cash_position and check_payment work without a licence. ' +
-      'reconcile and cashgap_forecast require FinContext MCP Pro. ' +
+      `reconcile and cashgap_forecast require FinContext MCP Pro (${proPriceLabel()} RUB/year). ` +
       `Try all four tools on frozen data at ${base}/demo/mcp. ` +
       `Buy a licence at ${base}/buy?utm_source=mcp_initialize.`,
   };
@@ -666,6 +666,12 @@ function siteBaseUrl() {
   return (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '');
 }
 
+function proPriceLabel() {
+  const raw = billingConfig().price;
+  const price = Number(raw);
+  return Number.isFinite(price) ? Math.round(price).toLocaleString('en-US') : String(raw);
+}
+
 function robotsTxt() {
   const base = siteBaseUrl();
   return `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`;
@@ -680,6 +686,7 @@ function sitemapXml() {
 
 function llmsTxt() {
   const base = siteBaseUrl();
+  const price = proPriceLabel();
   return [
     '# FinContext MCP',
     '',
@@ -703,8 +710,8 @@ function llmsTxt() {
     '',
     `- [Home](${base}/): what the server does and links to the demo.`,
     `- [Demo](${base}/demo): all four tools on frozen data without a key.`,
-    `- [Buy Pro license](${base}/buy): checkout, license delivery after payment.`,
-    `- [Calculator](${base}/calculator): cost of the license.`,
+    `- [Buy Pro license](${base}/buy): ${price} RUB/year; the key is issued after payment confirmation.`,
+    `- [Calculator](${base}/calculator): how many days the cash lasts when a marketplace payout is delayed.`,
     `- [Cash-gap forecast](${base}/cashgap): forecast demo.`,
     `- [Support](${base}/support): contact form.`,
     `- [Privacy policy](${base}/privacy): what data the site stores.`,

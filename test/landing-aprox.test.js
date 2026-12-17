@@ -76,6 +76,9 @@ describe('seo routes', () => {
       expect(llms.body).toContain('https://example.test/mcp');
       expect(llms.body).toContain('get_cash_position');
       expect(llms.body).toContain('https://example.test/demo');
+      expect(llms.body).toContain('RUB/year; the key is issued after payment confirmation');
+      expect(llms.body).toContain('how many days the cash lasts when a marketplace payout is delayed');
+      expect(llms.body).not.toContain('cost of the license');
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });
       expect(key.statusCode).toBe(200);
       expect(key.body).toBe('e51652d33e564e8d502422b50d9e6c1c');

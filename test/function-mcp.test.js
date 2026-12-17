@@ -18,6 +18,7 @@ describe('MCP FaaS handler', () => {
     expect(body.result.serverInfo.name).toBe('fincontext-mcp');
     expect(body.result.instructions).toContain('/demo/mcp');
     expect(body.result.instructions).toContain('/buy?utm_source=mcp_initialize');
+    expect(body.result.instructions).toContain('RUB/year');
   });
 
   test('POST tools/list without a Pro-key returns only the open tools', async () => {
