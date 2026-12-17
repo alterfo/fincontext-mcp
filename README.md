@@ -12,6 +12,8 @@
 
 Расширение для Gemini CLI — [`gemini-extension.json`](gemini-extension.json) (тема репозитория `gemini-cli-extension`).
 
+Установка для Cline и LLM-агентов — [`llms-install.md`](llms-install.md) (remote Streamable HTTP или self-hosted Terraform).
+
 ## Kiro
 
 [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=fincontext-mcp&config=%7B%22url%22%3A%22https%3A%2F%2Fd5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
