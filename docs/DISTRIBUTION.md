@@ -61,3 +61,9 @@ submission.
 - punkpeye/awesome-mcp-servers PR #23512: the Glama-check bot asks for a `glama.ai/mcp/servers/OWNER/REPO` badge. Only the connector listing exists so far; the server listing (Runs from source) is pending. Replied with the state.
 - Added root `Dockerfile` (node:22-alpine, `node scripts/stdio-server.js`) for the Glama server listing. Local `initialize` probe answered OK without cloud env. Commit `b983886`.
 - Resubmitted all 7 sitemap URLs to IndexNow: api.indexnow.org → 200, yandex.com/indexnow → 202.
+
+## Release 0.1.1 (2026-12-17)
+
+- `server.json` gained `title: "FinContext MCP"` and a 400×400 PNG `icons` entry; registry `io.github.alterfo/fincontext-mcp@0.1.1` published (v0.1.0 was rejected as duplicate).
+- Tag `v0.1.1` + GitHub release; version bumped in package.json, package-lock, server.json, lhm.plugin.json, gemini-extension.json, src/mcp.js.
+- LobeHub listing updated to 0.1.1 via `lhm plugin update`.
