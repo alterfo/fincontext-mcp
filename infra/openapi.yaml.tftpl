@@ -77,6 +77,17 @@ paths:
       responses:
         "200":
           description: JavaScript
+  /fincontext-icon.png:
+    get:
+      summary: Aprox social preview icon
+      operationId: aproxIcon
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: PNG image
   /audit:
     get:
       summary: Platform Maturity Audit landing page
