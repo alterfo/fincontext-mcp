@@ -39,6 +39,29 @@ describe('MCP FaaS handler', () => {
     expect(body.error.data.upgrade_url).toBeDefined();
   });
 
+  test('the Pro-tool upgrade error points to this checkout with source attribution', async () => {
+    const prev = process.env.PUBLIC_BASE_URL;
+    process.env.PUBLIC_BASE_URL = 'https://example.test';
+    try {
+      const res = await handler(
+        post({
+          jsonrpc: '2.0',
+          id: 31,
+          method: 'tools/call',
+          params: { name: 'reconcile', arguments: {} },
+        })
+      );
+      const body = JSON.parse(res.body);
+      expect(body.error.code).toBe(-32001);
+      expect(body.error.data.upgrade_url).toBe(
+        'https://example.test/buy?utm_source=mcp_upgrade'
+      );
+    } finally {
+      if (prev === undefined) delete process.env.PUBLIC_BASE_URL;
+      else process.env.PUBLIC_BASE_URL = prev;
+    }
+  });
+
   test('decodes base64-encoded bodies from the API Gateway', async () => {
     const raw = JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'ping', params: {} });
     const res = await handler(

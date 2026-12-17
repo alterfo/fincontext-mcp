@@ -197,10 +197,12 @@ function pathOf(event) {
 
 function buildContext(event) {
   const modules = unlockedModules(proKeyFromEvent(event));
+  const base = siteBaseUrl() || 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
   return {
     store,
     handlers: { ...openHandlers, ...premiumHandlers },
     unlockedModules: modules,
+    upgradeUrl: `${base}/buy?utm_source=mcp_upgrade`,
   };
 }
 

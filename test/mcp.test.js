@@ -94,7 +94,9 @@ describe('tools/call routing', () => {
       { unlockedModules: [] }
     );
     expect(res.error.code).toBe(ERROR.UPGRADE_REQUIRED);
-    expect(res.error.data.upgrade_url).toBeDefined();
+    expect(res.error.data.upgrade_url).toBe(
+      'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?utm_source=mcp_upgrade'
+    );
   });
 });
 

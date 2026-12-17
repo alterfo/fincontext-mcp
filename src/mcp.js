@@ -62,7 +62,9 @@ async function handleToolsCall(id, params, context) {
     !context.unlockedModules.includes(tool.module)
   ) {
     return makeError(id, ERROR.UPGRADE_REQUIRED, `Tool "${name}" requires a Pro-key.`, {
-      upgrade_url: context.upgradeUrl || 'https://fincontext.dev/pro',
+      upgrade_url:
+        context.upgradeUrl ||
+        'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?utm_source=mcp_upgrade',
     });
   }
 
