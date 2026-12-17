@@ -586,6 +586,21 @@ async function handleCryptoStatus(event) {
     const tx = findMatchingTransfer(transfers, ccfg.address, order.amount_usdt);
     if (!tx) return response(200, { status: 'pending' });
 
+    let orders;
+    try {
+      orders = await scanOrders(cfg);
+    } catch (err) {
+      console.log(`[CRYPTO] used-transfer lookup failed: ${err.message}`);
+      return response(200, { status: 'pending' });
+    }
+    const used = new Set(
+      orders.filter((o) => o.id !== order.id && o.status === 'paid' && o.payment_id).map((o) => o.payment_id)
+    );
+    if (tx.transaction_id && used.has(tx.transaction_id)) {
+      console.log(`[CRYPTO] transfer ${tx.transaction_id} already used by another order`);
+      return response(200, { status: 'pending' });
+    }
+
     order.status = 'paid';
     order.payment_id = tx.transaction_id || '';
     order.paid_at = new Date().toISOString();
@@ -660,10 +675,12 @@ async function confirmPendingCrypto() {
   if (!pending.length) return { pending: 0, paid: 0 };
   const since = Math.min(...pending.map((o) => Date.parse(o.created_at) || 0)) - 60000;
   const transfers = await scanTransfers(ccfg, since);
+  const used = new Set(rows.filter((o) => o.status === 'paid' && o.payment_id).map((o) => o.payment_id));
   let paid = 0;
   for (const order of pending) {
-    const tx = findMatchingTransfer(transfers, ccfg.address, order.amount_usdt);
+    const tx = findMatchingTransfer(transfers, ccfg.address, order.amount_usdt, used);
     if (!tx) continue;
+    if (tx.transaction_id) used.add(tx.transaction_id);
     order.status = 'paid';
     order.payment_id = tx.transaction_id || '';
     order.paid_at = new Date().toISOString();

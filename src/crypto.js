@@ -42,12 +42,14 @@ async function scanTransfers(cfg, sinceMs) {
   return (res.json && res.json.data) || [];
 }
 
-function findMatchingTransfer(transfers, address, amountUsdt) {
+function findMatchingTransfer(transfers, address, amountUsdt, usedTransactionIds) {
   const expected = Math.round(Number(amountUsdt) * 1e6);
+  const used = usedTransactionIds instanceof Set ? usedTransactionIds : new Set(usedTransactionIds || []);
   for (const tx of transfers || []) {
     if (!tx || tx.to !== address) continue;
     if (tx.type && tx.type !== 'Transfer') continue;
     if (tx.token_info && tx.token_info.address && tx.token_info.address !== USDT_CONTRACT) continue;
+    if (tx.transaction_id && used.has(tx.transaction_id)) continue;
     if (Number(tx.value) === expected) return tx;
   }
   return null;

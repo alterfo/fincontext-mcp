@@ -83,6 +83,9 @@ describe('crypto checkout', () => {
           const item = orders.get(body.Key.id.S);
           return { status: 200, json: item ? { Item: item } : {} };
         }
+        if (target.endsWith('.Scan')) {
+          return { status: 200, json: { Items: [...orders.values()] } };
+        }
       }
       return { status: 404, json: {} };
     });
@@ -129,6 +132,88 @@ describe('crypto checkout', () => {
       const redirect = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
       expect(redirect.statusCode).toBe(302);
     } finally {
+      fake.restore();
+      for (const key of Object.keys(env)) {
+        if (saved[key] === undefined) delete process.env[key];
+        else process.env[key] = saved[key];
+      }
+    }
+  });
+
+  test('a single USDT transfer cannot pay two orders', async () => {
+    const { privateKeyPem } = generateKeyPair();
+    const env = {
+      CRYPTO_USDT_ADDRESS: 'TADDR',
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      ORDERS_YDB_DOCAPI: 'https://docapi.test/base',
+      LICENSE_PRIVATE_KEY: privateKeyPem,
+      LICENSE_PRICE: '49000.00',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+    const orders = new Map();
+    let transfers = [];
+    const fake = installHttps((call) => {
+      if (call.hostname === 'www.cbr-xml-daily.ru') {
+        return { status: 200, json: { Valute: { USD: { Value: 83.2852 } } } };
+      }
+      if (call.hostname === 'api.trongrid.io') {
+        return { status: 200, json: { data: transfers } };
+      }
+      if (call.hostname === 'docapi.test') {
+        const body = JSON.parse(call.body);
+        const target = String(call.headers['x-amz-target'] || '');
+        if (target.endsWith('.PutItem')) {
+          orders.set(body.Item.id.S, body.Item);
+          return { status: 200, json: {} };
+        }
+        if (target.endsWith('.GetItem')) {
+          const item = orders.get(body.Key.id.S);
+          return { status: 200, json: item ? { Item: item } : {} };
+        }
+        if (target.endsWith('.Scan')) {
+          return { status: 200, json: { Items: [...orders.values()] } };
+        }
+      }
+      return { status: 404, json: {} };
+    });
+    const originalRandom = Math.random;
+    Math.random = () => 0.5;
+    try {
+      const buyA = JSON.parse(
+        (await handler({ httpMethod: 'POST', path: '/buy', body: JSON.stringify({ email: 'a@shop.ru' }) })).body
+      );
+      const buyB = JSON.parse(
+        (await handler({ httpMethod: 'POST', path: '/buy', body: JSON.stringify({ email: 'b@shop.ru' }) })).body
+      );
+      expect(buyA.amount_usdt).toBe(buyB.amount_usdt);
+      expect(buyA.order).not.toBe(buyB.order);
+
+      transfers = [
+        {
+          to: 'TADDR',
+          type: 'Transfer',
+          value: String(Math.round(Number(buyA.amount_usdt) * 1e6)),
+          transaction_id: 'tx-shared',
+          token_info: { address: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t' },
+        },
+      ];
+      const paidA = JSON.parse(
+        (await handler({ httpMethod: 'GET', path: '/crypto/status', queryStringParameters: { order: buyA.order } })).body
+      );
+      expect(paidA.status).toBe('paid');
+      const paidB = JSON.parse(
+        (await handler({ httpMethod: 'GET', path: '/crypto/status', queryStringParameters: { order: buyB.order } })).body
+      );
+      expect(paidB.status).toBe('pending');
+      expect(orders.get(buyB.order).status.S).toBe('pending');
+      expect(orders.get(buyB.order).license.S).toBe('');
+    } finally {
+      Math.random = originalRandom;
       fake.restore();
       for (const key of Object.keys(env)) {
         if (saved[key] === undefined) delete process.env[key];
