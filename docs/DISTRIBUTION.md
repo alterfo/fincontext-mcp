@@ -29,6 +29,7 @@ submission.
 | punkpeye/awesome-remote-mcp-servers | 2026-12-17 | PR #8918 adds the three-line Finance entry (endpoint, Glama connector badge, 🔓). CI passed; labels `endpoint-ok`, `has-connector`; starred the repo. |
 | Kilo-Org/kilo-marketplace | 2026-12-17 | PR #1180 adds `mcps/fincontext-mcp/MCP.yaml` (business) + regenerated `mcps/marketplace.yaml` via `bin/generate-mcps-marketplace.ts`. Generator tests and `typecheck:mcps` pass. CI: Kilo Code Review pending. |
 | Glama (runs from source) | 2026-12-17 | Added via Add Server → Runs from source for `alterfo/fincontext-mcp`; awaiting approval email with Dockerfile instructions. |
+| Kiro registry (kiro.dev) | 2026-12-17 | Submitted the MCP server form: use case "Russian SMB cash flow", repo URL, remote config JSON. Added the Add to Kiro install badge + privacy and support links to the README. Confirmation: "We've received your submission". Awaiting review. |
 
 ## Gaps
 
