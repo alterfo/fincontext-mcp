@@ -244,3 +244,8 @@ submission.
 
 - [Cline's docs](https://docs.cline.bot/mcp/mcp-overview) specify `type: "streamableHttp"` for remote JSON configs; the paid licence page and `docs/DEPLOY.md` example used `http`. Changed both, labelled the config for Cline and added regression assertions. Tests 379 passed. Commit `e5d1957`, deployed version `d4eeem7nar9v4ue9iekh`.
 - Built `mcp.zip` contains the corrected type and Cline note. Live `/buy` and the pending licence page return 200; the paid-page rendering is unit-tested because no paid order exists. No IndexNow submission: only a noindex licence page and docs changed.
+
+## Gemini extension demo endpoint (2026-12-17 21:37Z)
+
+- Live probes: `/mcp` returned only `get_cash_position` and `check_payment` and an empty 0 RUB cash position; `/demo/mcp` returned all four tools with the frozen snapshot and demo marker. The Gemini extension pointed at `/mcp` while `GEMINI.md` described a demo. Changed `httpUrl` to `/demo/mcp`, clarified the manifest and guide, and added a manifest test. Tests 380 passed. Commit `3310c95`.
+- Verified the pushed default-branch manifest via `raw.githubusercontent.com`: `httpUrl` is `/demo/mcp`. No deployment or IndexNow needed: only the repo manifest, guide, README and docs changed. Traffic remains 11 total rows (5 external), 11 pageviews, support 0, orders 1 pending, 0 paid, revenue 0 ₽.
