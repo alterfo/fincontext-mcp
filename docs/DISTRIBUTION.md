@@ -10,6 +10,7 @@ submission.
 | Official MCP Registry | `io.github.alterfo/fincontext-mcp`, `https://registry.modelcontextprotocol.io/v0/servers?search=fincontext-mcp` | `server.json` at repo root; republish with `mcp-publisher`. |
 | mcpub | `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net` | Registered via the `submit` tool at `https://mcpub.dev/mcp`; needs `GET /.well-known/mcp.json`. |
 | skillfoxx.ru | `https://skillfoxx.ru/en/mcp/fincontext-mcp` | Auto-created listing (outdated wording). |
+| Glama | `https://glama.ai/mcp/connectors/io.github.alterfo/fincontext-mcp` | Connector listing live 2026-12-17 (20:00 MSK); ownership claimed via GitHub (`alterfo`). Badge `/badges/score.svg`; backlink in the homepage footer. |
 
 ## Waiting for review
 
@@ -19,7 +20,6 @@ submission.
 | mcp.directory | 2026-12-17 | "Server Submitted!", publish within 24 hours. |
 | TensorBlock/awesome-mcp-servers | 2026-12-17 | Issue #10490; bot opened draft PR #10491. Needs maintainer merge. |
 | mcpHQ/awesome-mcp-servers | 2026-12-17 | PR #1717 adds an entry to `data/servers.json`; validate, generate, check-generated and build-site pass locally. Workflow run is `action_required` (first-time contributor approval). Reviews run Sun/Wed/Fri. Fork: alterfo/awesome-mcp-servers-mcphq. |
-| Glama | 2026-12-17 | Signed in via GitHub (`alterfo`), submitted the hosted endpoint through Add Server → Hosted endpoint. Also syncs the official Registry's Streamable HTTP endpoints hourly. `glama.json` names the maintainer for claiming. Approval email pending. |
 | mcpserverhub.com | 2026-12-17 | Submitted its Tally form (`tally.so/r/31bzJ1`): name, endpoint, docs URL, description, email. Confirmation: "Form submitted — Done! Thanks for your submission!". Standard-priority review ("Maybe later" to the promotion question). |
 | launchmcp.co | 2026-12-17 | `submit_mcp_server` via their MCP at `https://launchmcp.co/mcp` (id `179fc294-c09c-4714-967e-d7a2d2a3bd70`). Status `pending`. Free go-live 2027-03-12, needs 3 upvotes and the finish_url; Chrome cannot open launchmcp.co (ERR_TIMED_OUT, curl works), so the finish step is not done. Account created for the contact email; newsletter declined. |
 | mcp.pub | 2026-12-17 | Submitted via a direct WPForms POST and fresh token (`wpforms[id]=56`). Confirmation: "Thanks. The repository has been queued for editorial review." Chrome could not load mcp.pub (ERR_TIMED_OUT). |

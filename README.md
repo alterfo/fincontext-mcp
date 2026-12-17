@@ -12,6 +12,12 @@
 
 Расширение для Gemini CLI — [`gemini-extension.json`](gemini-extension.json) (тема репозитория `gemini-cli-extension`).
 
+## Glama
+
+[![FinContext MCP on Glama](https://glama.ai/mcp/connectors/io.github.alterfo/fincontext-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.alterfo/fincontext-mcp)
+
+Листинг в Glama: <https://glama.ai/mcp/connectors/io.github.alterfo/fincontext-mcp>. Там можно посмотреть инструменты и оценку качества, а также протестировать сервер онлайн через [MCP Inspector](https://glama.ai/mcp/inspector).
+
 Полный план: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Деплой и модель безопасности
