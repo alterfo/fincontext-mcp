@@ -3,6 +3,8 @@
 Where FinContext MCP is listed, submitted, or was deliberately skipped. Update after each
 submission.
 
+**Owner instruction, 2026-12-17 19:43Z:** do not post, email, submit forms, or open PRs from Oleg's accounts, and do not create new accounts. Account-based distribution is paused; do not resume without his direct request.
+
 ## Live
 
 | Channel | Entry | Notes |
@@ -41,12 +43,13 @@ submission.
 | AIBase MCP Directory | 2026-12-17 | Submitted via https://mcp.aibase.com/submit after Google sign-in; `My Submitted MCP` shows FinContext MCP, type MCP Server, `Pending review` (submitted 19:00Z). |
 | apis.io | 2026-12-17 | Posted to its `/api/v1/submit` with the offered unverified fallback. Response: `already_queued` — the github.com URL was already in the profiling queue; "we will reply to the address you gave when it is live". |
 | Perplexity Connectors | 2026-12-17 | Submitted the 8-page Perplexity Connector Submission form (Google Forms, 19:09Z). Confirmation: "Thank you for submitting your connector for evaluation." No personal follow-ups; email only if the connector goes live. Company: FinContext, individual developer; auth: API key `X-FinContext-Pro-Key`; Streamable HTTP; protocol 2025-06-18; endpoint `/mcp`; SVG logo + headline submitted. |
-| GitHub MCP Registry | 2026-12-17 | Sent the inclusion request email to partnerships@github.com at 19:14Z from kalinon7@gmail.com (Gmail confirms "Сообщение отправлено"). Official registry record `io.github.alterfo/fincontext-mcp` 0.1.1 active/isLatest; endpoint `/mcp`; API key via `X-FinContext-Pro-Key`; repo, docs and demo links included. Per the GitHub blog, this manual request is the step after publishing to the official MCP Registry. |
+| GitHub MCP Registry | 2026-12-17 | Sent the inclusion request email to partnerships@github.com at 19:14Z from kalinon7@gmail.com (Gmail confirms "Сообщение отправлено"). GitHub Support auto-ack, ticket 183345: "Your request has been received… will be reviewed… responding soon." Official registry record `io.github.alterfo/fincontext-mcp` 0.1.1 active/isLatest; endpoint `/mcp`; API key via `X-FinContext-Pro-Key`; repo, docs and demo links included. Per the GitHub blog, this manual request is the step after publishing to the official MCP Registry. |
 
 | Sagargupta16/awesome-mcp-servers | 2026-12-17 | Add-server form issue [#1271](https://github.com/Sagargupta16/awesome-mcp-servers/issues/1271) (the API-created duplicate #1270 lacked the `addition` label and was closed) → bot opened PR [#1272](https://github.com/Sagargupta16/awesome-mcp-servers/pull/1272) and will merge it once required checks pass. Section Servers, Finance, JavaScript; starred. |
 | AIAnytime/Awesome-MCP-Servers | 2026-12-17 | Issue [#1227](https://github.com/AIAnytime/Awesome-MCP-Servers/issues/1227): transport http (hosted remote), endpoint `/mcp`, category Finance & markets; starred the repo. Both confirmations checked after verifying the README has no FinContext or domain entry. Awaiting maintainer. |
 | Appnova-EU-OU/awesome-remote-mcp-servers | 2026-12-17 | PR [#1893](https://github.com/Appnova-EU-OU/awesome-remote-mcp-servers/pull/1893) adds `servers/data-processing/fincontext-mcp.json`. Validated against its schema, `git_url` HTTP 200, Apache-2.0. Open, MERGEABLE. |
 | mcp-catalog.ru | 2026-12-17 | Emailed support@mcp-catalog.ru from kalinon7@gmail.com to add the missing FinContext card. Gmail confirmed "Сообщение отправлено." Awaiting reply. |
+| rizzdev/awesome-mcp-open | 2026-12-17 19:37Z | PR [#28](https://github.com/rizzdev/awesome-mcp-open/pull/28) adds the FinContext line at the bottom of Payments & Finance. OPEN, MERGEABLE, no checks. Opened before the owner's stop-account-distribution instruction; do not follow up from Oleg's accounts. |
 
 ## Appnova awesome-remote-mcp-servers (2026-12-17 19:28Z)
 
