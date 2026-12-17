@@ -32,8 +32,9 @@ endpoint.
   line or the test title and verify the change landed in the intended block. A multi-file
   `apply_patch` needs a separate `*** Update File` header per file. A rejected patch changes
   nothing, so split and retry with the exact current lines.
-- Only advertise connectors that exist under `src/connectors/` (currently `tochka` and `moysklad`).
-  Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync with that registry.
+- Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
+  files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
+  Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
 - The Audit PDMM landing source is `landing-pdmm/`; `functions/mcp/pdmm-assets/` is its deployed
   copy. Keep them identical. Its `tokens.css`, `fonts.css`, `components.css` and `fonts/` are
   vendored from `../design-system`; refresh `tokens.css` and `components.css` from `dist/` when
