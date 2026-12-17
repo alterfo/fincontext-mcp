@@ -374,3 +374,10 @@ submission.
 - Search results still surface third-party catalogue text claiming a proprietary product, managed service or 1C/Kontur connectors. Added an explicit `Corrections` block to `/llms.txt`, stating only Tochka and MoySklad are implemented, the code is Apache-2.0, and deployment is self-hosted. The existing `Current scope` facts remain.
 - Gate: 39 suites / 414 tests, lint, build. Commit `646c4c1`; live function `d4ep64tf6h6vruf5vk6q`; live `/llms.txt` contains the correction. IndexNow accepted `/llms.txt` at both endpoints (200/200).
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared.
+
+## Buyer FAQ and matching FAQPage schema (2026-12-17 22:29Z)
+
+- Added six visible buyer questions covering self-hosted hosting, exact connector scope, free versus Pro tools, price and automatic key delivery, keyless demo, and no-data warnings. Added a body `FAQPage` JSON-LD block whose six answers are checked against the rendered text.
+- Gate: 39 suites / 415 tests, lint, build. Commit `3ce01fe`; live function `d4ed60kaoc92h4m62ns6`. Live homepage has both `Product` and `FAQPage` schema; CDP at 390px shows `innerWidth=390`, `scrollWidth=390`, six visible FAQ questions and no added tracker visit. IndexNow accepted `/` at both endpoints (200/200).
+- Added repository topics `tochka`, `moysklad`, `cash-flow`, `financial-data`; all ten existing topics remain.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. No new buyer appeared.
