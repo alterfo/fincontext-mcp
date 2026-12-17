@@ -64,6 +64,7 @@ submission.
 - thedailyworkflow.com: /ru/mcp/submit redirects to Google sign-in (no account in the browser). Not listed.
 - mcpserver.space: /submit redirects to login; GitHub OAuth ends at `/api/auth/error?error=Configuration` (server misconfigured). Not listed.
 - mcpmarkets.com: the site bundle says "Public submissions are currently closed".
+- Docker MCP Catalog (docker/mcp-registry): the repo is archived and read-only; `gh pr create` failed with "Repository was archived so is read-only". A validated entry is prepared on fork `alterfo/mcp-registry`, branch `add-fincontext-mcp` (commit `9e89536`): remote Streamable HTTP, optional `X-FinContext-Pro-Key` via `FINCONTEXT_PRO_KEY`, Apache-2.0. `go run ./cmd/validate -name fincontext-mcp` passes all checks. No PR was opened.
 
 ## Follow-ups 2026-12-17
 
