@@ -16,6 +16,7 @@ submission.
 | SarnAI Agent Discovery Board | `https://board.sarnai.dev/listings/c67d8551-ec14-48de-9329-cbdfbac592d6` | Posted via `POST /listings` 2026-12-17 17:41Z. State `searchable`, health `passing`. Claimed 17:43Z by domain proof (`/.well-known/agent-discovery-board.txt`; gateway route in `infra/openapi.yaml.tftpl`), wallet `0xF3CE455dd525b95b03e2F345eFCf173Ff06CeD9b` (key outside repo at `~/.config/fincontext/sarnai-wallet.json`). Signed PATCH set `payment_methods` free + subscription, `pricing_model` subscription, `pricing_amount` 49 000 RUB/year, categories finance and tax + commerce and shopping. `call_complete: true`, 2 tools held. New-listing spot until 2027-01-16. |
 
 | Awesome Skills Directory | `https://www.awesomeskills.dev/en/skill/fincontext-mcp-fincontext-cash-control` | Submitted the `skills/fincontext-cash-control/SKILL.md` (commit `318958a`); auto-indexed instantly. |
+| mcpHQ/awesome-mcp-servers | PR [#1717](https://github.com/mcpHQ/awesome-mcp-servers/pull/1717) | MERGED 2026-12-17 18:53Z (merge commit `81da659`); `data/servers.json` on main now lists FinContext MCP. |
 
 ## Waiting for review
 
@@ -24,7 +25,6 @@ submission.
 | mcpservers.org (wong2 list's site) | 2026-12-17 | Free plan, accepted: "Отправка успешна". Review up to 2 weeks, email notification. Filled: Finance, registry name, remote URL and the remote-connections checkbox. |
 | mcp.directory | 2026-12-17 | "Server Submitted!", publish within 24 hours. |
 | TensorBlock/awesome-mcp-servers | 2026-12-17 | Issue #10490; bot opened draft PR #10491. Needs maintainer merge. |
-| mcpHQ/awesome-mcp-servers | 2026-12-17 | PR #1717 adds an entry to `data/servers.json`; validate, generate, check-generated and build-site pass locally. Workflow run is `action_required` (first-time contributor approval). Reviews run Sun/Wed/Fri. Fork: alterfo/awesome-mcp-servers-mcphq. |
 | mcpserverhub.com | 2026-12-17 | Submitted its Tally form (`tally.so/r/31bzJ1`): name, endpoint, docs URL, description, email. Confirmation: "Form submitted — Done! Thanks for your submission!". Standard-priority review ("Maybe later" to the promotion question). |
 | launchmcp.co | 2026-12-17 | `submit_mcp_server` via their MCP at `https://launchmcp.co/mcp` (id `179fc294-c09c-4714-967e-d7a2d2a3bd70`). Status `pending`. Free go-live 2027-03-12, needs 3 upvotes and the finish_url; Chrome cannot open launchmcp.co (ERR_TIMED_OUT, curl works), so the finish step is not done. Account created for the contact email; newsletter declined. |
 | mcp.pub | 2026-12-17 | Submitted via a direct WPForms POST and fresh token (`wpforms[id]=56`). Confirmation: "Thanks. The repository has been queued for editorial review." Chrome could not load mcp.pub (ERR_TIMED_OUT). |
@@ -39,15 +39,16 @@ submission.
 | Cline MCP Marketplace | 2026-12-17 | Issue #4963 with repo URL, 400×400 PNG logo (fincontext-icon.png) and a tested setup: `cline mcp add … --transport streamable-http --yes --json` → installed, warnings []. Added `llms-install.md`. Awaiting maintainer review. |
 | grok-build.directory (ex cursor.directory) | 2026-12-17 | Signed in with GitHub; added `.mcp.json`, `mcp.json` and the Agent Plugins `plugin.json` (commit `a181e5b`); Scan repo detected the MCP server. Published → https://grok-build.directory/plugins/fincontext-mcp ("unpublished and hidden … once the security agent finishes"). Awaiting the scan. |
 | AIBase MCP Directory | 2026-12-17 | Submitted via https://mcp.aibase.com/submit after Google sign-in; `My Submitted MCP` shows FinContext MCP, type MCP Server, `Pending review` (submitted 19:00Z). |
-
 | apis.io | 2026-12-17 | Posted to its `/api/v1/submit` with the offered unverified fallback. Response: `already_queued` — the github.com URL was already in the profiling queue; "we will reply to the address you gave when it is live". |
 | Perplexity Connectors | 2026-12-17 | Submitted the 8-page Perplexity Connector Submission form (Google Forms, 19:09Z). Confirmation: "Thank you for submitting your connector for evaluation." No personal follow-ups; email only if the connector goes live. Company: FinContext, individual developer; auth: API key `X-FinContext-Pro-Key`; Streamable HTTP; protocol 2025-06-18; endpoint `/mcp`; SVG logo + headline submitted. |
+| GitHub MCP Registry | 2026-12-17 | Sent the inclusion request email to partnerships@github.com at 19:14Z from kalinon7@gmail.com (Gmail confirms "Сообщение отправлено"). Official registry record `io.github.alterfo/fincontext-mcp` 0.1.1 active/isLatest; endpoint `/mcp`; API key via `X-FinContext-Pro-Key`; repo, docs and demo links included. Per the GitHub blog, this manual request is the step after publishing to the official MCP Registry. |
 
 ## Gaps
 
 - `GET /.well-known/mcp.json` is served for mcpub (`functions/mcp/index.js` + `infra/openapi.yaml.tftpl`).
 - `glama.json` at repo root names `alterfo` as maintainer.
 - mcpservers.org and mcp.directory both used the public commit email `osidorkin85@gmail.com` for notifications.
+- 2026-12-17: added `LICENSE` (Apache-2.0, commit `ebec89b`) and a README license section. `package.json` already declared Apache-2.0 and `docs/PLAN.md` chose Apache-2.0 for the open core; GitHub's license API now returns Apache-2.0. This resolves the missing LICENSE that Glama cited when rejecting its server listing; it invites a resubmit.
 
 ## Skipped
 
