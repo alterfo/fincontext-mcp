@@ -17,7 +17,7 @@ Full plan: `docs/PLAN.md`. Deploy + security model: `docs/DEPLOY.md`. Env vars/s
 
 Terraform deploy from `infra/` into the client's Yandex Cloud — see `docs/DEPLOY.md` and
 `docs/SETUP.md` for the full walkthrough. A frozen-fixture demo (no real tokens needed) is served at
-`GET /` / `POST /demo` using `src/demo-data.json`.
+`GET /demo`, `POST /demo` and `POST /demo/mcp` using `src/demo-data.json`.
 
 ## Model / harness default
 
@@ -72,3 +72,6 @@ endpoint.
 - The API Gateway can keep serving the previous HTML for more than 2 minutes after `Apply complete`.
   Re-poll the live URL (or `yc serverless function invoke fincontext-mcp --data '{"httpMethod":"GET","path":"/"}'`)
   before concluding the deploy failed.
+- API Gateway routes only methods declared in `infra/openapi.yaml.tftpl`. A new function method
+  returns 405 until the gateway spec gets that path and method and is applied separately. `HEAD`
+  still returns 405 when `GET` works.

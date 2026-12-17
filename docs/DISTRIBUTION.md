@@ -190,3 +190,11 @@ submission.
 - Data: read-only tools get_cash_position, check_payment, reconcile, cashgap_forecast; categories Business records + Financial; self-hosted in the customer's Yandex Cloud; privacy policy `/privacy`; no certifications. Demo: `POST /demo/mcp`, frozen synthetic dataset 2026-08-02, no key. Evaluation dataset link: `src/demo-data.json`. Owner and security contact: Oleg Sidorkin, osidorkin85@gmail.com; support `/support`; best-effort 2 business days.
 - Card: `fincontext-icon.svg` uploaded, headline "See Russian SMB cash across banks, payments, and the cash-gap forecast."
 - Confirmation: "Thank you for submitting your connector for evaluation." The form gives no progress updates and will email only if the connector goes live.
+
+## Browser demo (2026-12-17 19:56Z)
+
+- Account-based distribution stayed paused. No posts, emails, submissions, stars, PRs or new accounts.
+- Added `GET /demo`: on one page all four tools call the existing `POST /demo` on frozen data without a key. Added a homepage buy CTA and demo CTA (both tracked), sitemap and llms.txt links. README, DEPLOY, SETUP and AGENTS now match the working demo.
+- Commits `6409d3a` and `d6d6bed`. The first deploy left `GET /demo` at 405 because `infra/openapi.yaml.tftpl` only declared POST; the gateway fix was applied separately.
+- Verified live: `/demo` 200 HTML with four tool buttons and tracker; each `POST /demo` tool returned 200; `/demo/mcp` tools/list still returns four tools. Tests: 318 passed, lint clean.
+- `/stats`: 4 uniques, 4 pageviews, paths only `/`; the new visitor came from habr.com. Support: 0 new tickets. Orders: 1 pending smoke-test order, 0 paid, revenue 0 ₽.

@@ -78,7 +78,7 @@ No cloud account, no deploy.
 
 The public demo runs entirely on `src/demo-data.json` (8 bank + 12 ledger txns,
 4 scheduled flows, starting position 450 000₽). It needs no tokens: it is served
-by the mcp function on `GET /` (landing + interactive demo) and by
+by the mcp function on `GET /demo`, `POST /demo` and `POST /demo/mcp`, and by
 `createDemoStore()`. To exercise it locally with no cloud, run the test suite —
 `test/` drives every tool against the fixture and asserts cash 450 000₽,
 reconcile 6 matched + 3 exception types, and a forecast gap on 2026-08-12.
