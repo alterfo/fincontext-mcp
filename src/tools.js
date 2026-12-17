@@ -13,6 +13,7 @@ const MONEY = {
 const TOOLS = [
   {
     name: 'get_cash_position',
+    title: 'Cash position',
     premium: false,
     module: null,
     description:
@@ -41,6 +42,7 @@ const TOOLS = [
   },
   {
     name: 'check_payment',
+    title: 'Check payment',
     premium: false,
     module: null,
     description:
@@ -61,6 +63,7 @@ const TOOLS = [
   },
   {
     name: 'cashgap_forecast',
+    title: 'Cash-gap forecast',
     premium: true,
     module: 'forecast',
     description:
@@ -92,6 +95,7 @@ const TOOLS = [
   },
   {
     name: 'reconcile',
+    title: 'Statement reconciliation',
     premium: true,
     module: 'reconcile',
     description:
@@ -136,8 +140,10 @@ const TOOLS = [
 function toListEntry(tool) {
   return {
     name: tool.name,
+    title: tool.title,
     description: tool.description,
     inputSchema: tool.inputSchema,
+    annotations: { readOnlyHint: true },
   };
 }
 

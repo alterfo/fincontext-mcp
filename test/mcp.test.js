@@ -32,6 +32,9 @@ describe('tools/list', () => {
       expect(typeof tool.description).toBe('string');
       expect(tool.inputSchema).toBeDefined();
       expect(tool.inputSchema.type).toBe('object');
+      expect(typeof tool.title).toBe('string');
+      expect(tool.title.length).toBeGreaterThan(0);
+      expect(tool.annotations).toEqual({ readOnlyHint: true });
     }
   });
 
