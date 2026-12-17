@@ -128,11 +128,11 @@ const PAGE_CSS = `
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #0a0a0c; color: #e8edf5; font: 16px/1.5 Inter, system-ui, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 56px 24px 80px; }
-  .brand { margin: 0 0 28px; color: #38bdf8; font-weight: 700; letter-spacing: .02em; }
+  main { max-width: 640px; margin: 0 auto; padding: 36px 24px 80px; }
+  .brand { margin: 0 0 22px; color: #38bdf8; font-weight: 700; letter-spacing: .02em; }
   h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.2; }
-  .lead { margin: 0 0 24px; color: #b6c2d4; }
-  .price { margin: 0 0 24px; font-size: 36px; font-weight: 700; }
+  .lead { margin: 0 0 20px; color: #b6c2d4; }
+  .price { margin: 0 0 20px; font-size: 36px; font-weight: 700; }
   .price span { font-size: 16px; font-weight: 400; color: #8fa0b5; }
   label { display: block; margin: 0 0 8px; color: #b6c2d4; }
   input { width: 100%; padding: 12px 14px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: inherit; font: inherit; }
@@ -140,6 +140,7 @@ const PAGE_CSS = `
   button:disabled { opacity: .5; cursor: default; }
   .msg { min-height: 24px; color: #f87171; }
   .fine { margin-top: 28px; color: #8fa0b5; font-size: 14px; }
+  .plan-switch { margin-top: 8px; }
   .steps { margin: 8px 0 10px; padding-left: 22px; color: #b6c2d4; }
   .steps li { margin: 2px 0; }
   textarea { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: inherit; font: 13px/1.5 ui-monospace, monospace; }
@@ -195,7 +196,7 @@ ${pageMeta('Купить лицензию FinContext MCP Pro: прогноз к�
 <p class="lead">Лицензия ${termLead}. Открывает прогноз кассового разрыва, сверку и алерты в ответе прогноза.</p>
 <p class="price">${formatRub(displayPrice)} <span>${term}</span></p>
 <p class="fine">${termNote}</p>
-${hasMonthly ? `<p class="fine"><a href="${escapeHtml(altHref)}" data-track="buy_switch_plan">${escapeHtml(altLabel)}</a></p>` : ''}
+${hasMonthly ? `<p class="fine plan-switch"><a href="${escapeHtml(altHref)}" data-track="buy_switch_plan">${escapeHtml(altLabel)}</a></p>` : ''}
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 ${cryptoPaymentSteps(paymentNote)}
 ${renewal ? `<p class="fine">Если текущая лицензия ещё действует, новый срок добавится к ней.</p>` : ''}
