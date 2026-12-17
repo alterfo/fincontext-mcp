@@ -325,3 +325,9 @@ submission.
 - Replaced the stale `селлеров Wildberries и Ozon` description in the homepage `meta`, Open Graph, Twitter and Product JSON-LD fields. All four now describe Tochka accounts, payment checks, MoySklad reconciliation, forecast and the demo. A regression test ties the four fields together and rejects marketplace wording in `<head>`.
 - Gate: 39 suites, 412 tests, lint, build. Commit `a9bd9ce`, deployed version `d4e6n0l9aigg541oms05`. Verified all four live fields and that `<head>` no longer names Wildberries or Ozon. IndexNow accepted `/` at both endpoints.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. A read-only leads scan found six old test/debug rows from 2026-08-02 with no message text; no new lead, buyer or sale.
+
+## Annual price framing and payment-confirmed delivery (2026-12-17 22:11Z)
+
+- The homepage now shows the annual licence as about 4 083 ₽ per month and says the key is issued automatically after payment confirmation, not instantly. `/buy` shows the same dynamic monthly equivalent for the configured price and states that payment is once a year.
+- Gate: 39 suites, 413 tests, lint, build. Commit `518f43c`, deployed version `d4enaqdkbrs6u57q8rmp`. CDP found no page-level overflow at 390 or 901px on `/buy`. Live `/` and `/buy` contain the new wording; IndexNow accepted both at both endpoints.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The pending order is the recorded smoke test; no new buyer appeared.
