@@ -39,8 +39,8 @@ const { calculatorPage } = require('../../src/calculator-page');
 const { cashgapPage } = require('../../src/cashgap-page');
 const { demoPage } = require('../../src/demo-page');
 
-const JSON_HEADERS = { 'Content-Type': 'application/json' };
-const HTML_HEADERS = { 'Content-Type': 'text/html; charset=utf-8' };
+const JSON_HEADERS = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
+const HTML_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' };
 const INDEXNOW_KEY = 'e51652d33e564e8d502422b50d9e6c1c';
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
