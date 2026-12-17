@@ -49,3 +49,11 @@ submission.
 - Smithery: registry shutdown announced for 2026-10-31; not attempted.
 - mcpatlas.dev: its submit form posts to Formspree id `xformid`, which does not exist (404).
 - mcpmarkets.com: the site bundle says "Public submissions are currently closed".
+
+## Follow-ups 2026-12-17
+
+- Kilo review (PR #1180) warned that only an author-hosted endpoint was listed. Added a second content option **Self-hosted (Terraform in your Yandex Cloud)** with `{{FINCONTEXT_ENDPOINT}}/mcp` and parameter `FINCONTEXT_ENDPOINT`; regenerated `mcps/marketplace.yaml`. Commit `c8f25a1` on the fork; replied to the review comment.
+- punkpeye/awesome-remote-mcp-servers PR #8918: the backlink bot commented 17:05Z, before the footer link was live. Replied that the footer links to the Glama connector; the page URL is in the PR description.
+- punkpeye/awesome-mcp-servers PR #23512: the Glama-check bot asks for a `glama.ai/mcp/servers/OWNER/REPO` badge. Only the connector listing exists so far; the server listing (Runs from source) is pending. Replied with the state.
+- Added root `Dockerfile` (node:22-alpine, `node scripts/stdio-server.js`) for the Glama server listing. Local `initialize` probe answered OK without cloud env. Commit `b983886`.
+- Resubmitted all 7 sitemap URLs to IndexNow: api.indexnow.org → 200, yandex.com/indexnow → 202.
