@@ -8,6 +8,8 @@
 
 **Купить Pro-лицензию:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy> · **Лендинг:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/> · **Поддержка:** <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/support>
 
+Сервер опубликован в официальном MCP Registry: `io.github.alterfo/fincontext-mcp` (<https://registry.modelcontextprotocol.io/v0/servers?search=fincontext-mcp>), метаданные — [`server.json`](server.json).
+
 Полный план: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Деплой и модель безопасности
