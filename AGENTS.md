@@ -46,6 +46,11 @@ endpoint.
 - The visit counter is self-hosted in the same Cloud Function and YDB as the leads. No third-party
   analytics account. Use the existing `/t` endpoint and `visits` table; do not add Yandex Metrika.
 
+## Distribution log
+
+- Take a `docs/DISTRIBUTION.md` heading timestamp from the `date -u` output, not from memory; a
+  guessed time needed an amend twice.
+
 ## YDB Document API tables
 
 - `yandex_ydb_table` creates a column table; the Document API rejects it with `Unsupported API
