@@ -242,5 +242,5 @@ submission.
 
 ## Licence client transport (2026-12-17 21:34Z)
 
-- [Cline's docs](https://docs.cline.bot/mcp/mcp-overview) require `type: "streamableHttp"` for remote JSON configs; the paid licence page and `docs/DEPLOY.md` example used `http`. Changed both, labelled the config for Cline and added regression assertions. Tests 379 passed. Commit `e5d1957`, deployed version `d4eeem7nar9v4ue9iekh`.
+- [Cline's docs](https://docs.cline.bot/mcp/mcp-overview) specify `type: "streamableHttp"` for remote JSON configs; the paid licence page and `docs/DEPLOY.md` example used `http`. Changed both, labelled the config for Cline and added regression assertions. Tests 379 passed. Commit `e5d1957`, deployed version `d4eeem7nar9v4ue9iekh`.
 - Built `mcp.zip` contains the corrected type and Cline note. Live `/buy` and the pending licence page return 200; the paid-page rendering is unit-tested because no paid order exists. No IndexNow submission: only a noindex licence page and docs changed.
