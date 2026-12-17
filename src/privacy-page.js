@@ -1,0 +1,44 @@
+'use strict';
+
+const { PAGE_CSS } = require('./buy-page');
+
+function privacyPage() {
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности — FinContext MCP</title>
+<style>${PAGE_CSS}</style>
+</head>
+<body>
+<main>
+<p class="brand">aprox</p>
+<h1>Политика конфиденциальности</h1>
+<p class="lead">Сайт FinContext MCP (Aprox) и его серверные функции.</p>
+
+<h2>Что собираем</h2>
+<ul>
+<li><b>Статистика посещений.</b> Случайный идентификатор в localStorage браузера, путь страницы, referrer, UTM-источник и время.</li>
+<li><b>Заявки и заказы.</b> Email, сумма и статус заказа — чтобы выдать лицензионный ключ и ответить по оплате.</li>
+<li><b>Обращения в поддержку.</b> Email и текст обращения.</li>
+</ul>
+
+<h2>Чего не собираем</h2>
+<p>Не используем сторонние аналитики и рекламные трекеры. Данные банков и учёта в наш сервер не попадают: FinContext MCP клиент разворачивает в своём Yandex Cloud, токены лежат в его Lockbox.</p>
+
+<h2>Где и как долго</h2>
+<p>Данные лежат в Yandex Cloud (YDB) этого сайта в объёме, нужном для целей выше. Удаляем по запросу.</p>
+
+<h2>Ваши права</h2>
+<p>Запросить копию или удаление данных: <a href="mailto:osidorkin85@gmail.com">osidorkin85@gmail.com</a>.</p>
+
+<h2>Изменения</h2>
+<p>Актуальная версия всегда на этой странице. Обновлено 17 декабря 2026.</p>
+<p class="fine"><a href="/">На главную</a> · <a href="/support">Поддержка</a> · <a href="/buy">Купить лицензию</a></p>
+</main>
+</body>
+</html>`;
+}
+
+module.exports = { privacyPage };

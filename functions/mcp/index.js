@@ -24,6 +24,7 @@ const {
 const { buyPage, licensePage } = require('../../src/buy-page');
 const { supportConfig, supportConfigured, recordTicket, scanTickets, storeTicket } = require('../../src/support');
 const { supportPage } = require('../../src/support-page');
+const { privacyPage } = require('../../src/privacy-page');
 const {
   cryptoConfig,
   cryptoAvailable,
@@ -608,7 +609,7 @@ function robotsTxt() {
 
 function sitemapXml() {
   const base = siteBaseUrl();
-  const paths = ['/', '/audit', '/buy', '/support', '/calculator', '/cashgap'];
+  const paths = ['/', '/audit', '/buy', '/support', '/calculator', '/cashgap', '/privacy'];
   const urls = paths.map((p) => `  <url><loc>${base}${p}</loc></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
@@ -641,6 +642,7 @@ function llmsTxt() {
     `- [Calculator](${base}/calculator): cost of the license.`,
     `- [Cash-gap forecast](${base}/cashgap): forecast demo.`,
     `- [Support](${base}/support): contact form.`,
+    `- [Privacy policy](${base}/privacy): what data the site stores.`,
     '',
     '## Deploy',
     '',
@@ -815,6 +817,10 @@ module.exports.handler = async function handler(event, _context) {
 
   if (method === 'GET' && path === `/${INDEXNOW_KEY}.txt`) {
     return assetResponse(200, INDEXNOW_KEY, 'text/plain; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/privacy') {
+    return htmlResponse(200, privacyPage());
   }
 
   if (method === 'GET' && path === '/support') {

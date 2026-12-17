@@ -57,6 +57,16 @@ describe('seo routes', () => {
   });
 });
 
+describe('privacy page', () => {
+  test('privacy policy page is served and listed in the sitemap', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/privacy' });
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('Политика конфиденциальности');
+    const sitemap = await handler({ httpMethod: 'GET', path: '/sitemap.xml' });
+    expect(sitemap.body).toContain('/privacy</loc>');
+  });
+});
+
 describe('calculator', () => {
   test('calculator page is served and linked from the landing', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/calculator' });
