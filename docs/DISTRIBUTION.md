@@ -51,6 +51,7 @@ submission.
 - Awesome lists that require an OSS license: the product is proprietary.
 - Smithery: registry shutdown announced for 2026-10-31; not attempted.
 - mcpatlas.dev: its submit form posts to Formspree id `xformid`, which does not exist (404).
+- thedailyworkflow.com: /ru/mcp/submit redirects to Google sign-in (no account in the browser). Not listed.
 - mcpserver.space: /submit redirects to login; GitHub OAuth ends at `/api/auth/error?error=Configuration` (server misconfigured). Not listed.
 - mcpmarkets.com: the site bundle says "Public submissions are currently closed".
 
