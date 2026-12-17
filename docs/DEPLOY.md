@@ -248,13 +248,13 @@ terraform output -raw mcp_endpoint
 # => https://<gateway>.apigw.yandexcloud.net/mcp
 ```
 
-Example MCP client configuration (streamable-HTTP transport):
+Example Cline MCP client configuration (Streamable HTTP transport; [Cline docs](https://docs.cline.bot/mcp/mcp-overview)):
 
 ```json
 {
   "mcpServers": {
     "fincontext": {
-      "type": "http",
+      "type": "streamableHttp",
       "url": "https://<gateway>.apigw.yandexcloud.net/mcp",
       "headers": {
         "X-FinContext-Pro-Key": "<optional-pro-key>"

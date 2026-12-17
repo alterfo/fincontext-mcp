@@ -244,7 +244,7 @@ function licensePage(info) {
       {
         mcpServers: {
           fincontext: {
-            type: 'http',
+            type: 'streamableHttp',
             url: info.endpoint || 'https://YOUR_API_GATEWAY.apigw.yandexcloud.net/mcp',
             headers: { 'X-FinContext-Pro-Key': info.license },
           },
@@ -274,6 +274,7 @@ ${renewalLink}
 <p id="msg" class="msg" role="status"></p>
 <h2>Подключение MCP-клиента</h2>
 <p class="fine">Сервер работает в вашем Yandex Cloud. Замените URL в конфиге на значение <code>terraform output -raw mcp_endpoint</code>. Публичный <code>/mcp</code> на этом сайте не содержит данных вашей компании.</p>
+<p class="fine">Конфиг ниже — для Cline (Streamable HTTP). В другом клиенте выберите тот же транспорт.</p>
 <textarea id="client-config" readonly>${escapeHtml(clientConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг клиента</button></p>
 <p class="fine">Ключ также можно положить в окружение функции как <code>FINCONTEXT_PRO_KEY</code>. Тогда заголовок в конфиге клиента не нужен.</p>

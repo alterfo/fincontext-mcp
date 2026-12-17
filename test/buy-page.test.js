@@ -177,6 +177,7 @@ describe('buy page', () => {
     });
     expect(html).toContain('Подключение MCP-клиента');
     expect(html).not.toContain('hosted MCP');
+    expect(html).toContain('Конфиг ниже — для Cline (Streamable HTTP).');
     expect(html).toContain('id="copy-config"');
     const raw = html.match(/<textarea id="client-config" readonly>([\s\S]*?)<\/textarea>/)[1];
     const config = JSON.parse(
@@ -189,7 +190,7 @@ describe('buy page', () => {
     expect(config).toEqual({
       mcpServers: {
         fincontext: {
-          type: 'http',
+          type: 'streamableHttp',
           url: 'https://fc.example/mcp',
           headers: { 'X-FinContext-Pro-Key': 'abc.def' },
         },

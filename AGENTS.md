@@ -39,6 +39,8 @@ endpoint.
   `Cache-Control: no-store`; never expose a licence key or MCP data through a cacheable helper.
 - Server-rendered public content pages share `pageMeta`; pass the exact page title so canonical,
   description, Open Graph and Twitter metadata stay in sync.
+- Cline's `mcpServers` JSON uses transport type `streamableHttp`, not `http`. Keep the licence-page
+  config, `llms-install.md` and the `docs/DEPLOY.md` example aligned.
 - The Audit PDMM landing source is `landing-pdmm/`; `functions/mcp/pdmm-assets/` is its deployed
   copy. Keep them identical. Its `tokens.css`, `fonts.css`, `components.css` and `fonts/` are
   vendored from `../design-system`; refresh `tokens.css` and `components.css` from `dist/` when

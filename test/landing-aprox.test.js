@@ -216,7 +216,11 @@ describe('installation docs', () => {
     const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
     expect(install).toContain('## Option 1 — try the demo endpoint (no setup)');
     expect(install).toContain('d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp');
+    expect(install).toContain('"type": "streamableHttp"');
     expect(install).toContain('The public `/mcp` path has no company data');
+    const deploy = fs.readFileSync(path.join(root, 'docs/DEPLOY.md'), 'utf8');
+    expect(deploy).toContain('"type": "streamableHttp"');
+    expect(deploy).not.toContain('"type": "http"');
     expect(readme).toContain('%2Fdemo%2Fmcp');
     expect(readme).not.toContain('1С-Контур');
   });
