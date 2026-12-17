@@ -101,6 +101,8 @@ endpoint.
   wider viewport; a table with horizontal scroll inside `.table-wrap` is still page-safe.
 - The paid licence page offers a client-side `.ics` renewal reminder. Keep it local, derive its
   date from the signed expiry, and do not describe it as an email reminder.
+- The USDT pay page polls `/crypto/status` every 30 seconds and redirects to the licence page.
+  Keep its automatic-check copy aligned with that script.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 
@@ -128,6 +130,9 @@ endpoint.
 - For read-only order or visit scans, map the tfvars value `yc_static_key_secret` to
   `YC_STATIC_KEY_SECRET`; do not invent `YC_STATIC_ACCESS_KEY`. Check exact tfvars key names first:
   a wrong mapping authenticates as a garbage signature and YDB returns 403 `signature is invalid`.
+- Payment configuration uses exact keys `crypto_usdt_address`, optional `crypto_trongrid_api_key`,
+  `yookassa_shop_id` and `yookassa_secret_key`. A shortened name returns empty and falsely looks
+  unconfigured; both payment providers are optional and presence checks must mask values.
 
 ## Yandex Cloud Function deploys
 

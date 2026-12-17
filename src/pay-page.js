@@ -39,7 +39,7 @@ function payPage(order, info) {
 <p class="fine">Заказ <code>${escapeHtml(orderId)}</code>. Сохраните <a href="${licenseUrl}" data-track="pay_open_license">ссылку на страницу лицензии</a>: после подтверждения оплаты ключ появится там.</p>
 <p><button type="button" id="check" data-track="pay_check">Проверить оплату</button></p>
 <p id="msg" class="msg" role="status"></p>
-<p class="fine">После подтверждения сети страница лицензии обновится сама. <a href="/support" data-track="pay_support">Поддержка</a></p>
+<p class="fine">Платёж проверяется автоматически каждые 30 секунд. После подтверждения сети эта страница откроет лицензию. <a href="/support" data-track="pay_support">Поддержка</a></p>
 </main>
 <script>
 ${COPY_HELPER}

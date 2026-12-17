@@ -20,6 +20,9 @@ describe('checkout funnel events', () => {
     expect(html).toContain('data-track="pay_open_license"');
     expect(html).toContain("window.aproxTrack('pay_confirmed')");
     expect(html).toContain('if (window.aproxTrack) window.aproxTrack');
+    expect(html).toContain('Платёж проверяется автоматически каждые 30 секунд.');
+    expect(html).toContain('После подтверждения сети эта страница откроет лицензию.');
+    expect(html).toContain('setInterval(check, 30000)');
   });
 
   test('paid and pending licence pages track renewal and support actions', () => {
