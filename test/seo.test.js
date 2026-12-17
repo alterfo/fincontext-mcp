@@ -18,7 +18,7 @@ describe('search metadata', () => {
     else process.env.PUBLIC_BASE_URL = original;
   });
 
-  test.each(['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/connect', '/privacy'])(
+  test.each(['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/connect', '/tochka', '/privacy'])(
     '%s has one description and one canonical URL',
     async (path) => {
       const res = await handler({ httpMethod: 'GET', path });
@@ -40,7 +40,7 @@ describe('search metadata', () => {
     expect(html).toContain('<meta property="og:image" content="https://shop.example/fincontext-icon.png">');
   });
 
-  test.each(['/demo', '/buy', '/support', '/calculator', '/cashgap', '/connect', '/privacy'])(
+  test.each(['/demo', '/buy', '/support', '/calculator', '/cashgap', '/connect', '/tochka', '/privacy'])(
     '%s has a social preview title, description and image',
     async (path) => {
       const res = await handler({ httpMethod: 'GET', path });

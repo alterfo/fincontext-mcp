@@ -43,6 +43,7 @@ const { payPage } = require('../../src/pay-page');
 const { calculatorPage } = require('../../src/calculator-page');
 const { cashgapPage } = require('../../src/cashgap-page');
 const { connectPage } = require('../../src/connect-page');
+const { tochkaPage } = require('../../src/tochka-page');
 const { demoPage } = require('../../src/demo-page');
 
 const JSON_HEADERS = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
@@ -808,7 +809,7 @@ function robotsTxt() {
 
 function sitemapXml() {
   const base = siteBaseUrl();
-  const paths = ['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/connect', '/privacy'];
+  const paths = ['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/connect', '/tochka', '/privacy'];
   const urls = paths.map((p) => `  <url><loc>${base}${p}</loc></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
@@ -845,6 +846,7 @@ function llmsTxt() {
     `- [Calculator](${base}/calculator): how many days the cash lasts when a marketplace payout is delayed.`,
     `- [Cash-gap forecast](${base}/cashgap): formula, worked example and five ways to close a gap.`,
     `- [Connect a client](${base}/connect): Cline steps, Streamable HTTP JSON and self-hosted setup.`,
+    `- [Tochka connector](${base}/tochka): what the read-only bank connector reads and how to enable it.`,
     `- [Support](${base}/support): contact form.`,
     `- [Privacy policy](${base}/privacy): what data the site stores.`,
     '',
@@ -1024,6 +1026,10 @@ module.exports.handler = async function handler(event, _context) {
 
   if (method === 'GET' && path === '/connect') {
     return htmlResponse(200, connectPage());
+  }
+
+  if (method === 'GET' && path === '/tochka') {
+    return htmlResponse(200, tochkaPage(billingConfig().price));
   }
 
   if (method === 'GET' && path === '/.well-known/mcp.json') {

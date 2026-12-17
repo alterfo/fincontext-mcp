@@ -102,11 +102,11 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   `GET /stats?token=<visits_token>&days=30` returns JSON with `uniques`,
   `pageviews`, `events`, and per-day, per-source and per-path breakdowns.
   The tracker loads on the landing and all server-rendered funnel pages:
-  `/demo`, `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/connect`, `/support`,
-  `/privacy`.
+  `/demo`, `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/connect`, `/tochka`,
+  `/support`, `/privacy`.
 - Every link on a public server-rendered page to `/buy`, `/demo`, `/calculator`, `/connect`,
-  `/support` and `/privacy` carries a `data-track` event, so a click is recorded separately from
-  the page view.
+  `/tochka`, `/support` and `/privacy` carries a `data-track` event, so a click is recorded
+  separately from the page view.
 - A successful calculator submission emits `calculator_result` through `window.aproxTrack`;
   entered amounts stay in the browser and are not sent. Calculator and `/cashgap` action links
   carry tracked events, and the calculator buy link shows the configured annual price.
@@ -214,7 +214,7 @@ function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
 ## SEO
 
 `GET /robots.txt` and `GET /sitemap.xml` are served by the function; the sitemap lists `/`, `/audit`,
-`/demo`, `/buy`, `/support`, `/calculator`, `/cashgap`, `/connect` and `/privacy` using
+`/demo`, `/buy`, `/support`, `/calculator`, `/cashgap`, `/connect`, `/tochka` and `/privacy` using
 `PUBLIC_BASE_URL`.
 Every indexable page carries one meta description and one canonical URL built from
 `PUBLIC_BASE_URL`. The landing head also carries Open Graph and a Product JSON-LD with price
@@ -226,7 +226,8 @@ Every indexable page carries one meta description and one canonical URL built fr
 endpoints, tools and pages for AI crawlers. The `/calculator` days-of-cash result covers
 expenses only; its closing balance after the delayed payout uses the monthly payout input and
 shows any remaining shortfall. `/connect` mirrors the verified Cline steps in `llms-install.md`
-and prints the configured demo URL and `streamableHttp` JSON.
+and prints the configured demo URL and `streamableHttp` JSON. `/tochka` describes only the
+read-only accounts, balances and statement operations in `src/connectors/tochka.js`.
 
 ## MCP Registry listing
 
