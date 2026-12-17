@@ -290,6 +290,12 @@ submission.
 - The first 390px CDP check caught a 723px page from a long inline demo URL. Wrapped inline code while keeping `pre` blocks scrollable; the recheck found `scrollWidth === clientWidth` at 390 and 901px. The live guide matches the tested source, and `/`, `/demo`, `/sitemap.xml`, `/llms.txt` all link it. IndexNow accepted the three changed URLs at both endpoints.
 - Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
 
+## Read-only Tochka connector guide (2026-12-17 22:00Z)
+
+- Added `/tochka` describing only the implemented connector reads: accessible accounts, per-account balances and statement operations. It states that the connector is read-only, third-party, stores the token in the client Lockbox, and that reconciliation and forecast require Pro. Tests 400 passed. Commit `30caea8`, deployed version `d4elgkssmf00lk054g08`.
+- Wired the page into the homepage, sitemap, `llms.txt`, OpenAPI and tracked-link tests. CDP found no page-level overflow at 390 or 901px, and the live page matches the tested source. IndexNow accepted `/` and `/tochka` at both endpoints.
+- Traffic remains 12 unique rows (6 external: 3 direct, 3 habr.com), events only `page` 12, support 0, orders 1 pending, 0 paid, revenue 0 ₽. The one pending order was not touched.
+
 ## Buyer cloud-cost objection (2026-12-17 21:58Z)
 
 - Answered the missing purchase question on `/buy`: the Yandex Cloud account is the buyer's, cloud usage is billed separately, and there is no managed service. The same fact is now in the FAQPage JSON-LD and visible FAQ; tests 395 passed. Commit `0dcc777`, deployed version `d4elnm0c18runonptfia`.
