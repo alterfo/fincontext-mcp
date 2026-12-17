@@ -105,3 +105,9 @@ submission.
 - Added the path to `infra/openapi.yaml.tftpl` and mentioned it in the landing MCP block and the README. Tests: 314 passed, eslint clean.
 - Live: `initialize` 200; `tools/list` returns get_cash_position, check_payment, cashgap_forecast, reconcile; `get_cash_position` → 1 800 000 000 RUB with `demo: true`; `reconcile` → 6 matches; `OPTIONS /demo/mcp` → 204. `/mcp` without a licence still lists only the two open tools.
 - Commented the demo link on the r/mcp post: https://www.reddit.com/r/mcp/comments/1yn9ese/comment/19u9rg2i53lt1/
+
+## vc.ru (2026-12-17 18:25Z)
+
+- Published the Russian article "Кассовый разрыв селлера. Как посчитать за пять минут" under the already signed-in vc.ru account `alterfo`, topic «Личный опыт»: https://vc.ru/life/3330711-kak-rasschitat-kassovyy-razryv-sellera (200, title matches). It redirects from `/life/3330711-kassovyi-razryv-sellera-kak-poschitat-za-pyat-minut`.
+- The text repeats the Telegraph article: the formula, a worked example, the calculator link, five ways to close the gap, then FinContext MCP with the demo `/demo/mcp` link, the 49 000 ₽/year Pro license and the GitHub repo. URLs render as plain text, not as hyperlinks.
+- vc.ru uses Editor.js blocks. A clipboard paste arrived as cp1251 mojibake; `typeText` gave correct Cyrillic with one corrupted phrase («считают. вExcel») fixed via Cmd+F and verified by checksum. The first corrupted draft `3330708` was deleted.
