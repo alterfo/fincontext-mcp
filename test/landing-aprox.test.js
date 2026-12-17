@@ -23,8 +23,12 @@ describe('aprox landing', () => {
 
   test('landing exposes the served social preview image', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
+    const title = 'FinContext MCP для Точки и МойСклад — финансы для AI-агента';
     const description =
-      'FinContext MCP — self-hosted MCP-сервер финансов компании. AI-агент видит остаток по счетам Точки, проверяет платёж, сверяет выписку с МойСклад и считает кассовый разрыв. Демо без ключа.';
+      'FinContext MCP — self-hosted MCP-сервер для российского малого бизнеса. AI-агент видит остаток по счетам Точки, статус платежа, сверку выписки с МойСклад и прогноз кассового разрыва. Демо без ключа.';
+    expect(home.body).toContain(`<title>${title}</title>`);
+    expect(home.body).toContain(`<meta property="og:title" content="${title}" />`);
+    expect(home.body).toContain(`<meta name="twitter:title" content="${title}" />`);
     expect(home.body).toContain(`<meta name="description" content="${description}" />`);
     expect(home.body).toContain(`<meta property="og:description" content="${description}" />`);
     expect(home.body).toContain(`<meta name="twitter:description" content="${description}" />`);
@@ -32,6 +36,7 @@ describe('aprox landing', () => {
       .map((match) => JSON.parse(match[1]))
       .find((data) => data['@type'] === 'Product');
     expect(productLd.description).toBe(description);
+    expect(home.body).toContain('<p class="lead">MCP-сервер для российского малого бизнеса.');
     const head = home.body.match(/<head>([\s\S]*?)<\/head>/)[1];
     expect(head).not.toContain('Wildberries');
     expect(head).not.toContain('Ozon');
@@ -131,7 +136,7 @@ describe('aprox landing', () => {
     );
     expect(hero).toContain('Открыть демо без ключа');
     expect(home.body).toContain('<p class="eyebrow">FinContext MCP</p>');
-    expect(home.body).toContain('<p class="lead">MCP-сервер для AI-агентов.');
+    expect(home.body).toContain('<p class="lead">MCP-сервер для российского малого бизнеса.');
     expect(home.body).toContain('data-track="cta_demo_hero"');
     expect(home.body).toContain('data-track="cta_demo_mcp"');
     expect(home.body).toContain('data-track="cta_demo_connect"');
