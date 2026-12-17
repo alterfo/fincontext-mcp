@@ -139,8 +139,8 @@ const PAGE_CSS = `
   button:disabled { opacity: .5; cursor: default; }
   .msg { min-height: 24px; color: #f87171; }
   .fine { margin-top: 28px; color: #8fa0b5; font-size: 14px; }
-  .steps { margin: 12px 0 24px; padding-left: 22px; color: #b6c2d4; }
-  .steps li { margin: 6px 0; }
+  .steps { margin: 8px 0 10px; padding-left: 22px; color: #b6c2d4; }
+  .steps li { margin: 2px 0; }
   textarea { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: inherit; font: 13px/1.5 ui-monospace, monospace; }
   code { color: #38bdf8; }
   a { color: #38bdf8; }
