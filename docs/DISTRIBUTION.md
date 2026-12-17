@@ -138,3 +138,8 @@ submission.
 - Signed in with GitHub (alterfo), read-only profile scope. The dashboard `/dashboard/skills` shows submission `fincontext-cash-control` with status `pending`; auto tags: AI & Machine Learning, finance, cash-flow, mcp, russian-smb.
 - The upload was attached through a `javascript:` URL that sets the file input's `files` from the real SKILL.md; the submit modal's OAuth state expired once (`please_restart_the_process`), then the sign-in flow worked.
 - 18:49Z: first referral visit from the article — `/stats` now has uniques 3, pageviews 3, source `habr.com` 1 (before: 2 direct).
+
+## Habr second article (2026-12-17 18:50Z)
+
+- Published «Кассовый разрыв селлера: формула за пять минут и калькулятор»: https://habr.com/ru/articles/1121640/ (HTTP 200). Same account badattech; hubs «Финансы в IT» and «Искусственный интеллект»; audience AI и ML; format Пост; keywords: кассовый разрыв, маркетплейсы, Wildberries, Ozon, финансы, AI-агенты, MCP, самохостинг.
+- The seller-focused text uses the vc.ru article as a basis and links the calculator, `/demo/mcp`, the repo and the vc.ru original. Lead text is present in the HTML. Comments: 0.
