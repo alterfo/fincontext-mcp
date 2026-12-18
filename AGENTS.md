@@ -256,9 +256,10 @@ endpoint.
 - `saveOrder` writes only whitelisted `orderItem` fields. Add every new order marker there and to
   the `decodeItem(orderItem(...))` round-trip test; otherwise persistence silently drops it.
 - Local terraform: export `YC_TOKEN=$(yc iam create-token)` (the provider has no token in config);
-  run `terraform init` and `npm test` with `HTTPS_PROXY=socks5h://127.0.0.1:3333`. Without the
-  proxy the optional terraform validate test fails at init; targeted runs of
-  `test/infra.test.js` need the proxy too. Run `terraform fmt` on an edited
+  set `HTTPS_PROXY=socks5h://127.0.0.1:3333` for `terraform init` and `npm test`, but not for
+  `terraform plan` or `apply`: the Yandex provider's gRPC fails through the SOCKS proxy with
+  `endpointsResolver ... unexpected EOF`. Without the proxy the optional terraform validate test
+  fails at init; targeted runs of `test/infra.test.js` need the proxy too. Run `terraform fmt` on an edited
   `infra/terraform.tfvars`; the gate's `fmt -check` includes it.
 - For read-only order or visit scans, map the tfvars value `yc_static_key_secret` to
   `YC_STATIC_KEY_SECRET`; do not invent `YC_STATIC_ACCESS_KEY`. Check exact tfvars key names first:
