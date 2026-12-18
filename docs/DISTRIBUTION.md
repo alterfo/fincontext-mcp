@@ -1183,3 +1183,11 @@ submission.
 - Pricing sources: Yandex Cloud functions, API Gateway, YDB Serverless and Lockbox official pricing docs. Low-volume free tiers checked: 1m function calls and 10 GB-hour; 100k gateway requests; 1m YDB RU and 720 GB-hour storage. These are indicative, not a provider quote.
 - Gate: 47 suites / 509 tests, lint and build passed. Commit `1645716`. New mcp version `d4eo2cr873021goohks8` and sync version `d4envup62u9mr8r76v2u` are ACTIVE at 15:49:33Z. Measured all four checkout variants locally before commit and on the live site after deploy: 840 or 841 px button bottoms, width equals scroll width. Post-apply Terraform plan: no changes. `/buy` submitted to IndexNow; all three endpoints returned 200.
 - Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11094 found no new signals. The goal remains active and unachieved.
+
+## Remove the homepage’s Google Fonts dependency (2026-12-18 15:54Z)
+
+- Chrome measured one external stylesheet resource on `/`: `fonts.googleapis.com/css2?family=Inter…`. The other pages already used the system fallback. Removed all three Google Fonts link/preconnect tags from both homepage copies. The homepage now uses the existing `system-ui` fallback with no third-party font request.
+- Gate: 47 suites / 509 tests, lint and build passed. A landing regression assertion now requires the homepage to contain neither `fonts.googleapis.com` nor `fonts.gstatic.com`. Commit `af34279`. New mcp version `d4e3iu6iaeh9reh3cgot` and sync version `d4elsf2oh6qff2ftkg6h` are ACTIVE at 15:52:26Z. Post-apply Terraform plan: no changes.
+- Live homepage HTML (plain and cache-busted) has no Google Fonts references. Chrome at 320, 360 and 390 px: zero Google font resources, `scrollWidth === clientWidth`, no overflowing text. The primary `Открыть демо без ключа` button remains fully above the fold at 320 px: 499–556 px.
+- IndexNow accepted `/` at api.indexnow.org, www.bing.com and yandex.com; all returned 200.
+- Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11175 found no new signals. The goal remains active and unachieved.
