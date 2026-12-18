@@ -52,6 +52,10 @@ function demoPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30
   const monthlyResultLink = proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays, returnQuery);
   const resultLinks =
     selectedPlan === 'monthly' ? `${monthlyResultLink} · ${annualResultLink}` : `${annualResultLink} · ${monthlyResultLink}`;
+  const annualAfterLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo_after_result">Pro на год — ${formatRub(price)}</a>`;
+  const monthlyAfterLink = proMonthlyLink('cta_buy_monthly_demo_after_result', monthlyPrice, monthlyDays, returnQuery);
+  const afterResultLinks =
+    selectedPlan === 'monthly' ? `${monthlyAfterLink} · ${annualAfterLink}` : `${annualAfterLink} · ${monthlyAfterLink}`;
   const annualFooterLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo">Купить на год — ${formatRub(price)}</a>`;
   const monthlyFooterLink = proMonthlyLink('cta_buy_monthly_demo', monthlyPrice, monthlyDays, returnQuery);
   const footerPlanLinks =
@@ -89,6 +93,7 @@ ${fromBuy ? `<p class="fine" id="demo-return"><strong>Вернуться к оп
 <p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> ${resultLinks}</p>
 <p class="fine">Сначала короткая расшифровка, ниже — сырой JSON. Компания вымышленная, данные заморожены.</p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
+<p class="fine" id="demo-result-next"><strong>Это демо на замороженных данных.</strong> Подключить на своих данных: ${afterResultLinks}</p>
 <section aria-labelledby="demo-examples">
 <h2 id="demo-examples">Что показывают четыре инструмента</h2>
 <p>Результаты сценария на 2 августа 2026 года:</p>

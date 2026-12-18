@@ -188,6 +188,12 @@ describe('aprox landing', () => {
     expect(demo.body).toContain(
       `href="/buy?renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_demo_result"`
     );
+    expect(demo.body).toContain(
+      `href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_monthly_demo_after_result"`
+    );
+    expect(demo.body).toContain(
+      `href="/buy?renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_demo_after_result"`
+    );
   });
 
   test('every public page carries only the FinContext MCP brand', async () => {
@@ -282,6 +288,11 @@ describe('aprox landing', () => {
     expect(resultCta).toBeGreaterThan(demo.body.indexOf('id="meaning"'));
     expect(resultCta).toBeLessThan(demo.body.indexOf('<pre id="out"'));
     expect(resultCta).toBeLessThan(demo.body.indexOf('<h2 id="connect">'));
+    const afterResultCta = demo.body.indexOf('id="demo-result-next"');
+    expect(afterResultCta).toBeGreaterThan(demo.body.indexOf('<pre id="out"'));
+    expect(afterResultCta).toBeLessThan(demo.body.indexOf('<section aria-labelledby="demo-examples">'));
+    expect(demo.body).toContain('data-track="cta_buy_demo_after_result">Pro на год — 49 000 ₽</a>');
+    expect(demo.body).toContain('data-track="cta_buy_monthly_demo_after_result"');
   });
 });
 
