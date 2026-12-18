@@ -31,6 +31,7 @@ const {
 } = require('../../src/billing');
 const { buyPage, licensePage } = require('../../src/buy-page');
 const { supportConfig, supportConfigured, recordTicket, scanTickets, storeTicket } = require('../../src/support');
+const { notFoundPage } = require('../../src/not-found-page');
 const { supportPage } = require('../../src/support-page');
 const { privacyPage } = require('../../src/privacy-page');
 const {
@@ -1220,6 +1221,10 @@ module.exports.handler = async function handler(event, _context) {
 
   if (method === 'POST') {
     return handleJsonRpc(event);
+  }
+
+  if (method === 'GET') {
+    return htmlResponse(404, notFoundPage());
   }
 
   return response(405, makeError(null, ERROR.INVALID_REQUEST, 'Only POST is supported.'));

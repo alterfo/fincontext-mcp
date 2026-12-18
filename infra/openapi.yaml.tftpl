@@ -628,3 +628,20 @@ paths:
       responses:
         "204":
           description: No content
+  /{url+}:
+    get:
+      summary: Helpful not-found page for unknown GET paths
+      operationId: notFoundPage
+      parameters:
+        - name: url
+          in: path
+          required: true
+          schema:
+            type: string
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "404":
+          description: Helpful HTML not-found page

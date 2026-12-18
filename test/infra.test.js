@@ -187,6 +187,13 @@ describe('infra Terraform module — referential integrity', () => {
     const handlerPaths = [...new Set([...src.matchAll(/path === '([^']+)'/g)].map((m) => m[1]))];
     for (const p of handlerPaths) expect(declared.has(p)).toBe(true);
   });
+
+  test('openapi sends lowest-priority unknown GET paths to the helpful 404 page', () => {
+    const tpl = read('openapi.yaml.tftpl');
+    expect(tpl).toMatch(/^ {2}\/\{url\+\}:\s*$/m);
+    expect(tpl).toMatch(/operationId: notFoundPage\b/);
+    expect(tpl).toMatch(/required: true[\s\S]*?name: url|name: url[\s\S]*?required: true/);
+  });
 });
 
 describe('infra Terraform module — terraform CLI (optional)', () => {
