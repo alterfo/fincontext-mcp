@@ -188,7 +188,9 @@ It also links the demo, privacy policy and support, and answers six questions in
 Pro tools, key delivery, no auto-renewal, and the self-hosted data boundary. The same
 questions and answers are emitted as `FAQPage` JSON-LD from one shared list.
 The checkout also emits `Product` JSON-LD with a `RUB` offer for each configured plan. The monthly
-and trial offers are omitted when those plans are disabled; annual remains the default offer.
+and trial offers are omitted when those plans are disabled. A fresh `/buy` without a plan selects
+the trial when configured, or annual if the trial is disabled. `/buy?renew=...` without a plan stays
+annual. Annual-labelled links must explicitly use `/buy?plan=annual`.
 An active key also offers `Продлить лицензию` at
 `/buy?renew=<order_id>&utm_source=license_renewal`. `POST /buy` accepts `renewal_of`
 only for an existing paid order with an expiry and stores it on the new order.

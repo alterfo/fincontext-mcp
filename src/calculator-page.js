@@ -108,7 +108,10 @@ function calculatorPage(
   if (renewal) returnParams.set('renew', renewal);
   if (source) returnParams.set('utm_source', source);
   const returnQuery = returnParams.toString();
-  const annualHref = '/buy' + (returnQuery ? '?' + returnQuery : '');
+  const annualParams = new URLSearchParams({ plan: 'annual' });
+  if (renewal) annualParams.set('renew', renewal);
+  if (source) annualParams.set('utm_source', source);
+  const annualHref = '/buy?' + annualParams.toString();
   const demoParams = new URLSearchParams();
   if (selectedPlan !== 'annual') demoParams.set('plan', selectedPlan);
   if (renewal) demoParams.set('renew', renewal);

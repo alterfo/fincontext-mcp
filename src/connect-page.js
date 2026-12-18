@@ -80,7 +80,7 @@ ${pageMeta('Как подключить FinContext MCP к Cline через Strea
 <h2>Что дальше</h2>
 <p>Лицензия Pro открывает <code>reconcile</code> и <code>cashgap_forecast</code>. В демо доступны оба инструмента.</p>
 <p><a href="/prompts" data-track="cta_prompts_connect">10 готовых вопросов для проверки подключения</a></p>
-<p><a href="/demo" data-track="cta_demo_connect">Открыть демо</a> · ${proMonthlyLink('cta_buy_monthly_connect', monthlyPrice, monthlyDays, '', trialPrice, trialDays)} · <a href="/buy" data-track="cta_buy_connect">Купить на год — ${formatRub(price)}</a> · <a href="/support" data-track="cta_support_connect">Поддержка</a></p>
+<p><a href="/demo" data-track="cta_demo_connect">Открыть демо</a> · ${proMonthlyLink('cta_buy_monthly_connect', monthlyPrice, monthlyDays, '', trialPrice, trialDays)} · <a href="/buy?plan=annual" data-track="cta_buy_connect">Купить на год — ${formatRub(price)}</a> · <a href="/support" data-track="cta_support_connect">Поддержка</a></p>
 </article>
 </main>
 <script>

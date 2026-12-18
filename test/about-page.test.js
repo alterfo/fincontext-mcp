@@ -20,7 +20,7 @@ describe('about FinContext MCP', () => {
     expect(res.body).toContain('href="/demo" data-track="cta_demo_about"');
     expect(res.body).toContain('href="/prompts" data-track="cta_prompts_about"');
     expect(res.body).toContain('href="/connect" data-track="cta_connect_about"');
-    expect(res.body).toContain('href="/buy" data-track="cta_buy_about"');
+    expect(res.body).toContain('href="/buy?plan=annual" data-track="cta_buy_about"');
     expect(res.body).toContain('data-track="cta_buy_monthly_about"');
     expect(res.body).toContain('href="/support" data-track="cta_support_about"');
     expect(res.body).toContain('href="/privacy" data-track="cta_privacy_about"');

@@ -296,7 +296,7 @@ describe('buy page', () => {
     expect(annualOnly.offers[0].name).toBe('Годовая лицензия — 12 месяцев');
   });
 
-  test('the buy page offers trial and monthly plans without changing the annual default', () => {
+  test('the buy page offers trial and monthly plans and honours an explicit annual selection', () => {
     const plans = { monthlyPrice: '5900.00', monthlyDays: 30, trialPrice: '1900.00', trialDays: 14 };
     const annual = buyPage('49000.00', 'Оплата в USDT (TRC-20).', '', {
       ...plans,
@@ -548,8 +548,17 @@ describe('buy page', () => {
     expect(res.statusCode).toBe(200);
     expect(res.headers['Content-Type']).toContain('text/html');
     expect(res.body).toContain('FinContext MCP Pro');
+    expect(res.body).toContain('1 900 ₽ <span>за 14 дней</span>');
+    expect(res.body).toContain('id="plan" value="trial"');
     expect(res.body).toContain('href="/buy?plan=monthly"');
     expect(res.body).toContain('<span>Пробный — 14 дн.</span><strong>1 900 ₽</strong>');
+    const annual = await handler({
+      httpMethod: 'GET',
+      path: '/buy',
+      queryStringParameters: { plan: 'annual' },
+    });
+    expect(annual.body).toContain('49 000 ₽ <span>в год</span>');
+    expect(annual.body).toContain('id="plan" value="annual"');
     const monthly = await handler({
       httpMethod: 'GET',
       path: '/buy',

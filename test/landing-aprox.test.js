@@ -210,7 +210,7 @@ describe('aprox landing', () => {
     for (const pagePath of ['/', '/calculator', '/connect', '/demo', '/cashgap', '/tochka', '/moysklad']) {
       const res = await handler({ httpMethod: 'GET', path: pagePath });
       expect(res.statusCode).toBe(200);
-      const annualLinks = [...res.body.matchAll(/<a\b[^>]*href=\\?"\/buy\\?"[^>]*>([\s\S]*?)<\/a>/g)];
+      const annualLinks = [...res.body.matchAll(/<a\b[^>]*href="\/buy\?plan=annual"[^>]*>([\s\S]*?)<\/a>/g)];
       expect(annualLinks.length).toBeGreaterThan(0);
       for (const [, label] of annualLinks) expect(label).not.toContain('в год или');
     }
@@ -228,18 +228,19 @@ describe('aprox landing', () => {
     const renew = '11111111-1111-4111-8111-111111111111';
     const context = { renew, utm_source: 'license_renewal' };
     const buy = await handler({ httpMethod: 'GET', path: '/buy', queryStringParameters: context });
+    expect(buy.body).toContain('id="plan" value="annual"');
     expect(buy.body).toContain(`href="/demo?from=buy&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_demo_buy"`);
     expect(buy.body).toContain(
       `href="/calculator?renew=${renew}&amp;utm_source=license_renewal" data-track="cta_calculator_buy"`
     );
     const demo = await handler({ httpMethod: 'GET', path: '/demo', queryStringParameters: context });
-    expect(demo.body).toContain(`href="/buy?renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_demo_result"`);
+    expect(demo.body).toContain(`href="/buy?plan=annual&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_demo_result"`);
     expect(demo.body).toContain(`href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_monthly_demo_result"`);
-    expect(demo.body).toContain(`href="/buy?renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_demo"`);
+    expect(demo.body).toContain(`href="/buy?plan=annual&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_demo"`);
     expect(demo.body).toContain(`href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_monthly_demo"`);
     const invalid = await handler({ httpMethod: 'GET', path: '/demo', queryStringParameters: { renew: 'not-a-renewal', utm_source: 'x' } });
     expect(invalid.body).not.toContain('not-a-renewal');
-    expect(invalid.body).toContain('href="/buy?utm_source=x" data-track="cta_buy_demo_result"');
+    expect(invalid.body).toContain('href="/buy?plan=annual&amp;utm_source=x" data-track="cta_buy_demo_result"');
   });
 
   test('monthly checkout keeps plan and buy origin through demo', async () => {
@@ -264,7 +265,7 @@ describe('aprox landing', () => {
       `href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_monthly_calculator_result"`
     );
     expect(calculator.body).toContain(
-      `href="/buy?renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_calculator_result"`
+      `href="/buy?plan=annual&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_calculator_result"`
     );
     expect(calculator.body).toContain(
       `href="/demo?plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_demo_calculator"`
@@ -283,13 +284,13 @@ describe('aprox landing', () => {
       `href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_monthly_demo_result"`
     );
     expect(demo.body).toContain(
-      `href="/buy?renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_demo_result"`
+      `href="/buy?plan=annual&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_demo_result"`
     );
     expect(demo.body).toContain(
       `href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_monthly_demo_after_result"`
     );
     expect(demo.body).toContain(
-      `href="/buy?renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_demo_after_result"`
+      `href="/buy?plan=annual&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_demo_after_result"`
     );
   });
 
@@ -316,13 +317,13 @@ describe('aprox landing', () => {
 
   test('landing links to the checkout page', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/' });
-    expect(res.body).toContain('href="/buy"');
+    expect(res.body).toContain('href="/buy?plan=annual"');
     expect(res.body).toContain('Лицензия Pro');
   });
 
   test('landing offers direct trial, monthly and annual checkout links', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
-    const annualLinks = home.body.match(/<a\b[^>]*href="\/buy"[^>]*>[^<]*<\/a>/g) || [];
+    const annualLinks = home.body.match(/<a\b[^>]*href="\/buy\?plan=annual"[^>]*>[^<]*<\/a>/g) || [];
     const monthlyLinks = home.body.match(/<a\b[^>]*href="\/buy\?plan=monthly"[^>]*>[^<]*<\/a>/g) || [];
     const trialLinks = home.body.match(/<a\b[^>]*href="\/buy\?plan=trial"[^>]*>[^<]*<\/a>/g) || [];
     expect(annualLinks).toHaveLength(3);
@@ -356,7 +357,7 @@ describe('aprox landing', () => {
   test('landing tracks every link into the funnel pages', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     for (const pathName of ['/buy', '/demo', '/calculator', '/support']) {
-      const links = home.body.match(new RegExp(`<a\\b[^>]*href="${pathName}"[^>]*>`, 'g')) || [];
+      const links = home.body.match(new RegExp(`<a\\b[^>]*href="${pathName}(?:\\?[^"]*)?"[^>]*>`, 'g')) || [];
       expect(links.length).toBeGreaterThan(0);
       for (const link of links) expect(link).toContain('data-track="');
     }
@@ -505,7 +506,7 @@ describe('calculator', () => {
     expect(res.statusCode).toBe(200);
     expect(res.body).toContain('Калькулятор кассового разрыва');
     expect(res.body).toContain('href="/demo" data-track="cta_demo_calculator"');
-    expect(res.body).toContain('href="/buy" data-track="cta_buy_calculator"');
+    expect(res.body).toContain('href="/buy?plan=annual" data-track="cta_buy_calculator"');
     expect(res.body).toContain('data-track="cta_buy_calculator">Купить на год — 49 000 ₽</a>');
     expect(res.body).toContain('data-track="cta_buy_calculator_result">Купить на год — 49 000 ₽</a>');
     expect(res.body).toContain('href="/cashgap" data-track="cta_article_calculator"');
@@ -677,7 +678,7 @@ describe('cashgap article', () => {
     expect(res.statusCode).toBe(200);
     expect(res.body).toContain('Кассовый разрыв селлера');
     expect(res.body).toContain('href="/demo" data-track="cta_demo_cashgap"');
-    expect(res.body).toContain('href="/buy" data-track="cta_buy_cashgap"');
+    expect(res.body).toContain('href="/buy?plan=annual" data-track="cta_buy_cashgap"');
     expect(res.body).toContain('href="/support" data-track="cta_support_cashgap"');
     const calc = await handler({ httpMethod: 'GET', path: '/calculator' });
     expect(calc.body).toContain('href="/cashgap" data-track="cta_article_calculator"');

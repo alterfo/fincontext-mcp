@@ -83,7 +83,7 @@ ${groups}
 <h2>Проверить без ключа</h2>
 <p>В <a href="/demo" data-track="cta_demo_prompts">демо</a> все четыре инструмента работают на замороженных данных вымышленной компании. Инструкция по подключению — в <a href="/connect" data-track="cta_connect_prompts">гайде для Cline</a>. Быстрый расчёт кассового разрыва без агента есть в <a href="/calculator" data-track="cta_calculator_prompts">калькуляторе</a>.</p>
 <p>Инструменты <code>get_cash_position</code> и <code>check_payment</code> работают без Pro-ключа. <code>reconcile</code>, <code>cashgap_forecast</code> и алерты открывает лицензия Pro. Цена — <strong>${proOfferText(price, monthlyPrice, monthlyDays, trialPrice, trialDays)}</strong>.</p>
-<p>${proMonthlyLink('cta_buy_monthly_prompts', monthlyPrice, monthlyDays, '', trialPrice, trialDays)} · <a href="/buy" data-track="cta_buy_prompts">Купить на год</a> · <a href="/support" data-track="cta_support_prompts">Поддержка</a></p>
+<p>${proMonthlyLink('cta_buy_monthly_prompts', monthlyPrice, monthlyDays, '', trialPrice, trialDays)} · <a href="/buy?plan=annual" data-track="cta_buy_prompts">Купить на год</a> · <a href="/support" data-track="cta_support_prompts">Поддержка</a></p>
 <p class="fine">Проверяйте ответы агента: инструменты читают подключённые данные и не заменяют бухгалтерский контроль.</p>
 </article>
 </main>

@@ -69,7 +69,8 @@ endpoint.
 - Keep the README's first screen buyer-oriented: state the annual, 30-day and 14-day trial prices, the live
   USDT-only public checkout and automatic key, YooKassa as self-hosted only, and a keyless
   `/demo` link. Give each plan its own direct purchase link there and in `llms-install.md`;
-  do not send a monthly price label to the annual-default `/buy` URL.
+  use the explicit plan query. A fresh no-plan `/buy` now defaults to trial, while a
+  `/buy?renew=...` without a plan stays annual.
 - Keep the `Current scope` and `Corrections` blocks in `/llms.txt`: third-party catalogue text may
   persist outdated claims about a proprietary product, a managed service, or 1C/Kontur connectors.
 - The name FinContext collides with the unrelated `fincontext.ai` Plaid service. Search records are
@@ -233,14 +234,16 @@ endpoint.
   `license_trial_price`/`license_trial_days` (14 days; `/buy?plan=trial`). Store `plan` and `days`
   on the order, issue and renew from `order.days`, and never accept price or days from the request.
   Show all offers in the homepage Product JSON-LD and give each plan a direct tracked link in every
-  purchase area; a prose mention still sends CTAs to annual. Keep annual as the `/buy` default, but
-  show all plans as a visible three-card chooser above payment. Homepage paid CTAs and every organic
+  purchase area; a prose mention still sends CTAs to annual. A fresh `/buy` without a plan defaults
+  to trial when configured; `/buy?renew=...` without a plan stays annual. Show all plans as a
+  visible three-card chooser above payment. Homepage paid CTAs and every organic
   guide page put the trial first, then monthly and annual. The default `/calculator` result is
   trial-first; explicit `?plan=annual` keeps annual first. Footer purchase links on privacy, support
   and the 404 page also select `/buy?plan=monthly`. `README.md` and `llms-install.md` list trial,
   then monthly, then annual.
-  An annual-only link must name only the annual price; do not reuse `proOfferText`'s mixed
-  multi-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
+  An annual-only link must name only the annual price and explicitly target `/buy?plan=annual`,
+  including the dynamic demo and calculator annual hrefs. Do not reuse `proOfferText`'s mixed
+  multi-plan phrase on an annual link. Keep the monthly price in `proMonthlyLink`.
 - A new plan also changes FAQ answers that enumerate periods. Search for phrases such as
   «на год или на месяц», not only price literals and CTA links. The 14-day launch left the buy FAQ
   describing a two-term licence until the next round caught it.

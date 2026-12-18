@@ -52,7 +52,10 @@ function demoPage(
   if (renewal) returnParams.set('renew', renewal);
   if (context.source) returnParams.set('utm_source', context.source);
   const returnQuery = returnParams.toString();
-  const annualHref = '/buy' + (returnQuery ? '?' + returnQuery : '');
+  const annualParams = new URLSearchParams({ plan: 'annual' });
+  if (renewal) annualParams.set('renew', renewal);
+  if (context.source) annualParams.set('utm_source', context.source);
+  const annualHref = '/buy?' + annualParams.toString();
   const selectedPlan = context.plan === 'monthly' || context.plan === 'trial' ? context.plan : 'annual';
   const fromBuy = context.from === 'buy';
   const annualResultLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo_result">Pro на год — ${formatRub(price)}</a>`;

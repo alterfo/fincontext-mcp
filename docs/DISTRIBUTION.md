@@ -1417,3 +1417,11 @@ submission.
 - The `/buy` meta description used a separate builder that did not receive trial pricing. It now names all three configured offers and fits in 158 characters for the live USDT checkout. The homepage, default, monthly, trial and renewal variants serve the new descriptions.
 - Full gate: 48 suites, 533 tests passed; lint passed. Built and applied through Terraform. `$latest` is function version `d4eh6b3uettfsmcmhabt` (21:34:46Z). Resubmitted all 14 sitemap URLs to IndexNow at three endpoints, each returned HTTP 200.
 - Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or channel action was made.
+
+## Make the trial the direct /buy default (2026-12-18 21:38Z)
+
+- A fresh `/buy` without a plan now selects the 14-day trial for 1 900 ₽. Explicit `?plan=annual` and every annual-labelled link still select the 49 000 ₽ annual plan. A `/buy?renew=...` without a plan stays annual; annual is selected when the trial is disabled.
+- Replaced the remaining bare `/buy` annual links on the homepage, guides, demo and calculator with `/buy?plan=annual`. A live crawl found 16 annual-worded links across all 14 sitemap pages, all with `plan=annual`, and no bare `/buy` link on the homepage.
+- CDP at 390×844 with tracking blocked: fresh default selects trial and the submit button ends at 813.75px; explicit annual 824.5px; monthly 824.5px; annual renewal 825.5px. All have 390px client and scroll width, 10 FAQ entries and the optional USDT email field.
+- Full gate: 48 suites, 533 tests passed; lint passed. Built and applied through Terraform. `$latest` is function version `d4ef33r2jnfg7k39e5s5` (21:37:26Z). Resubmitted all 14 sitemap URLs to IndexNow at three endpoints, each returned HTTP 200.
+- Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or channel action was made.

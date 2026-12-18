@@ -1210,10 +1210,11 @@ module.exports.handler = async function handler(event, _context) {
         : '';
     const renew = q.renew || '';
     const renewal = /^[0-9a-f-]{36}$/i.test(renew) ? renew : '';
+    const selectedPlan = q.plan ? normalizePlan(q.plan) : !renewal && Number(bcfg.trialPrice) > 0 ? 'trial' : 'annual';
     return htmlResponse(
       200,
       buyPage(bcfg.price, paymentNote, renewal, {
-        selectedPlan: normalizePlan(q.plan),
+        selectedPlan,
         monthlyPrice: bcfg.monthlyPrice,
         monthlyDays: bcfg.monthlyDays,
         trialPrice: bcfg.trialPrice,
