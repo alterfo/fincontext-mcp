@@ -953,3 +953,12 @@ submission.
 - Feature commit `dcd91fc`; deployed version `d4etmfjrncnuot1jancg`, created 13:30:01Z and ACTIVE. Live `/calculator` and its query-result variant both served six details and the matching JSON-LD answer.
 - IndexNow returned 200 for `/calculator` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - The learn pass at step 9752 found no new signals.
+
+## Prefill the payment-method support question from checkout (2026-12-18 13:31Z)
+
+- The USDT feedback link now opens `/support?topic=payment`. That variant prefills the message with the USDT limitation and a request for another payment method; the ordinary `/support` form is unchanged.
+- The visitor still writes their own email and can edit the message. No card payment or availability was promised. The tracked link keeps the same `cta_support_buy_payment` event.
+- Gate: 47 suites / 499 tests, lint, build and whitespace checks passed. Feature commit `5ab3fc8`; deployed version `d4ue00thcg4i5c885v6`, created 13:31:38Z and ACTIVE.
+- Live default, monthly and both renewal checkout variants each linked to the payment-topic support page. That page served the prefilled message; the normal `/support` form remained unprefilled.
+- IndexNow returned 200 for `/buy` and `/support` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. New support tickets: 0. The goal remains active and unachieved.
+- The learn pass at step 9780 recorded the failed heredoc-in-command-substitution token lookup in rule commit `a499862`.
