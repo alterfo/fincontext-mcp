@@ -839,3 +839,12 @@ submission.
 - Live default, monthly and renewal checkout variants served the same 151-character description in meta, OG and Twitter tags, with Product markup and canonical URL intact. `/llms.txt` served the payment clarification.
 - IndexNow returned 200 for `/buy` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - The learn rule about calculator result CTAs entering the DOM only after submit is committed as `d357b4c`.
+
+## Answer calculator questions on the page and in structured data (2026-12-18 12:56Z)
+
+- `/calculator` now shows five FAQ answers about the formula, inputs, accuracy, licence and next steps. The same five questions are in FAQPage JSON-LD next to the existing WebApplication schema.
+- Gate: 45 suites / 479 tests, lint, build and whitespace checks passed. Feature commit `96dfe11`; deployed version `d4euepiivgagpsjcm57s`, created 12:56:23Z and ACTIVE.
+- Live default, prefilled-result and monthly-context calculator variants served all five visible answers and the matching FAQPage. Canonical URLs stayed `/calculator`.
+- Tracker-blocked Chrome at 390x844 opened all five answers. Width and scrollWidth stayed 390; the widest answer paragraph was 342px with `overflow-wrap: anywhere`.
+- IndexNow returned 200 for `/calculator` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- The learn pass at step 9341 found no new signals.
