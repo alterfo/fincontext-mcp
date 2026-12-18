@@ -133,17 +133,21 @@ function buyFaqMarkup() {
   ).join('\n');
 }
 
-function buyFaqJsonLd() {
+function faqJsonLd(items) {
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: 'ru-RU',
-    mainEntity: BUY_FAQ.map((item) => ({
+    mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
   }).replace(/</g, '\\u003c');
+}
+
+function buyFaqJsonLd() {
+  return faqJsonLd(BUY_FAQ);
 }
 
 function formatRub(value) {
@@ -528,6 +532,7 @@ module.exports = {
   escapeHtml,
   FAVICON_TAG,
   pageMeta,
+  faqJsonLd,
   publicBaseUrl,
   PAGE_CSS,
   COPY_HELPER,

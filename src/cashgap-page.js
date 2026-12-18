@@ -1,6 +1,29 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, proOfferText, proMonthlyLink } = require('./buy-page');
+const { PAGE_CSS, pageMeta, proOfferText, proMonthlyLink, escapeHtml, faqJsonLd } = require('./buy-page');
+
+const CASHGAP_FAQ = [
+  {
+    question: 'Чем кассовый разрыв отличается от убытка?',
+    answer:
+      'Кассовый разрыв — это нехватка денег на счетах в конкретный момент. Убыток — превышение расходов над доходами за период. Прибыльный бизнес тоже может столкнуться с разрывом, если выплата придёт позже обязательных платежей.',
+  },
+  {
+    question: 'Как рассчитать кассовый разрыв?',
+    answer:
+      'Сложите обязательные платежи до ближайшего поступления. Из суммы вычтите остаток на всех счетах и ожидаемые поступления до той же даты. Если результат больше нуля, это сумма разрыва. Для магазина маркетплейса учитывайте дату выплаты, а не дату продажи.',
+  },
+  {
+    question: 'Что делать, если денег не хватает до выплаты?',
+    answer:
+      'Сдвиньте необязательные закупки, попросите отсрочку у поставщика или используйте резерв. Кредитную линию лучше открыть заранее. Не откладывайте решение до дня платежа.',
+  },
+  {
+    question: 'Как считает прогноз FinContext MCP?',
+    answer:
+      'Инструмент cashgap_forecast принимает текущие остатки и ожидаемые поступления и списания, затем строит баланс по дням. В ответе есть первый день разрыва, максимальный дефицит и дата его достижения, а также ежедневные остатки и допущения. Горизонт — до 365 дней.',
+  },
+];
 
 function cashgapPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
   return `<!DOCTYPE html>
@@ -52,6 +75,14 @@ ${pageMeta('Кассовый разрыв селлера: формула, при
 <h2>Зачем считать разрыв заранее</h2>
 <p>Разрыв видно за две-три недели. Это время, чтобы сдвинуть закупку или договориться об отсрочке без штрафов.</p>
 <p>FinContext MCP — self-hosted агент в вашем Yandex Cloud. Он видит остатки на счетах в Точке, данные МойСклад и считает прогноз кассового разрыва по расписанию.</p>
+<h2 id="faq">Частые вопросы о кассовом разрыве</h2>
+${CASHGAP_FAQ.map(
+  (item) => `<details>
+<summary>${escapeHtml(item.question)}</summary>
+<p>${escapeHtml(item.answer)}</p>
+</details>`
+).join('\n')}
+<script type="application/ld+json">${faqJsonLd(CASHGAP_FAQ)}</script>
 <p>Лицензия Pro — <strong>${proOfferText(price, monthlyPrice, monthlyDays)}</strong>. <a href="/demo" data-track="cta_demo_cashgap">Демо всех четырёх инструментов без ключа</a> · <a href="/buy" data-track="cta_buy_cashgap">Купить на год</a> · ${proMonthlyLink('cta_buy_monthly_cashgap', monthlyPrice, monthlyDays)} · <a href="/support" data-track="cta_support_cashgap">Поддержка</a></p>
 </article>
 </main>
@@ -60,4 +91,4 @@ ${pageMeta('Кассовый разрыв селлера: формула, при
 </html>`;
 }
 
-module.exports = { cashgapPage };
+module.exports = { cashgapPage, CASHGAP_FAQ };
