@@ -116,6 +116,7 @@ endpoint.
   Store `plan` and `days` on the order, issue and renew from `order.days`, and never accept
   price or days from the request. Show both offers in the homepage Product JSON-LD and give each
   plan a direct tracked link in every purchase area; a prose mention still sends CTAs to annual.
+  Keep annual as the `/buy` default, but show both plans as a visible two-card chooser above payment.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 
