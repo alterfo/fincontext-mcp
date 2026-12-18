@@ -1304,3 +1304,11 @@ submission.
 - Gate: 47 suites / 514 tests, lint and build passed. New mcp version `d4encr9mq0m66l0v56h9` and sync version `d4ei076oardi0uqm5hp0` are ACTIVE at 16:38:42Z. Live default, monthly and renewal `/buy` pages carry the corrected copy; Terraform post-apply plan reports no changes.
 - IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. `/crypto/status` for the pending order returned `pending` with no error. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽.
 - Traffic is 23 uniques / 26 pageviews. New support tickets 0. The goal remains active and unachieved.
+
+## Make the promised support answer reachable (2026-12-18 16:46Z)
+
+- The homepage already promised that an answer appears on the support page, but the form only showed a ticket number. Answers were stored in YDB with no public view, and buyer email delivery is disabled. Now a successful submit links to `/support?ticket=<uuid>`.
+- The private status page loads only that ticket with `GetItem`, shows its message, status and answer, and never renders the email. Missing or malformed UUIDs return 404. The page has `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow`, a robots meta tag and no tracker. The privacy policy and `docs/DEPLOY.md` describe this view. Commit `2cb46be`.
+- Gate: 47 suites / 516 tests, lint and build passed. A 390px CDP check of a rendered answer page had no horizontal overflow (`clientWidth` and `scrollWidth` 390). No real ticket was submitted: the answer view was verified with a mocked YDB GetItem and a local browser fixture.
+- New mcp version `d4ehk4fm92dsji8tj5el` and sync version `d4e5e6iok9r3pf0bvle8` are ACTIVE at 16:45:40Z. Live `/support` contains the ticket link, an invalid UUID and an unknown UUID both return the private 404 headers, and the live privacy page shows the disclosure. Terraform post-apply plan reports no changes.
+- IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. Traffic is 23 uniques / 26 pageviews. The goal remains active and unachieved.
