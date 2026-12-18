@@ -290,6 +290,13 @@ endpoint.
   minutes later. Verify its authoritative nameserver and a public resolver before treating the
   record as missing. The macOS system resolver can still return NXDOMAIN after dig sees the
   record; use curl `--resolve` to test HTTPS in the meantime.
+- Publish to @jfyi_ps only after explicit owner authorization for that post. Telegram Desktop has
+  two logged-in accounts: `Alterfo` is a channel subscriber without a composer, while
+  `Oleg Sidorkin` owns it. Switch accounts from the main menu and confirm the `Broadcast a
+  message...` field appears. Before replacing its text, save the existing draft verbatim,
+  including U+2028 separators, then restore it after sending and verify it survives a chat switch.
+  Use `utm_source=jfyi_ps` on the site link and check the public `https://t.me/s/jfyi_ps` page for
+  the exact post text and message id after sending.
 
 ## YDB Document API tables
 
