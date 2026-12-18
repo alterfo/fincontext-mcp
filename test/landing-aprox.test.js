@@ -191,6 +191,7 @@ describe('aprox landing', () => {
     expect(demo.body).toContain('id="meaning"');
     expect(demo.body).toContain('function explain(tool, r)');
     expect(demo.body).toContain('Сначала короткая расшифровка');
+    expect(demo.body).toContain('code { color: #38bdf8; overflow-wrap: anywhere; }');
     expect(demo.body).toContain('id="demo-next"');
     expect(demo.body).toContain('data-track="cta_buy_demo_result"');
     expect(demo.body).toContain('data-track="cta_buy_monthly_demo_result"');

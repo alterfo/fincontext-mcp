@@ -162,7 +162,7 @@ const PAGE_CSS = `
   .steps { margin: 8px 0 10px; padding-left: 22px; color: #b6c2d4; }
   .steps li { margin: 2px 0; }
   textarea { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: inherit; font: 13px/1.5 ui-monospace, monospace; }
-  code { color: #38bdf8; }
+  code { color: #38bdf8; overflow-wrap: anywhere; }
   a { color: #38bdf8; }
 `;
 
