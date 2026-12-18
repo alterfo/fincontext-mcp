@@ -1350,3 +1350,10 @@ submission.
 - Gate: 48 suites / 529 tests, lint and build passed. Before deploying, local CDP at 390×844 measured the `/buy` submit button bottom at 840px for default and monthly and 841px for annual-renew and monthly-renew. All four variants had `clientWidth` and `scrollWidth` 390 and no overflow.
 - New mcp version `d4eq3gk7ejpmct9nkaon` and sync version `d4e8fd49ao5q5v4oa43d` are ACTIVE at 17:04:22Z. All four live `/buy` variants contain the new answer and no `email заказа`; the parsed FAQPage JSON-LD contains the date, amount and sending-wallet guidance. Terraform post-apply plan reports no changes.
 - IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. Traffic stayed at 23 uniques / 26 pageviews. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. The goal remains active and unachieved.
+
+## Stop calling the support email an answer channel (2026-12-18 17:06Z)
+
+- After making checkout email optional and directing buyers to the support status page, the support form still labeled its required field `Email для ответа`. The visible label is now `Email для связи`; the public description also asks for a contact email instead of an email answer. Answers still appear on the private status page, with saved-ticket recovery. Commit `033adfb`.
+- Gate: 48 suites / 529 tests, lint and build passed. The support test now asserts the contact wording, rejects the email-answer wording and keeps checks for saved-ticket recovery.
+- New mcp version `d4ev75s9g12m9pruub4e` and sync version `d4etu0e1g7igbpn1q9k7` are ACTIVE at 17:05:57Z. The live `/support` page has `Email для связи`, the new description and the saved-ticket lookup, with no old answer-by-email wording. Terraform post-apply plan reports no changes.
+- IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. Traffic stayed at 23 uniques / 26 pageviews. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. The goal remains active and unachieved.
