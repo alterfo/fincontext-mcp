@@ -1162,3 +1162,10 @@ submission.
 - Added to the USDT pay page: "Если закрыть эту страницу, серверный таймер проверит платёж каждые 5 минут. Ключ появится по сохранённой ссылке." The order link was already copyable. Checked the real pending order's page at 390 and 320: width equals scroll width, no text overflow. `/pay` is noindex and not in the sitemap, so no IndexNow submission or sitemap change.
 - Gate: 47 suites / 509 tests, lint and build passed. Commit `72cd0a5`. New mcp version `d4ef31tgpkittktmpj8n` and sync version `d4earldc5enqk8anh8sr` are ACTIVE at 15:43:48Z. Post-apply Terraform plan: no changes.
 - Learn amended the existing checkout variant rule to require its four measurements before commit or deploy (`7a7139c`). Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Tie the Product schema to the canonical site and organization (2026-12-18 15:45Z)
+
+- The homepage Product JSON-LD listed offers but did not identify its canonical URL, brand or external identity. Added `url` for the site root, a `brand` reference to the existing Organization `@id`, and `sameAs` for the GitHub repository. The Organization node already linked GitHub.
+- Updated the homepage source and deployed copy together; they remain byte-identical. The test now checks these three Product fields while retaining the 5 900 and 49 000 RUB offers. Four JSON-LD blocks still parse.
+- Gate: 47 suites / 509 tests, lint and build passed. Commit `4fbc773`. New mcp version `d4e2uh5j5jiomf572319` and sync version `d4ep2612d02q5fonrbva` are ACTIVE at 15:45:37Z. Post-apply Terraform plan: no changes. Both plain and cache-busted homepage URLs serve the new fields; `/` submitted to IndexNow and all three endpoints returned 200.
+- Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11032 found only the already-documented Yandex logging outage. The goal remains active and unachieved.
