@@ -198,7 +198,8 @@ endpoint.
   the `decodeItem(orderItem(...))` round-trip test; otherwise persistence silently drops it.
 - Local terraform: export `YC_TOKEN=$(yc iam create-token)` (the provider has no token in config);
   run `terraform init` and `npm test` with `HTTPS_PROXY=socks5h://127.0.0.1:3333`. Without the
-  proxy the optional terraform validate test fails at init.
+  proxy the optional terraform validate test fails at init; targeted runs of
+  `test/infra.test.js` need the proxy too.
 - For read-only order or visit scans, map the tfvars value `yc_static_key_secret` to
   `YC_STATIC_KEY_SECRET`; do not invent `YC_STATIC_ACCESS_KEY`. Check exact tfvars key names first:
   a wrong mapping authenticates as a garbage signature and YDB returns 403 `signature is invalid`.
