@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, proOfferText } = require('./buy-page');
+const { PAGE_CSS, pageMeta, proOfferText, proMonthlyLink } = require('./buy-page');
 
 function cashgapPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
   return `<!DOCTYPE html>
@@ -52,7 +52,7 @@ ${pageMeta('Кассовый разрыв селлера: формула, при
 <h2>Зачем считать разрыв заранее</h2>
 <p>Разрыв видно за две-три недели. Это время, чтобы сдвинуть закупку или договориться об отсрочке без штрафов.</p>
 <p>FinContext MCP — self-hosted агент в вашем Yandex Cloud. Он видит остатки на счетах в Точке, данные МойСклад и считает прогноз кассового разрыва по расписанию.</p>
-<p>Лицензия Pro — <strong>${proOfferText(price, monthlyPrice, monthlyDays)}</strong>. <a href="/demo" data-track="cta_demo_cashgap">Демо всех четырёх инструментов без ключа</a> · <a href="/buy" data-track="cta_buy_cashgap">Купить лицензию</a> · <a href="/support" data-track="cta_support_cashgap">Поддержка</a></p>
+<p>Лицензия Pro — <strong>${proOfferText(price, monthlyPrice, monthlyDays)}</strong>. <a href="/demo" data-track="cta_demo_cashgap">Демо всех четырёх инструментов без ключа</a> · <a href="/buy" data-track="cta_buy_cashgap">Купить на год</a> · ${proMonthlyLink('cta_buy_monthly_cashgap', monthlyPrice, monthlyDays)} · <a href="/support" data-track="cta_support_cashgap">Поддержка</a></p>
 </article>
 </main>
 <script src="/tracker.js"></script>

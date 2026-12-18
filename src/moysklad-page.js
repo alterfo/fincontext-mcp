@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, proOfferText } = require('./buy-page');
+const { PAGE_CSS, pageMeta, proOfferText, proMonthlyLink } = require('./buy-page');
 
 function moyskladPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
   return `<!DOCTYPE html>
@@ -53,7 +53,7 @@ ${pageMeta('FinContext MCP читает входящие и исходящие �
 <h2>Проверить до покупки</h2>
 <p>В <a href="/demo" data-track="cta_demo_moysklad">демо</a> открыты все четыре инструмента на замороженных данных. Оно не обращается к вашему МойСклад. Подключение к Cline разобрано в <a href="/connect" data-track="cta_connect_moysklad">отдельной инструкции</a>.</p>
 <p>Без лицензии доступны <code>get_cash_position</code> и <code>check_payment</code>. Pro-лицензия — <strong>${proOfferText(price, monthlyPrice, monthlyDays)}</strong>, она открывает сверку и прогноз.</p>
-<p><a href="/buy" data-track="cta_buy_moysklad">Купить лицензию</a> · <a href="/support" data-track="cta_support_moysklad">Поддержка</a></p>
+<p><a href="/buy" data-track="cta_buy_moysklad">Купить на год</a> · ${proMonthlyLink('cta_buy_monthly_moysklad', monthlyPrice, monthlyDays)} · <a href="/support" data-track="cta_support_moysklad">Поддержка</a></p>
 </article>
 </main>
 <script src="/tracker.js"></script>

@@ -131,6 +131,11 @@ function proOfferText(price = '49000.00', monthlyPrice = '5900.00', monthlyDays 
   return `${annual} или ${formatRub(monthlyPrice)} на ${days} дней`;
 }
 
+function proMonthlyLink(track, monthlyPrice = '5900.00', monthlyDays = 30) {
+  const days = Number(monthlyDays) > 0 ? Math.round(Number(monthlyDays)) : 30;
+  return `<a href="/buy?plan=monthly" data-track="${escapeHtml(track)}">Купить на ${days} дней — ${formatRub(monthlyPrice)}</a>`;
+}
+
 const PAGE_CSS = `
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -452,6 +457,7 @@ module.exports = {
   licensePage,
   formatRub,
   proOfferText,
+  proMonthlyLink,
   escapeHtml,
   pageMeta,
   publicBaseUrl,

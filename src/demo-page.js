@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, escapeHtml, COPY_HELPER, proOfferText } = require('./buy-page');
+const { PAGE_CSS, pageMeta, escapeHtml, COPY_HELPER, proOfferText, proMonthlyLink } = require('./buy-page');
 
 const DEMO_CSS = `${PAGE_CSS}
   main { max-width: 820px; }
@@ -45,7 +45,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг</button></p>
 <p class="fine">Для Cline: MCP Servers → Add Server → Remote (Streamable HTTP), имя <code>fincontext</code>, URL выше, заголовки пустые. <a href="/connect" data-track="cta_connect_demo">Пошаговая инструкция</a>.</p>
-<p class="fine"><a href="/buy" data-track="cta_buy_demo">Купить лицензию Pro — ${proOfferText(price, monthlyPrice, monthlyDays)}</a> · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
+<p class="fine"><a href="/buy" data-track="cta_buy_demo">Купить лицензию Pro — ${proOfferText(price, monthlyPrice, monthlyDays)}</a> · ${proMonthlyLink('cta_buy_monthly_demo', monthlyPrice, monthlyDays)} · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
 </main>
 <script>
 ${COPY_HELPER}

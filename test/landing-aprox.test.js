@@ -266,6 +266,7 @@ describe('calculator', () => {
     expect(res.body).toContain('href="/support" data-track="cta_support_calculator"');
     expect(res.body).toContain('cta_demo_calculator_result');
     expect(res.body).toContain('cta_buy_calculator_result');
+    expect(res.body).toContain('cta_buy_monthly_calculator_result');
     expect(res.body).toContain('data-track="calculator_submit">Посчитать</button>');
     expect(res.body).toContain('id="example" class="secondary" data-track="calculator_example">Посчитать пример</button>');
     expect(res.body).toContain('placeholder="60 000"');
@@ -279,6 +280,9 @@ describe('calculator', () => {
       const res = await handler({ httpMethod: 'GET', path: pagePath });
       expect(res.statusCode).toBe(200);
       expect(res.body).toContain('49 000 ₽ в год или 5 900 ₽ на 30 дней');
+      const monthlyLinks = res.body.match(/<a\b[^>]*href="\/buy\?plan=monthly"[^>]*>/g) || [];
+      expect(monthlyLinks.length).toBeGreaterThan(0);
+      for (const link of monthlyLinks) expect(link).toContain('data-track="cta_buy_monthly_');
     }
   );
 
@@ -321,6 +325,8 @@ describe('calculator', () => {
     expect(covered.out.innerHTML).toContain('остаток составит <strong>320 000 ₽</strong>');
     expect(covered.out.innerHTML).toContain('data-track="cta_demo_calculator_result"');
     expect(covered.out.innerHTML).toContain('data-track="cta_buy_calculator_result"');
+    expect(covered.out.innerHTML).toContain('data-track="cta_buy_monthly_calculator_result"');
+    expect(covered.out.innerHTML).toContain('href="/buy?plan=monthly"');
     expect(covered.out.innerHTML).toContain('49 000 ₽ в год или 5 900 ₽ на 30 дней');
     expect(covered.events).toEqual(['calculator_result']);
 
