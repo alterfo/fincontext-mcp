@@ -1146,3 +1146,11 @@ submission.
 - Added a dated correction to `/llms.txt`: the SkillFoxx listing repeats those claims, its scope is partly right, but the code is Apache-2.0 and public checkout is USDT-only. The site FAQ already answers both points.
 - Gate: 47 suites / 509 tests, lint and build passed. Commit `193b1cd`. New mcp version `d4et0ngrqumviu9p012h` and sync version `d4efsprcmm40iucdcfj3` are ACTIVE at 15:36:09Z. Post-apply Terraform plan: no changes. Both plain and cache-busted served llms.txt contain the correction.
 - Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10891 found no new signals. The goal remains active and unachieved.
+
+## Reduce checkout email friction beside the field (2026-12-18 15:38Z)
+
+- A buy-page visitor then opened the demo, and analytics has no email-submit event. Added a visible hint under the email field: "Только для выдачи ключа. Без рекламных рассылок." Linked it with `aria-describedby="email-hint"`.
+- Measured the live page at 390×844: the hint fits on one line. The first deploy (`676131c`) left the default submit button at 792–840 px, but the required variant check found the `?renew=` button at 861 px, past the 844 px limit. A renewal-only mobile class reduced the lead and fine-print gaps (`4574f82`), which left the button at 847 px. Trimming the renewal steps bottom margin to 4 px (`9463aed`) brought it to 841 px. Final live buttons: default and monthly 792–840, annual renewal and monthly renewal 793–841.
+- At 320×568 page width and scroll width are both 320; at 390 both are 390. No horizontal overflow. `SITEMAP_LASTMOD` is already today's value, so the public change did not alter it.
+- Gate: 47 suites / 509 tests, lint and build passed. Final commit `9463aed`. New mcp version `d4ei3hd7iecbjh21o7ov` and sync version `d4ekidqnu819iu9rv68b` are ACTIVE at 15:41:16Z. Post-apply Terraform plan: no changes. `/buy` submitted to IndexNow after the final change; all three endpoints returned 200.
+- Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10911 found no new signals. The goal remains active and unachieved.
