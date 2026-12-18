@@ -194,6 +194,7 @@ describe('aprox landing', () => {
     expect(demo.body).toContain('code { color: #38bdf8; overflow-wrap: anywhere; }');
     expect(demo.body).toContain('id="demo-next"');
     expect(demo.body).toContain('data-track="cta_buy_demo_result"');
+    expect(demo.body).toContain('data-track="cta_buy_demo_result">Pro на год — 49 000 ₽</a>');
     expect(demo.body).toContain('data-track="cta_buy_monthly_demo_result"');
     const resultCta = demo.body.indexOf('id="demo-next"');
     expect(resultCta).toBeGreaterThan(demo.body.indexOf('<pre id="out"'));

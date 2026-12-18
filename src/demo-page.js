@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, escapeHtml, COPY_HELPER, proOfferText, proMonthlyLink } = require('./buy-page');
+const { PAGE_CSS, pageMeta, escapeHtml, COPY_HELPER, formatRub, proOfferText, proMonthlyLink } = require('./buy-page');
 
 const DEMO_CSS = `${PAGE_CSS}
   main { max-width: 820px; }
@@ -42,7 +42,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <p id="meaning" class="meaning" hidden></p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
 <p class="fine">Сначала короткая расшифровка, ниже — сырой JSON. Компания вымышленная, данные заморожены.</p>
-<p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> <a href="/buy" data-track="cta_buy_demo_result">Pro на год — ${proOfferText(price, monthlyPrice, monthlyDays)}</a> · ${proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays)}</p>
+<p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> <a href="/buy" data-track="cta_buy_demo_result">Pro на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays)}</p>
 <h2 id="connect">Подключить демо к MCP-клиенту</h2>
 <p>Укажите URL <code>${escapeHtml(`${base}/demo/mcp`)}</code> как Streamable HTTP без заголовков. Для клиентов с JSON-конфигом скопируйте готовый блок.</p>
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
