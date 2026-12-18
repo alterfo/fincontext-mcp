@@ -216,7 +216,8 @@ endpoint.
   bottom in a 390x844 viewport for default, monthly, and `?renew=` variants; each must stay at or
   above 844px. The monthly chooser pushed it to 898px; a separate renewal note pushed it to 916px.
   A width-only check missed both regressions. In round 218 the email hint passed default-only but
-  pushed `?renew=` to 861px; the variant check caught it before the round ended.
+  pushed `?renew=` to 861px; the variant check caught it before the round ended. The button label
+  can stay one line while an extra wrapped line in the USDT instructions pushes it below the fold.
 - Before a CDP clipboard-button check, call `Page.bringToFront` and
   `Emulation.setFocusEmulationEnabled`. With only granted permissions the headless write still failed
   `NotAllowedError` and the fallback showed the copy error.
@@ -347,7 +348,8 @@ endpoint.
 - For `yc` output use `--format json > file`; `-o` is not supported. `yc serverless trigger list`
   returns `.rule` as an object, so print only name/status or inspect keys before using `@tsv`.
 - Yandex function version lists use `created_at`, not `createdAt`; filtering `status=ACTIVE`
-  includes many old versions. Select the version tagged `$latest` as the deployed one.
+  includes many old versions. Select the version tagged `$latest` as the deployed one. Some entries
+  omit `tags`; use `select((.tags // []) | index("$latest"))` instead of indexing `.tags` directly.
 - `scripts/package-functions.js` stages `src`, explicit assets and explicit runtime packages, not all
   of `node_modules`. A new runtime `require` must be copied into the zip and covered by
   `test/package-functions.test.js`; Jest resolves workspace packages and cannot catch a bundle gap.
