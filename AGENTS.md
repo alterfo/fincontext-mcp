@@ -297,6 +297,8 @@ endpoint.
   including U+2028 separators, then restore it after sending and verify it survives a chat switch.
   Use `utm_source=jfyi_ps` on the site link and check the public `https://t.me/s/jfyi_ps` page for
   the exact post text and message id after sending.
+- Owner decision 2026-12-18 after message 160: do not publish, pin, comment or repost anything
+  further in @jfyi_ps. Leave channel distribution to the owner and do not ask again.
 
 ## YDB Document API tables
 
