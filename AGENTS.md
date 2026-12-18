@@ -146,6 +146,12 @@ endpoint.
   so comparing to `innerWidth` alone hid a 679px demo overflow with `clientWidth` still 390.
   Chrome `--window-size=390` can crop a wider viewport; a table with horizontal scroll inside
   `.table-wrap` is still page-safe.
+- Put a class or id on the FAQ `<section>` before writing scoped `details` CSS; do not use the
+  heading's id as a parent selector. Keep `aria-labelledby` pointing to the heading. A live CDP
+  query found zero details because `#demo-faq` was only the `h2`, so the answer styles never applied.
+- If `Runtime.evaluate` returns no string value, print the whole CDP response and read
+  `exceptionDetails` before retrying. A null selector exception looked like `undefined` for several
+  runs; the error would have pointed to the wrong FAQ element immediately.
 - Also require the `/buy` submit button bottom to stay at or above 844px in a 390x844 viewport
   after copy or plan-card changes. Check default, monthly, and `?renew=` variants. The monthly
   chooser pushed it to 898px; a separate renewal note pushed it to 916px. A width-only check missed
