@@ -1,8 +1,37 @@
 'use strict';
 
+const https = require('https');
+const { EventEmitter } = require('events');
+const { Readable } = require('stream');
 const { handler } = require('../functions/mcp/index');
 const { normalizeTicket, ticketItem, supportConfig } = require('../src/support');
 const { decodeItems } = require('../src/visits');
+
+function installHttps(router) {
+  const original = https.request;
+  https.request = (options, cb) => {
+    let body = '';
+    const req = new EventEmitter();
+    req.setTimeout = () => req;
+    req.destroy = () => req;
+    req.write = (chunk) => {
+      body += chunk;
+      return true;
+    };
+    req.end = () => {
+      const out = router({ headers: options.headers, body }) || { status: 404, json: {} };
+      const res = new Readable({ read() {} });
+      res.statusCode = out.status || 200;
+      process.nextTick(() => {
+        cb(res);
+        res.push(JSON.stringify(out.json || {}));
+        res.push(null);
+      });
+    };
+    return req;
+  };
+  return { restore: () => (https.request = original) };
+}
 
 describe('support tickets', () => {
   test('normalizeTicket builds a new ticket', () => {
@@ -30,6 +59,8 @@ describe('support tickets', () => {
     expect(res.statusCode).toBe(200);
     expect(res.headers['Content-Type']).toContain('text/html');
     expect(res.body).toContain('supportForm');
+    expect(res.body).toContain("link.href = '/support?ticket=' + encodeURIComponent(data.id)");
+    expect(res.body).toContain("link.textContent = 'Открыть обращение'");
   });
 
   test('GET /support?topic=usdt prefills the USDT payment help request', async () => {
@@ -110,6 +141,97 @@ describe('support tickets', () => {
     } finally {
       if (prev === undefined) delete process.env.VISITS_TOKEN;
       else process.env.VISITS_TOKEN = prev;
+    }
+  });
+
+  test('GET /support?ticket= shows only that ticket answer and no email', async () => {
+    const id = '11111111-1111-4111-8111-111111111111';
+    const ticket = {
+      ...normalizeTicket({ email: 'buyer@shop.ru', message: 'Не получается оплатить.' }, new Date('2026-12-18T10:00:00.000Z')),
+      id,
+      status: 'answered',
+      answer: 'Ответ <важный> & проверенный',
+      answered_at: '2026-12-18T11:00:00.000Z',
+    };
+    const env = {
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      SUPPORT_YDB_DOCAPI: 'https://docapi.test/base',
+      SUPPORT_TABLE: 'tickets',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+    const fake = installHttps((call) => {
+      expect(call.headers['x-amz-target']).toContain('DynamoDB_20120810.GetItem');
+      expect(JSON.parse(call.body)).toEqual({ TableName: 'tickets', Key: { id: { S: id } } });
+      return { status: 200, json: { Item: ticketItem(ticket) } };
+    });
+    try {
+      const res = await handler({
+        httpMethod: 'GET',
+        path: '/support',
+        queryStringParameters: { ticket: id },
+      });
+      expect(res.statusCode).toBe(200);
+      expect(res.headers['Cache-Control']).toBe('no-store');
+      expect(res.headers['Referrer-Policy']).toBe('no-referrer');
+      expect(res.headers['X-Robots-Tag']).toBe('noindex, nofollow');
+      expect(res.body).toContain('Обращение в поддержку');
+      expect(res.body).toContain('Ответ готов');
+      expect(res.body).toContain('Не получается оплатить.');
+      expect(res.body).toContain('Ответ &lt;важный&gt; &amp; проверенный');
+      expect(res.body).not.toContain('Ответ <важный>');
+      expect(res.body).not.toContain('buyer@shop.ru');
+      expect(res.body).not.toContain('supportForm');
+    } finally {
+      fake.restore();
+      for (const key of Object.keys(env)) {
+        if (saved[key] === undefined) delete process.env[key];
+        else process.env[key] = saved[key];
+      }
+    }
+  });
+
+  test('GET /support?ticket= returns a private 404 for an unknown or malformed id', async () => {
+    const malformed = await handler({
+      httpMethod: 'GET',
+      path: '/support',
+      queryStringParameters: { ticket: 'not-an-id' },
+    });
+    expect(malformed.statusCode).toBe(404);
+    expect(malformed.body).toContain('Обращение не найдено');
+    expect(malformed.headers['Referrer-Policy']).toBe('no-referrer');
+
+    const id = '22222222-2222-4222-8222-222222222222';
+    const env = {
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      SUPPORT_YDB_DOCAPI: 'https://docapi.test/base',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+    const fake = installHttps(() => ({ status: 200, json: {} }));
+    try {
+      const res = await handler({
+        httpMethod: 'GET',
+        path: '/support',
+        queryStringParameters: { ticket: id },
+      });
+      expect(res.statusCode).toBe(404);
+      expect(res.body).toContain('Обращение не найдено');
+      expect(res.body).not.toContain('supportForm');
+    } finally {
+      fake.restore();
+      for (const key of Object.keys(env)) {
+        if (saved[key] === undefined) delete process.env[key];
+        else process.env[key] = saved[key];
+      }
     }
   });
 });

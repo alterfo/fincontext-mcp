@@ -80,6 +80,19 @@ async function storeTicket(ticket, cfg, now = new Date()) {
   return { stored: true };
 }
 
+async function loadTicket(id, env = process.env, now = new Date()) {
+  const cfg = supportConfig(env);
+  if (!supportConfigured(cfg)) return null;
+  const req = ydbRequest(cfg, 'GetItem', { TableName: cfg.table, Key: { id: { S: id } } }, now);
+  const res = await httpsPost(cfg.endpoint, req.headers, req.body);
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`ydb ${res.status}: ${res.body.slice(0, 200)}`);
+  }
+  const parsed = JSON.parse(res.body);
+  if (!parsed.Item) return null;
+  return decodeItems([parsed.Item])[0] || null;
+}
+
 async function recordTicket(input, env = process.env, now = new Date()) {
   const cfg = supportConfig(env);
   if (!supportConfigured(cfg)) return { stored: false, reason: 'ydb_not_configured' };
@@ -117,6 +130,7 @@ module.exports = {
   ticketItem,
   recordTicket,
   storeTicket,
+  loadTicket,
   scanTickets,
   MAX_MESSAGE,
 };

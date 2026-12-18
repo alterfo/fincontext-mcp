@@ -30,9 +30,9 @@ const {
   planFor,
 } = require('../../src/billing');
 const { buyPage, licensePage } = require('../../src/buy-page');
-const { supportConfig, supportConfigured, recordTicket, scanTickets, storeTicket } = require('../../src/support');
+const { supportConfig, supportConfigured, recordTicket, loadTicket, scanTickets, storeTicket } = require('../../src/support');
 const { notFoundPage } = require('../../src/not-found-page');
-const { supportPage } = require('../../src/support-page');
+const { supportPage, supportTicketPage, supportTicketProblemPage } = require('../../src/support-page');
 const { privacyPage } = require('../../src/privacy-page');
 const {
   cryptoConfig,
@@ -779,6 +779,40 @@ async function handleSupport(event) {
   }
 }
 
+async function handleSupportTicketPage(event) {
+  const id = String(queryOf(event).ticket || '');
+  if (!/^[0-9a-f-]{36}$/i.test(id)) {
+    return supportStatusResponse(404, supportTicketProblemPage('Обращение не найдено', 'Проверьте ссылку на обращение.'));
+  }
+  const cfg = supportConfig();
+  if (!supportConfigured(cfg)) {
+    return supportStatusResponse(
+      503,
+      supportTicketProblemPage('Обращение временно недоступно', 'Попробуйте обновить страницу позже.')
+    );
+  }
+  try {
+    const ticket = await loadTicket(id);
+    if (!ticket) {
+      return supportStatusResponse(404, supportTicketProblemPage('Обращение не найдено', 'Проверьте ссылку на обращение.'));
+    }
+    return supportStatusResponse(200, supportTicketPage(ticket));
+  } catch (err) {
+    console.log(`[SUPPORT] status failed: ${err.message}`);
+    return supportStatusResponse(
+      500,
+      supportTicketProblemPage('Не удалось проверить обращение', 'Попробуйте обновить страницу позже.')
+    );
+  }
+}
+
+function supportStatusResponse(statusCode, html) {
+  const out = htmlResponse(statusCode, html);
+  out.headers['Referrer-Policy'] = 'no-referrer';
+  out.headers['X-Robots-Tag'] = 'noindex, nofollow';
+  return out;
+}
+
 async function handleSupportTickets(event) {
   const cfg = supportConfig();
   if (!cfg.token) return response(404, { error: 'not_found' });
@@ -1275,7 +1309,9 @@ module.exports.handler = async function handler(event, _context) {
   }
 
   if (method === 'GET' && path === '/support') {
-    return htmlResponse(200, supportPage(queryOf(event).topic));
+    const q = queryOf(event);
+    if (q.ticket) return handleSupportTicketPage(event);
+    return htmlResponse(200, supportPage(q.topic));
   }
 
   if (path === '/support' && method === 'POST') {

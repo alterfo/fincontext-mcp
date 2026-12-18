@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta } = require('./buy-page');
+const { PAGE_CSS, pageMeta, escapeHtml, FAVICON_TAG } = require('./buy-page');
 
 function supportPage(topic = '') {
   const usdtHelp = topic === 'usdt';
@@ -63,7 +63,12 @@ ${pageMeta('Поддержка FinContext MCP: опишите проблему �
         if (data && data.ok && data.id) {
           form.style.display = 'none';
           msg.style.color = '#38bdf8';
-          msg.textContent = 'Обращение принято. Номер: ' + data.id;
+          msg.textContent = 'Обращение принято. Номер: ' + data.id + '. ';
+          var link = document.createElement('a');
+          link.href = '/support?ticket=' + encodeURIComponent(data.id);
+          link.textContent = 'Открыть обращение';
+          link.setAttribute('data-track', 'support_ticket_open');
+          msg.appendChild(link);
           return;
         }
         msg.textContent = 'Не удалось отправить обращение. Попробуйте ещё раз.';
@@ -78,4 +83,61 @@ ${pageMeta('Поддержка FinContext MCP: опишите проблему �
 </html>`;
 }
 
-module.exports = { supportPage };
+function supportTicketPage(ticket) {
+  const status = String(ticket.status || 'new');
+  const statusLabel =
+    status === 'answered' ? 'Ответ готов' : status === 'closed' ? 'Обращение закрыто' : 'Ожидает ответа';
+  const answer = String(ticket.answer || '');
+  const answerBlock = answer
+    ? `<h2>Ответ поддержки</h2><div class="ticket-answer">${escapeHtml(answer)}</div>`
+    : `<p class="fine">${status === 'new' ? 'Ответ появится на этой странице.' : 'Ответа пока нет.'} Сохраните ссылку: она открывает только ваше обращение.</p>`;
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обращение в поддержку — FinContext MCP</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+${FAVICON_TAG}
+<style>${PAGE_CSS} .ticket-message, .ticket-answer { white-space: pre-wrap; overflow-wrap: anywhere; }</style>
+</head>
+<body>
+<main>
+<p class="brand">FinContext MCP</p>
+<p class="fine"><a href="/support" data-track="support_new_ticket">Новое обращение</a></p>
+<h1>Обращение в поддержку</h1>
+<p class="lead">${statusLabel}</p>
+<h2>Ваш вопрос</h2>
+<div class="ticket-message">${escapeHtml(ticket.message || '')}</div>
+${answerBlock}
+<p class="fine">Номер обращения: <code>${escapeHtml(ticket.id || '')}</code></p>
+</main>
+</body>
+</html>`;
+}
+
+function supportTicketProblemPage(title, text) {
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(title)} — FinContext MCP</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+${FAVICON_TAG}
+<style>${PAGE_CSS}</style>
+</head>
+<body>
+<main>
+<p class="brand">FinContext MCP</p>
+<h1>${escapeHtml(title)}</h1>
+<p class="lead">${escapeHtml(text)}</p>
+<p><a href="/support" data-track="support_new_ticket">Открыть форму поддержки</a></p>
+</main>
+</body>
+</html>`;
+}
+
+module.exports = { supportPage, supportTicketPage, supportTicketProblemPage };

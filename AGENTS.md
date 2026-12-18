@@ -157,6 +157,9 @@ endpoint.
 - The customer form `GET /support` posts to `POST /support` and stores a ticket in the `tickets`
   Document API table. Admin routes: `GET /support/tickets?token=<visits_token>` (add `&status=new`)
   and `POST /support/tickets` with `{id, status, answer}`; the token is `VISITS_TOKEN`.
+- The form links after submit to `/support?ticket=<uuid>`, the buyer-facing answer view. Load only
+  that ticket with `GetItem`, show its message/status/answer but never email, and keep `no-store`,
+  `no-referrer`, `noindex` and no tracker on the bearer page. Do not replace it with a full scan.
 - A daily 10:00 MSK scheduled task reads new tickets, fixes and deploys, files GitHub issues in
   `alterfo/fincontext-mcp`, and writes the answer back to the ticket.
 - Do not wrap a quoted heredoc in `$(...)` to load `VISITS_TOKEN`; bash returned `unexpected EOF`.

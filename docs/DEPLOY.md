@@ -335,6 +335,11 @@ the support agent; add `&status=new` to filter. `support_table` (default `ticket
 create it as a Document API table with the same `CreateTable` body as `orders`. The list endpoint
 uses the same token as `/stats` (`visits_token`).
 
+After a successful submit the form links to `/support?ticket=<id>`. That page reads that one ticket
+with `GetItem` and shows its message, status and support answer without the email address. The UUID
+is a private bearer link: do not share the URL. The response and page are `no-store`, `noindex` and
+`no-referrer`; the status page does not load analytics.
+
 ## Connect an MCP client
 
 The `mcp_endpoint` output is the URL your MCP client points at:
