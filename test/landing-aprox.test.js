@@ -21,7 +21,7 @@ describe('aprox landing', () => {
     ).toBe(true);
   });
 
-  test('mobile hero styles keep the demo and both checkout actions above the fold', () => {
+  test('mobile hero compacts on short phones and keeps the primary demo action above the fold', () => {
     const css = fs.readFileSync(path.join(root, 'landing-aprox/styles.css'), 'utf8');
     expect(css).toContain('.hero { padding-top: 24px; padding-bottom: 48px; }');
     expect(css).toContain('.hero h1 { font-size: clamp(28px, 8vw, 32px); margin-bottom: 16px; text-wrap: balance; }');

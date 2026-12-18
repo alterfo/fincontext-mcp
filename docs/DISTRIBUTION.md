@@ -1116,3 +1116,11 @@ submission.
 - Added a dated correction to `/llms.txt`: the mcprepository snapshot shows the old gateway and lists YooKassa; it mirrors an older README; use `https://fincontext.oleg-sidorkin.ru/` as canonical. Added a regression assertion and verified both live llms URL variants.
 - Gate: 47 suites / 508 tests, lint and build passed. Commit `f0f25d9`. New mcp version `d4ee4i23fh9cs5abrm6p` and sync version `d4eajqvgtkuutr2aloh0` are ACTIVE at 15:23:55Z. Post-apply Terraform plan: no changes.
 - Traffic remains 20 uniques and 23 pageviews. Orders remain 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10742 found no new signals. The goal remains active and unachieved.
+
+## Compact the mobile hero for short phones and 320px widths (2026-12-18 15:28Z)
+
+- Before the change, 375×667 put the demo at 688–746px and both checkout buttons below it; 360×640 put the demo at 709–767px. At 320×568 the document was 340px wide and a primary button extended to 340px over a 320px client width.
+- Added compact ≤620px hero spacing and type: top padding 24px, heading `clamp(28px, 8vw, 32px)`, lead 15px, hidden secondary hero paragraph and 16px action gap. All hero buttons now fill the column. At ≤340px the hero uses 16px side padding and buttons may wrap instead of overflowing.
+- Live 390×844 after deploy: heading 142–282px, actions 458–650px. At 375×667: actions 452–645px. At 360×640: actions 447–640px, so both checkout buttons fit. At 320×568: `clientWidth=scrollWidth=320`; the demo is 499–556px above the fold, while both checkout buttons remain below it.
+- Gate: 47 suites / 508 tests, lint and build passed. Commit `22f7296`. New mcp version `d4eotgrooh40gckqmkl4` and sync version `d4efakea41b9ud4f4bqd` are ACTIVE at 15:27:35Z. Post-apply Terraform plan: no changes.
+- Both plain and `?v=22f7296` homepage/CSS variants serve the change. Submitted `/` to IndexNow; all three endpoints returned 200. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10783 found no new signals. The goal remains active and unachieved.
