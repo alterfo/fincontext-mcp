@@ -18,7 +18,7 @@ function publicBaseUrl() {
   return (process.env.PUBLIC_BASE_URL || FALLBACK_PUBLIC_BASE_URL).replace(/\/+$/, '');
 }
 
-function pageMeta(description, path, title = '') {
+function pageMeta(description, path, title = '', article = null) {
   const base = publicBaseUrl();
   const url = escapeHtml(`${base}${path}`);
   const image = escapeHtml(`${base}/fincontext-icon.png`);
@@ -43,6 +43,27 @@ function pageMeta(description, path, title = '') {
     `<meta name="twitter:description" content="${escapeHtml(description)}">`,
     `<meta name="twitter:image" content="${image}">`
   );
+  if (article) {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: title,
+      description,
+      url: `${base}${path}`,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': `${base}${path}` },
+      image: [`${base}/fincontext-icon.png`],
+      inLanguage: 'ru-RU',
+      author: { '@type': 'Organization', name: 'FinContext MCP', url: base },
+      publisher: {
+        '@type': 'Organization',
+        name: 'FinContext MCP',
+        logo: { '@type': 'ImageObject', url: `${base}/fincontext-icon.png` },
+      },
+      datePublished: article.datePublished,
+      dateModified: article.dateModified,
+    };
+    lines.push(`<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`);
+  }
   return lines.join('\n');
 }
 

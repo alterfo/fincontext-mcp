@@ -25,7 +25,8 @@ describe('aprox landing', () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     const title = 'FinContext MCP для Точки и МойСклад — финансы для AI-агента';
     const description =
-      'FinContext MCP — self-hosted MCP-сервер для российского малого бизнеса. AI-агент видит остаток по счетам Точки, статус платежа, сверку выписки с МойСклад и прогноз кассового разрыва. Демо без ключа.';
+      'FinContext MCP — self-hosted MCP-сервер для малого бизнеса: остатки Точки, статус платежа, сверка с МойСклад и прогноз кассового разрыва. Демо без ключа.';
+    expect(description.length).toBeLessThanOrEqual(160);
     expect(home.body).toContain(`<title>${title}</title>`);
     expect(home.body).toContain(`<meta property="og:title" content="${title}" />`);
     expect(home.body).toContain(`<meta name="twitter:title" content="${title}" />`);

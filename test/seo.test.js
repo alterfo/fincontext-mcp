@@ -42,6 +42,50 @@ describe('search metadata', () => {
     expect(html).toContain('<link rel="icon" href="/fincontext-icon.png" type="image/png">');
   });
 
+  test('homepage links to both in-depth guides with tracked anchors', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/' });
+    expect(res.body).toContain(
+      '<a href="/cashgap" data-track="cta_cashgap_home">как посчитать кассовый разрыв</a>'
+    );
+    expect(res.body).toContain(
+      '<a href="/reconcile" data-track="cta_reconcile_home">как сверить выписку с учётом</a>'
+    );
+  });
+
+  test.each([
+    ['/cashgap', '2026-12-17'],
+    ['/reconcile', '2026-12-18'],
+    ['/connect', '2026-12-18'],
+    ['/tochka', '2026-12-18'],
+    ['/moysklad', '2026-12-18'],
+  ])('%s publishes Article JSON-LD that matches its title, description and canonical URL', async (path, published) => {
+    const res = await handler({ httpMethod: 'GET', path });
+    const title = res.body.match(/<title>([\s\S]*?)<\/title>/)[1];
+    const description = res.body.match(/<meta name="description" content="([^"]*)"/)[1];
+    const data = [...res.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((item) => item['@type'] === 'Article');
+    expect(data).toBeDefined();
+    expect(data.headline).toBe(title);
+    expect(data.description).toBe(description);
+    expect(data.url).toBe(`${BASE}${path}`);
+    expect(data.mainEntityOfPage).toEqual({ '@type': 'WebPage', '@id': `${BASE}${path}` });
+    expect(data.image).toEqual([`${BASE}/fincontext-icon.png`]);
+    expect(data.inLanguage).toBe('ru-RU');
+    expect(data.datePublished).toBe(published);
+    expect(data.dateModified).toBe('2026-12-18');
+    expect(data.author.name).toBe('FinContext MCP');
+  });
+
+  test('pageMeta only adds Article JSON-LD when the page opts in', () => {
+    expect(pageMeta('Описание', '/buy', 'Заголовок')).not.toContain('"@type":"Article"');
+    const marked = pageMeta('Описание', '/guide', 'Заголовок', {
+      datePublished: '2026-12-18',
+      dateModified: '2026-12-18',
+    });
+    expect(marked).toContain('"@type":"Article"');
+  });
+
   test.each(['/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/privacy'])(
     '%s has a social preview title, description and image',
     async (path) => {

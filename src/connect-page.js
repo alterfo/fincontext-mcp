@@ -28,7 +28,7 @@ function connectPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays =
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Подключить FinContext MCP к Cline — инструкция</title>
-${pageMeta('Как подключить FinContext MCP к Cline через Streamable HTTP: демо без ключа, готовый JSON и запуск своего сервера в Yandex Cloud.', '/connect', 'Подключить FinContext MCP к Cline — инструкция')}
+${pageMeta('Как подключить FinContext MCP к Cline через Streamable HTTP: демо без ключа, готовый JSON и запуск своего сервера в Yandex Cloud.', '/connect', 'Подключить FinContext MCP к Cline — инструкция', { datePublished: '2026-12-18', dateModified: '2026-12-18' })}
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }

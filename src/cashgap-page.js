@@ -9,7 +9,7 @@ function cashgapPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays =
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кассовый разрыв селлера Wildberries и Ozon: как посчитать — FinContext MCP</title>
-${pageMeta('Кассовый разрыв селлера: формула, пример расчёта и пять способов закрыть разрыв до выплаты маркетплейса.', '/cashgap', 'Кассовый разрыв селлера Wildberries и Ozon: как посчитать — FinContext MCP')}
+${pageMeta('Кассовый разрыв селлера: формула, пример расчёта и пять способов закрыть разрыв до выплаты маркетплейса.', '/cashgap', 'Кассовый разрыв селлера Wildberries и Ozon: как посчитать — FinContext MCP', { datePublished: '2026-12-17', dateModified: '2026-12-18' })}
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }

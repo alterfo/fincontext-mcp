@@ -9,7 +9,7 @@ function moyskladPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP-сервер для МойСклад: платежи и сверка с банком — FinContext MCP</title>
-${pageMeta('FinContext MCP читает входящие и исходящие платежи МойСклад и сверяет их с выпиской банка. МойСклад — сторона учёта, а не остаток на счетах.', '/moysklad', 'MCP-сервер для МойСклад: платежи и сверка с банком — FinContext MCP')}
+${pageMeta('FinContext MCP читает входящие и исходящие платежи МойСклад и сверяет их с выпиской банка. МойСклад — сторона учёта, а не остаток на счетах.', '/moysklad', 'MCP-сервер для МойСклад: платежи и сверка с банком — FinContext MCP', { datePublished: '2026-12-18', dateModified: '2026-12-18' })}
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }

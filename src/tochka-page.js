@@ -9,7 +9,7 @@ function tochkaPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP-сервер для Точки: остатки и выписка для AI-агента — FinContext MCP</title>
-${pageMeta('FinContext MCP читает счета, остатки и выписку Точки по API и отдаёт их AI-агенту через MCP. Работает в вашем Yandex Cloud, токен хранится в вашем Lockbox.', '/tochka', 'MCP-сервер для Точки: остатки и выписка для AI-агента — FinContext MCP')}
+${pageMeta('FinContext MCP читает счета, остатки и выписку Точки по API и отдаёт их AI-агенту через MCP. Работает в вашем Yandex Cloud, токен хранится в вашем Lockbox.', '/tochka', 'MCP-сервер для Точки: остатки и выписка для AI-агента — FinContext MCP', { datePublished: '2026-12-18', dateModified: '2026-12-18' })}
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }
