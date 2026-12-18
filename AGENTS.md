@@ -212,6 +212,9 @@ endpoint.
 - Do not mark the revenue goal blocked solely because account distribution is paused. The owner
   expects useful work to continue; his «давай делай мне деньги» was a direct resume. Call
   `update_goal` with `resume`, but do not treat that vague phrase as channel-specific permission.
+- Owner decision 2026-12-18: keep the public checkout USDT-only. Do not ask again to add YooKassa
+  credentials or treat their absence as a pending blocker. Keep optional YooKassa code for
+  self-hosted deployments, but focus site work on USDT conversion.
 
 ## YDB Document API tables
 
