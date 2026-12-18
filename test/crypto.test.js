@@ -439,6 +439,20 @@ describe('crypto checkout', () => {
 
       await handler({ messages: [{ details: { payload: '' } }] });
       expect(postboxEmails).toHaveLength(sentCalls);
+
+      const damaged = orders.get(buy.order);
+      damaged.license.S = '';
+      damaged.license_email_sent_at.S = '';
+      const repairTick = await handler({ messages: [{ details: { payload: '' } }] });
+      expect(repairTick.statusCode).toBe(200);
+      expect(JSON.parse(repairTick.body).repaired).toBe(1);
+      const repairedItem = orders.get(buy.order);
+      expect(repairedItem.license.S).toBeTruthy();
+      const repairedCheck = verifyLicense(repairedItem.license.S, { publicKey: publicKeyPem });
+      expect(repairedCheck.valid).toBe(true);
+      expect(repairedCheck.payload.sub).toBe('timer@shop.ru');
+      expect(repairedItem.license_email_sent_at.S).toBeTruthy();
+      expect(postboxEmails).toHaveLength(sentCalls + 1);
     } finally {
       fake.restore();
       for (const key of Object.keys(env)) {

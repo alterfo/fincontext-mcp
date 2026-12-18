@@ -931,10 +931,20 @@ function llmsTxt() {
 async function confirmPendingCrypto() {
   const cfg = billingConfig();
   const ccfg = cryptoConfig();
-  if (!cryptoAvailable(ccfg) || !ordersStoreConfigured(cfg)) return { pending: 0, paid: 0 };
+  if (!cryptoAvailable(ccfg) || !ordersStoreConfigured(cfg)) return { pending: 0, paid: 0, repaired: 0 };
   const rows = await scanOrders(cfg);
+  let repaired = 0;
+  for (const order of rows) {
+    if (order.status !== 'paid' || order.license) continue;
+    try {
+      await persistPaidOrder(cfg, order);
+      if (order.license) repaired += 1;
+    } catch (err) {
+      console.log(`[CRYPTO] licence repair failed: ${err.message}`);
+    }
+  }
   const pending = rows.filter((o) => o.status !== 'paid' && o.amount_usdt);
-  if (!pending.length) return { pending: 0, paid: 0 };
+  if (!pending.length) return { pending: 0, paid: 0, repaired };
   const since = Math.min(...pending.map((o) => Date.parse(o.created_at) || 0)) - 60000;
   const transfers = await scanTransfers(ccfg, since);
   const used = new Set(rows.filter((o) => o.status === 'paid' && o.payment_id).map((o) => o.payment_id));
@@ -950,7 +960,7 @@ async function confirmPendingCrypto() {
     await deliverLicenseEmail(cfg, order);
     paid += 1;
   }
-  return { pending: pending.length, paid };
+  return { pending: pending.length, paid, repaired };
 }
 
 module.exports.handler = async function handler(event, _context) {
@@ -969,8 +979,8 @@ module.exports.handler = async function handler(event, _context) {
       } catch (err) {
         console.log(`[RENEWAL_EMAIL] retry failed: ${err.message}`);
       }
-      console.log(`[CRYPTO] timer pending=${result.pending} paid=${result.paid} emailed=${emailed} reminders=${reminders}`);
-      return response(200, { ok: true, pending: result.pending, paid: result.paid, reminders });
+      console.log(`[CRYPTO] timer pending=${result.pending} paid=${result.paid} repaired=${result.repaired} emailed=${emailed} reminders=${reminders}`);
+      return response(200, { ok: true, pending: result.pending, paid: result.paid, repaired: result.repaired, reminders });
     } catch (err) {
       console.log(`[CRYPTO] timer failed: ${err.message}`);
       return response(200, { ok: false, error: 'timer_failed' });
