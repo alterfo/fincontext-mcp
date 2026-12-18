@@ -115,8 +115,11 @@ endpoint.
 - Headless-browser checks on the live site execute `/tracker.js` and add visit rows. Block
   `/tracker.js` or separate those rows before reporting traffic; never present them as external visits.
 - For a 390px layout check, use CDP `Emulation.setDeviceMetricsOverride` and require
-  `document.documentElement.scrollWidth === innerWidth`. Chrome `--window-size=390` can crop a
-  wider viewport; a table with horizontal scroll inside `.table-wrap` is still page-safe.
+  `document.documentElement.scrollWidth === document.documentElement.clientWidth` and
+  `clientWidth === 390`. Mobile emulation can expand `innerWidth` to an overflowing layout width,
+  so comparing to `innerWidth` alone hid a 679px demo overflow with `clientWidth` still 390.
+  Chrome `--window-size=390` can crop a wider viewport; a table with horizontal scroll inside
+  `.table-wrap` is still page-safe.
 - Before a CDP clipboard-button check, call `Page.bringToFront` and
   `Emulation.setFocusEmulationEnabled`. With only granted permissions the headless write still failed
   `NotAllowedError` and the fallback showed the copy error.
