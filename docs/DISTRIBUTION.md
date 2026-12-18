@@ -1124,3 +1124,11 @@ submission.
 - Live 390×844 after deploy: heading 142–282px, actions 458–650px. At 375×667: actions 452–645px. At 360×640: actions 447–640px, so both checkout buttons fit. At 320×568: `clientWidth=scrollWidth=320`; the demo is 499–556px above the fold, while both checkout buttons remain below it.
 - Gate: 47 suites / 508 tests, lint and build passed. Commit `22f7296`. New mcp version `d4eotgrooh40gckqmkl4` and sync version `d4efakea41b9ud4f4bqd` are ACTIVE at 15:27:35Z. Post-apply Terraform plan: no changes.
 - Both plain and `?v=22f7296` homepage/CSS variants serve the change. Submitted `/` to IndexNow; all three endpoints returned 200. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10783 found no new signals. The goal remains active and unachieved.
+
+## Remove privacy and audit overflow on narrow phones (2026-12-18 15:32Z)
+
+- Audited all 14 public pages at 390, 360 and 320px (42 checks). At 390 no page overflowed. At 360 `/privacy` had scrollWidth 369 vs clientWidth 360. At 320 `/privacy` was 369 vs 320, and `/audit` was 350 vs 320.
+- On `/privacy`, the h1 word `конфиденциальности` had a 345px scroll width inside 312px and 272px content boxes. Added `overflow-wrap: anywhere` to the shared page h1 rule. On `/audit`, the long hero and form CTAs demanded 309px. At ≤340px those two action containers now allow wrapping; the short header CTA stays on one line.
+- Live after deploy: `/privacy` at 360 and 320 has scrollWidth equal to clientWidth, with no overflowing text. `/audit` at 320 has clientWidth=scrollWidth=320. The audit carousel remains inside its own horizontal scroller.
+- Gate: 47 suites / 509 tests, lint and build passed. Commit `b8bd528`. New mcp version `d4e6r360577p30vbpdjv` and sync version `d4emiilh4ofpu8ub31r4` are ACTIVE at 15:32:19Z. Post-apply Terraform plan: no changes.
+- Plain and cache-busted privacy HTML and audit CSS serve the fixes. Submitted `/privacy` and `/audit` to IndexNow; all three endpoints returned 200. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10832 found no new signals. The goal remains active and unachieved.
