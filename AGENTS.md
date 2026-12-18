@@ -91,6 +91,9 @@ endpoint.
 - Keep calculator amount inputs at `step=1` and accept whole rubles in query results. The old
   `step=1000` rejected ordinary amounts such as 60,500 ₽. Derive test expectations from the
   formula: a zero payout can still leave a gap when the delay exceeds the balance.
+- When replacing shared visible copy or result markup, grep tests for the old literal in the same
+  change. The calculator result is one string used by server and client; an old hint assertion
+  failed after the copy-link button replaced it.
 - Bump `SITEMAP_LASTMOD` when public page content changes; every sitemap URL emits that date as
   `<lastmod>`.
 - Use Cline's documented `type: "streamableHttp"` in client JSON; do not rely on an undocumented
