@@ -1067,3 +1067,10 @@ submission.
 - Grouped 32 anonymous visit rows by visitor id (20 visitors). Two engaged paths exist. One is calculator submit/result → buy → demo (7 rows), with no demo-tool event after landing. The other is calculator → demo → all four tools (7 rows), with no buy click. The remaining 18 visitors logged one pageview each. This supports keeping the demo funnel as the conversion focus.
 - The lone pending order has an `example.com` email: no real lead. Traffic remains 20 uniques / 23 pageviews; 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
 - Learn pass at step 10501 added a cache-busted DOM-check rule (`1b7c5de`). A later retyped IndexNow key returned 404; expanded the opaque-ID rule and verified the parsed key (`edd6986`).
+
+## Explain the free self-hosted path before Pro (2026-12-18 15:11Z)
+
+- The connection guide listed a Pro key among the deployment steps without saying the server can run without one. Added: `get_cash_position` and `check_payment` work free; the key unlocks `reconcile` and `cashgap_forecast`; the buyer can check their own data first and buy later. This gives a lower-risk path to the visitor who reached `/buy` and went to the demo without trying its tools.
+- Gate: 47 suites / 507 tests, lint and build passed. Commit `e04825b`. New mcp version `d4eg216gtoehnd39bhpf` and sync version `d4ebrnq58bhravn9i5mq` are ACTIVE at 15:10:58Z. Post-apply Terraform plan: no changes.
+- Live `/connect` serves the new paragraph on both the query-free and `?v=e04825b` URLs with `no-store`. Headless Chrome at 390×844 with the tracker blocked: `innerWidth=clientWidth=scrollWidth=390`, the paragraph exists, and no code overflows. Submitted `/connect` to IndexNow; all three endpoints returned 200 after a 200 key URL check.
+- Traffic remains 20 uniques and 23 pageviews. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0. The learn pass at step 10552 found no new signals. The goal remains active and unachieved.
