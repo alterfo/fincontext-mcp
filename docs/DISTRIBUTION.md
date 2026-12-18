@@ -1336,3 +1336,10 @@ submission.
 - Gate: 48 suites / 529 tests, lint and build passed. With a same-profile CDP run at 390×844 and tracking blocked, the recovery link stayed hidden without a stored UUID and appeared with the correct `/support?ticket=...` href after storage plus reload. The page had `clientWidth` and `scrollWidth` 390 with no overflow. No live ticket or POST was created; answered/unanswered markup and refresh behaviour were verified by unit tests.
 - New mcp version `d4eai5d6l08r1vtrugcp` and sync version `d4e9od9mg6lq4s09mgbj` are ACTIVE at 16:58:41Z. Live support and privacy pages contain the new markup and disclosure; Terraform post-apply plan reports no changes.
 - IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. Traffic stayed at 23 uniques / 26 pageviews. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. The goal remains active and unachieved.
+
+## Remove the last email-first checkout promise from the homepage (2026-12-18 17:02Z)
+
+- The USDT checkout stopped requiring email in round 240, but the static homepage still said the exact amount and wallet appear only after entering email. Both that visible FAQ answer and its duplicated FAQPage JSON-LD now say email is optional and the amount appears after creating the order. The second homepage sentence and regression test were updated too. Commit `1069277`.
+- Gate: 48 suites / 529 tests, lint and build passed. The live homepage and parsed FAQPage JSON-LD contain the new wording; the old email-first phrase is gone. The live 390×844 DOM has no document overflow; the only out-of-viewport nodes are inside the existing scrollable table wrapper. The home/source and deployed homepage copies are identical.
+- New mcp version `d4eemtf8ikgeco980v3d` and sync version `d4e3nqilc0ipqge5f85j` are ACTIVE at 17:01:42Z. Terraform post-apply plan reports no changes.
+- IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. With tracking blocked, traffic stayed at 23 uniques / 26 pageviews. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. The goal remains active and unachieved.
