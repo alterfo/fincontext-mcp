@@ -222,8 +222,10 @@ same amount, so a reused quote still unlocks its new order. `GET /pay` redirects
 `/license?order=<id>` after payment.
 
 `yandex_function_trigger.crypto_timer` invokes the function every 5 minutes with a timer event.
-It scans pending orders and signs licenses without a page hit. The pending `/license` page also
-polls `/crypto/status` every 15 seconds.
+It first restores any paid order that lacks a licence, then scans pending orders and signs
+licenses without a page hit. The pending `/license` page polls `/crypto/status` every 15 seconds;
+`/pay` polls every 30 seconds. Both also check when the page becomes visible again or is restored
+from the back-forward cache by a persisted `pageshow` event.
 
 The wallet is a self-custody Tron account from `node scripts/crypto-wallet.js new`. The private key
 lives in `infra/crypto-wallet.key` (gitignored, never deployed); only the address goes to the

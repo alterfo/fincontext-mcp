@@ -614,3 +614,9 @@ submission.
 - `docs/DEPLOY.md` still described choosing among 99 cents and falling back to six decimals after the allocator changed in round 152. It now documents the 990000 micro-unit suffix range and skipping every pending quote.
 - Added a repository rule to grep operational docs for the old helper name and numeric limit after changing payment allocation. Documentation-only change; no code deploy or IndexNow needed.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Document the expanded timer and polling behavior (2026-12-18 09:27Z)
+
+- The timer now repairs paid orders without a licence before scanning pending USDT transfers. `/pay` polls every 30 seconds and the pending `/license` page every 15 seconds, with visibility and persisted `pageshow` checks on both.
+- Updated `docs/DEPLOY.md` to describe those behaviors. Documentation-only; no code or deploy change.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
