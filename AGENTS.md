@@ -36,7 +36,8 @@ endpoint.
 - For a small hunk inside a repeated HTML template literal or test block, anchor on a unique adjacent
   line or the test title and verify the change landed in the intended block. A multi-file
   `apply_patch` needs a separate `*** Update File` header per file. A rejected patch changes
-  nothing, so split and retry with the exact current lines.
+  nothing, so split and retry with the exact current lines. Read the full untruncated line before
+  copying a long template-literal hunk; `cut` output hides its tail and rejects the patch.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
@@ -111,7 +112,8 @@ endpoint.
 - Keep both manual plans: annual `license_price`/`license_days` and monthly
   `license_monthly_price`/`license_monthly_days` (30 days) selectable with `/buy?plan=monthly`.
   Store `plan` and `days` on the order, issue and renew from `order.days`, and never accept
-  price or days from the request. Show both offers in the homepage Product JSON-LD.
+  price or days from the request. Show both offers in the homepage Product JSON-LD and give each
+  plan a direct tracked link in the homepage purchase areas; a prose mention still sends CTAs to annual.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 

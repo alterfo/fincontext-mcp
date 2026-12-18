@@ -137,6 +137,22 @@ describe('aprox landing', () => {
     expect(res.body).toContain('Лицензия Pro');
   });
 
+  test('landing offers direct annual and 30-day checkout links', async () => {
+    const home = await handler({ httpMethod: 'GET', path: '/' });
+    const annualLinks = home.body.match(/<a\b[^>]*href="\/buy"[^>]*>[^<]*<\/a>/g) || [];
+    const monthlyLinks = home.body.match(/<a\b[^>]*href="\/buy\?plan=monthly"[^>]*>[^<]*<\/a>/g) || [];
+    expect(annualLinks).toHaveLength(3);
+    expect(monthlyLinks).toHaveLength(3);
+    for (const link of annualLinks) expect(link).toContain('49 000 ₽');
+    for (const link of monthlyLinks) {
+      expect(link).toContain('5 900 ₽');
+      expect(link).toContain('data-track="cta_buy_monthly_');
+    }
+    expect(home.body).toContain('data-track="cta_buy_monthly_hero" href="/buy?plan=monthly"');
+    expect(home.body).toContain('data-track="cta_buy_monthly_mcp" href="/buy?plan=monthly"');
+    expect(home.body).toContain('data-track="cta_buy_monthly_license" href="/buy?plan=monthly"');
+  });
+
   test('landing tracks every link into the funnel pages', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     for (const pathName of ['/buy', '/demo', '/calculator', '/support']) {
@@ -144,7 +160,13 @@ describe('aprox landing', () => {
       expect(links.length).toBeGreaterThan(0);
       for (const link of links) expect(link).toContain('data-track="');
     }
-    for (const event of ['cta_buy_mcp', 'cta_buy_license', 'cta_calculator_license', 'cta_support_license']) {
+    const monthlyLinks = home.body.match(/<a\b[^>]*href="\/buy\?plan=monthly"[^>]*>/g) || [];
+    for (const link of monthlyLinks) expect(link).toContain('data-track="');
+    for (const event of [
+      'cta_buy_mcp', 'cta_buy_license',
+      'cta_buy_monthly_hero', 'cta_buy_monthly_mcp', 'cta_buy_monthly_license',
+      'cta_calculator_license', 'cta_support_license'
+    ]) {
       expect(home.body).toContain(`data-track="${event}"`);
     }
   });
