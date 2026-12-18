@@ -230,6 +230,8 @@ endpoint.
 - Build the IndexNow payload after saving and parsing the sitemap, and check its URL count before
   posting. A leftover Node prelude read the not-yet-saved sitemap and printed ENOENT; the later
   script overwrote the file and the posts still returned 200.
+- If `yandex.com/indexnow` returns curl 92 `HTTP/2 stream ... INTERNAL_ERROR`, retry with
+  `--http1.1`; it returned 200 after `api.indexnow.org` and `www.bing.com/indexnow` had succeeded.
 
 ## YDB Document API tables
 
