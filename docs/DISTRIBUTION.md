@@ -723,3 +723,12 @@ submission.
 - Commit `db1b647`; deployed version `d4euju4c8ub12bbnhr5s`, created 12:14:17Z and ACTIVE. Live `/reconcile` returned 200 with all four visible answers, matching schema and `Cache-Control: no-store`.
 - Submitted `/reconcile` to IndexNow; both `api.indexnow.org` and `yandex.com` returned HTTP 200.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Complete article Open Graph metadata (2026-12-18 12:16Z)
+
+- The five Article-marked guides now use `og:type=article` and publish ISO 8601 `article:published_time` and `article:modified_time`.
+- Other pages stay `og:type=website` and do not receive article timestamps. Existing Article JSON-LD and feed metadata remain intact.
+- Gate: 43 suites / 460 tests, lint and build passed. Tests cover article and non-article pages.
+- Commit `24db01e`; deployed version `d4eck041q51hek2227o6`, created 12:15:56Z and ACTIVE.
+- Live checks confirmed the correct type and timestamps on all five guides; the homepage stayed `website`. Submitted the five changed guide URLs to IndexNow; both endpoints returned HTTP 200.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
