@@ -1280,3 +1280,11 @@ submission.
 - Gate: 47 suites / 513 tests, lint and build passed. New mcp version `d4evmklqrbl50hs5qbod` and sync version `d4emvpicbjhjlvn1018v` are ACTIVE at 16:28:46Z.
 - The cache-busted live guide showed the new text after one poll. IndexNow accepted all 14 sitemap URLs at all three endpoints with HTTP 200. Post-apply Terraform plan: no changes.
 - No reply was posted from Oleg's account. A reply draft is provided to the owner in the round report. Traffic is 23 uniques / 26 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Carry forecast assumptions into README and llms.txt (2026-12-18 16:31Z)
+
+- The reserve-account and credit-line correction now also reaches repository and machine-readable readers. README has a `Допущения прогноза` section; `/llms.txt` states that available credit lines and other undrawn financing are excluded and that every balance available for payments, including a connected reserve account, should be included. Its `/cashgap` description names that guidance. Commit `47d34de`.
+- Rechecked on 2026-12-18: mcprepository.com/alterfo/fincontext-mcp still repeats the proprietary, 1C and YooKassa claims and the old gateway URL. skillfoxx.ru/en/mcp/fincontext-mcp still repeats the proprietary, 1C, Kontur and YooKassa claims. The `/llms.txt` corrections remain accurate.
+- Gate: 47 suites / 514 tests, lint and build passed. New mcp version `d4ean6ik0hs6v8gmtdfh` and sync version `d4eukjuu2uns150h7v80` are ACTIVE at 16:31:05Z.
+- The pushed README raw URL contains the new section. Live `/llms.txt` showed the assumptions after five polls. IndexNow accepted all 14 sitemap URLs at all three endpoints with HTTP 200. Post-apply Terraform plan: no changes.
+- Traffic is 23 uniques / 26 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.

@@ -116,7 +116,8 @@ endpoint.
   formula: a zero payout can still leave a gap when the delay exceeds the balance.
 - Generate the calculator FAQ's price answer from the configured price, monthly price and days.
   Feed that same list to the visible `<details>` and FAQPage JSON-LD; update its count and
-  positional indices when inserting a question.
+  positional indices when inserting a question. Keep the credit-line exclusion and reserve-account
+  caveat in README and `/llms.txt` too; tests cover all three surfaces.
 - When replacing shared visible copy or result markup, grep tests for the old literal in the same
   change. The calculator result is one string used by server and client; an old hint assertion
   failed after the copy-link button replaced it.
