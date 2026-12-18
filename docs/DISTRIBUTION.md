@@ -777,3 +777,11 @@ submission.
 - Gate: 44 suites / 470 tests, lint, build and whitespace checks passed. Feature commit `2dd8f8b`; deployed version `d4e90vm2rkv2b7jc5m80`, created 12:28:04Z and ACTIVE.
 - Live `tools/call` returned `-32001` with both correct plan URLs. A first `initialize` read still showed old instructions; a later re-poll showed the new annual and monthly links.
 - No IndexNow submission: no indexable page content changed. Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## A helpful 404 for old and mistyped links (2026-12-18 12:32Z)
+
+- Unknown GET paths now reach a lowest-priority greedy gateway route and return a helpful `noindex, nofollow` HTML 404. It links to the homepage, calculator, demo, checkout, cash-gap and reconciliation guides and support. It does not load the tracker, so bad bot probes do not inflate statistics.
+- Literal routes still win. All tested public pages and assets returned 200; protected `/support/tickets` kept its JSON error and `POST /mcp initialize` still returned 200.
+- Gate: 45 suites / 473 tests, lint, build and whitespace checks passed. Feature commit `c0f6934`; deployed version `d4ei246ssbp04cfo6vu8`, created 12:31:58Z and ACTIVE.
+- At 390x844 the live 404 had scrollWidth 390, seven guide/offer links, no tracker scripts, and `noindex, nofollow`.
+- No IndexNow submission: the new page is deliberately non-indexable. Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.

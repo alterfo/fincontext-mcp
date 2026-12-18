@@ -106,7 +106,7 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   `/moysklad`, `/support`, `/privacy`.
 - A lowest-priority greedy `/{url+}` GET route returns a helpful HTML 404 with links to the
   calculator, demo, checkout and guides. It is `noindex, nofollow` and does not load the tracker;
-  literal routes still win and protected API routes keep their JSON 404 responses.
+  literal routes still win and protected API routes keep their JSON error responses.
 - Every link on a public server-rendered page to `/buy`, `/demo`, `/calculator`, `/connect`,
   `/tochka`, `/moysklad`, `/support` and `/privacy` carries a `data-track` event, so a click is
   recorded separately from the page view.
