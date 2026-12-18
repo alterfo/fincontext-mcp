@@ -134,7 +134,7 @@ describe('buy page', () => {
 
   test('buyPage answers purchase questions and links the demo and support', () => {
     const html = buyPage('49000.00');
-    expect(html.match(/<details>/g)).toHaveLength(7);
+    expect(html.match(/<details>/g)).toHaveLength(8);
     expect(html).toContain('href="/demo?from=buy" data-track="cta_demo_buy"');
     expect(html).toContain('href="/calculator" data-track="cta_calculator_buy"');
     expect(html).toContain('href="/privacy" data-track="cta_privacy_buy"');
@@ -156,12 +156,14 @@ describe('buy page', () => {
       'Где хранятся данные?',
       'Облако оплачивается отдельно?',
       'Что понадобится для запуска?',
+      'Можно ли оплатить картой, через СБП или по счёту?',
     ]);
     expect(ld.mainEntity[0].acceptedAnswer.text).toContain('Сверка выписки с учётом');
     expect(ld.mainEntity[2].name).toBe('Как правильно отправить USDT?');
     expect(ld.mainEntity[2].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
     expect(ld.mainEntity[5].acceptedAnswer.text).toContain('Лицензия облако не оплачивает');
     expect(ld.mainEntity[6].acceptedAnswer.text).toContain('read-only токены Точки');
+    expect(ld.mainEntity[7].acceptedAnswer.text).toContain('Публичная форма принимает только USDT');
     expect(html).not.toContain('1С');
     expect(html).not.toContain('Контур');
   });
