@@ -60,6 +60,10 @@ describe('support tickets', () => {
     expect(res.statusCode).toBe(200);
     expect(res.headers['Content-Type']).toContain('text/html');
     expect(res.body).toContain('supportForm');
+    expect(res.body).toContain('<label for="email">Email для связи</label>');
+    expect(res.body).toContain('Оставьте email для связи.');
+    expect(res.body).not.toContain('Email для ответа');
+    expect(res.body).not.toContain('Укажите email для ответа');
     expect(res.body).toContain("link.href = '/support?ticket=' + encodeURIComponent(data.id)");
     expect(res.body).toContain("link.textContent = 'Открыть обращение'");
     expect(res.body).toContain("localStorage.getItem('fincontext_last_ticket')");

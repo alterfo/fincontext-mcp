@@ -26,7 +26,7 @@ function supportPage(topic = '') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Поддержка — FinContext MCP</title>
-${pageMeta('Поддержка FinContext MCP: опишите проблему с установкой, ключом или оплатой. Укажите email для ответа.', '/support', 'Поддержка — FinContext MCP')}
+${pageMeta('Поддержка FinContext MCP: опишите проблему с установкой, ключом или оплатой. Оставьте email для связи.', '/support', 'Поддержка — FinContext MCP')}
 <style>${PAGE_CSS}</style>
 </head>
 <body>
@@ -35,7 +35,7 @@ ${pageMeta('Поддержка FinContext MCP: опишите проблему �
 <h1>Поддержка FinContext MCP</h1>
 <p class="lead">${lead}</p>
 <form id="supportForm">
-<label for="email">Email для ответа</label>
+<label for="email">Email для связи</label>
 <input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email">
 <label for="message" style="margin-top:16px">Что случилось</label>
 <textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="${messagePlaceholder}">${paymentPrefill}</textarea>
