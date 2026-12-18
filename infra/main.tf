@@ -189,10 +189,30 @@ resource "yandex_function_trigger" "crypto_timer" {
   }
 }
 
+resource "yandex_cm_certificate" "mcp" {
+  count     = var.custom_domain_name == "" ? 0 : 1
+  folder_id = var.folder_id
+  name      = "${var.function_name}-tls"
+  labels    = local.common_labels
+  domains   = [var.custom_domain_name]
+
+  managed {
+    challenge_type = "DNS_CNAME"
+  }
+}
+
 resource "yandex_api_gateway" "mcp" {
   folder_id = var.folder_id
   name      = "${var.function_name}-gw"
   labels    = local.common_labels
+
+  dynamic "custom_domains" {
+    for_each = var.custom_domain_name == "" ? [] : [var.custom_domain_name]
+    content {
+      fqdn           = custom_domains.value
+      certificate_id = yandex_cm_certificate.mcp[0].id
+    }
+  }
 
   spec = templatefile("${path.module}/openapi.yaml.tftpl", {
     function_id        = yandex_function.mcp.id

@@ -99,6 +99,12 @@ variable "public_base_url" {
   default     = ""
 }
 
+variable "custom_domain_name" {
+  type        = string
+  description = "Optional custom hostname for the API Gateway, e.g. fincontext.example.ru. When set, Terraform requests a managed DNS-CNAME certificate and attaches the hostname to the gateway. Empty leaves the default Yandex gateway domain."
+  default     = ""
+}
+
 variable "leads_table" {
   type        = string
   description = "YDB Document API table name where landing leads are stored."

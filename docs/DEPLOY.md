@@ -78,6 +78,32 @@ own database — nothing more.
 
    Repeat for `moysklad`.
 
+## Optional custom domain
+
+Set `custom_domain_name` to a hostname you control. Terraform requests a managed
+Let's Encrypt certificate with DNS CNAME validation and attaches the hostname to
+the API Gateway. The default `*.apigw.yandexcloud.net` hostname remains available.
+
+1. Add `custom_domain_name = "fincontext.example.ru"` to `terraform.tfvars`.
+2. Create only the certificate first:
+
+   ```bash
+   terraform apply -target='yandex_cm_certificate.mcp'
+   yc certificate-manager certificate get --name fincontext-mcp-tls --full
+   ```
+
+   Use the `dns_challenge` values from one challenge. The certificate name is
+   `<function_name>-tls`. Add exactly one record at your DNS provider:
+   `_acme-challenge.<subdomain>` as type `CNAME` with the value
+   `<certificate-id>.cm.yandexcloud.net.`. Do not also add the TXT challenge:
+   both records conflict.
+3. Wait for the certificate status to become `ISSUED`. The check can take hours.
+   Then run `terraform apply` to attach `custom_domains` to the gateway.
+4. Set `public_base_url = "https://<hostname>"` and run `terraform apply` again.
+   This switches canonical URLs, sitemap links, emails and Buy return URLs.
+5. Verify `dig CNAME _acme-challenge.<subdomain>`, then check that HTTPS serves
+   the site with the new certificate. Keep the CNAME record for automatic renewal.
+
 ## First-party visit counter
 
 The landings load `/tracker.js` (or `/audit/tracker.js`) and send pageviews,

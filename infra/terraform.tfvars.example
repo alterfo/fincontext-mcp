@@ -26,6 +26,7 @@ lockbox_token_key = "token"
 # Публичный адрес лендинга (домен API Gateway или свой домен) — чтобы форма/демо
 # слали запросы на рабочий эндпоинт даже при открытии по «сырому» URL функции:
 # public_base_url  = "https://<gw>.apigw.yandexcloud.net"
+# custom_domain_name = "fincontext.example.ru"  # после выпуска DNS-CNAME сертификата
 # region           = "ru-central1"
 # leads_table      = "leads"
 # lead_notify_to   = "you@example.com"

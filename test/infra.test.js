@@ -48,6 +48,25 @@ describe('infra Terraform module — structure', () => {
     const main = read('main.tf');
     expect(main).not.toMatch(/skeleton-placeholder/);
   });
+
+  test('a custom gateway hostname uses a managed DNS certificate and stays optional', () => {
+    const main = read('main.tf');
+    const vars = read('variables.tf');
+    expect(vars).toMatch(/variable\s+"custom_domain_name"\s*{[^}]*default\s*=\s*""/s);
+    const certStart = main.indexOf('resource "yandex_cm_certificate" "mcp" {');
+    const gatewayStart = main.indexOf('resource "yandex_api_gateway" "mcp" {');
+    expect(certStart).toBeGreaterThan(-1);
+    expect(gatewayStart).toBeGreaterThan(certStart);
+    const certificate = main.slice(certStart, gatewayStart);
+    expect(certificate).toContain('challenge_type = "DNS_CNAME"');
+    expect(certificate).toContain('count     = var.custom_domain_name == "" ? 0 : 1');
+    const gateway = main.slice(gatewayStart);
+    const customDomain = gateway.indexOf('dynamic "custom_domains"');
+    expect(customDomain).toBeGreaterThan(-1);
+    expect(customDomain).toBeLessThan(gateway.indexOf('spec = templatefile'));
+    expect(gateway).toContain('fqdn           = custom_domains.value');
+    expect(gateway).toContain('certificate_id = yandex_cm_certificate.mcp[0].id');
+  });
 });
 
 describe('infra Terraform module — resources', () => {
