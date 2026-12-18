@@ -166,6 +166,16 @@ const PAGE_CSS = `
   a { color: #38bdf8; }
 `;
 
+const BUY_MOBILE_CSS = `
+  @media (max-width: 480px) {
+    main { padding-top: 20px; }
+    .brand { margin-bottom: 14px; }
+    .lead { margin-bottom: 12px; }
+    .price { margin-bottom: 10px; }
+    .plan-options { margin: 12px 0; }
+  }
+`;
+
 function cryptoPaymentSteps(paymentNote) {
   if (!paymentNote.includes('USDT')) return '';
   return `<h2>Как проходит оплата</h2>
@@ -209,7 +219,7 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Купить лицензию — FinContext MCP Pro</title>
 ${pageMeta('Купить лицензию FinContext MCP Pro: прогноз кассового разрыва с алертами и сверка. Оплата и выдача ключа на сайте.', '/buy', 'Купить лицензию — FinContext MCP Pro')}
-<style>${PAGE_CSS}</style>
+<style>${PAGE_CSS}${BUY_MOBILE_CSS}</style>
 </head>
 <body>
 <main>
