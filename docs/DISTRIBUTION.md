@@ -924,3 +924,13 @@ submission.
 - Read the live homepage as four valid JSON-LD blocks: Product, WebSite, Organization and FAQPage. All eight changed URLs served the new identity, and all seven Article blocks matched the author and publisher links.
 - IndexNow accepted the homepage and seven article URLs on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - The learn pass at step 9651 found no new signals.
+
+## Match checkout FAQ to the configured payment provider (2026-12-18 13:27Z)
+
+- The round 188 FAQ said the site accepts USDT only, including deployments where YooKassa is configured. The USDT transfer question was also unconditional. Both would be wrong after enabling card acquiring.
+- Routed checkout now passes the active provider into the page. USDT gets its transfer and USDT-only questions; YooKassa gets its own payment question and no USDT instructions; an unconfigured page gets only the six common questions.
+- Tests cover each rendered FAQ list, JSON-LD parity, the USDT handler route and the YooKassa handler fixture. Gate: 47 suites / 498 tests, lint, build and whitespace checks passed.
+- Feature commit `4564acd`; deployed version `d4eomtdu65mnesji61kh`, created 13:18:10Z and ACTIVE. Live USDT, monthly and both renewal variants served eight visible and eight JSON-LD questions in the corrected order, with no YooKassa question. The live environment still has no YooKassa credentials; that branch is covered by the handler fixture.
+- IndexNow returned 200 for `/buy` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- A public Bing site query returned no project URLs. Robots, sitemap and all three crawler user-agent requests remain reachable, so this is not a crawl block. Third-party results still repeat YooKassa and 1C/Kontur claims.
+- The learn pass at step 9671 found no new signals.
