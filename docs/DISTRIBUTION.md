@@ -666,3 +666,12 @@ submission.
 - Gate: 40 suites / 435 tests, lint, build. Commit `3109259`; function version `d4emd94rrolcg1b36vph`, ACTIVE at 11:57:00Z. Live `/reconcile` returned 200 HTML with no-store, CSP and the security headers; the sitemap had 12 URLs and both connector guides carried the new tracked links.
 - Submitted 13 public URLs, including `/reconcile`, to IndexNow. Both `api.indexnow.org` and `yandex.com` returned HTTP 200.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Server-render demo examples (2026-12-18 12:01Z)
+
+- `/demo` now includes a server-rendered section describing the four frozen outcomes. It gives cash, payment, reconciliation and cash-gap figures in HTML without client JavaScript.
+- The examples state 18 000 000 ₽ on one Tochka account, a 3 800 000 ₽ payment found by document 00003, six reconciliation matches worth 32 520 000 ₽, and a 10 000 000 ₽ gap on 12 August.
+- Added tracked links to `/cashgap` and `/reconcile`. New tests compare the static claims with the current demo outputs and add `/reconcile` to the analytics link coverage.
+- Gate: 41 suites / 437 tests, lint, build. Commit `e95900b`; deployed version `d4ehj3h59kl3knvumg23`, ACTIVE at 12:01:10Z. Live `/demo` returned 200 with all four figures and both links.
+- Submitted `/demo` to IndexNow; both `api.indexnow.org` and `yandex.com` returned HTTP 200.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.

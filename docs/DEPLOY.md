@@ -110,6 +110,8 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
 - A successful calculator submission emits `calculator_result` through `window.aproxTrack`;
   entered amounts stay in the browser and are not sent. Calculator and `/cashgap` action links
   carry tracked events, and the calculator buy link shows the configured annual price.
+- `GET /demo` server-renders the four frozen example outcomes for crawlers and no-JavaScript
+  readers. If the fixture changes, update those figures and `test/demo-examples.test.js`.
 - Checkout emits `buy_submit`, `buy_created` or `buy_failed` without sending the buyer email.
   The USDT page tracks `pay_copy_amount`, `pay_copy_address`, `pay_copy_license`, `pay_check`,
   `pay_open_license`, `pay_confirmed` and `pay_support`. The licence page tracks `license_renew`,
