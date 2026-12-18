@@ -147,6 +147,8 @@ describe('crypto checkout', () => {
       expect(payRes.body).toContain(`href="/license?order=${buy.order}"`);
       expect(payRes.body).toContain('Дробная часть суммы');
       expect(payRes.body).toContain('до 6 знаков после точки');
+      expect(payRes.body).toContain('Отправьте одной транзакцией ровно <strong>');
+      expect(payRes.body).toContain('Комиссию сети оплатите сверх суммы');
       expect(payRes.body).not.toContain('идентификатор заказа');
 
       const pendingLicense = await handler({

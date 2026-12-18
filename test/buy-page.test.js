@@ -103,13 +103,14 @@ describe('buy page', () => {
 
   test('buyPage answers purchase questions and links the demo and support', () => {
     const html = buyPage('49000.00');
-    expect(html.match(/<details>/g)).toHaveLength(5);
+    expect(html.match(/<details>/g)).toHaveLength(6);
     expect(html).toContain('href="/demo" data-track="cta_demo_buy"');
     expect(html).toContain('href="/privacy" data-track="cta_privacy_buy"');
     expect(html).toContain('href="/support" data-track="cta_support_buy"');
     expect(html).toContain('href="/connect" data-track="cta_connect_buy"');
     expect(html).toContain('Автосписания нет. Лицензия разовая: на год или на месяц.');
     expect(html).toContain('токены банков и учёта остаются в вашем Lockbox');
+    expect(html).toContain('Комиссию сети оплатите сверх суммы');
     const ld = JSON.parse(
       html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
     );
@@ -117,12 +118,15 @@ describe('buy page', () => {
     expect(ld.mainEntity.map((item) => item.name)).toEqual([
       'Что входит в лицензию Pro?',
       'Как я получу ключ?',
+      'Как правильно отправить USDT?',
       'Это подписка с автосписанием?',
       'Где хранятся данные?',
       'Облако оплачивается отдельно?',
     ]);
     expect(ld.mainEntity[0].acceptedAnswer.text).toContain('Сверка выписки с учётом');
-    expect(ld.mainEntity[4].acceptedAnswer.text).toContain('Лицензия облако не оплачивает');
+    expect(ld.mainEntity[2].name).toBe('Как правильно отправить USDT?');
+    expect(ld.mainEntity[2].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
+    expect(ld.mainEntity[5].acceptedAnswer.text).toContain('Лицензия облако не оплачивает');
     expect(html).not.toContain('1С');
     expect(html).not.toContain('Контур');
   });

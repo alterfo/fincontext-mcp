@@ -36,7 +36,7 @@ ${FAVICON_TAG}
 <p class="fine">QR-код содержит адрес кошелька. Сумму отправьте точно — она указана выше.</p>
 <p><button type="button" id="copy-amount" data-track="pay_copy_amount">Скопировать сумму</button> <button type="button" id="copy" data-track="pay_copy_address">Скопировать адрес</button></p>
 <p class="fine">Отправляйте только USDT в сети Tron (TRC-20). Перевод в другой сети не зачислится.</p>
-<p class="fine">Дробная часть суммы нужна, чтобы найти этот платёж. Отправьте ровно <strong>${amount} USDT</strong>, без округления, до 6 знаков после точки.</p>
+<p class="fine">Дробная часть суммы нужна, чтобы найти этот платёж. Отправьте одной транзакцией ровно <strong>${amount} USDT</strong>, без округления, до 6 знаков после точки. Комиссию сети оплатите сверх суммы: на адрес должна прийти ровно эта сумма.</p>
 <p class="fine">Заказ <code>${escapeHtml(orderId)}</code>. Сохраните <a href="${licenseUrl}" data-track="pay_open_license">ссылку на страницу лицензии</a>: после подтверждения оплаты ключ появится там.</p>
 <p><button type="button" id="copy-license" data-track="pay_copy_license">Скопировать ссылку на заказ</button></p>
 <p><button type="button" id="check" data-track="pay_check">Проверить оплату</button></p>
