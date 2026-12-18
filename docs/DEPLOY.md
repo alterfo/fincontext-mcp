@@ -206,9 +206,9 @@ In the YooKassa dashboard set the HTTP notification URL to
 ### USDT (TRC-20) checkout
 
 When YooKassa is not configured and `crypto_usdt_address` is set, `POST /buy` creates a crypto
-order: it converts the selected order price at the CBR USD rate and chooses a cents suffix unused by every
-pending order. When all 99 cents are taken, it falls back to an unused six-decimal amount within
-99 cents of the base amount. A failed order scan or an exhausted range returns `502 crypto_create_failed`.
+order: it converts the selected order price at the CBR USD rate and chooses an unused six-decimal
+suffix from 990000 micro-unit increments above the base amount. It skips every amount already
+quoted to pending orders. A failed order scan or an exhausted range returns `502 crypto_create_failed`.
 The buyer gets `/pay?order=<id>` with the exact amount, address, a scannable wallet-address QR and copy buttons for amount and address. The QR encodes only the address; the buyer enters the exact amount.
 The `/pay` and paid `/license` copy buttons share a helper that tries `navigator.clipboard`,
 falls back to a selected textarea and `execCommand('copy')`, and reports failure rather than

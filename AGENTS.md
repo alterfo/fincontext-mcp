@@ -202,6 +202,9 @@ endpoint.
 - Allocate new USDT quotes from the full 990000 micro-unit suffix space and skip every quoted
   amount already pending. Do not restore the old two-decimal suffix or `cryptoAmount` helper;
   concurrent `/buy` requests can scan before either saves and choose the same amount.
+- After changing a payment helper or its numeric range, grep docs for the old helper name and
+  limit and update the operational description. DEPLOY still described the removed 99-cent fallback
+  a round after the six-decimal allocation shipped.
 
 ## Yandex Cloud Function deploys
 

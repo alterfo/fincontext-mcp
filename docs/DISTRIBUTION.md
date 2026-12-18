@@ -608,3 +608,9 @@ submission.
 - Gate: 39 suites / 430 tests, lint, build. Commit `d8ba555`. Deployed version `d4eggjf4vckir031vrnh` at 09:26:03Z, ACTIVE.
 - Live CDP simulation: a non-persisted `pageshow` left 0 `/crypto/status` requests on both pages; a persisted one produced 1 on each. The earlier visibility-change checks still produced 1 request per page.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Update the deployment guide for the six-decimal allocator (2026-12-18 09:27Z)
+
+- `docs/DEPLOY.md` still described choosing among 99 cents and falling back to six decimals after the allocator changed in round 152. It now documents the 990000 micro-unit suffix range and skipping every pending quote.
+- Added a repository rule to grep operational docs for the old helper name and numeric limit after changing payment allocation. Documentation-only change; no code deploy or IndexNow needed.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
