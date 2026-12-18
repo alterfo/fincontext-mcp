@@ -642,3 +642,10 @@ submission.
 - Added the HTML CSP, its allowed Google Fonts sources, and the HTML/JSON security headers to `docs/DEPLOY.md`.
 - Documented the required Chrome violation check after any CSP change. Documentation-only; no code or deploy change.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Prevent caching of order-specific payment redirects (2026-12-18 09:36Z)
+
+- Both 302 responses from `/pay` — already paid and non-crypto orders — now carry `Cache-Control: no-store`. The HTML of a pending crypto order already had it.
+- Added assertions to the paid and non-crypto redirect tests. Gate: 39 suites / 430 tests, lint, build. Commit `d00c3bc`.
+- Deployed version `d4euil534nn7063e2li2` at 09:36:16Z, ACTIVE. No paid or non-crypto order exists live, so the two branches were verified by handler tests, not a live 302.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.

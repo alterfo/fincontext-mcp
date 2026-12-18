@@ -301,8 +301,8 @@ Example Cline MCP client configuration (Streamable HTTP transport; [Cline docs](
 
 MCP responses return `Access-Control-Allow-Origin: *`; browser preflight allows
 `X-FinContext-Pro-Key`, `MCP-Protocol-Version` and `Last-Event-ID`.
-Dynamic HTML and JSON responses, including licence pages, payment status and MCP results,
-carry `Cache-Control: no-store`.
+Dynamic HTML and JSON responses, including licence pages, payment status and MCP results, carry
+`Cache-Control: no-store`. Both order-specific `/pay` redirects also carry it.
 HTML responses also send `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` and a
 Content-Security-Policy. The policy allows same-origin scripts, inline scripts and styles, data
 images, and the Google Fonts stylesheet and font hosts used by the homepage. JSON responses carry
