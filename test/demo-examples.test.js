@@ -69,6 +69,7 @@ describe('server-rendered demo examples', () => {
       );
     }
     expect(res.body.match(/<details>/g)).toHaveLength(4);
+    expect(res.body).toContain('<section class="demo-faq" aria-labelledby="demo-faq">');
     expect(res.body.indexOf('application/ld+json')).toBeGreaterThan(res.body.indexOf('<h2 id="demo-faq">'));
     expect(ld.mainEntity[2].acceptedAnswer.text).toContain('/demo/mcp');
   });

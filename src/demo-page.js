@@ -10,9 +10,9 @@ const DEMO_CSS = `${PAGE_CSS}
   .tool code { display: block; margin-top: 4px; color: #8fa0b5; font-size: 13px; }
   .meaning { margin: 20px 0 0; padding: 14px 16px; border-left: 3px solid #38bdf8; border-radius: 8px; background: #11151c; }
   #demo-next, #demo-return { margin: 8px 0 18px; padding: 12px 14px; border: 1px solid #38bdf8; border-radius: 10px; background: #0d2a3a; color: #e8edf5; }
-  #demo-faq details { margin: 8px 0; }
-  #demo-faq summary { cursor: pointer; color: #e8edf5; }
-  #demo-faq details p { margin: 6px 0 12px; color: #b6c2d4; overflow-wrap: anywhere; }
+  .demo-faq details { margin: 8px 0; }
+  .demo-faq summary { cursor: pointer; color: #e8edf5; }
+  .demo-faq details p { margin: 6px 0 12px; color: #b6c2d4; overflow-wrap: anywhere; }
   .output { margin: 20px 0 0; padding: 14px; white-space: pre-wrap; word-break: break-word; background: #11151c; border: 1px solid #2a3444; border-radius: 10px; color: inherit; font: 12px/1.5 ui-monospace, monospace; }
 `;
 
@@ -105,7 +105,7 @@ ${fromBuy ? `<p class="fine" id="demo-return"><strong>Вернуться к оп
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг</button></p>
 <p class="fine">Для Cline: MCP Servers → Add Server → Remote (Streamable HTTP), имя <code>fincontext</code>, URL выше, заголовки пустые. <a href="/connect" data-track="cta_connect_demo">Пошаговая инструкция</a>.</p>
-<section aria-labelledby="demo-faq">
+<section class="demo-faq" aria-labelledby="demo-faq">
 <h2 id="demo-faq">Вопросы о демо</h2>
 ${faqMarkup}
 </section>
