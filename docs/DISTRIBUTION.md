@@ -886,3 +886,14 @@ submission.
 - IndexNow returned 200 for `/connect` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support has 0 tickets. The goal remains active and unachieved.
 - Search still surfaces third-party listings with stale 1C/Kontur claims, while the gateway pages do not appear in the checked result sets.
 - The learn pass at step 9500 recorded that bash `rg` is unavailable here; use the grep tool. Rule commit `e36f261`.
+
+## Disambiguate FinContext MCP from fincontext.ai and stale catalogues (2026-12-18 13:10Z)
+
+- Added `/about` with a 51-character title and 129-character description. It states the alterfo ownership, the Apache-2.0 release and the Tochka/MoySklad-only scope.
+- The page directly answers that fincontext.ai is unrelated, that 1C and Kontur are not supported, what Pro unlocks and where the source lives. It has four visible FAQ details and matching FAQPage JSON-LD.
+- Linked `/about` from the homepage footer, sitemap (now 14 rows), llms.txt and OpenAPI. Followed the prompts-page tracked-link and article metadata patterns.
+- Gate: 47 suites / 493 tests, lint, build and whitespace checks passed. Feature commit `7e2912f`; deployed version `d4ehj2peitc0u3rnca8i`, created 13:10:17Z and ACTIVE.
+- Live `/about`, homepage link, sitemap and llms were new. Chrome at 390×844 found four FAQ details, opened the 1C answer, confirmed seven tracked funnel links, width 390 and the correct canonical URL.
+- Both IndexNow endpoints returned 200 for `/about` and `/`. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- Checked crawler access: YandexBot and Googlebot user agents got HTTP 200, robots.txt allows `/` and advertises the sitemap. The crypto and sync triggers are ACTIVE. Function log read failed with RPC `Unavailable`, so there is no log-based verification this round.
+- The learn pass at step 9540 found no new signals.
