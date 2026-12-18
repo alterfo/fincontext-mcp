@@ -400,6 +400,7 @@ ${savingsNote}
 <h2>Вопросы перед покупкой</h2>
 ${buyFaqMarkup(faq)}
 <script type="application/ld+json">${buyFaqJsonLd(faq)}</script>
+<p class="fine">Остались вопросы по задаче или запуску? <a href="/support?topic=presale" data-track="cta_support_presale_buy">Задайте их до покупки</a>.</p>
 ${paymentMethod === 'usdt' ? '<p class="fine">Не получается оплатить в USDT? <a href="/support?topic=usdt" data-track="cta_support_buy_usdt">Напишите в поддержку, что именно не получается</a>.</p>' : ''}
 ${buyProductJsonLd(price, plans)}
 <p class="fine"><a href="/privacy" data-track="cta_privacy_buy">Политика конфиденциальности</a> · <a href="/support" data-track="cta_support_buy">Поддержка</a></p>

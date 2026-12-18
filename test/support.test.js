@@ -45,6 +45,20 @@ describe('support tickets', () => {
     expect(normal.body).not.toContain('Не получается оплатить лицензию в USDT.');
   });
 
+  test('GET /support?topic=presale prefills a question before purchase', async () => {
+    const res = await handler({
+      httpMethod: 'GET',
+      path: '/support',
+      queryStringParameters: { topic: 'presale' },
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('>Вопрос до покупки: </textarea>');
+    expect(res.body).toContain('Подскажем, хватит ли Pro до покупки.');
+    expect(res.body).toContain('два счёта в Точке и МойСклад');
+    const normal = await handler({ httpMethod: 'GET', path: '/support' });
+    expect(normal.body).not.toContain('Вопрос до покупки: ');
+  });
+
   test('POST /support validates the email and the message', async () => {
     const badEmail = await handler({
       httpMethod: 'POST',

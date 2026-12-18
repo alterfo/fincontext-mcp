@@ -167,6 +167,7 @@ describe('buy page', () => {
     expect(ld.mainEntity[7].acceptedAnswer.text).toContain('оплата по счёту не подключены');
     expect(html).not.toContain('YooKassa');
     expect(html).toContain('href="/support?topic=usdt" data-track="cta_support_buy_usdt"');
+    expect(html).toContain('href="/support?topic=presale" data-track="cta_support_presale_buy"');
     expect(html).not.toContain('1С');
     expect(html).not.toContain('Контур');
   });
