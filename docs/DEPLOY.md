@@ -320,13 +320,17 @@ states that they are not a bank balance.
 
 ## MCP Registry listing
 
-`server.json` at the repo root describes the demo endpoint (`PUBLIC_BASE_URL/demo/mcp`) for the
-official MCP Registry under the name `io.github.alterfo/fincontext-mcp`. The published 0.1.1
-record still has the old API Gateway as its `websiteUrl` and names the empty public `/mcp`;
-account-based publishing is paused, so the README warns registry visitors to use the demo or
-their own Terraform endpoint. To republish after a
-metadata change, install `mcp-publisher` from the `modelcontextprotocol/registry` releases, run
-`mcp-publisher login github` (device flow) and `mcp-publisher publish` from the repo root. Glama
+`server.json` at the repo root describes the frozen demo endpoint (`PUBLIC_BASE_URL/demo/mcp`) for
+the official MCP Registry under the name `io.github.alterfo/fincontext-mcp`. Version 0.1.2,
+matching `SERVER_INFO.version` and the package version, replaced the stale 0.1.1 record that named
+the empty public `/mcp` on the raw API Gateway. The live registry points `websiteUrl` at the
+product site and its remote at `/demo/mcp`, with `isLatest` true. The `v0.1.2` tag runs
+`.github/workflows/publish-mcp.yml`: it installs the pinned `mcp-publisher`, authenticates through
+GitHub OIDC, validates the manifest and publishes with `--skip-existing`. An expired local
+`mcp-publisher` token is not a blocker; no device login is needed. To publish changed metadata,
+bump `server.json`, `package.json` and `src/mcp.js` together, push the commit, then push the matching
+`vX.Y.Z` tag. Verify the live registry's new `isLatest` record and both MCP endpoints' initialize
+`serverInfo.version`. Glama
 imports streamable-HTTP servers from the registry on an hourly schedule. `GET /.well-known/mcp.json`
 serves the descriptor that the open mcpub directory checks before listing the endpoint; it points
 at the frozen demo `/demo/mcp` and says so in its description.

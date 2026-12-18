@@ -371,4 +371,8 @@ endpoint.
 
 - Official Registry search returns every active version. Pick the record whose
   `_meta["io.modelcontextprotocol.registry/official"].isLatest` is true; the first matching
-  name can be an older active release.
+  name can be an older active release. A valid local `server.json` does not prove the registry
+  has it: query the live record and require the expected `isLatest`, website and remote. Bump
+  `server.json`, `package.json` and `src/mcp.js` together, push the matching `vX.Y.Z` tag to run
+  `.github/workflows/publish-mcp.yml` with GitHub OIDC, then verify both live initialize
+  `serverInfo.version` values. An expired local publisher token does not block the OIDC path.
