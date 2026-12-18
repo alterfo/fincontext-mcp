@@ -269,6 +269,7 @@ const PAGE_CSS = `
   button:disabled { opacity: .5; cursor: default; }
   .msg { min-height: 24px; color: #f87171; }
   .fine { margin-top: 28px; color: #8fa0b5; font-size: 14px; }
+  .hint { margin-top: 4px; color: #8fa0b5; font-size: 13px; line-height: 1.35; }
   .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0 18px; }
   .plan-option { display: flex; flex-direction: column; justify-content: center; min-height: 78px; padding: 12px 14px; border: 1px solid #2a3444; border-radius: 10px; }
   .plan-current { background: #11151c; }
@@ -388,7 +389,8 @@ ${cryptoPaymentSteps(paymentNote)}
 <input type="hidden" id="renewal" value="${escapeHtml(renewal)}">
 <input type="hidden" id="plan" value="${selectedPlan}">
 <label for="email">Email для ключа и связи по заказу</label>
-<input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email">
+<input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email" aria-describedby="email-hint">
+<div id="email-hint" class="hint">Только для выдачи ключа. Без рекламных рассылок.</div>
 <button type="submit">Оплатить</button>
 </form>
 <p id="msg" class="msg" role="status"></p>
