@@ -481,7 +481,8 @@ footer {
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .hero { padding-top: 48px; padding-bottom: 72px; }
-  .hero h1 { font-size: clamp(30px, 8.7vw, 36px); margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(30px, 8.7vw, 36px); margin-bottom: 16px; text-wrap: balance; }
+  .hero h1 .nowrap { white-space: nowrap; }
   .hero-actions { margin-top: 22px; gap: 10px; }
   .domain-grid, .steps, .row2 { grid-template-columns: 1fr; }
   .cta-card, .about-card { padding: 26px; }
