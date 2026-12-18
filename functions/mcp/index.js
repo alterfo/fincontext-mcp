@@ -1145,7 +1145,7 @@ module.exports.handler = async function handler(event, _context) {
 
   if (method === 'GET' && path === '/calculator') {
     const b = billingConfig();
-    return htmlResponse(200, calculatorPage(b.price, b.monthlyPrice, b.monthlyDays));
+    return htmlResponse(200, calculatorPage(b.price, b.monthlyPrice, b.monthlyDays, queryOf(event)));
   }
 
   if (method === 'GET' && path === '/connect') {

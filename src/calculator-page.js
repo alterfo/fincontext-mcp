@@ -1,11 +1,62 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, formatRub, proMonthlyLink, publicBaseUrl } = require('./buy-page');
+const { PAGE_CSS, pageMeta, formatRub, proMonthlyLink, publicBaseUrl, escapeHtml } = require('./buy-page');
 
-function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
+function parseCalculatorInput(query) {
+  if (!query || typeof query !== 'object') return null;
+  const parseAmount = (value) => {
+    if (typeof value !== 'string' && typeof value !== 'number') return null;
+    const text = String(value).trim();
+    if (!/^\d{1,12}$/.test(text)) return null;
+    const amount = Number(text);
+    return Number.isFinite(amount) ? amount : null;
+  };
+  const balance = parseAmount(query.balance);
+  const monthly = parseAmount(query.monthly);
+  const payout = parseAmount(query.payout);
+  if (balance === null || monthly === null || payout === null || monthly <= 0) return null;
+  const delayText = query.delay === undefined || query.delay === '' ? '14' : String(query.delay).trim();
+  if (!/^\d{1,3}$/.test(delayText)) return null;
+  const delay = Number(delayText);
+  if (delay > 120) return null;
+  return { balance, monthly, payout, delay };
+}
+
+function calculatorOutcome(input) {
+  const daily = input.monthly / 30;
+  const days = Math.floor(input.balance / daily);
+  const gap = Math.max(0, daily * input.delay - input.balance);
+  const after = input.balance - daily * input.delay + input.payout;
+  return { days, gap, after };
+}
+
+function calculatorResultHtml(input, resultCta) {
+  const outcome = calculatorOutcome(input);
+  let html = `<p>Денег на счетах хватит примерно на <strong>${outcome.days} дн.</strong> без новых поступлений.</p>`;
+  if (outcome.gap > 0) {
+    html += `<p>При задержке выплаты на ${input.delay} дн. нехватка составит <strong>${formatRub(outcome.gap)}</strong>.</p>`;
+  } else {
+    html += `<p>Задержка ${input.delay} дн. разрыва не даст.</p>`;
+  }
+  html += `<p>После задержанной выплаты остаток составит <strong>${formatRub(outcome.after)}</strong>.</p>`;
+  if (outcome.after < 0) {
+    html += `<p>Выплаты не хватит: нужно ещё <strong>${formatRub(-outcome.after)}</strong>.</p>`;
+  }
+  return html + resultCta;
+}
+
+function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, query = null) {
   const title = 'Калькулятор кассового разрыва селлера — FinContext MCP';
   const description =
     'Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.';
+  const input = parseCalculatorInput(query);
+  const valueOf = (name) => (input ? ` value="${escapeHtml(input[name])}"` : '');
+  const resultCta =
+    '<p class="fine"><a href="/demo" data-track="cta_demo_calculator_result">Посмотреть, как считает FinContext MCP</a> · ' +
+    `<a href="/buy" data-track="cta_buy_calculator_result">Купить на год — ${formatRub(price)}</a> · ` +
+    `${proMonthlyLink('cta_buy_monthly_calculator_result', monthlyPrice, monthlyDays)}</p>` +
+    '<p class="fine">Ссылка с этим расчётом — в адресной строке.</p>';
+  const resultHtml = input ? calculatorResultHtml(input, resultCta) : '';
   const applicationLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -41,19 +92,19 @@ ${pageMeta(description, '/calculator', title)}
 <p class="brand">FinContext MCP</p>
 <h1>Калькулятор кассового разрыва</h1>
 <p class="lead">Посчитайте, на сколько дней хватит денег на счетах, если выплата Wildberries или Ozon задержится.</p>
-<form id="calcForm">
+<form id="calcForm" method="get" action="/calculator">
   <div class="grid">
-    <div><label for="balance">Остаток на всех счетах, ₽</label><input id="balance" name="balance" type="number" min="0" step="1000" placeholder="60 000" required></div>
-    <div><label for="monthly">Обязательные расходы в месяц, ₽</label><input id="monthly" name="monthly" type="number" min="0" step="1000" placeholder="300 000" required></div>
-    <div><label for="payout">Выплата маркетплейса в месяц, ₽</label><input id="payout" name="payout" type="number" min="0" step="1000" placeholder="400 000" required></div>
-    <div><label for="delay">Задержка выплаты, дней</label><input id="delay" name="delay" type="number" min="0" max="120" value="14" required></div>
+    <div><label for="balance">Остаток на всех счетах, ₽</label><input id="balance" name="balance" type="number" min="0" step="1" placeholder="60 000" required${valueOf('balance')}></div>
+    <div><label for="monthly">Обязательные расходы в месяц, ₽</label><input id="monthly" name="monthly" type="number" min="0" step="1" placeholder="300 000" required${valueOf('monthly')}></div>
+    <div><label for="payout">Выплата маркетплейса в месяц, ₽</label><input id="payout" name="payout" type="number" min="0" step="1" placeholder="400 000" required${valueOf('payout')}></div>
+    <div><label for="delay">Задержка выплаты, дней</label><input id="delay" name="delay" type="number" min="0" max="120" value="${input ? input.delay : 14}" required></div>
   </div>
   <button type="submit" data-track="calculator_submit">Посчитать</button>
   <button type="button" id="example" class="secondary" data-track="calculator_example">Посчитать пример</button>
   <p class="fine">Пример: остаток 60 000 ₽, расходы 300 000 ₽, выплата 400 000 ₽, задержка 14 дней.</p>
   <p class="fine">Сложите остатки по всем счетам в рублях, включая резервный.</p>
 </form>
-<div id="result" class="result" hidden></div>
+<div id="result" class="result"${input ? '' : ' hidden'}>${resultHtml}</div>
 <p class="fine"><a href="/cashgap" data-track="cta_article_calculator">Как посчитать кассовый разрыв: статья</a></p>
 <p class="fine">Расчёт грубый: без налогов, процентов по кредитам и сезонности. FinContext MCP считает разрыв точнее — по вашим счетам и выплатам.</p>
 <p class="fine"><a href="/demo" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · <a href="/buy" data-track="cta_buy_calculator">Купить на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_calculator', monthlyPrice, monthlyDays)} · <a href="/support" data-track="cta_support_calculator">Поддержка</a></p>
@@ -63,7 +114,7 @@ ${pageMeta(description, '/calculator', title)}
   var form = document.getElementById('calcForm');
   var out = document.getElementById('result');
   var example = document.getElementById('example');
-  var resultCta = '<p class="fine"><a href="/demo" data-track="cta_demo_calculator_result">Посмотреть, как считает FinContext MCP</a> · <a href="/buy" data-track="cta_buy_calculator_result">Купить на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_calculator_result', monthlyPrice, monthlyDays)}</p>';
+  var resultCta = '${resultCta.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}';
   var money = function (n) { return Math.round(n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' ') + ' ₽'; };
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -85,6 +136,14 @@ ${pageMeta(description, '/calculator', title)}
     out.innerHTML = html + resultCta;
     out.hidden = false;
     if (window.aproxTrack) window.aproxTrack('calculator_result');
+    if (window.history && window.history.replaceState && window.location) {
+      var params = new URLSearchParams(window.location.search);
+      params.set('balance', balance);
+      params.set('monthly', monthly);
+      params.set('payout', payout);
+      params.set('delay', delay);
+      window.history.replaceState(null, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+    }
   });
   example.addEventListener('click', function () {
     form.balance.value = '60000';

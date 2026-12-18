@@ -360,11 +360,20 @@ describe('calculator', () => {
       const document = {
         getElementById: (id) => (id === 'calcForm' ? form : id === 'result' ? out : example),
       };
-      const window = { aproxTrack: (event) => events.push(event) };
-      vm.runInNewContext(script, { document, window });
+      let replaced = '';
+      const window = {
+        aproxTrack: (event) => events.push(event),
+        location: { pathname: '/calculator', search: '?utm_source=test', hash: '#result' },
+        history: {
+          replaceState: (_state, _title, url) => {
+            replaced = url;
+          },
+        },
+      };
+      vm.runInNewContext(script, { document, window, URLSearchParams });
       if (useExample) listeners['example:click']();
       else listeners.submit({ preventDefault: () => {} });
-      return { out, events };
+      return { out, events, replaced };
     };
 
     const covered = run('400000');
@@ -379,6 +388,9 @@ describe('calculator', () => {
     expect(covered.out.innerHTML).toContain('Купить на год — 49 000 ₽</a>');
     expect(covered.out.innerHTML).toContain('Купить на 30 дней — 5 900 ₽</a>');
     expect(covered.events).toEqual(['calculator_result']);
+    expect(covered.replaced).toBe(
+      '/calculator?utm_source=test&balance=60000&monthly=300000&payout=400000&delay=14#result'
+    );
 
     const short = run('0');
     expect(short.out.innerHTML).toContain('Выплаты не хватит: нужно ещё <strong>80 000 ₽</strong>');
@@ -389,6 +401,7 @@ describe('calculator', () => {
     expect(shown.out.innerHTML).toContain('<strong>80 000 ₽</strong>');
     expect(shown.out.innerHTML).toContain('остаток составит <strong>320 000 ₽</strong>');
     expect(shown.events).toEqual(['calculator_result']);
+    expect(shown.replaced).toContain('payout=400000');
   });
 });
 

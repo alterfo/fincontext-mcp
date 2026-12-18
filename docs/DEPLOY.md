@@ -108,8 +108,10 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   `/tochka`, `/moysklad`, `/support` and `/privacy` carries a `data-track` event, so a click is
   recorded separately from the page view.
 - A successful calculator submission emits `calculator_result` through `window.aproxTrack`;
-  entered amounts stay in the browser and are not sent. Calculator and `/cashgap` action links
-  carry tracked events, and the calculator buy link shows the configured annual price.
+  the tracker sends only the pathname. Amounts stay out of stored analytics and orders. The result
+  is available through a GET query for reload or sharing, so amounts appear in the URL; the app
+  does not persist them. Calculator and `/cashgap` action links carry tracked events, and the
+  calculator buy link shows the configured annual price.
 - `GET /demo` server-renders the four frozen example outcomes for crawlers and no-JavaScript
   readers. If the fixture changes, update those figures and `test/demo-examples.test.js`.
 - Checkout emits `buy_submit`, `buy_created` or `buy_failed` without sending the buyer email.
@@ -261,7 +263,9 @@ observed on retry.
 `GET /llms.txt` serves a plain-text description of both MCP
 endpoints, tools and pages for AI crawlers. The `/calculator` days-of-cash result covers
 expenses only; its closing balance after the delayed payout uses the monthly payout input and
-shows any remaining shortfall. `/connect` mirrors the verified Cline steps in `llms-install.md`
+shows any remaining shortfall. Calculator inputs accept whole rubles, and a GET query prefills
+and renders the result; client-side submissions update the query without reloading the page.
+`/connect` mirrors the verified Cline steps in `llms-install.md`
 and prints the configured demo URL and `streamableHttp` JSON. `/tochka` describes only the
 read-only accounts, balances and statement operations in `src/connectors/tochka.js`. `/moysklad`
 describes only the accounting `paymentin`/`paymentout` reads in `src/connectors/moysklad.js` and
