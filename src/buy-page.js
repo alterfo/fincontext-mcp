@@ -152,7 +152,7 @@ const PAYMENT_FAQ = {
     {
       question: 'Можно ли оплатить картой, через СБП или по счёту?',
       answer:
-        'Нет. Публичная форма принимает только USDT (TRC-20): карты и СБП не подключены. YooKassa — необязательный провайдер для отдельной self-hosted установки; на этом сайте её нет.',
+        'Нет. Публичная форма принимает только USDT (TRC-20): карты, СБП и оплата по счёту не подключены.',
     },
   ],
   yookassa: [
@@ -358,7 +358,13 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
     selectedPlan === 'monthly'
       ? `${monthlyDays} дней — ${formatRub(plans.monthlyPrice)}`
       : `Год — ${formatRub(price)}`;
-  const metaDescription = `Купить лицензию FinContext MCP Pro: ${proOfferText(price, hasMonthly ? plans.monthlyPrice : '0', monthlyDays)}. Прогноз кассового разрыва, сверка и алерты; ключ после подтверждения оплаты.`;
+  const metaOffer = proOfferText(price, hasMonthly ? plans.monthlyPrice : '0', monthlyDays);
+  const metaDescription =
+    paymentMethod === 'usdt'
+      ? `Купить лицензию FinContext MCP Pro: ${metaOffer}. Прогноз разрыва, сверка, алерты. Оплата USDT (TRC-20), ключ автоматически.`
+      : paymentMethod === 'yookassa'
+        ? `Купить лицензию FinContext MCP Pro: ${metaOffer}. Прогноз разрыва, сверка, алерты. Оплата через YooKassa, ключ автоматически.`
+        : `Купить лицензию FinContext MCP Pro: ${metaOffer}. Прогноз кассового разрыва, сверка и алерты; ключ после подтверждения оплаты.`;
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>

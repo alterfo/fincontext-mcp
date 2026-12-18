@@ -164,6 +164,8 @@ describe('buy page', () => {
     expect(ld.mainEntity[6].name).toBe('Как правильно отправить USDT?');
     expect(ld.mainEntity[6].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
     expect(ld.mainEntity[7].acceptedAnswer.text).toContain('Публичная форма принимает только USDT');
+    expect(ld.mainEntity[7].acceptedAnswer.text).toContain('оплата по счёту не подключены');
+    expect(html).not.toContain('YooKassa');
     expect(html).toContain('href="/support?topic=usdt" data-track="cta_support_buy_usdt"');
     expect(html).not.toContain('1С');
     expect(html).not.toContain('Контур');
@@ -181,6 +183,20 @@ describe('buy page', () => {
     );
     expect(ld.mainEntity).toHaveLength(7);
     expect(ld.mainEntity.at(-1).name).toBe('Можно ли оплатить картой или через СБП?');
+  });
+
+  test('the USDT checkout description names the payment method and automatic key', () => {
+    const html = buyPage('49000.00', 'Оплата в USDT (TRC-20).', '', {
+      paymentMethod: 'usdt',
+      monthlyPrice: '5900.00',
+      monthlyDays: 30,
+    });
+    expect(html).toContain(
+      '<meta name="description" content="Купить лицензию FinContext MCP Pro: 49 000 ₽ в год или 5 900 ₽ на 30 дней. Прогноз разрыва, сверка, алерты. Оплата USDT (TRC-20), ключ автоматически.">'
+    );
+    expect(html).toContain(
+      '<meta property="og:description" content="Купить лицензию FinContext MCP Pro: 49 000 ₽ в год или 5 900 ₽ на 30 дней. Прогноз разрыва, сверка, алерты. Оплата USDT (TRC-20), ключ автоматически."'
+    );
   });
 
   test('buyPage omits payment-specific FAQ when no provider is available', () => {
