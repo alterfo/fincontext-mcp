@@ -769,3 +769,11 @@ submission.
 - Final deployed version `d4eauf0jqjthppc5obdq`, created 12:26:18Z and ACTIVE. Annual and monthly live pages carry the no-registration line and new email label, both prices, and their canonical URL.
 - Submitted `/buy` to IndexNow; both endpoints returned HTTP 200.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Offer both upgrade plans in MCP paywall errors (2026-12-18 12:28Z)
+
+- A Pro-tool call without a licence now returns both `data.upgrade_url` and `data.monthly_upgrade_url`, with both links in the error message. The monthly link carries `utm_source=mcp_upgrade`.
+- `initialize` instructions now link the annual and 30-day checkouts explicitly, each with `utm_source=mcp_initialize`. Both prices remain in the instructions.
+- Gate: 44 suites / 470 tests, lint, build and whitespace checks passed. Feature commit `2dd8f8b`; deployed version `d4e90vm2rkv2b7jc5m80`, created 12:28:04Z and ACTIVE.
+- Live `tools/call` returned `-32001` with both correct plan URLs. A first `initialize` read still showed old instructions; a later re-poll showed the new annual and monthly links.
+- No IndexNow submission: no indexable page content changed. Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
