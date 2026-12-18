@@ -73,7 +73,10 @@ endpoint.
 - The buy FAQ uses common `BUY_FAQ` plus `PAYMENT_FAQ` for the provider selected by the `/buy`
   route. USDT adds wallet questions, YooKassa adds only its payment question, and no provider adds
   none. Feed the same computed list to visible `<details>` and FAQPage JSON-LD; update details
-  counts and positional test indices, then assert the new name at its actual index.
+  counts and positional test indices, then assert the new name at its actual index. The USDT
+  answer says cards, СБП and invoice payment are unavailable; keep optional YooKassa setup in
+  deployment docs, not in that public answer. Add the provider and automatic key to `/buy`
+  metadata when a provider is selected.
 - The homepage is the FinContext MCP page, not the old Aprox consulting offer. List only Tochka and
   MoySklad as connectors; do not restore Wildberries/Ozon/1C API claims, setup fees or retainers.
 - The public gateway homepage is USDT-only. Name USDT (TRC-20) beside the licence price and in
