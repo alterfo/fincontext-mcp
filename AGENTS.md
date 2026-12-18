@@ -308,7 +308,9 @@ endpoint.
 - The API Gateway can keep serving the previous HTML for more than 2 minutes after `Apply complete`.
   Re-poll the live URL (or `yc serverless function invoke fincontext-mcp --data '{"httpMethod":"GET","path":"/"}'`)
   before concluding the deploy failed. Re-poll each query variant separately: new `/buy` did not
-  imply new `/buy?plan=monthly`, whose old cached page lacked the new JSON-LD.
+  imply new `/buy?plan=monthly`, whose old cached page lacked the new JSON-LD. A plain curl can see
+  new HTML while a no-query Chrome load still gets the old page; use `?v=<commit>` for the DOM check
+  and confirm the new marker exists before measuring it.
 - When polling for changed FAQPage JSON-LD, parse the JSON or match a complete serialized section.
   A needle spanning adjacent question `name` fields omits each `acceptedAnswer`, so all four
   variants showed `old` after they already served the new order. Fix the predicate before waiting.
