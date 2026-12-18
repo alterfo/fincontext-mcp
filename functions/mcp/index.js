@@ -52,6 +52,7 @@ const { demoPage } = require('../../src/demo-page');
 const JSON_HEADERS = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const HTML_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' };
 const INDEXNOW_KEY = 'e51652d33e564e8d502422b50d9e6c1c';
+const SITEMAP_LASTMOD = '2026-12-18';
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -823,7 +824,7 @@ function robotsTxt() {
 function sitemapXml() {
   const base = siteBaseUrl();
   const paths = ['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/connect', '/tochka', '/moysklad', '/privacy'];
-  const urls = paths.map((p) => `  <url><loc>${base}${p}</loc></url>`).join('\n');
+  const urls = paths.map((p) => `  <url><loc>${base}${p}</loc><lastmod>${SITEMAP_LASTMOD}</lastmod></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 

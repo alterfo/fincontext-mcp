@@ -203,6 +203,9 @@ describe('seo routes', () => {
       expect(sitemap.statusCode).toBe(200);
       expect(sitemap.body).toContain('<loc>https://example.test/buy</loc>');
       expect(sitemap.body).toContain('<loc>https://example.test/demo</loc>');
+      const rows = sitemap.body.split('\n').filter((line) => line.startsWith('  <url>'));
+      expect(rows).toHaveLength(11);
+      for (const row of rows) expect(row.endsWith('<lastmod>2026-12-18</lastmod></url>')).toBe(true);
       const llms = await handler({ httpMethod: 'GET', path: '/llms.txt' });
       expect(llms.statusCode).toBe(200);
       expect(llms.body).toContain('https://example.test/mcp');

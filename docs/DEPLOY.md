@@ -233,7 +233,8 @@ function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
 
 `GET /robots.txt` and `GET /sitemap.xml` are served by the function; the sitemap lists `/`, `/audit`,
 `/demo`, `/buy`, `/support`, `/calculator`, `/cashgap`, `/connect`, `/tochka`, `/moysklad` and
-`/privacy` using `PUBLIC_BASE_URL`.
+`/privacy` using `PUBLIC_BASE_URL`. Every URL carries the `SITEMAP_LASTMOD` date; bump the constant
+when public page content changes so crawlers see a fresh `<lastmod>`.
 Every indexable page carries one meta description and one canonical URL built from
 `PUBLIC_BASE_URL`. The landing head also carries Open Graph and a Product JSON-LD with both
 offers, 49000 RUB/year and 5900 RUB for 30 days. Order-specific `/license` and `/pay` pages
