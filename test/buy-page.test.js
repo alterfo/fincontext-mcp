@@ -263,7 +263,7 @@ describe('buy page', () => {
     expect(annual).toContain('Email для ключа и связи по заказу');
     expect(annual).toContain('aria-describedby="email-hint"');
     expect(annual).toContain('id="email-hint" class="hint">Только для выдачи ключа. Без рекламных рассылок.</div>');
-    expect(annual).toContain('aria-label="Выбор тарифа"');
+    expect(annual).toContain('<div class="plan-options" role="group" aria-label="Выбор тарифа">');
     expect(annual).toContain('<span>Выбранный тариф</span><strong>Год — 49 000 ₽</strong>');
     expect(annual).toContain('data-track="buy_switch_plan">Купить на месяц — 5 900 ₽</a>');
     expect(annual).toContain('href="/buy?plan=monthly"');

@@ -92,6 +92,17 @@ describe('aprox landing', () => {
     expect(previewBytes.readUInt32BE(20)).toBe(630);
   });
 
+  test('homepage inline favicon is a valid base64-encoded SVG', () => {
+    const html = fs.readFileSync(path.join(root, 'landing-aprox/index.html'), 'utf8');
+    const match = html.match(/<link rel="icon" type="image\/svg\+xml" href="data:image\/svg\+xml;base64,([^"]+)" \/>/);
+    expect(match).not.toBeNull();
+    expect(match[1]).toMatch(/^[A-Za-z0-9+/=]+$/);
+    const svg = Buffer.from(match[1], 'base64').toString('utf8');
+    expect(svg.startsWith('<svg')).toBe(true);
+    expect(svg.endsWith('</svg>')).toBe(true);
+    expect(svg).toContain("fill='#38bdf8'");
+  });
+
   test('landing does not promise unimplemented 1C and Kontur connectors', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     expect(home.body).not.toContain('коннекторы 1С и Контур');

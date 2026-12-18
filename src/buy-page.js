@@ -391,7 +391,7 @@ ${pageMeta(metaDescription, '/buy', 'Купить лицензию — FinContex
 <p class="lead">Лицензия ${termLead}. Открывает прогноз кассового разрыва, сверку и алерты в ответе прогноза.</p>
 <p class="price">${formatRub(displayPrice)} <span>${term}</span></p>
 <p class="fine">Без регистрации. ${termNote}</p>
-${hasMonthly ? `<div class="plan-options" aria-label="Выбор тарифа"><div class="plan-option plan-current" aria-current="true"><span>Выбранный тариф</span><strong>${escapeHtml(currentLabel)}</strong></div><a class="plan-option" href="${escapeHtml(altHref)}" data-track="buy_switch_plan">${escapeHtml(altLabel)}</a></div>` : ''}
+${hasMonthly ? `<div class="plan-options" role="group" aria-label="Выбор тарифа"><div class="plan-option plan-current" aria-current="true"><span>Выбранный тариф</span><strong>${escapeHtml(currentLabel)}</strong></div><a class="plan-option" href="${escapeHtml(altHref)}" data-track="buy_switch_plan">${escapeHtml(altLabel)}</a></div>` : ''}
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 ${cryptoPaymentSteps(paymentNote)}
 <form id="buyForm">
