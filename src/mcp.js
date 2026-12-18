@@ -7,7 +7,7 @@ const PROTOCOL_VERSION = '2025-06-18';
 
 const SERVER_INFO = {
   name: 'fincontext-mcp',
-  version: '0.1.1',
+  version: '0.1.2',
 };
 
 const ERROR = {

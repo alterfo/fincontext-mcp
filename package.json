@@ -1,6 +1,6 @@
 {
   "name": "fincontext-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Neutral, self-hosted, open-core MCP server giving an AI agent a consolidated financial picture of a Russian SMB across banks and accounting.",
   "homepage": "https://fincontext.oleg-sidorkin.ru/",
   "license": "Apache-2.0",

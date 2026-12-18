@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
+const { SERVER_INFO } = require('../src/mcp');
 
 describe('MCP registry manifest', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'server.json'), 'utf8'));
@@ -15,10 +16,24 @@ describe('MCP registry manifest', () => {
     expect(manifest.description).toContain('frozen demo');
   });
 
-  test('README warns that the published 0.1.1 record still names the empty endpoint', () => {
+  test('README describes the published 0.1.2 record as the frozen demo endpoint', () => {
     const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-    expect(readme).toContain('Опубликованная запись 0.1.1 ещё указывает на публичный `/mcp`');
-    expect(readme).toContain('Для демо используйте `/demo/mcp`');
+    expect(readme).toContain('Опубликованная запись 0.1.2 указывает на публичный `/demo/mcp` с замороженными данными');
+    expect(readme).not.toContain('Опубликованная запись 0.1.1 ещё указывает');
+  });
+
+  test('runtime, package and registry manifest versions match', () => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+    expect(manifest.version).toBe(pkg.version);
+    expect(SERVER_INFO.version).toBe(pkg.version);
+  });
+
+  test('tag-triggered registry publishing uses GitHub OIDC, not a stored token', () => {
+    const workflow = fs.readFileSync(path.join(root, '.github/workflows/publish-mcp.yml'), 'utf8');
+    expect(workflow).toContain("tags: ['v*']");
+    expect(workflow).toContain('id-token: write');
+    expect(workflow).toContain('./mcp-publisher login github-oidc');
+    expect(workflow).toContain('./mcp-publisher publish --skip-existing server.json');
   });
 
   test('README discloses the cash-gap forecast assumptions', () => {
