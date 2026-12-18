@@ -241,6 +241,9 @@ endpoint.
   then monthly, then annual.
   An annual-only link must name only the annual price; do not reuse `proOfferText`'s mixed
   multi-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
+- A new plan also changes FAQ answers that enumerate periods. Search for phrases such as
+  «на год или на месяц», not only price literals and CTA links. The 14-day launch left the buy FAQ
+  describing a two-term licence until the next round caught it.
 - Check `licenseEmailConfigured` and `var.lead_notify_from` before copy says email delivers the
   key. The current deployment has the sender empty: label the field `Email для связи по заказу`,
   and let the post-payment page deliver the key. Keep the email hint one line
