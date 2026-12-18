@@ -1109,3 +1109,10 @@ submission.
 - Crawled all 14 sitemap pages through the handler and checked 20 unique internal link targets. All returned HTTP 200; no production change was needed.
 - The first crawl did not set `PUBLIC_BASE_URL`. The sitemap returned relative `<loc>` paths and the absolute-URL regex found zero pages. Fixed the environment, reran the crawl and recorded the requirement in `AGENTS.md` and the learn archive.
 - Traffic remains 20 uniques and 23 pageviews. Orders remain 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Correct the stale mcprepository snapshot for AI readers (2026-12-18 15:24Z)
+
+- Search surfaced `mcprepository.com/alterfo/fincontext-mcp`, last updated 2026-12-17 09:59Z. It still mirrors an old README: the old gateway URL, YooKassa and 1C/Kontur claims. The GitHub homepage and current README already use the canonical site. The catalogue page exposes only a general `/submit` link, with no refresh action; nothing was submitted.
+- Added a dated correction to `/llms.txt`: the mcprepository snapshot shows the old gateway and lists YooKassa; it mirrors an older README; use `https://fincontext.oleg-sidorkin.ru/` as canonical. Added a regression assertion and verified both live llms URL variants.
+- Gate: 47 suites / 508 tests, lint and build passed. Commit `f0f25d9`. New mcp version `d4ee4i23fh9cs5abrm6p` and sync version `d4eajqvgtkuutr2aloh0` are ACTIVE at 15:23:55Z. Post-apply Terraform plan: no changes.
+- Traffic remains 20 uniques and 23 pageviews. Orders remain 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10742 found no new signals. The goal remains active and unachieved.
