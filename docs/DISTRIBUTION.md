@@ -1003,3 +1003,12 @@ submission.
 - Gate: 47 suites / 501 tests, lint, build and whitespace checks passed. Deployed version `d4eu90ecr9oq0it9i3ek`, created 13:54:32Z and ACTIVE. All four live `/buy` variants served the new USDT meta description, the eight-item FAQ, the explicit no-card/СБП/invoice answer and no YooKassa mention.
 - IndexNow returned 200 for `/buy` at `api.indexnow.org` and `www.bing.com/indexnow`. Yandex returned curl 92 HTTP/2 `INTERNAL_ERROR`; an HTTP/1.1 retry returned 200. Rule commit `8a1063e`.
 - Traffic stayed at 17 uniques and 20 pageviews. Orders stayed at 1 pending, 0 paid, revenue 0 ₽. New support tickets: 0. The learn pass at step 9960 found no new signals. The goal remains active and unachieved.
+
+## Launch FinContext MCP at fincontext.oleg-sidorkin.ru (2026-12-18 14:28Z)
+
+- The owner chose a subdomain of `oleg-sidorkin.ru`. Added optional `custom_domain_name` Terraform support: a managed DNS-CNAME certificate, conditional API Gateway `custom_domains`, a documented DNS flow, and endpoint outputs that follow the custom hostname. Rule commit `d6d13bf`; infrastructure commit `715ae4d`; output commit `7fa35e0`.
+- Certificate `fpqlo6skslj4ja2ju0g7` was issued at 14:23:16Z for `fincontext.oleg-sidorkin.ru`, with SAN exactly matching the hostname and expiry 2027-03-18. REG.RU DNS has both the persistent `_acme-challenge.fincontext` validation CNAME and `fincontext` routing CNAME. Both were verified at the authoritative and public resolvers.
+- Switched `PUBLIC_BASE_URL`, all 14 canonical URLs, sitemap, robots, footer links, llms files, README, published manifests, static homepage metadata and MCP upgrade links to the new host. Commit `c7c11c4`. The raw API Gateway hostname still returns 200 and now emits the new canonical URL.
+- Final serving version `d4equvki35nbmphmfval` (mcp, 14:28:06.096Z, ACTIVE); sync version `d4e7c3g25kegifph1ucr`. Gate: 47 suites / 502 tests, lint, build, Terraform format and whitespace checks passed.
+- HTTPS serves a valid certificate for the requested hostname. All 14 pages returned 200 with their exact new canonical and no old hostname. `/demo/mcp` returned four tools and `/mcp` returned the two open tools. IndexNow accepted the 14 new sitemap URLs with 202 on all three endpoints.
+- Traffic stayed at 17 uniques and 20 pageviews. Orders stayed at 1 pending, 0 paid, revenue 0 ₽. New support tickets: 0. Rule commit `96bbac5` records that each rebuild changes Terraform's function `user_hash`. The goal remains active and unachieved.
