@@ -703,3 +703,14 @@ submission.
 - Commit `9e3b9f6`; deployed version `d4ehtd1ghsouka3rkku6`, created 12:10:10Z and ACTIVE. Live `/cashgap` returned 200 with all four visible answers, matching schema and `Cache-Control: no-store`.
 - Submitted `/cashgap` to IndexNow; both `api.indexnow.org` and `yandex.com` returned HTTP 200.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Publish an RSS feed for the guides (2026-12-18 12:12Z)
+
+- Added `GET /feed.xml`, an RSS 2.0 feed of the five Article-marked guides, newest first. Each item uses the page’s current title and description and the article publication date.
+- All server-rendered pages using `pageMeta` now advertise the feed with one alternate link. The static homepage source and deployed copy carry the same link.
+- Added the API Gateway route and OpenAPI entry. Tests check XML escaping, feed determinism, item metadata parity and discovery on all eleven indexable pages.
+- Gate: 43 suites / 459 tests, lint and build passed. Generated feed is well-formed according to `xmllint`.
+- Commit `b8f0090`; deployed version `d4e35dldv9lfqqgr0ps2`, created 12:12:24Z and ACTIVE. The gateway applied the new route.
+- Live `/feed.xml` returned 200 with `application/rss+xml; charset=utf-8` and five items. All five titles and descriptions matched their live pages; the homepage advertises the feed.
+- Submitted the feed and all eleven pages with new discovery links to IndexNow. Both endpoints returned HTTP 200.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
