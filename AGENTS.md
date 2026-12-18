@@ -108,6 +108,8 @@ endpoint.
   checks every matching anchor.
 - Instrument checkout actions with `window.aproxTrack` or `data-track`; never include the buyer
   email or licence key in an event payload.
+- When inspecting visit rows, project to `ts`, `event`, `path`, `source`, and `referrer` only.
+  Never print the `visitor` hash or the row `id`.
 - Keep the order-specific `/license?order=` link visible and copyable on `/pay`; the live
   environment can lack `LEAD_NOTIFY_FROM`, so the saved order link is an email-independent recovery path.
 - Headless-browser checks on the live site execute `/tracker.js` and add visit rows. Block
