@@ -27,7 +27,7 @@ describe('AI agent prompt library', () => {
     for (const group of PROMPT_GROUPS) {
       for (const prompt of group.prompts) {
         expect(res.body).toContain(
-          `<div class="prompt" data-tool="${group.tool}"><p class="tool"><code>${group.tool}</code></p><p>${prompt}</p></div>`
+          `<div class="prompt" data-tool="${group.tool}"><p class="tool"><code>${group.tool}</code></p><p class="prompt-text">${prompt}</p><button type="button" class="prompt-copy" data-track="prompt_copy">Скопировать вопрос</button></div>`
         );
       }
     }
@@ -36,6 +36,15 @@ describe('AI agent prompt library', () => {
     expect(res.body).toContain('<code>cashgap_forecast</code>');
     expect(res.body).toContain('<code>reconcile</code>');
     expect(res.body).not.toMatch(/>\s*(?:aprox|Aprox)\s*</);
+  });
+
+  test('every prompt card has its own copy control and shared status message', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/prompts' });
+    expect(res.body.match(/class="prompt-copy"/g)).toHaveLength(10);
+    expect(res.body).toContain('data-track="prompt_copy"');
+    expect(res.body).toContain('<p id="msg" class="msg" role="status"></p>');
+    expect(res.body).toContain("button.parentNode.querySelector('.prompt-text')");
+    expect(res.body).toContain("copyText(prompt.textContent, null, 'Вопрос скопирован.')");
   });
 
   test('prompt page CTAs are tracked and guide the buyer to demo and install', async () => {

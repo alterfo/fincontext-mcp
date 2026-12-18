@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, proOfferText, proMonthlyLink, escapeHtml } = require('./buy-page');
+const { PAGE_CSS, pageMeta, proOfferText, proMonthlyLink, escapeHtml, COPY_HELPER } = require('./buy-page');
 
 const PROMPT_GROUPS = [
   {
@@ -49,7 +49,7 @@ function promptsPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays =
 ${group.prompts
   .map(
     (prompt) =>
-      `<div class="prompt" data-tool="${group.tool}"><p class="tool"><code>${group.tool}</code></p><p>${escapeHtml(prompt)}</p></div>`
+      `<div class="prompt" data-tool="${group.tool}"><p class="tool"><code>${group.tool}</code></p><p class="prompt-text">${escapeHtml(prompt)}</p><button type="button" class="prompt-copy" data-track="prompt_copy">Скопировать вопрос</button></div>`
   )
   .join('\n')}`
   ).join('\n');
@@ -68,6 +68,7 @@ ${pageMeta(description, '/prompts', title, true)}
   .prompt p { margin: 0; }
   .prompt .tool { margin-bottom: 5px; color: #38bdf8; font: 12px/1.4 ui-monospace, monospace; }
   .prompt .tool code { color: inherit; }
+  .prompt .prompt-copy { margin-top: 10px; padding: 8px 12px; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -76,6 +77,7 @@ ${pageMeta(description, '/prompts', title, true)}
 <p class="brand">FinContext MCP</p>
 <h1>Что спросить у AI-агента о финансах</h1>
 <p class="lead">10 готовых вопросов для агента с FinContext MCP. Подставьте свои суммы, даты и названия контрагентов.</p>
+<p id="msg" class="msg" role="status"></p>
 <p>Промпт сам по себе не даёт доступа к данным. Нужен подключённый MCP-сервер и доступ к Точке и МойСклад. Агент может выбрать один из четырёх инструментов и показать его ответ.</p>
 ${groups}
 <h2>Проверить без ключа</h2>
@@ -85,6 +87,15 @@ ${groups}
 <p class="fine">Проверяйте ответы агента: инструменты читают подключённые данные и не заменяют бухгалтерский контроль.</p>
 </article>
 </main>
+<script>
+${COPY_HELPER}
+document.querySelectorAll('.prompt-copy').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var prompt = button.parentNode.querySelector('.prompt-text');
+    if (prompt) copyText(prompt.textContent, null, 'Вопрос скопирован.');
+  });
+});
+</script>
 <script src="/tracker.js"></script>
 </body>
 </html>`;
