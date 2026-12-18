@@ -44,6 +44,7 @@ const {
 } = require('../../src/crypto');
 const { payPage } = require('../../src/pay-page');
 const { calculatorPage } = require('../../src/calculator-page');
+const { promptsPage } = require('../../src/prompts-page');
 const { cashgapPage } = require('../../src/cashgap-page');
 const { reconcilePage } = require('../../src/reconcile-page');
 const { connectPage } = require('../../src/connect-page');
@@ -894,7 +895,7 @@ function robotsTxt() {
 
 function sitemapXml() {
   const base = siteBaseUrl();
-  const paths = ['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/privacy'];
+  const paths = ['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/prompts', '/privacy'];
   const urls = paths.map((p) => `  <url><loc>${base}${p}</loc><lastmod>${SITEMAP_LASTMOD}</lastmod></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
@@ -941,6 +942,7 @@ function llmsTxt() {
     `- [Demo](${base}/demo): all four tools on frozen data without a key.`,
     `- [Buy Pro license](${base}/buy): ${price} RUB/year; the key is issued after payment confirmation. Monthly plan: ${monthlyPrice} RUB/month for 30 days, no auto-renewal: ${base}/buy?plan=monthly.`,
     `- [Calculator](${base}/calculator): how many days the cash lasts when a marketplace payout is delayed. Query parameters balance, monthly, payout and delay prefill and render the result.`,
+    `- [Prompts for an AI agent](${base}/prompts): ten ready questions for cash, payments, reconciliation and forecast.`,
     `- [Cash-gap forecast](${base}/cashgap): formula, worked example and five ways to close a gap.`,
     `- [Bank reconciliation](${base}/reconcile): checklist, matching keys and exception types for reconciling a bank statement with accounting.`,
     `- [Connect a client](${base}/connect): Cline steps, Streamable HTTP JSON and self-hosted setup.`,
@@ -1152,6 +1154,11 @@ module.exports.handler = async function handler(event, _context) {
   if (method === 'GET' && path === '/calculator') {
     const b = billingConfig();
     return htmlResponse(200, calculatorPage(b.price, b.monthlyPrice, b.monthlyDays, queryOf(event)));
+  }
+
+  if (method === 'GET' && path === '/prompts') {
+    const b = billingConfig();
+    return htmlResponse(200, promptsPage(b.price, b.monthlyPrice, b.monthlyDays));
   }
 
   if (method === 'GET' && path === '/connect') {

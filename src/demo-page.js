@@ -98,7 +98,7 @@ ${fromBuy ? `<p class="fine" id="demo-return"><strong>Вернуться к оп
   <li><code>reconcile</code> — <strong>6</strong> совпадений на <strong>${formatRub(32520000)}</strong>; одно частичное, две операции без пары.</li>
   <li><code>cashgap_forecast</code> — <strong>первый разрыв 12 августа</strong>; максимальный дефицит <strong>${formatRub(10000000)}</strong> с 16 августа на горизонте 30 дней.</li>
 </ul>
-<p><a href="/cashgap" data-track="cta_cashgap_demo_examples">Как считается кассовый разрыв</a> · <a href="/reconcile" data-track="cta_reconcile_demo_examples">Как читать расхождения</a></p>
+<p><a href="/cashgap" data-track="cta_cashgap_demo_examples">Как считается кассовый разрыв</a> · <a href="/reconcile" data-track="cta_reconcile_demo_examples">Как читать расхождения</a> · <a href="/prompts" data-track="cta_prompts_demo_examples">10 вопросов для AI-агента</a></p>
 </section>
 <h2 id="connect">Подключить демо к MCP-клиенту</h2>
 <p>Укажите URL <code>${escapeHtml(`${base}/demo/mcp`)}</code> как Streamable HTTP без заголовков. Для клиентов с JSON-конфигом скопируйте готовый блок.</p>
