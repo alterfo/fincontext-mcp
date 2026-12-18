@@ -152,7 +152,13 @@ const PAGE_CSS = `
   button:disabled { opacity: .5; cursor: default; }
   .msg { min-height: 24px; color: #f87171; }
   .fine { margin-top: 28px; color: #8fa0b5; font-size: 14px; }
-  .plan-switch { margin-top: 8px; }
+  .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0 18px; }
+  .plan-option { display: flex; flex-direction: column; justify-content: center; min-height: 78px; padding: 12px 14px; border: 1px solid #2a3444; border-radius: 10px; }
+  .plan-current { background: #11151c; }
+  .plan-current span { font-size: 12px; color: #8fa0b5; }
+  .plan-current strong { font-size: 16px; line-height: 1.3; white-space: nowrap; }
+  a.plan-option { border-color: #38bdf8; background: #0d2a3a; color: #e8edf5; font-weight: 600; text-align: center; text-decoration: none; }
+  a.plan-option:hover { background: #123b52; }
   .steps { margin: 8px 0 10px; padding-left: 22px; color: #b6c2d4; }
   .steps li { margin: 2px 0; }
   textarea { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: inherit; font: 13px/1.5 ui-monospace, monospace; }
@@ -192,6 +198,10 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
       ? `Купить на месяц — ${formatRub(plans.monthlyPrice)}`
       : `Купить на год — ${formatRub(price)}`
     : '';
+  const currentLabel =
+    selectedPlan === 'monthly'
+      ? `${monthlyDays} дней — ${formatRub(plans.monthlyPrice)}`
+      : `Год — ${formatRub(price)}`;
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -208,7 +218,7 @@ ${pageMeta('Купить лицензию FinContext MCP Pro: прогноз к�
 <p class="lead">Лицензия ${termLead}. Открывает прогноз кассового разрыва, сверку и алерты в ответе прогноза.</p>
 <p class="price">${formatRub(displayPrice)} <span>${term}</span></p>
 <p class="fine">${termNote}</p>
-${hasMonthly ? `<p class="fine plan-switch"><a href="${escapeHtml(altHref)}" data-track="buy_switch_plan">${escapeHtml(altLabel)}</a></p>` : ''}
+${hasMonthly ? `<div class="plan-options" aria-label="Выбор тарифа"><div class="plan-option plan-current" aria-current="true"><span>Выбранный тариф</span><strong>${escapeHtml(currentLabel)}</strong></div><a class="plan-option" href="${escapeHtml(altHref)}" data-track="buy_switch_plan">${escapeHtml(altLabel)}</a></div>` : ''}
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 ${cryptoPaymentSteps(paymentNote)}
 ${renewal ? `<p class="fine">Если текущая лицензия ещё действует, новый срок добавится к ней.</p>` : ''}

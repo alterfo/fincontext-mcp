@@ -126,6 +126,8 @@ describe('buy page', () => {
       selectedPlan: 'annual',
     });
     expect(annual).toContain('id="plan" value="annual"');
+    expect(annual).toContain('aria-label="Выбор тарифа"');
+    expect(annual).toContain('<span>Выбранный тариф</span><strong>Год — 49 000 ₽</strong>');
     expect(annual).toContain('data-track="buy_switch_plan">Купить на месяц — 5 900 ₽</a>');
     expect(annual).toContain('href="/buy?plan=monthly"');
     const monthly = buyPage('49000.00', 'Оплата в USDT (TRC-20).', '', {
@@ -133,6 +135,7 @@ describe('buy page', () => {
       selectedPlan: 'monthly',
     });
     expect(monthly).toContain('Лицензия на 30 дней.');
+    expect(monthly).toContain('<span>Выбранный тариф</span><strong>30 дней — 5 900 ₽</strong>');
     expect(monthly).toContain('5 900 ₽ <span>в месяц</span>');
     expect(monthly).toContain('Оплата раз в 30 дней, без автосписания.');
     expect(monthly).toContain('data-track="buy_switch_plan">Купить на год — 49 000 ₽</a>');
