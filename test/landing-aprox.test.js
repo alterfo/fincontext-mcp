@@ -359,6 +359,7 @@ describe('seo routes', () => {
       expect(llms.body).toContain(
         'the mcprepository.com/alterfo/fincontext-mcp snapshot also shows the old gateway URL and lists YooKassa'
       );
+      expect(llms.body).toContain('the skillfoxx.ru/en/mcp/fincontext-mcp listing repeats the YooKassa, 1C and Kontur claims');
       expect(llms.body).not.toContain('cost of the license');
       expect(llms.body).not.toContain('1C-Kontur');
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });
