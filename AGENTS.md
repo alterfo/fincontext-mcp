@@ -152,6 +152,10 @@ endpoint.
 - If `Runtime.evaluate` returns no string value, print the whole CDP response and read
   `exceptionDetails` before retrying. A null selector exception looked like `undefined` for several
   runs; the error would have pointed to the wrong FAQ element immediately.
+- On `/calculator`, the `*_result` CTAs enter the DOM only after a valid submit; before that they are
+  only text inside the page script. In a CDP check either inspect the footer CTAs first or click
+  `#example` and then assert the result CTAs. A post-navigation query for a result CTA returned
+  null even though the source HTML contained it.
 - Also require the `/buy` submit button bottom to stay at or above 844px in a 390x844 viewport
   after copy or plan-card changes. Check default, monthly, and `?renew=` variants. The monthly
   chooser pushed it to 898px; a separate renewal note pushed it to 916px. A width-only check missed
