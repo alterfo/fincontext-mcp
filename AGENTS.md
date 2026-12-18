@@ -38,6 +38,8 @@ endpoint.
   `apply_patch` needs a separate `*** Update File` header per file. A rejected patch changes
   nothing, so split and retry with the exact current lines. Read the full untruncated line before
   copying a long template-literal hunk; `cut` output hides its tail and rejects the patch.
+- For a single very long line, use `edit` with a unique short substring instead of copying the
+  full line.
 - Parenthesize each pipe inside a `jq` array: `[(.a|contains("x")), (.a|contains("y"))]`.
   Without parentheses the comma passes a boolean into the next filter, which errors.
 - After a fake handler save, re-read the current map entry before mutating a test order.
@@ -230,6 +232,8 @@ endpoint.
 
 ## Yandex Cloud Function deploys
 
+- For `yc` output use `--format json > file`; `-o` is not supported. `yc serverless trigger list`
+  returns `.rule` as an object, so print only name/status or inspect keys before using `@tsv`.
 - `scripts/package-functions.js` stages `src`, explicit assets and explicit runtime packages, not all
   of `node_modules`. A new runtime `require` must be copied into the zip and covered by
   `test/package-functions.test.js`; Jest resolves workspace packages and cannot catch a bundle gap.
