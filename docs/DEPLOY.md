@@ -169,7 +169,7 @@ payment; it returns `confirmation_url`. `POST /yookassa` is the payment webhook:
 it re-reads the payment from YooKassa and, on `succeeded`, signs a Pro license
 and saves it in the order. `GET /license?order=<id>` returns the key; the same
 URL is the payment `return_url`. A repeat webhook is idempotent. The page states that no account
-is created and labels the email for key delivery and order contact.
+is created and labels the email for order contact. YooKassa still requires a valid email.
 The paid `/license` page shows the actual expiry date read from the signed key.
 An expired key shows a renewal link to `/buy?utm_source=license_renewal`.
 Page and email dates use `Europe/Moscow`.
@@ -204,7 +204,8 @@ The monthly price is `license_monthly_price` (default `5900.00`). Neither plan a
 or charges again.
 
 After a paid order is saved, the handler emails the key and the absolute `/license` link to
-`order.email`. This uses the same Postbox sender as lead alerts: `lead_notify_from`
+`order.email`. Orders without an email are skipped; their key remains available on `/license`.
+This uses the same Postbox sender as lead alerts: `lead_notify_from`
 (`LEAD_NOTIFY_FROM`) plus the service-account keys. `PUBLIC_BASE_URL` supplies the links. Without
 a sender the email is skipped with `email_not_configured`, and page delivery still works. A
 Postbox failure is logged without undoing the paid order or hiding its key.
@@ -259,6 +260,9 @@ The buyer gets `/pay?order=<id>` with the exact amount, address, a scannable wal
 The `/pay` and paid `/license` copy buttons share a helper that tries `navigator.clipboard`,
 falls back to a selected textarea and `execCommand('copy')`, and reports failure rather than
 claiming success when neither method works.
+On the USDT checkout the contact email is optional. An empty email is saved as an empty field;
+the order still gets its pay link, automatic licence and `/license` page. Email delivery and
+renewal reminders skip orders without an email. YooKassa orders still require a valid email.
 `GET /crypto/status?order=<id>`
 scans TronGrid for the matching confirmed USDT transfer and signs the license on match. One
 transfer can pay at most one order: the matcher skips any `transaction_id` already stored as

@@ -260,8 +260,16 @@ describe('buy page', () => {
     });
     expect(annual).toContain('id="plan" value="annual"');
     expect(annual).toContain('Без регистрации.');
-    expect(annual).toContain('Email для связи по заказу');
+    expect(annual).toContain('Email для связи по заказу — необязательно</label>');
+    expect(annual).not.toMatch(/<input id="email"[^>]* required/);
     expect(annual).toContain('aria-describedby="email-hint"');
+    const yookassa = buyPage('49000.00', 'Оплата проходит через YooKassa.', '', {
+      ...plans,
+      selectedPlan: 'annual',
+    });
+    expect(yookassa).toContain('Email для связи по заказу</label>');
+    expect(yookassa).toMatch(/<input id="email"[^>]* required/);
+    expect(yookassa).not.toContain('необязательно');
     expect(annual).toContain(
       'id="email-hint" class="hint">Без рекламных рассылок.</div>'
     );

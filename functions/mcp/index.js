@@ -214,6 +214,7 @@ function htmlResponse(statusCode, html) {
 
 async function deliverLicenseEmail(cfg, order) {
   if (order.license_email_sent_at) return { sent: false, reason: 'already_sent' };
+  if (!order.email) return { sent: false, reason: 'no_email' };
   try {
     const result = await sendLicenseEmail(order);
     if (result.sent) {
@@ -294,7 +295,7 @@ async function retryLicenseEmails() {
   let attempted = 0;
   let sent = 0;
   for (const order of rows) {
-    if (order.status !== 'paid' || !order.license || order.license_email_sent_at) continue;
+    if (order.status !== 'paid' || !order.license || order.license_email_sent_at || !order.email) continue;
     const expiry = licenseExpiry(order.license);
     if (expiry && expiry.getTime() <= Date.now()) continue;
     attempted += 1;
@@ -584,12 +585,13 @@ async function handleBuy(event) {
     return response(400, { ok: false, error: 'invalid_json' }, CORS_HEADERS);
   }
   const email = clampStr(payload.email, 254);
-  if (!isEmail(email)) return response(400, { ok: false, error: 'invalid_email' }, CORS_HEADERS);
+  if (email && !isEmail(email)) return response(400, { ok: false, error: 'invalid_email' }, CORS_HEADERS);
   const cfg = billingConfig();
   const ccfg = cryptoConfig();
   const wantsCrypto = payload.method === 'crypto';
   const useYooKassa = billingReady(cfg) && !wantsCrypto;
   const useCrypto = !useYooKassa && cryptoAvailable(ccfg);
+  if (useYooKassa && !email) return response(400, { ok: false, error: 'invalid_email' }, CORS_HEADERS);
   if (!useYooKassa && !useCrypto) {
     return response(503, { ok: false, error: 'billing_not_configured' }, CORS_HEADERS);
   }

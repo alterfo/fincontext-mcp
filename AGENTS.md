@@ -232,6 +232,10 @@ endpoint.
   key. The current deployment has the sender empty: label the field `Email для связи по заказу`,
   and let the post-payment page deliver the key. Keep the email hint one line
   (`Без рекламных рассылок.`); an extra line pushed the 390x844 submit button from 840–841 to 857+.
+  Call the field optional on the USDT checkout and accept an empty email in `handleBuy`. An order
+  with no email must still get its pay link and licence, and must skip email delivery and renewal
+  reminders. YooKassa checkout still requires a valid email. Mark the label `необязательно` only
+  for USDT and keep the field required for YooKassa.
 - Compute a renewal from its chain root: root licence expiry plus the stored `days` of every other
   paid order in the same `renewal_of` tree. Do not trust only the named prior or a child's expiry.
   Persist the paid marker before the scan so concurrent paid renewals both count, and exclude the

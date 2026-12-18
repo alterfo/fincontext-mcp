@@ -317,6 +317,7 @@ function cryptoPaymentSteps(paymentNote) {
 
 function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
   const paymentMethod = plans.paymentMethod || (paymentNote.includes('USDT') ? 'usdt' : '');
+  const emailOptional = paymentMethod === 'usdt';
   const faq = buyFaq(paymentMethod);
   const hasMonthly = Number(plans.monthlyPrice) > 0;
   const selectedPlan = hasMonthly && plans.selectedPlan === 'monthly' ? 'monthly' : 'annual';
@@ -397,8 +398,8 @@ ${cryptoPaymentSteps(paymentNote)}
 <form id="buyForm">
 <input type="hidden" id="renewal" value="${escapeHtml(renewal)}">
 <input type="hidden" id="plan" value="${selectedPlan}">
-<label for="email">Email для связи по заказу</label>
-<input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email" aria-describedby="email-hint">
+<label for="email">Email для связи по заказу${emailOptional ? ' — необязательно' : ''}</label>
+<input id="email" name="email" type="email"${emailOptional ? '' : ' required'} placeholder="you@company.ru" autocomplete="email" aria-describedby="email-hint">
 <div id="email-hint" class="hint">Без рекламных рассылок.</div>
 <button type="submit">Оплатить</button>
 </form>

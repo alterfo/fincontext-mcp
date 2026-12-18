@@ -258,6 +258,96 @@ describe('crypto checkout', () => {
     }
   });
 
+  test('USDT checkout accepts an empty contact email and still gives a pay link', async () => {
+    const { privateKeyPem } = generateKeyPair();
+    const env = {
+      CRYPTO_USDT_ADDRESS: 'TADDR',
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      ORDERS_YDB_DOCAPI: 'https://docapi.test/base',
+      LICENSE_PRIVATE_KEY: privateKeyPem,
+      LICENSE_PRICE: '49000.00',
+      LEAD_NOTIFY_FROM: 'noreply@example.test',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+    for (const key of ['YOOKASSA_SHOP_ID', 'YOOKASSA_SECRET_KEY']) {
+      saved[key] = process.env[key];
+      delete process.env[key];
+    }
+    const orders = new Map();
+    let transfers = [];
+    const fake = installHttps((call) => {
+      if (call.hostname === 'www.cbr-xml-daily.ru') {
+        return { status: 200, json: { Valute: { USD: { Value: 83.2852 } } } };
+      }
+      if (call.hostname === 'api.trongrid.io') {
+        return { status: 200, json: { data: transfers } };
+      }
+      if (call.hostname === 'docapi.test') {
+        const body = JSON.parse(call.body);
+        const target = String(call.headers['x-amz-target'] || '');
+        if (target.endsWith('.PutItem')) {
+          orders.set(body.Item.id.S, body.Item);
+          return { status: 200, json: {} };
+        }
+        if (target.endsWith('.GetItem')) {
+          const item = orders.get(body.Key.id.S);
+          return { status: 200, json: item ? { Item: item } : {} };
+        }
+        if (target.endsWith('.Scan')) {
+          return { status: 200, json: { Items: [...orders.values()] } };
+        }
+      }
+      return { status: 404, json: {} };
+    });
+    try {
+      const res = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: '', plan: 'monthly' }),
+      });
+      expect(res.statusCode).toBe(200);
+      const buy = JSON.parse(res.body);
+      expect(buy.method).toBe('crypto');
+      expect(buy.confirmation_url).toBe(`/pay?order=${buy.order}`);
+      const order = orders.get(buy.order);
+      expect(order.email.S).toBe('');
+      expect(order.plan.S).toBe('monthly');
+      const pay = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
+      expect(pay.statusCode).toBe(200);
+      expect(pay.body).toContain('TADDR');
+      expect(pay.body).toContain(buy.amount_usdt);
+      transfers = [
+        {
+          to: 'TADDR',
+          type: 'Transfer',
+          value: String(Math.round(Number(buy.amount_usdt) * 1e6)),
+          transaction_id: 'tx-empty-email',
+          token_info: { address: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t' },
+        },
+      ];
+      const status = await handler({
+        httpMethod: 'GET',
+        path: '/crypto/status',
+        queryStringParameters: { order: buy.order },
+      });
+      expect(status.statusCode).toBe(200);
+      const paid = JSON.parse(status.body);
+      expect(paid.status).toBe('paid');
+      expect(paid.license).toBeTruthy();
+    } finally {
+      fake.restore();
+      for (const [key, value] of Object.entries(saved)) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    }
+  });
+
   test('a single USDT transfer cannot pay two orders', async () => {
     const { privateKeyPem } = generateKeyPair();
     const env = {

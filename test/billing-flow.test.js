@@ -204,4 +204,21 @@ describe('billing flow', () => {
       else process.env.LICENSE_PRIVATE_KEY = prevKey;
     }
   });
+
+  test('YooKassa checkout still requires an email', async () => {
+    const prevKey = process.env.LICENSE_PRIVATE_KEY;
+    process.env.LICENSE_PRIVATE_KEY = generateKeyPair().privateKeyPem;
+    try {
+      const res = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ plan: 'monthly' }),
+      });
+      expect(res.statusCode).toBe(400);
+      expect(JSON.parse(res.body).error).toBe('invalid_email');
+    } finally {
+      if (prevKey === undefined) delete process.env.LICENSE_PRIVATE_KEY;
+      else process.env.LICENSE_PRIVATE_KEY = prevKey;
+    }
+  });
 });
