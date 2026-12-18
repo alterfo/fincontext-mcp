@@ -38,6 +38,8 @@ endpoint.
   `apply_patch` needs a separate `*** Update File` header per file. A rejected patch changes
   nothing, so split and retry with the exact current lines. Read the full untruncated line before
   copying a long template-literal hunk; `cut` output hides its tail and rejects the patch.
+- To assert a CTA's visible text and destination together, match the complete anchor (`<a ...>text</a>`).
+  A regex that stops at the opening tag contains attributes but not the link text.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
