@@ -1,6 +1,29 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, proOfferText, proMonthlyLink } = require('./buy-page');
+const { PAGE_CSS, pageMeta, proOfferText, proMonthlyLink, escapeHtml, faqJsonLd } = require('./buy-page');
+
+const RECONCILE_FAQ = [
+  {
+    question: 'Почему одинаковые суммы не гарантируют совпадение платежа?',
+    answer:
+      'Два разных платежа могут иметь одну сумму. Сначала проверяйте УИН, номер документа и ИНН, затем направление, дату и назначение. Сумма — только один из признаков, а не самостоятельное доказательство.',
+  },
+  {
+    question: 'Что означает частичная оплата при сверке?',
+    answer:
+      'Банковский перевод меньше суммы платёжного документа. reconcile вернёт исключение partial_payment. Проверьте, какая часть долга осталась, и не считайте такой платёж полным.',
+  },
+  {
+    question: 'Почему в сверке появились операции без пары?',
+    answer:
+      'Банковская операция может быть не проведена в учёте, либо документ МойСклад — не иметь движения в банке. Проверьте период и границы выписки, затем тип исключения: missing_in_ledger или missing_in_bank.',
+  },
+  {
+    question: 'Инструмент reconcile только читает данные?',
+    answer:
+      'Да. Он получает выписку Точки и платёжные документы МойСклад и возвращает совпадения и исключения. Инструмент не создаёт платежи и не меняет данные в банке или учёте.',
+  },
+];
 
 function reconcilePage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
   return `<!DOCTYPE html>
@@ -56,6 +79,15 @@ ${pageMeta('Как сверить банковскую выписку с пла�
 <p>В ответе есть <code>summary</code>, список <code>matched</code> и список <code>exceptions</code>. Среди исключений: <code>missing_in_ledger</code>, <code>missing_in_bank</code>, <code>partial_payment</code>, <code>amount_mismatch</code>, <code>duplicate</code> и <code>purpose_ambiguous</code>.</p>
 <p>Инструмент использует read-only данные: выписку Точки и платёжные документы МойСклад. Он ничего не меняет в банке или учёте.</p>
 
+<h2 id="faq">Частые вопросы о сверке</h2>
+${RECONCILE_FAQ.map(
+  (item) => `<details>
+<summary>${escapeHtml(item.question)}</summary>
+<p>${escapeHtml(item.answer)}</p>
+</details>`
+).join('\n')}
+<script type="application/ld+json">${faqJsonLd(RECONCILE_FAQ)}</script>
+
 <h2>Проверить на демо</h2>
 <p>В <a href="/demo" data-track="cta_demo_reconcile">демо</a> кнопка «Сверить выписку с учётом» вызывает <code>reconcile</code> на замороженных данных. Ключ и подключение не нужны.</p>
 <p>Если банк и учёт сходятся, но денег до выплаты не хватает, это уже кассовый разрыв. Его считает отдельный инструмент, а пример разобран в <a href="/cashgap" data-track="cta_cashgap_reconcile">статье о кассовом разрыве</a>.</p>
@@ -68,4 +100,4 @@ ${pageMeta('Как сверить банковскую выписку с пла�
 </html>`;
 }
 
-module.exports = { reconcilePage };
+module.exports = { reconcilePage, RECONCILE_FAQ };
