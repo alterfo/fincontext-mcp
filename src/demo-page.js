@@ -9,7 +9,7 @@ const DEMO_CSS = `${PAGE_CSS}
   .tool:disabled { opacity: .5; cursor: default; }
   .tool code { display: block; margin-top: 4px; color: #8fa0b5; font-size: 13px; }
   .meaning { margin: 20px 0 0; padding: 14px 16px; border-left: 3px solid #38bdf8; border-radius: 8px; background: #11151c; }
-  #demo-next { margin: 16px 0 18px; padding: 12px 14px; border: 1px solid #38bdf8; border-radius: 10px; background: #0d2a3a; color: #e8edf5; }
+  #demo-next { margin: 8px 0 18px; padding: 12px 14px; border: 1px solid #38bdf8; border-radius: 10px; background: #0d2a3a; color: #e8edf5; }
   .output { margin: 20px 0 0; padding: 14px; white-space: pre-wrap; word-break: break-word; background: #11151c; border: 1px solid #2a3444; border-radius: 10px; color: inherit; font: 12px/1.5 ui-monospace, monospace; }
 `;
 
