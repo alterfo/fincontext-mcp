@@ -40,6 +40,7 @@ ${pageMeta('FinContext MCP читает входящие и исходящие �
   <li><code>reconcile</code> — сопоставляет выписку Точки с платежами МойСклад за период и показывает расхождения. Входит в Pro.</li>
   <li><code>cashgap_forecast</code> — прогноз остатка и кассового разрыва с алертами. Входит в Pro.</li>
 </ul>
+<p>Порядок сверки и расшифровка исключений — в <a href="/reconcile" data-track="cta_reconcile_moysklad">чек-листе по сверке</a>.</p>
 
 <h2>Как включить</h2>
 <ol>

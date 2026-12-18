@@ -541,6 +541,17 @@ paths:
       responses:
         "200":
           description: Cash-gap article HTML
+  /reconcile:
+    get:
+      summary: Bank statement reconciliation guide
+      operationId: reconcilePage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Bank reconciliation guide HTML
   /calculator:
     get:
       summary: Seller cash-gap calculator page

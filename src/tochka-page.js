@@ -39,6 +39,7 @@ ${pageMeta('FinContext MCP читает счета, остатки и выпис
   <li><code>cashgap_forecast</code> — прогноз остатка и кассового разрыва с алертами. Входит в Pro.</li>
 </ul>
 <p>Что именно FinContext MCP читает из МойСклад, разобрано в <a href="/moysklad" data-track="cta_moysklad_tochka">отдельной инструкции</a>.</p>
+<p>Как разбирать расхождения после сопоставления, описано в <a href="/reconcile" data-track="cta_reconcile_tochka">чек-листе по сверке</a>.</p>
 
 <h2>Как включить</h2>
 <ol>

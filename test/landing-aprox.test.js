@@ -244,7 +244,7 @@ describe('seo routes', () => {
       expect(sitemap.body).toContain('<loc>https://example.test/buy</loc>');
       expect(sitemap.body).toContain('<loc>https://example.test/demo</loc>');
       const rows = sitemap.body.split('\n').filter((line) => line.startsWith('  <url>'));
-      expect(rows).toHaveLength(11);
+      expect(rows).toHaveLength(12);
       for (const row of rows) expect(row.endsWith('<lastmod>2026-12-18</lastmod></url>')).toBe(true);
       const llms = await handler({ httpMethod: 'GET', path: '/llms.txt' });
       expect(llms.statusCode).toBe(200);
@@ -257,6 +257,7 @@ describe('seo routes', () => {
       expect(llms.body).toContain('RUB/year; the key is issued after payment confirmation');
       expect(llms.body).toContain('Monthly plan: 5,900 RUB/month for 30 days, no auto-renewal');
       expect(llms.body).toContain('https://example.test/buy?plan=monthly');
+      expect(llms.body).toContain('https://example.test/reconcile');
       expect(llms.body).toContain('how many days the cash lasts when a marketplace payout is delayed');
       expect(llms.body).toContain(
         'Implemented connectors: Tochka and MoySklad only. No 1C, Kontur, Wildberries or Ozon API connectors.'

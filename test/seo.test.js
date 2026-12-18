@@ -18,7 +18,7 @@ describe('search metadata', () => {
     else process.env.PUBLIC_BASE_URL = original;
   });
 
-  test.each(['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/connect', '/tochka', '/moysklad', '/privacy'])(
+  test.each(['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/privacy'])(
     '%s has one description and one canonical URL',
     async (path) => {
       const res = await handler({ httpMethod: 'GET', path });
@@ -42,7 +42,7 @@ describe('search metadata', () => {
     expect(html).toContain('<link rel="icon" href="/fincontext-icon.png" type="image/png">');
   });
 
-  test.each(['/demo', '/buy', '/support', '/calculator', '/cashgap', '/connect', '/tochka', '/moysklad', '/privacy'])(
+  test.each(['/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/privacy'])(
     '%s has a social preview title, description and image',
     async (path) => {
       const res = await handler({ httpMethod: 'GET', path });
