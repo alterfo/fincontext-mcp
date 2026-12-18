@@ -1169,3 +1169,10 @@ submission.
 - Updated the homepage source and deployed copy together; they remain byte-identical. The test now checks these three Product fields while retaining the 5 900 and 49 000 RUB offers. Four JSON-LD blocks still parse.
 - Gate: 47 suites / 509 tests, lint and build passed. Commit `4fbc773`. New mcp version `d4e2uh5j5jiomf572319` and sync version `d4ep2612d02q5fonrbva` are ACTIVE at 15:45:37Z. Post-apply Terraform plan: no changes. Both plain and cache-busted homepage URLs serve the new fields; `/` submitted to IndexNow and all three endpoints returned 200.
 - Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11032 found only the already-documented Yandex logging outage. The goal remains active and unachieved.
+
+## Answer the closed-checkout recovery question on /buy (2026-12-18 15:47Z)
+
+- Added a USDT-only FAQ: "Я закрыл страницу после отправки USDT. Что делать?" The answer explains the five-minute server timer, the browser's "Вернуться к последнему заказу" link on the same `/buy`, and support as the fallback with the order email. It avoids promising an email that the live deployment cannot send.
+- The USDT FAQ now has 9 visible questions and 9 matching FAQPage entries; YooKassa still has 7. Gate: 47 suites / 509 tests, lint and build passed. Commit `75296ea`. New mcp version `d4e9p0nglvk3gf3hecm4` and sync version `d4ee54lkbs6ifgro4i9m` are ACTIVE at 15:47:17Z.
+- Re-measured all four `/buy` variants at 390×844: default and monthly buttons end at 840 px; annual renewal and monthly renewal end at 841 px. Width equals scroll width at 390 and 320; no text overflow. Post-apply Terraform plan: no changes. `/buy` submitted to IndexNow; all three endpoints returned 200.
+- Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11061 found no new signals. The goal remains active and unachieved.
