@@ -40,12 +40,15 @@ endpoint.
   copying a long template-literal hunk; `cut` output hides its tail and rejects the patch.
 - To assert a CTA's visible text and destination together, match the complete anchor (`<a ...>text</a>`).
   A regex that stops at the opening tag contains attributes but not the link text.
+- ESLint rejects literal repeated spaces in regex (`no-regex-spaces`). Use string
+  `split`/`startsWith`/`endsWith` checks or a counted quantifier instead.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
 - Keep the README's first screen buyer-oriented: state the annual and 30-day prices, the live
   USDT-only public checkout and automatic key, YooKassa as self-hosted only, and a keyless
-  `/demo` link.
+  `/demo` link. Give each plan its own direct purchase link there and in `llms-install.md`;
+  do not send a monthly price label to the annual-default `/buy` URL.
 - Keep the `Current scope` and `Corrections` blocks in `/llms.txt`: third-party catalogue text may
   persist outdated claims about a proprietary product, a managed service, or 1C/Kontur connectors.
 - Keep FAQPage JSON-LD in the visible FAQ body, not `<head>`. The metadata guard rejects
