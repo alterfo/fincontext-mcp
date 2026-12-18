@@ -180,10 +180,11 @@ orders. The reminder links to `/buy?renew=<order_id>&utm_source=license_renewal`
 charge or extend automatically. Without a configured Postbox sender no reminder is attempted.
 
 Calling a Pro tool without an entitlement returns JSON-RPC error `-32001` with
-`data.upgrade_url = <PUBLIC_BASE_URL>/buy?utm_source=mcp_upgrade`, so the MCP
-client lands on this checkout and the visit is attributed.
+`data.upgrade_url = <PUBLIC_BASE_URL>/buy?utm_source=mcp_upgrade` and
+`data.monthly_upgrade_url = <PUBLIC_BASE_URL>/buy?plan=monthly&utm_source=mcp_upgrade`, so the MCP
+client can offer both checkouts and attribute the visit.
 The `initialize` result also carries the configured Pro annual and monthly prices, the demo
-MCP link and the checkout link with `utm_source=mcp_initialize` in `instructions`.
+MCP link and both checkout links with `utm_source=mcp_initialize` in `instructions`.
 The frozen `/demo/mcp` initialize instructions and each demo tool result carry
 `/buy?utm_source=mcp_demo`, so demo-to-checkout traffic is attributed.
 

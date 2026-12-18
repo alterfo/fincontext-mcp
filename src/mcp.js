@@ -63,11 +63,17 @@ async function handleToolsCall(id, params, context) {
     Array.isArray(context.unlockedModules) &&
     !context.unlockedModules.includes(tool.module)
   ) {
-    return makeError(id, ERROR.UPGRADE_REQUIRED, `Tool "${name}" requires a Pro-key.`, {
-      upgrade_url:
-        context.upgradeUrl ||
-        'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?utm_source=mcp_upgrade',
-    });
+    const upgradeUrl =
+      context.upgradeUrl ||
+      'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?utm_source=mcp_upgrade';
+    const monthlyUpgradeUrl =
+      context.monthlyUpgradeUrl || upgradeUrl.replace('/buy?', '/buy?plan=monthly&');
+    return makeError(
+      id,
+      ERROR.UPGRADE_REQUIRED,
+      `Tool "${name}" requires a FinContext MCP Pro key. Annual: ${upgradeUrl}. Monthly: ${monthlyUpgradeUrl}.`,
+      { upgrade_url: upgradeUrl, monthly_upgrade_url: monthlyUpgradeUrl }
+    );
   }
 
   const handler = context.handlers && context.handlers[name];

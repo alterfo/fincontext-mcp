@@ -19,6 +19,7 @@ describe('MCP FaaS handler', () => {
     expect(body.result.serverInfo.name).toBe('fincontext-mcp');
     expect(body.result.instructions).toContain('/demo/mcp');
     expect(body.result.instructions).toContain('/buy?utm_source=mcp_initialize');
+    expect(body.result.instructions).toContain('/buy?plan=monthly&utm_source=mcp_initialize');
     expect(body.result.instructions).toContain('RUB/year');
     expect(body.result.instructions).toContain('5,900 RUB/month for 30 days');
   });
@@ -63,6 +64,8 @@ describe('MCP FaaS handler', () => {
     const body = JSON.parse(res.body);
     expect(body.error.code).toBe(-32001);
     expect(body.error.data.upgrade_url).toBeDefined();
+    expect(body.error.data.monthly_upgrade_url).toContain('/buy?plan=monthly&utm_source=mcp_upgrade');
+    expect(body.error.message).toContain('/buy?utm_source=mcp_upgrade');
   });
 
   test('the Pro-tool upgrade error points to this checkout with source attribution', async () => {
@@ -81,6 +84,9 @@ describe('MCP FaaS handler', () => {
       expect(body.error.code).toBe(-32001);
       expect(body.error.data.upgrade_url).toBe(
         'https://example.test/buy?utm_source=mcp_upgrade'
+      );
+      expect(body.error.data.monthly_upgrade_url).toBe(
+        'https://example.test/buy?plan=monthly&utm_source=mcp_upgrade'
       );
     } finally {
       if (prev === undefined) delete process.env.PUBLIC_BASE_URL;

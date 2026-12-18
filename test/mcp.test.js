@@ -102,8 +102,12 @@ describe('tools/call routing', () => {
       { unlockedModules: [] }
     );
     expect(res.error.code).toBe(ERROR.UPGRADE_REQUIRED);
+    expect(res.error.message).toContain('requires a FinContext MCP Pro key.');
     expect(res.error.data.upgrade_url).toBe(
       'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?utm_source=mcp_upgrade'
+    );
+    expect(res.error.data.monthly_upgrade_url).toBe(
+      'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=monthly&utm_source=mcp_upgrade'
     );
   });
 });

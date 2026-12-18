@@ -358,18 +358,20 @@ function publicBaseUrl() {
 function buildContext(event) {
   const modules = unlockedModules(proKeyFromEvent(event));
   const base = publicBaseUrl();
+  const upgradeUrl = `${base}/buy?utm_source=mcp_upgrade`;
   return {
     store,
     handlers: { ...openHandlers, ...premiumHandlers },
     unlockedModules: modules,
-    upgradeUrl: `${base}/buy?utm_source=mcp_upgrade`,
+    upgradeUrl,
+    monthlyUpgradeUrl: `${base}/buy?plan=monthly&utm_source=mcp_upgrade`,
     instructions:
       'FinContext MCP gives an AI agent a consolidated financial picture of a Russian SMB. ' +
       'get_cash_position and check_payment work without a licence. ' +
       `reconcile and cashgap_forecast require FinContext MCP Pro (${proPriceLabel()} RUB/year or ${proMonthlyPriceLabel()} RUB/month for 30 days). ` +
       'The licensed cashgap_forecast response includes balance and gap alerts. ' +
       `Try all four tools on frozen data at ${base}/demo/mcp. ` +
-      `Buy a licence at ${base}/buy?utm_source=mcp_initialize.`,
+      `Buy an annual licence at ${base}/buy?utm_source=mcp_initialize or a 30-day licence at ${base}/buy?plan=monthly&utm_source=mcp_initialize.`,
   };
 }
 
