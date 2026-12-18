@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, escapeHtml, publicBaseUrl, formatRub, proMonthlyLink } = require('./buy-page');
+const { PAGE_CSS, pageMeta, escapeHtml, publicBaseUrl, formatRub, proMonthlyLink, COPY_HELPER } = require('./buy-page');
 
 function connectPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
   const demoUrl = `${publicBaseUrl()}/demo/mcp`;
@@ -43,6 +43,7 @@ ${pageMeta('Как подключить FinContext MCP к Cline через Strea
 <p class="brand">FinContext MCP</p>
 <h1>Подключить FinContext MCP к Cline</h1>
 <p class="lead">Сначала демо без ключа. В нём все четыре инструмента и обезличенные данные вымышленной компании за 2 августа 2026.</p>
+<p id="msg" class="msg" role="status"></p>
 
 <h2>Демо в Cline</h2>
 <ol>
@@ -56,11 +57,13 @@ ${pageMeta('Как подключить FinContext MCP к Cline через Strea
 
 <h2>JSON для клиента</h2>
 <p>Если ваш MCP-клиент читает секцию <code>mcpServers</code> и поле <code>type: streamableHttp</code>, подойдёт такой файл.</p>
-<pre><code>${escapeHtml(config)}</code></pre>
+<pre><code id="client-config">${escapeHtml(config)}</code></pre>
+<p><button type="button" id="copy-config" data-track="connect_copy_config">Скопировать JSON</button></p>
 
 <h2>Проверка через curl</h2>
 <p>Этот запрос должен вернуть список из четырёх инструментов. Ключ и заголовок с токеном банка не нужны.</p>
-<pre><code>${escapeHtml(curl)}</code></pre>
+<pre><code id="curl-request">${escapeHtml(curl)}</code></pre>
+<p><button type="button" id="copy-curl" data-track="connect_copy_curl">Скопировать команду curl</button></p>
 
 <h2>Свои данные</h2>
 <p>Публичный <code>/demo/mcp</code> намеренно показывает обезличенные данные. Для своих счетов разверните сервер в своём Yandex Cloud.</p>
@@ -79,6 +82,15 @@ ${pageMeta('Как подключить FinContext MCP к Cline через Strea
 <p><a href="/demo" data-track="cta_demo_connect">Открыть демо</a> · <a href="/buy" data-track="cta_buy_connect">Купить на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_connect', monthlyPrice, monthlyDays)} · <a href="/support" data-track="cta_support_connect">Поддержка</a></p>
 </article>
 </main>
+<script>
+${COPY_HELPER}
+document.getElementById('copy-config').addEventListener('click', function () {
+  copyText(document.getElementById('client-config').textContent, null, 'JSON скопирован.');
+});
+document.getElementById('copy-curl').addEventListener('click', function () {
+  copyText(document.getElementById('curl-request').textContent, null, 'Команда curl скопирована.');
+});
+</script>
 <script src="/tracker.js"></script>
 </body>
 </html>`;

@@ -34,6 +34,17 @@ describe('client connection guide', () => {
     expect(res.body).toContain('href="/support" data-track="cta_support_connect"');
   });
 
+  test('guide offers tracked copy buttons for the client JSON and curl command', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/connect' });
+    expect(res.body).toContain('<code id="client-config">');
+    expect(res.body).toContain('<code id="curl-request">');
+    expect(res.body).toContain('id="copy-config" data-track="connect_copy_config"');
+    expect(res.body).toContain('id="copy-curl" data-track="connect_copy_curl"');
+    expect(res.body).toContain('<p id="msg" class="msg" role="status"></p>');
+    expect(res.body).toContain("copyText(document.getElementById('client-config').textContent, null, 'JSON скопирован.')");
+    expect(res.body).toContain("copyText(document.getElementById('curl-request').textContent, null, 'Команда curl скопирована.')");
+  });
+
   test('the demo endpoint follows PUBLIC_BASE_URL and has no trailing slash', () => {
     const original = process.env.PUBLIC_BASE_URL;
     process.env.PUBLIC_BASE_URL = 'https://shop.example/';
