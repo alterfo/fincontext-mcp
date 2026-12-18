@@ -161,6 +161,7 @@ describe('buy page', () => {
     ]);
     expect(ld.mainEntity[0].acceptedAnswer.text).toContain('Сверка выписки с учётом');
     expect(ld.mainEntity[4].acceptedAnswer.text).toContain('Лицензия облако не оплачивает');
+    expect(ld.mainEntity[4].acceptedAnswer.text).toContain('две версии — около 40 ₽/мес');
     expect(ld.mainEntity[5].acceptedAnswer.text).toContain('read-only токены Точки');
     expect(ld.mainEntity[6].name).toBe('Как правильно отправить USDT?');
     expect(ld.mainEntity[6].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
