@@ -1154,3 +1154,11 @@ submission.
 - At 320×568 page width and scroll width are both 320; at 390 both are 390. No horizontal overflow. `SITEMAP_LASTMOD` is already today's value, so the public change did not alter it.
 - Gate: 47 suites / 509 tests, lint and build passed. Final commit `9463aed`. New mcp version `d4ei3hd7iecbjh21o7ov` and sync version `d4ekidqnu819iu9rv68b` are ACTIVE at 15:41:16Z. Post-apply Terraform plan: no changes. `/buy` submitted to IndexNow after the final change; all three endpoints returned 200.
 - Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10911 found no new signals. The goal remains active and unachieved.
+
+## Verify the USDT timer and explain its closed-tab fallback (2026-12-18 15:44Z)
+
+- Confirmed the `fincontext-mcp-crypto-timer` trigger is ACTIVE with cron `0 */5 * * ? *`. Its invocation service account `ajebooq7tv0jn0ab1mqu` matches the mcp version's runtime service account.
+- Invoked the deployed function with the timer event shape while logs were unavailable. It returned statusCode 200 and `{ok:true,pending:1,paid:0,repaired:0,reminders:0}`. Because pending is 1, `confirmPendingCrypto` reached the successful Tron transfer scan; a failure would have returned `timer_failed`.
+- Added to the USDT pay page: "Если закрыть эту страницу, серверный таймер проверит платёж каждые 5 минут. Ключ появится по сохранённой ссылке." The order link was already copyable. Checked the real pending order's page at 390 and 320: width equals scroll width, no text overflow. `/pay` is noindex and not in the sitemap, so no IndexNow submission or sitemap change.
+- Gate: 47 suites / 509 tests, lint and build passed. Commit `72cd0a5`. New mcp version `d4ef31tgpkittktmpj8n` and sync version `d4earldc5enqk8anh8sr` are ACTIVE at 15:43:48Z. Post-apply Terraform plan: no changes.
+- Learn amended the existing checkout variant rule to require its four measurements before commit or deploy (`7a7139c`). Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
