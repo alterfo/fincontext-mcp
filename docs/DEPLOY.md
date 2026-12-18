@@ -111,8 +111,8 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   entered amounts stay in the browser and are not sent. Calculator and `/cashgap` action links
   carry tracked events, and the calculator buy link shows the configured annual price.
 - Checkout emits `buy_submit`, `buy_created` or `buy_failed` without sending the buyer email.
-  The USDT page tracks `pay_copy_amount`, `pay_copy_address`, `pay_check`, `pay_open_license`,
-  `pay_confirmed` and `pay_support`. The licence page tracks `license_renew`,
+  The USDT page tracks `pay_copy_amount`, `pay_copy_address`, `pay_copy_license`, `pay_check`,
+  `pay_open_license`, `pay_confirmed` and `pay_support`. The licence page tracks `license_renew`,
   `license_reminder_ics`, `license_copy_key`, `license_copy_url`, `license_backup`,
   `license_support`, `license_back_to_pay` and `license_activated`.
 - Without `visits_token` the stats route answers 404. An unknown token gives 403.
@@ -163,6 +163,8 @@ After a paid order is saved, the handler emails the key and the absolute `/licen
 (`LEAD_NOTIFY_FROM`) plus the service-account keys. `PUBLIC_BASE_URL` supplies the links. Without
 a sender the email is skipped with `email_not_configured`, and page delivery still works. A
 Postbox failure is logged without undoing the paid order or hiding its key.
+`/pay` always exposes the order-specific `/license?order=<id>` link and a copy button, so the buyer
+can save the recovery link before paying even when email is not configured.
 On success, the order stores `license_email_sent_at`. Until that marker is set, a paid page
 visit, paid status or webhook call, and the five-minute crypto timer retry the email for an
 unexpired key. The timer also retries orders whose email was skipped before a sender was set.

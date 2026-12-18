@@ -100,6 +100,8 @@ endpoint.
   checks every matching anchor.
 - Instrument checkout actions with `window.aproxTrack` or `data-track`; never include the buyer
   email or licence key in an event payload.
+- Keep the order-specific `/license?order=` link visible and copyable on `/pay`; the live
+  environment can lack `LEAD_NOTIFY_FROM`, so the saved order link is an email-independent recovery path.
 - Headless-browser checks on the live site execute `/tracker.js` and add visit rows. Block
   `/tracker.js` or separate those rows before reporting traffic; never present them as external visits.
 - For a 390px layout check, use CDP `Emulation.setDeviceMetricsOverride` and require
