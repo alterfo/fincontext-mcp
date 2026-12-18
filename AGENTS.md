@@ -188,10 +188,11 @@ endpoint.
   only text inside the page script. In a CDP check either inspect the footer CTAs first or click
   `#example` and then assert the result CTAs. A post-navigation query for a result CTA returned
   null even though the source HTML contained it.
-- Also require the `/buy` submit button bottom to stay at or above 844px in a 390x844 viewport
-  after copy or plan-card changes. Check default, monthly, and `?renew=` variants. The monthly
-  chooser pushed it to 898px; a separate renewal note pushed it to 916px. A width-only check missed
-  both regressions.
+- Before committing or deploying any `/buy` copy or plan-card change, measure the submit button
+  bottom in a 390x844 viewport for default, monthly, and `?renew=` variants; each must stay at or
+  above 844px. The monthly chooser pushed it to 898px; a separate renewal note pushed it to 916px.
+  A width-only check missed both regressions. In round 218 the email hint passed default-only but
+  pushed `?renew=` to 861px; the variant check caught it before the round ended.
 - Before a CDP clipboard-button check, call `Page.bringToFront` and
   `Emulation.setFocusEmulationEnabled`. With only granted permissions the headless write still failed
   `NotAllowedError` and the fallback showed the copy error.
