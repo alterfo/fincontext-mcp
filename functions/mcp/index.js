@@ -861,7 +861,7 @@ function llmsTxt() {
     '',
     '## Corrections',
     '',
-    'Some third-party catalogues describe a proprietary product, a managed service, or 1C, Kontur, Wildberries and Ozon connectors. Those claims are incorrect. Only the Tochka and MoySklad connectors are implemented; the code is Apache-2.0 and deployment is self-hosted.',
+    'Some third-party catalogues and syndicated copies of an older English article describe a proprietary product, a managed service, or 1C, Kontur, Wildberries and Ozon connectors. Those claims are incorrect. In particular, the older article lists 1C and Kontur connectors as Pro features; the current code has neither. Only the Tochka and MoySklad connectors are implemented; the code is Apache-2.0 and deployment is self-hosted.',
     '',
     '## Pages',
     '',

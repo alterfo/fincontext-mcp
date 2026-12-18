@@ -226,7 +226,7 @@ describe('seo routes', () => {
       );
       expect(llms.body).toContain('Hosting: self-hosted in the customer Yandex Cloud. No managed production service.');
       expect(llms.body).toContain(
-        'Some third-party catalogues describe a proprietary product, a managed service, or 1C, Kontur, Wildberries and Ozon connectors. Those claims are incorrect.'
+        'Some third-party catalogues and syndicated copies of an older English article describe a proprietary product, a managed service, or 1C, Kontur, Wildberries and Ozon connectors. Those claims are incorrect. In particular, the older article lists 1C and Kontur connectors as Pro features; the current code has neither.'
       );
       expect(llms.body).not.toContain('cost of the license');
       expect(llms.body).not.toContain('1C-Kontur');
