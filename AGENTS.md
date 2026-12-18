@@ -36,10 +36,10 @@ endpoint.
 - For a small hunk inside a repeated HTML template literal or test block, anchor on a unique adjacent
   line or the test title and verify the change landed in the intended block. A multi-file
   `apply_patch` needs a separate `*** Update File` header per file. A rejected patch changes
-  nothing, so split and retry with the exact current lines. Read the full untruncated line before
-  copying a long template-literal hunk; `cut` output hides its tail and rejects the patch.
-- For a single very long line, use `edit` with a unique short substring instead of copying the
-  full line.
+  nothing, so split and retry with the exact current lines. Never paste a template-literal line
+  from `cut` output into `apply_patch`: its hidden tail rejects the hunk. For a line over about
+  200 characters, use `edit` with a unique short substring from a full exact read, then re-read
+  the replaced section.
 - Parenthesize each pipe inside a `jq` array: `[(.a|contains("x")), (.a|contains("y"))]`.
   Without parentheses the comma passes a boolean into the next filter, which errors.
 - After a fake handler save, re-read the current map entry before mutating a test order.
