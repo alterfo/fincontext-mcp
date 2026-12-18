@@ -33,6 +33,8 @@ describe('cash-gap guide FAQ', () => {
   test('the guide explains the gap-to-funding calculation without contradicting the article example', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/cashgap' });
     expect(res.body).toContain('Разрыв = 260 000 − 180 000 = 80 000 ₽.');
+    expect(res.body).toContain('включая резервный, если деньги с него доступны для платежей');
+    expect(res.body).toContain('Кредитную линию в остаток не включайте: это лимит, который ещё надо выбрать.');
     expect(CASHGAP_FAQ[1].answer).toContain('ожидаемые поступления до той же даты');
     expect(CASHGAP_FAQ[3].answer).toContain('первый день разрыва, максимальный дефицит и дата его достижения');
     expect(CASHGAP_FAQ[3].answer).toContain('Кредитные линии и другое финансирование не входят в расчёт');
