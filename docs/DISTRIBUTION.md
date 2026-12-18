@@ -468,3 +468,9 @@ submission.
 - Expanded the authoritative `/llms.txt` corrections block to name that obsolete 1C/Kontur claim explicitly; added the assertion. Gate: 39 suites / 426 tests, lint, build; feature commit `578112c`, guidance commit `53a2972`. Deployed version `d4eje3ckgmbt8l5d0ild` at 01:03:37Z; live `llms.txt` returned 200 with the correction. Both IndexNow endpoints returned 200 for `/llms.txt`.
 - Updated the public GitHub repository card to name the keyless demo and both licence prices: 49 000 ₽/year or 5 900 ₽/30 days. `gh repo view` returned the new description. Read-only leads scan: six old rows dated 2026-08-02, none with a message. Support 0. A `yc serverless function logs` read failed with rpc Unavailable, so no log conclusions were drawn.
 - Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽.
+
+## Internal-link crawl and persistent external blockers (2026-12-18 01:05Z)
+
+- Crawled the 11 sitemap pages and checked all 17 unique same-origin links: none returned 4xx or 5xx. The primary pages returned 200 in 0.11–0.35 seconds, so the live funnel has no broken internal destination or obvious response-time blocker.
+- Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support 0; the round-135 leads scan found no message.
+- Progress on the objective is blocked externally: the owner instruction pauses account-based distribution, so no new audience channel can be opened. The live environment also has no verified Postbox sender, so buyer and renewal emails are skipped. Resume after an explicit account action or a configured verified sender.
