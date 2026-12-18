@@ -438,6 +438,11 @@ describe('seo routes', () => {
       expect(llms.body).toContain(
         'Code: Apache-2.0. Pro license unlocks reconcile, cashgap_forecast and alerts; get_cash_position and check_payment need no key.'
       );
+      expect(llms.body).toContain(
+        'Forecast assumptions: cashgap_forecast uses explicit balances and movements. Available credit lines and other undrawn financing are not included.'
+      );
+      expect(llms.body).toContain('including a connected reserve account; otherwise the projected gap is overstated');
+      expect(llms.body).toContain('reserve-account and credit-line guidance');
       expect(llms.body).toContain('Hosting: self-hosted in the customer Yandex Cloud. No managed production service.');
       expect(llms.body).toContain(
         'Some third-party catalogues and syndicated copies of an older English article describe a proprietary product, a managed service, or 1C, Kontur, Wildberries and Ozon connectors. Those claims are incorrect. In particular, the older article lists 1C and Kontur connectors as Pro features; the current code has neither.'

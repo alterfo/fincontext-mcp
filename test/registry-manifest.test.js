@@ -20,6 +20,12 @@ describe('MCP registry manifest', () => {
     expect(readme).toContain('Опубликованная запись 0.1.1 ещё указывает на публичный `/mcp`');
     expect(readme).toContain('Для демо используйте `/demo/mcp`');
   });
+
+  test('README discloses the cash-gap forecast assumptions', () => {
+    const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+    expect(readme).toContain('Доступные кредитные линии и другое финансирование, которое ещё не выбрано, в прогноз не входят.');
+    expect(readme).toContain('включая резервный: иначе разрыв завышается');
+  });
 });
 
 describe('Gemini CLI extension manifest', () => {
