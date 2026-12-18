@@ -49,6 +49,9 @@ endpoint.
 - A zero CDP resource count shortly after navigation does not prove a listener failed. Wait for
   the expected fetch or poll the count; 800ms missed a successful `/crypto/status` after `/license`,
   while 2500ms showed it. Do not change code on that first zero.
+- Do not use `/usr/bin/tidy` to judge these HTML5 pages: it rejects `<main>`, `<details>` and
+  `<section>`. Use the W3C Nu validator; it caught a malformed inline favicon data URI and
+  `aria-label` on a role-less checkout `div`. A 429 from its public endpoint means retry later.
 - To assert a CTA's visible text and destination together, match the complete anchor (`<a ...>text</a>`).
   A regex that stops at the opening tag contains attributes but not the link text.
 - ESLint rejects literal repeated spaces in regex (`no-regex-spaces`). Use string

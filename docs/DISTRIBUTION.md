@@ -1217,3 +1217,11 @@ submission.
 - Gate: 47 suites / 510 tests, lint and build passed. Commit `9e8a85d`. New mcp version `d4e416n9tcn45llhp4kn` and sync version `d4etea3bb8tt2n8tt3da` are ACTIVE at 16:03:02Z. Post-apply Terraform plan: no changes.
 - Live cache-busted homepage contains the new FAQ text both visibly and in JSON-LD. IndexNow accepted `/` at all three endpoints with HTTP 200.
 - Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11304 found no new signals. The goal remains active and unachieved.
+
+## Fix two HTML validator findings on buy pages (2026-12-18 16:07Z)
+
+- Checked all 41 unique link targets extracted from the 14 sitemap pages, including the Docs, catalogues and guides. Every target returned HTTP 200; all internal menu and `#connect` fragments resolved.
+- The W3C Nu validator found two real errors on six tested pages. The homepage inline SVG favicon contained unencoded spaces, and the checkout's tariff selector used `aria-label` on a generic `div`. The local `/usr/bin/tidy` reported only false HTML5 errors and was not used as evidence.
+- Re-encoded the favicon as a valid base64 SVG data URI on both copies of the homepage. Added `role="group"` to the checkout selector. New tests cover the encoded SVG and the role. Gate: 47 suites / 511 tests, lint and build passed. Commit `5f0ad86`.
+- New mcp version `d4efnjd366636s51gnok` and sync version `d4e0fa9ruk1h02nbfhap` are ACTIVE at 16:05:58Z. The cache-busted homepage and checkout were live after four polls; the Nu validator reported zero errors for both after the fix. Post-apply Terraform plan: no changes.
+- IndexNow accepted `/` and `/buy` at all three endpoints with HTTP 200. Traffic is now 22 uniques and 25 pageviews (direct 14, habr.com 8); orders remain 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
