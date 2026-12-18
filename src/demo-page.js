@@ -13,8 +13,14 @@ const DEMO_CSS = `${PAGE_CSS}
   .output { margin: 20px 0 0; padding: 14px; white-space: pre-wrap; word-break: break-word; background: #11151c; border: 1px solid #2a3444; border-radius: 10px; color: inherit; font: 12px/1.5 ui-monospace, monospace; }
 `;
 
-function demoPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
+function demoPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, context = {}) {
   const base = (process.env.PUBLIC_BASE_URL || 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net').replace(/\/+$/, '');
+  const renewal = /^[0-9a-f-]{36}$/i.test(context.renew || '') ? context.renew : '';
+  const returnParams = new URLSearchParams();
+  if (renewal) returnParams.set('renew', renewal);
+  if (context.source) returnParams.set('utm_source', context.source);
+  const returnQuery = returnParams.toString();
+  const annualHref = '/buy' + (returnQuery ? '?' + returnQuery : '');
   const demoConfig = JSON.stringify(
     { mcpServers: { fincontext: { type: 'streamableHttp', url: `${base}/demo/mcp` } } },
     null,
@@ -41,7 +47,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <button class="tool" type="button" data-tool="cashgap_forecast" data-track="demo_cashgap_forecast">Прогноз кассового разрыва<code>cashgap_forecast</code></button>
 <p id="msg" class="msg" role="status"></p>
 <p id="meaning" class="meaning" hidden></p>
-<p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> <a href="/buy" data-track="cta_buy_demo_result">Pro на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays)}</p>
+<p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> <a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo_result">Pro на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays, returnQuery)}</p>
 <p class="fine">Сначала короткая расшифровка, ниже — сырой JSON. Компания вымышленная, данные заморожены.</p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
 <h2 id="connect">Подключить демо к MCP-клиенту</h2>
@@ -49,7 +55,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг</button></p>
 <p class="fine">Для Cline: MCP Servers → Add Server → Remote (Streamable HTTP), имя <code>fincontext</code>, URL выше, заголовки пустые. <a href="/connect" data-track="cta_connect_demo">Пошаговая инструкция</a>.</p>
-<p class="fine"><a href="/buy" data-track="cta_buy_demo">Купить на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_demo', monthlyPrice, monthlyDays)} · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
+<p class="fine"><a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo">Купить на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_demo', monthlyPrice, monthlyDays, returnQuery)} · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
 </main>
 <script>
 ${COPY_HELPER}

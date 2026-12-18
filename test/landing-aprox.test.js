@@ -121,6 +121,21 @@ describe('aprox landing', () => {
     expect(hashLinks.filter((id) => !ids.has(id))).toEqual([]);
   });
 
+  test('demo links keep renewal and source context back to checkout', async () => {
+    const renew = '11111111-1111-4111-8111-111111111111';
+    const context = { renew, utm_source: 'license_renewal' };
+    const buy = await handler({ httpMethod: 'GET', path: '/buy', queryStringParameters: context });
+    expect(buy.body).toContain(`href="/demo?renew=${renew}&amp;utm_source=license_renewal" data-track="cta_demo_buy"`);
+    const demo = await handler({ httpMethod: 'GET', path: '/demo', queryStringParameters: context });
+    expect(demo.body).toContain(`href="/buy?renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_demo_result"`);
+    expect(demo.body).toContain(`href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_monthly_demo_result"`);
+    expect(demo.body).toContain(`href="/buy?renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_demo"`);
+    expect(demo.body).toContain(`href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_monthly_demo"`);
+    const invalid = await handler({ httpMethod: 'GET', path: '/demo', queryStringParameters: { renew: 'not-a-renewal', utm_source: 'x' } });
+    expect(invalid.body).not.toContain('not-a-renewal');
+    expect(invalid.body).toContain('href="/buy?utm_source=x" data-track="cta_buy_demo_result"');
+  });
+
   test('every public page carries only the FinContext MCP brand', async () => {
     const paths = ['/', '/demo', '/calculator', '/cashgap', '/buy', '/support', '/privacy'];
     for (const pagePath of paths) {

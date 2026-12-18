@@ -992,7 +992,11 @@ module.exports.handler = async function handler(event, _context) {
 
   if (method === 'GET' && path === '/demo') {
     const b = billingConfig();
-    return htmlResponse(200, demoPage(b.price, b.monthlyPrice, b.monthlyDays));
+    const q = queryOf(event);
+    return htmlResponse(200, demoPage(b.price, b.monthlyPrice, b.monthlyDays, {
+      renew: q.renew || '',
+      source: q.utm_source || '',
+    }));
   }
 
   if (path === '/demo' && method === 'POST') {

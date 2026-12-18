@@ -131,9 +131,10 @@ function proOfferText(price = '49000.00', monthlyPrice = '5900.00', monthlyDays 
   return `${annual} или ${formatRub(monthlyPrice)} на ${days} дней`;
 }
 
-function proMonthlyLink(track, monthlyPrice = '5900.00', monthlyDays = 30) {
+function proMonthlyLink(track, monthlyPrice = '5900.00', monthlyDays = 30, extraQuery = '') {
   const days = Number(monthlyDays) > 0 ? Math.round(Number(monthlyDays)) : 30;
-  return `<a href="/buy?plan=monthly" data-track="${escapeHtml(track)}">Купить на ${days} дней — ${formatRub(monthlyPrice)}</a>`;
+  const href = `/buy?plan=monthly${extraQuery ? `&${extraQuery}` : ''}`;
+  return `<a href="${escapeHtml(href)}" data-track="${escapeHtml(track)}">Купить на ${days} дней — ${formatRub(monthlyPrice)}</a>`;
 }
 
 const PAGE_CSS = `
@@ -204,6 +205,10 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
   if (renewal) altParams.set('renew', renewal);
   if (plans.source) altParams.set('utm_source', plans.source);
   const altHref = '/buy?' + altParams.toString();
+  const demoParams = new URLSearchParams();
+  if (renewal) demoParams.set('renew', renewal);
+  if (plans.source) demoParams.set('utm_source', plans.source);
+  const demoHref = '/demo' + (demoParams.toString() ? '?' + demoParams.toString() : '');
   const altLabel = hasMonthly
     ? altPlan === 'monthly'
       ? `Купить на месяц — ${formatRub(plans.monthlyPrice)}`
@@ -243,7 +248,7 @@ ${renewal ? `<p class="fine">Если текущая лицензия ещё д�
 <p id="msg" class="msg" role="status"></p>
 <p id="resume" class="fine" hidden></p>
 <p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ и ссылку на неё.</p>
-<p class="fine">Хотите сначала проверить? <a href="/demo" data-track="cta_demo_buy">Демо всех четырёх инструментов без ключа</a>.</p>
+<p class="fine">Хотите сначала проверить? <a href="${escapeHtml(demoHref)}" data-track="cta_demo_buy">Демо всех четырёх инструментов без ключа</a>.</p>
 <p class="fine"><a href="/connect" data-track="cta_connect_buy">Как подключить сервер к Cline — пошаговая инструкция</a>.</p>
 <h2>Вопросы перед покупкой</h2>
 ${buyFaqMarkup()}
