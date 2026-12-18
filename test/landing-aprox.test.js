@@ -266,6 +266,9 @@ describe('calculator', () => {
     expect(res.body).toContain('href="/support" data-track="cta_support_calculator"');
     expect(res.body).toContain('cta_demo_calculator_result');
     expect(res.body).toContain('cta_buy_calculator_result');
+    expect(res.body).toContain('data-track="calculator_submit">Посчитать</button>');
+    expect(res.body).toContain('id="example" class="secondary" data-track="calculator_example">Посчитать пример</button>');
+    expect(res.body).toContain('placeholder="60 000"');
     const home = await handler({ httpMethod: 'GET', path: '/' });
     expect(home.body).toContain('href="/calculator"');
   });
@@ -282,7 +285,7 @@ describe('calculator', () => {
   test('calculator accounts for the delayed payout when showing the closing balance', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/calculator' });
     const script = res.body.match(/<script>([\s\S]*?)<\/script>/)[1];
-    const run = (payout) => {
+    const run = (payout, useExample = false) => {
       const events = [];
       const listeners = {};
       const form = {
@@ -293,12 +296,21 @@ describe('calculator', () => {
         addEventListener: (name, fn) => {
           listeners[name] = fn;
         },
+        requestSubmit: () => listeners.submit({ preventDefault: () => {} }),
+      };
+      const example = {
+        addEventListener: (name, fn) => {
+          listeners['example:' + name] = fn;
+        },
       };
       const out = { hidden: true, innerHTML: '' };
-      const document = { getElementById: (id) => (id === 'calcForm' ? form : out) };
+      const document = {
+        getElementById: (id) => (id === 'calcForm' ? form : id === 'result' ? out : example),
+      };
       const window = { aproxTrack: (event) => events.push(event) };
       vm.runInNewContext(script, { document, window });
-      listeners.submit({ preventDefault: () => {} });
+      if (useExample) listeners['example:click']();
+      else listeners.submit({ preventDefault: () => {} });
       return { out, events };
     };
 
@@ -314,6 +326,13 @@ describe('calculator', () => {
 
     const short = run('0');
     expect(short.out.innerHTML).toContain('Выплаты не хватит: нужно ещё <strong>80 000 ₽</strong>');
+
+    const shown = run('0', true);
+    expect(shown.out.hidden).toBe(false);
+    expect(shown.out.innerHTML).toContain('на <strong>6 дн.</strong>');
+    expect(shown.out.innerHTML).toContain('<strong>80 000 ₽</strong>');
+    expect(shown.out.innerHTML).toContain('остаток составит <strong>320 000 ₽</strong>');
+    expect(shown.events).toEqual(['calculator_result']);
   });
 });
 

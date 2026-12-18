@@ -17,6 +17,7 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
   .result { margin-top: 24px; padding: 20px; border: 1px solid #2a3444; border-radius: 12px; background: #11151c; }
   .result strong { color: #38bdf8; font-size: 24px; }
+  button.secondary { background: transparent; border: 1px solid #38bdf8; color: #38bdf8; }
 </style>
 </head>
 <body>
@@ -26,12 +27,14 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
 <p class="lead">Посчитайте, на сколько дней хватит денег на счетах, если выплата Wildberries или Ozon задержится.</p>
 <form id="calcForm">
   <div class="grid">
-    <div><label for="balance">Остаток на счетах, ₽</label><input id="balance" name="balance" type="number" min="0" step="1000" required></div>
-    <div><label for="monthly">Обязательные расходы в месяц, ₽</label><input id="monthly" name="monthly" type="number" min="0" step="1000" required></div>
-    <div><label for="payout">Выплата маркетплейса в месяц, ₽</label><input id="payout" name="payout" type="number" min="0" step="1000" required></div>
+    <div><label for="balance">Остаток на счетах, ₽</label><input id="balance" name="balance" type="number" min="0" step="1000" placeholder="60 000" required></div>
+    <div><label for="monthly">Обязательные расходы в месяц, ₽</label><input id="monthly" name="monthly" type="number" min="0" step="1000" placeholder="300 000" required></div>
+    <div><label for="payout">Выплата маркетплейса в месяц, ₽</label><input id="payout" name="payout" type="number" min="0" step="1000" placeholder="400 000" required></div>
     <div><label for="delay">Задержка выплаты, дней</label><input id="delay" name="delay" type="number" min="0" max="120" value="14" required></div>
   </div>
-  <button type="submit">Посчитать</button>
+  <button type="submit" data-track="calculator_submit">Посчитать</button>
+  <button type="button" id="example" class="secondary" data-track="calculator_example">Посчитать пример</button>
+  <p class="fine">Пример: остаток 60 000 ₽, расходы 300 000 ₽, выплата 400 000 ₽, задержка 14 дней.</p>
 </form>
 <div id="result" class="result" hidden></div>
 <p class="fine"><a href="/cashgap" data-track="cta_article_calculator">Как посчитать кассовый разрыв: статья</a></p>
@@ -42,6 +45,7 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
 (function () {
   var form = document.getElementById('calcForm');
   var out = document.getElementById('result');
+  var example = document.getElementById('example');
   var resultCta = '<p class="fine"><a href="/demo" data-track="cta_demo_calculator_result">Посмотреть, как считает FinContext MCP</a> · <a href="/buy" data-track="cta_buy_calculator_result">Лицензия Pro — ${offer}</a></p>';
   var money = function (n) { return Math.round(n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' ') + ' ₽'; };
   form.addEventListener('submit', function (e) {
@@ -64,6 +68,13 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
     out.innerHTML = html + resultCta;
     out.hidden = false;
     if (window.aproxTrack) window.aproxTrack('calculator_result');
+  });
+  example.addEventListener('click', function () {
+    form.balance.value = '60000';
+    form.monthly.value = '300000';
+    form.payout.value = '400000';
+    form.delay.value = '14';
+    form.requestSubmit();
   });
 })();
 </script>
