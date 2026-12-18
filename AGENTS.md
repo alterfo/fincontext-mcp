@@ -71,6 +71,8 @@ endpoint.
   `Cache-Control: no-store`; never expose a licence key or MCP data through a cacheable helper.
 - Server-rendered public content pages share `pageMeta`; pass the exact page title so canonical,
   description, Open Graph and Twitter metadata stay in sync.
+- Bump `SITEMAP_LASTMOD` when public page content changes; every sitemap URL emits that date as
+  `<lastmod>`.
 - Use Cline's documented `type: "streamableHttp"` in client JSON; do not rely on an undocumented
   `http` alias. Keep the licence-page config, `llms-install.md` and the `docs/DEPLOY.md` example aligned.
 - Hosted `/mcp` returns an empty cash position and only the two open tools. Point every public demo
@@ -107,6 +109,9 @@ endpoint.
 - For a 390px layout check, use CDP `Emulation.setDeviceMetricsOverride` and require
   `document.documentElement.scrollWidth === innerWidth`. Chrome `--window-size=390` can crop a
   wider viewport; a table with horizontal scroll inside `.table-wrap` is still page-safe.
+- Before a CDP clipboard-button check, call `Page.bringToFront` and
+  `Emulation.setFocusEmulationEnabled`. With only granted permissions the headless write still failed
+  `NotAllowedError` and the fallback showed the copy error.
 - The paid licence page offers a client-side `.ics` renewal reminder. Keep it local, derive its
   date from the signed expiry, and do not describe it as an email reminder.
 - The USDT pay page polls `/crypto/status` every 30 seconds and redirects to the licence page.
