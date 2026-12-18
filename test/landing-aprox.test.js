@@ -65,7 +65,8 @@ describe('aprox landing', () => {
     const faq = [...home.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1]))
       .find((data) => data['@type'] === 'FAQPage');
-    expect(faq.mainEntity).toHaveLength(6);
+    expect(faq.mainEntity).toHaveLength(7);
+    expect(faq.mainEntity[6].name).toBe('Остаток считается по всем счетам?');
     const visible = home.body
       .replace(/<script[\s\S]*?<\/script>/g, ' ')
       .replace(/<[^>]+>/g, ' ')
@@ -180,6 +181,7 @@ describe('aprox landing', () => {
     expect(hero).toContain('Открыть демо без ключа');
     expect(home.body).toContain('<p class="eyebrow">FinContext MCP</p>');
     expect(home.body).toContain('<p class="lead">MCP-сервер для российского малого бизнеса.');
+    expect(home.body).toContain('общий остаток по всем счетам Точки');
     expect(home.body).toContain('data-track="cta_demo_hero"');
     expect(home.body).toContain('data-track="cta_demo_mcp"');
     expect(home.body).toContain('data-track="cta_demo_connect"');
@@ -283,6 +285,8 @@ describe('calculator', () => {
     expect(res.body).toContain('cta_buy_monthly_calculator_result');
     expect(res.body).toContain('data-track="calculator_submit">Посчитать</button>');
     expect(res.body).toContain('id="example" class="secondary" data-track="calculator_example">Посчитать пример</button>');
+    expect(res.body).toContain('<label for="balance">Остаток на всех счетах, ₽</label>');
+    expect(res.body).toContain('Сложите остатки по всем счетам в рублях, включая резервный.');
     expect(res.body).toContain('placeholder="60 000"');
     const home = await handler({ httpMethod: 'GET', path: '/' });
     expect(home.body).toContain('href="/calculator"');

@@ -27,7 +27,7 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
 <p class="lead">Посчитайте, на сколько дней хватит денег на счетах, если выплата Wildberries или Ozon задержится.</p>
 <form id="calcForm">
   <div class="grid">
-    <div><label for="balance">Остаток на счетах, ₽</label><input id="balance" name="balance" type="number" min="0" step="1000" placeholder="60 000" required></div>
+    <div><label for="balance">Остаток на всех счетах, ₽</label><input id="balance" name="balance" type="number" min="0" step="1000" placeholder="60 000" required></div>
     <div><label for="monthly">Обязательные расходы в месяц, ₽</label><input id="monthly" name="monthly" type="number" min="0" step="1000" placeholder="300 000" required></div>
     <div><label for="payout">Выплата маркетплейса в месяц, ₽</label><input id="payout" name="payout" type="number" min="0" step="1000" placeholder="400 000" required></div>
     <div><label for="delay">Задержка выплаты, дней</label><input id="delay" name="delay" type="number" min="0" max="120" value="14" required></div>
@@ -35,6 +35,7 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
   <button type="submit" data-track="calculator_submit">Посчитать</button>
   <button type="button" id="example" class="secondary" data-track="calculator_example">Посчитать пример</button>
   <p class="fine">Пример: остаток 60 000 ₽, расходы 300 000 ₽, выплата 400 000 ₽, задержка 14 дней.</p>
+  <p class="fine">Сложите остатки по всем счетам в рублях, включая резервный.</p>
 </form>
 <div id="result" class="result" hidden></div>
 <p class="fine"><a href="/cashgap" data-track="cta_article_calculator">Как посчитать кассовый разрыв: статья</a></p>
