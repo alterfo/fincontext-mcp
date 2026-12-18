@@ -215,7 +215,7 @@ async function issueLicense(cfg, order, now = new Date()) {
       const byId = new Map(rows.map((row) => [row.id, row]));
       const root = renewalRoot(byId, prior.id);
       for (const row of rows) {
-        if (row.status !== 'paid' || renewalRoot(byId, row.id) !== root) continue;
+        if (row.id === order.id || row.status !== 'paid' || renewalRoot(byId, row.id) !== root) continue;
         const expiry = licenseExpiry(row.license);
         if (expiry && (!latest || expiry.getTime() > latest.getTime())) latest = expiry;
       }
