@@ -10,7 +10,7 @@ describe('unknown GET pages', () => {
     expect(res.headers['Cache-Control']).toBe('no-store');
     expect(res.body).toContain('Страница не найдена');
     expect(res.body).toContain('noindex, nofollow');
-    for (const href of ['/', '/calculator', '/demo', '/buy?plan=monthly', '/cashgap', '/reconcile', '/support']) {
+    for (const href of ['/', '/calculator', '/demo', '/buy', '/cashgap', '/reconcile', '/support']) {
       expect(res.body).toContain(`href="${href}"`);
     }
     expect(res.body).not.toContain('/tracker.js');

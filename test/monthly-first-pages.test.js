@@ -38,7 +38,7 @@ describe('paid-plan purchase links on organic pages', () => {
     ['privacy', privacyPage, 'cta_buy_privacy'],
     ['support', supportPage, 'cta_buy_support'],
     ['not found', notFoundPage, 'not_found_buy'],
-  ])('%s selects the monthly plan from its fallback purchase link', (_name, render, track) => {
-    expect(render()).toContain(`href="/buy?plan=monthly" data-track="${track}"`);
+  ])('%s uses the trial-first default purchase link', (_name, render, track) => {
+    expect(render()).toContain(`href="/buy" data-track="${track}"`);
   });
 });

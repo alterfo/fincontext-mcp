@@ -1425,3 +1425,10 @@ submission.
 - CDP at 390×844 with tracking blocked: fresh default selects trial and the submit button ends at 813.75px; explicit annual 824.5px; monthly 824.5px; annual renewal 825.5px. All have 390px client and scroll width, 10 FAQ entries and the optional USDT email field.
 - Full gate: 48 suites, 533 tests passed; lint passed. Built and applied through Terraform. `$latest` is function version `d4ef33r2jnfg7k39e5s5` (21:37:26Z). Resubmitted all 14 sitemap URLs to IndexNow at three endpoints, each returned HTTP 200.
 - Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or channel action was made.
+
+## Make generic footer offers inherit the trial default (2026-12-18 21:39Z)
+
+- Privacy, support and 404 purchase links still forced the 5 900 ₽ monthly plan despite the new trial-first default. They now use bare `/buy` and inherit the 1 900 ₽ trial while remaining valid for deployments that disable the trial.
+- Live `/privacy`, `/support`, an unknown URL and `/buy` all now serve the new links and the fresh checkout still selects `trial`. Updated tests and AGENTS to require the inherited default, not a forced monthly override.
+- Full gate: 48 suites, 533 tests passed; lint passed. Built and applied through Terraform. `$latest` is function version `d4ep36d5q4nk8q2gl527` (21:39:21Z). Resubmitted all 14 sitemap URLs to IndexNow at three endpoints, each returned HTTP 200.
+- Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or channel action was made.

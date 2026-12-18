@@ -239,7 +239,7 @@ endpoint.
   visible three-card chooser above payment. Homepage paid CTAs and every organic
   guide page put the trial first, then monthly and annual. The default `/calculator` result is
   trial-first; explicit `?plan=annual` keeps annual first. Footer purchase links on privacy, support
-  and the 404 page also select `/buy?plan=monthly`. `README.md` and `llms-install.md` list trial,
+  and the 404 page use bare `/buy` and inherit the trial-first default. `README.md` and `llms-install.md` list trial,
   then monthly, then annual.
   An annual-only link must name only the annual price and explicitly target `/buy?plan=annual`,
   including the dynamic demo and calculator annual hrefs. Do not reuse `proOfferText`'s mixed
