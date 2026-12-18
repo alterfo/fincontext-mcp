@@ -455,3 +455,9 @@ submission.
 - Added `SITEMAP_LASTMOD = '2026-12-18'` and a `<lastmod>` date to every URL in `/sitemap.xml`. Bumped the date for the current public-page changes; future content edits must bump the constant too.
 - Gate: 39 suites / 426 tests, lint, build. Feature commit `57ca637`; guidance commit `36c7c1a`; deployed function version `d4ed5k2unjk1ik5l3j4f` at 00:58:21Z. Live sitemap returned 200 and valid XML: all 11 rows carried `2026-12-18`. Both IndexNow endpoints returned 200 for all 11 sitemap URLs over HTTP/1.1.
 - Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Support 0, orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽. No new visitor event or buyer action appeared.
+
+## Direct plan links in the public README (2026-12-18 01:00Z)
+
+- Replaced the README's monthly price label pointing to the annual-default `/buy` with separate links for `?plan=annual` and `?plan=monthly` in the first-screen purchase line. Updated `llms-install.md` the same way and added assertions for both destinations.
+- Gate: 39 suites / 426 tests, lint, build. Public-doc commit `c967d6b`; guidance commit `bfbd1a5`. GitHub's default branch serves both direct links from the public README. Both live checkout URLs returned 200 and rendered distinct plan views. No function change and no deploy.
+- Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Support 0, orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽.
