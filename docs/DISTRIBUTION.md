@@ -1343,3 +1343,10 @@ submission.
 - Gate: 48 suites / 529 tests, lint and build passed. The live homepage and parsed FAQPage JSON-LD contain the new wording; the old email-first phrase is gone. The live 390×844 DOM has no document overflow; the only out-of-viewport nodes are inside the existing scrollable table wrapper. The home/source and deployed homepage copies are identical.
 - New mcp version `d4eemtf8ikgeco980v3d` and sync version `d4e3nqilc0ipqge5f85j` are ACTIVE at 17:01:42Z. Terraform post-apply plan reports no changes.
 - IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. With tracking blocked, traffic stayed at 23 uniques / 26 pageviews. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. The goal remains active and unachieved.
+
+## Make the lost-USDT-order recovery FAQ work without an email (2026-12-18 17:04Z)
+
+- The public USDT FAQ still told a buyer who lost the order link to contact support with the order email, though checkout made email optional in round 240 and the deployment cannot send mail. The recovery answer now asks for the transfer date and amount and the sending wallet, then points to the support status page. Commit `d4a744e`.
+- Gate: 48 suites / 529 tests, lint and build passed. Before deploying, local CDP at 390×844 measured the `/buy` submit button bottom at 840px for default and monthly and 841px for annual-renew and monthly-renew. All four variants had `clientWidth` and `scrollWidth` 390 and no overflow.
+- New mcp version `d4eq3gk7ejpmct9nkaon` and sync version `d4e8fd49ao5q5v4oa43d` are ACTIVE at 17:04:22Z. All four live `/buy` variants contain the new answer and no `email заказа`; the parsed FAQPage JSON-LD contains the date, amount and sending-wallet guidance. Terraform post-apply plan reports no changes.
+- IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. Traffic stayed at 23 uniques / 26 pageviews. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. The goal remains active and unachieved.
