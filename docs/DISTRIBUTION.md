@@ -803,3 +803,12 @@ submission.
 - Live HTML carried FAQPage and Product JSON-LD: annual 49000 RUB at `/buy`, monthly 5900 RUB at `/buy?plan=monthly`. Both the default checkout and its monthly view needed a short gateway re-poll before showing the new block.
 - IndexNow returned 200 for `/buy` on both endpoints; its sitemap lastmod is 2026-12-18.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Keep the chosen plan through the demo return (2026-12-18 12:42Z)
+
+- The anonymous visit sequences showed one calculator-to-checkout visitor who opened `/demo` from `/buy` and left without a demo tool or checkout action. The checkout now passes `from=buy`, plus `plan=monthly` when the 30-day plan is selected, into its demo link.
+- `/demo` validates that context and shows a "Вернуться к оплате" block before the tool buttons. The chosen plan's link is first, both plans remain one click away, and each link keeps its existing tracking name, price, renewal and source context.
+- Gate: 45 suites / 476 tests, lint, build and whitespace checks passed. Feature commit `23a1f3c`; deployed version `d4e0km8r2tdofchdpere`, created 12:41:13Z and ACTIVE.
+- Live `/buy`, `/buy?plan=monthly`, `/demo?from=buy&plan=monthly` and `/demo` returned the expected variants. At 390x844 the return block stayed above the tools, the page had scrollWidth 390, and the monthly checkout submit button bottom stayed at 818.203px.
+- IndexNow returned 200 for `/buy` and `/demo` on both endpoints; sitemap lastmod is 2026-12-18.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
