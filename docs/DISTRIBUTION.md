@@ -877,3 +877,12 @@ submission.
 - Live Chrome at 390×844 copied all ten prompts and matched each against its card text. Width and scrollWidth stayed at 390, and the shared message read "Вопрос скопирован.".
 - IndexNow returned 200 for `/prompts` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - The learn pass at step 9469 strengthened the quote-grep rule after a repeated bash syntax error. Rule commit `dcf3e7c`.
+
+## Copy the Cline JSON and curl probe from the connection guide (2026-12-18 13:06Z)
+
+- `/connect` now has tracked buttons to copy the Cline JSON config and the curl tools/list command. Reuses `COPY_HELPER` and shares one live status message.
+- Gate: 46 suites / 487 tests, lint, build and whitespace checks passed. Feature commit `eb50cae`; deployed version `d4enm8stjl5drjnhamjd`, created 13:06:24Z and ACTIVE.
+- Live Chrome at 390×844 copied both blocks exactly. The JSON parsed with type `streamableHttp` and the demo MCP URL; the curl text still contains `tools/list`. Width and scrollWidth stayed at 390.
+- IndexNow returned 200 for `/connect` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support has 0 tickets. The goal remains active and unachieved.
+- Search still surfaces third-party listings with stale 1C/Kontur claims, while the gateway pages do not appear in the checked result sets.
+- The learn pass at step 9500 recorded that bash `rg` is unavailable here; use the grep tool. Rule commit `e36f261`.
