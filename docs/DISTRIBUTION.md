@@ -732,3 +732,11 @@ submission.
 - Commit `24db01e`; deployed version `d4eck041q51hek2227o6`, created 12:15:56Z and ACTIVE.
 - Live checks confirmed the correct type and timestamps on all five guides; the homepage stayed `website`. Submitted the five changed guide URLs to IndexNow; both endpoints returned HTTP 200.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Mark the calculator as a free web application (2026-12-18 12:17Z)
+
+- Added `WebApplication` JSON-LD to `/calculator`: free offer in RUB, `FinanceApplication` category, URL, language, description and publisher. Its name matches the visible calculator heading.
+- Refactored the existing calculator title and description variables so the head and JSON-LD use the same text. Added a schema test; all 43 suites and 461 tests pass, along with lint and build.
+- Commit `708332b`; deployed version `d4evmdh535lq2fmn7bq3`, created 12:17:32Z and ACTIVE. Live `/calculator` returned 200 with the complete JSON-LD and `Cache-Control: no-store`.
+- Submitted `/calculator` to IndexNow; both endpoints returned HTTP 200. Checked the legacy sitemap ping endpoints: Google returned 404 and Bing returned 410 because pings are deprecated, so no channel was added.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
