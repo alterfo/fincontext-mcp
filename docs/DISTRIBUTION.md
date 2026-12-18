@@ -675,3 +675,12 @@ submission.
 - Gate: 41 suites / 437 tests, lint, build. Commit `e95900b`; deployed version `d4ehj3h59kl3knvumg23`, ACTIVE at 12:01:10Z. Live `/demo` returned 200 with all four figures and both links.
 - Submitted `/demo` to IndexNow; both `api.indexnow.org` and `yandex.com` returned HTTP 200.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Separate the first cash gap from the deepest deficit (2026-12-18 12:04Z)
+
+- Reviewing the demo wording exposed an accuracy bug: `deficit_amount` is the deepest shortfall over the whole horizon, not the deficit on `first_gap_date`. In the frozen scenario the first negative balance is 2 000 000 ₽ on 12 August; the 10 000 000 ₽ minimum is first reached on 16 August.
+- `cashgap_forecast.gap` now also returns `max_deficit_date`, the first day the balance reaches `min_balance`. This is an additive field; existing field names and values are unchanged.
+- The cash-gap alert now says when the gap starts and when the maximum deficit is first reached, and includes `max_deficit_date` in its data. The demo text and explanation, tool description, public skill and `docs/PLAN.md` use the same distinction.
+- Gate: 41 suites / 437 tests, lint, build. Commit `c4e6230`; version `d4evvep31g1t6rk0nk1q`, ACTIVE at 12:04:04Z. Live `/demo/mcp` returned `max_deficit_date` 2026-08-16 and the corrected alert; live `/demo` showed the updated wording.
+- Resubmitted the changed `/demo` URL to IndexNow; both endpoints returned HTTP 200.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.

@@ -233,6 +233,10 @@ The wallet is a self-custody Tron account from `node scripts/crypto-wallet.js ne
 lives in `infra/crypto-wallet.key` (gitignored, never deployed); only the address goes to the
 function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
 
+## Forecast gap fields
+
+`cashgap_forecast` returns `gap.first_gap_date` for the first day the projected balance is negative. `gap.deficit_amount` is `-gap.min_balance`, the deepest shortfall over the horizon. `gap.max_deficit_date` is the first day the balance reaches that minimum. These dates can differ when further outflows deepen an existing gap. Alert text and the demo summary must keep these meanings distinct.
+
 ## SEO
 
 `GET /robots.txt` and `GET /sitemap.xml` are served by the function; the sitemap lists `/`, `/audit`,
