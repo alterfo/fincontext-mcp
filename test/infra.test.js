@@ -211,6 +211,15 @@ describe('infra Terraform module — referential integrity', () => {
     for (const p of handlerPaths) expect(declared.has(p)).toBe(true);
   });
 
+  test('openapi exposes HEAD for public pages but not order, payment or metrics routes', () => {
+    const tpl = read('openapi.yaml.tftpl');
+    expect(tpl.match(/^ {4}head:\s*$/gm)).toHaveLength(38);
+    expect(tpl).toContain('operationId: landingHead');
+    for (const name of ['visitsStatsHead', 'licensePageHead', 'payPageHead', 'cryptoStatusHead', 'supportTicketsHead']) {
+      expect(tpl).not.toContain(`operationId: ${name}`);
+    }
+  });
+
   test('openapi sends lowest-priority unknown GET paths to the helpful 404 page', () => {
     const tpl = read('openapi.yaml.tftpl');
     expect(tpl).toMatch(/^ {2}\/\{url\+\}:\s*$/m);

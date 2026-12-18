@@ -14,6 +14,16 @@ paths:
       responses:
         "200":
           description: HTML landing page
+    head:
+      summary: Aprox landing page
+      operationId: landingHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: HTML landing page
     post:
       summary: MCP streamable-HTTP JSON-RPC endpoint (root)
       operationId: mcpRoot
@@ -66,10 +76,30 @@ paths:
       responses:
         "200":
           description: CSS stylesheet
+    head:
+      summary: Aprox landing stylesheet
+      operationId: aproxStylesHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: CSS stylesheet
   /app.js:
     get:
       summary: Aprox landing client script
       operationId: aproxScript
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JavaScript
+    head:
+      summary: Aprox landing client script
+      operationId: aproxScriptHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -88,10 +118,30 @@ paths:
       responses:
         "200":
           description: PNG image
+    head:
+      summary: Aprox social preview icon
+      operationId: aproxIconHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: PNG image
   /og-image.png:
     get:
       summary: FinContext Open Graph social preview
       operationId: fincontextOgImage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: 1200x630 PNG social preview
+    head:
+      summary: FinContext Open Graph social preview
+      operationId: fincontextOgImageHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -110,10 +160,30 @@ paths:
       responses:
         "200":
           description: HTML landing page
+    head:
+      summary: Platform Maturity Audit landing page
+      operationId: auditHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: HTML landing page
   /audit/styles.css:
     get:
       summary: Platform Maturity Audit stylesheet
       operationId: auditStyles
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: CSS stylesheet
+    head:
+      summary: Platform Maturity Audit stylesheet
+      operationId: auditStylesHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -132,10 +202,30 @@ paths:
       responses:
         "200":
           description: JavaScript
+    head:
+      summary: Platform Maturity Audit client script
+      operationId: auditScriptHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JavaScript
   /audit/tokens.css:
     get:
       summary: Platform Maturity Audit design tokens
       operationId: auditTokens
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: CSS custom properties
+    head:
+      summary: Platform Maturity Audit design tokens
+      operationId: auditTokensHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -154,10 +244,30 @@ paths:
       responses:
         "200":
           description: Shared component stylesheet
+    head:
+      summary: Platform Maturity Audit shared components
+      operationId: auditComponentsHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Shared component stylesheet
   /audit/fonts.css:
     get:
       summary: Platform Maturity Audit font faces
       operationId: auditFonts
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: CSS font faces
+    head:
+      summary: Platform Maturity Audit font faces
+      operationId: auditFontsHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -176,10 +286,30 @@ paths:
       responses:
         "200":
           description: WOFF2 font
+    head:
+      summary: Platform Maturity Audit font, Onest cyrillic
+      operationId: auditFontOnestCyrillicHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
   /audit/fonts/onest-normal-var-latin.woff2:
     get:
       summary: Platform Maturity Audit font, Onest latin
       operationId: auditFontOnestLatin
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
+    head:
+      summary: Platform Maturity Audit font, Onest latin
+      operationId: auditFontOnestLatinHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -198,10 +328,30 @@ paths:
       responses:
         "200":
           description: WOFF2 font
+    head:
+      summary: Platform Maturity Audit font, IBM Plex Mono 400 cyrillic
+      operationId: auditFontMono400CyrillicHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
   /audit/fonts/ibm-plex-mono-normal-400-latin.woff2:
     get:
       summary: Platform Maturity Audit font, IBM Plex Mono 400 latin
       operationId: auditFontMono400Latin
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
+    head:
+      summary: Platform Maturity Audit font, IBM Plex Mono 400 latin
+      operationId: auditFontMono400LatinHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -220,6 +370,16 @@ paths:
       responses:
         "200":
           description: WOFF2 font
+    head:
+      summary: Platform Maturity Audit font, IBM Plex Mono 500 cyrillic
+      operationId: auditFontMono500CyrillicHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
   /audit/fonts/ibm-plex-mono-normal-500-latin.woff2:
     get:
       summary: Platform Maturity Audit font, IBM Plex Mono 500 latin
@@ -231,10 +391,30 @@ paths:
       responses:
         "200":
           description: WOFF2 font
+    head:
+      summary: Platform Maturity Audit font, IBM Plex Mono 500 latin
+      operationId: auditFontMono500LatinHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: WOFF2 font
   /demo:
     get:
       summary: Browser demo for all four tools on frozen data
       operationId: demoPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Demo HTML page
+    head:
+      summary: Browser demo for all four tools on frozen data
+      operationId: demoPageHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -315,10 +495,30 @@ paths:
       responses:
         "200":
           description: JavaScript
+    head:
+      summary: First-party visit counter script
+      operationId: aproxTrackerHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JavaScript
   /audit/tracker.js:
     get:
       summary: First-party visit counter script (audit landing)
       operationId: auditTracker
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JavaScript
+    head:
+      summary: First-party visit counter script (audit landing)
+      operationId: auditTrackerHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -341,6 +541,16 @@ paths:
     get:
       summary: Checkout page for a Pro license
       operationId: buyPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Checkout HTML page
+    head:
+      summary: Checkout page for a Pro license
+      operationId: buyPageHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -401,10 +611,30 @@ paths:
       responses:
         "200":
           description: Privacy HTML page
+    head:
+      summary: Privacy policy page
+      operationId: privacyPageHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Privacy HTML page
   /support:
     get:
       summary: Support request form
       operationId: supportPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Support HTML page
+    head:
+      summary: Support request form
+      operationId: supportPageHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -486,10 +716,30 @@ paths:
       responses:
         "200":
           description: JSON descriptor
+    head:
+      summary: MCP directory well-known descriptor (mcpub)
+      operationId: wellKnownMcpHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: JSON descriptor
   /.well-known/agent-discovery-board.txt:
     get:
       summary: SarnAI Agent Discovery Board ownership token
       operationId: wellKnownSarnai
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Ownership token
+    head:
+      summary: SarnAI Agent Discovery Board ownership token
+      operationId: wellKnownSarnaiHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -508,10 +758,30 @@ paths:
       responses:
         "200":
           description: robots.txt
+    head:
+      summary: Crawler rules and sitemap link
+      operationId: robotsTxtHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: robots.txt
   /sitemap.xml:
     get:
       summary: Site sitemap
       operationId: sitemapXml
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: sitemap.xml
+    head:
+      summary: Site sitemap
+      operationId: sitemapXmlHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -530,10 +800,30 @@ paths:
       responses:
         "200":
           description: RSS feed
+    head:
+      summary: Guide RSS feed
+      operationId: feedXmlHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: RSS feed
   /llms.txt:
     get:
       summary: llms.txt for AI crawlers
       operationId: llmsTxt
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: llms.txt
+    head:
+      summary: llms.txt for AI crawlers
+      operationId: llmsTxtHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -552,10 +842,30 @@ paths:
       responses:
         "200":
           description: IndexNow key
+    head:
+      summary: IndexNow key file
+      operationId: indexNowKeyHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: IndexNow key
   /cashgap:
     get:
       summary: Cash-gap article page
       operationId: cashgapPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Cash-gap article HTML
+    head:
+      summary: Cash-gap article page
+      operationId: cashgapPageHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -574,10 +884,30 @@ paths:
       responses:
         "200":
           description: Bank reconciliation guide HTML
+    head:
+      summary: Bank statement reconciliation guide
+      operationId: reconcilePageHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Bank reconciliation guide HTML
   /calculator:
     get:
       summary: Seller cash-gap calculator page
       operationId: calculatorPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Calculator HTML page
+    head:
+      summary: Seller cash-gap calculator page
+      operationId: calculatorPageHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -596,10 +926,30 @@ paths:
       responses:
         "200":
           description: Prompt library HTML page
+    head:
+      summary: Prompt library for the four FinContext MCP tools
+      operationId: promptsPageHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Prompt library HTML page
   /about:
     get:
       summary: About FinContext MCP and its current connector scope
       operationId: aboutPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: About page HTML
+    head:
+      summary: About FinContext MCP and its current connector scope
+      operationId: aboutPageHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
@@ -618,6 +968,16 @@ paths:
       responses:
         "200":
           description: Client setup guide HTML
+    head:
+      summary: Cline and self-hosted MCP client setup guide
+      operationId: connectPageHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Client setup guide HTML
   /tochka:
     get:
       summary: Read-only Tochka connector guide
@@ -629,10 +989,30 @@ paths:
       responses:
         "200":
           description: Tochka connector guide HTML
+    head:
+      summary: Read-only Tochka connector guide
+      operationId: tochkaPageHead
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: Tochka connector guide HTML
   /moysklad:
     get:
       summary: Read-only MoySklad ledger connector guide
       operationId: moyskladPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: MoySklad connector guide HTML
+    head:
+      summary: Read-only MoySklad ledger connector guide
+      operationId: moyskladPageHead
       x-yc-apigateway-integration:
         type: cloud_functions
         function_id: ${function_id}
