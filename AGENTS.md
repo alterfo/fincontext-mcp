@@ -135,6 +135,8 @@ endpoint.
   price or days from the request. Show both offers in the homepage Product JSON-LD and give each
   plan a direct tracked link in every purchase area; a prose mention still sends CTAs to annual.
   Keep annual as the `/buy` default, but show both plans as a visible two-card chooser above payment.
+  An annual-only link must name only the annual price; do not reuse `proOfferText`'s mixed
+  two-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 
@@ -162,6 +164,8 @@ endpoint.
 - For read-only order or visit scans, map the tfvars value `yc_static_key_secret` to
   `YC_STATIC_KEY_SECRET`; do not invent `YC_STATIC_ACCESS_KEY`. Check exact tfvars key names first:
   a wrong mapping authenticates as a garbage signature and YDB returns 403 `signature is invalid`.
+  Load tfvars secret values with quoted-field `awk` into shell variables and never echo the
+  assignment lines; an earlier name-only `grep` still printed the full values to the terminal.
 - Direct `signRequest` calls require `now: new Date()`; omitting it throws
   `Cannot read properties of undefined (reading 'toISOString')` inside `amzDate`.
 - Each bash call is a fresh shell, including for inline audit scripts. Re-read variables such as
