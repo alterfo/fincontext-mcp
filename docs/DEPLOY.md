@@ -102,7 +102,7 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
   `GET /stats?token=<visits_token>&days=30` returns JSON with `uniques`,
   `pageviews`, `events`, and per-day, per-source and per-path breakdowns.
   The tracker loads on the landing and all server-rendered funnel pages:
-  `/demo`, `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/connect`, `/tochka`,
+  `/demo`, `/buy`, `/pay`, `/license`, `/calculator`, `/cashgap`, `/reconcile`, `/connect`, `/tochka`,
   `/moysklad`, `/support`, `/privacy`.
 - Every link on a public server-rendered page to `/buy`, `/demo`, `/calculator`, `/connect`,
   `/tochka`, `/moysklad`, `/support` and `/privacy` carries a `data-track` event, so a click is
@@ -234,8 +234,8 @@ function env (`crypto_usdt_address`). `crypto_trongrid_api_key` is optional.
 ## SEO
 
 `GET /robots.txt` and `GET /sitemap.xml` are served by the function; the sitemap lists `/`, `/audit`,
-`/demo`, `/buy`, `/support`, `/calculator`, `/cashgap`, `/connect`, `/tochka`, `/moysklad` and
-`/privacy` using `PUBLIC_BASE_URL`. Every URL carries the `SITEMAP_LASTMOD` date; bump the constant
+`/demo`, `/buy`, `/support`, `/calculator`, `/cashgap`, `/reconcile`, `/connect`, `/tochka`,
+`/moysklad` and `/privacy` using `PUBLIC_BASE_URL`. Every URL carries the `SITEMAP_LASTMOD` date; bump the constant
 when public page content changes so crawlers see a fresh `<lastmod>`.
 Every indexable page carries one meta description and one canonical URL built from
 `PUBLIC_BASE_URL`. The landing head also carries Open Graph and a Product JSON-LD with both

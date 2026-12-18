@@ -3,7 +3,7 @@
 Where FinContext MCP is listed, submitted, or was deliberately skipped. Update after each
 submission.
 
-**Owner instruction, 2026-12-17 19:43Z:** do not post, email, submit forms, or open PRs from Oleg's accounts, and do not create new accounts. Account-based distribution is paused; do not resume without his direct request.
+**Owner instruction, 2026-12-18 11:53Z:** account-based distribution remains paused. After resuming the goal, Oleg selected «Только сайт, без аккаунтов»: edits to the site, SEO, content and indexing are allowed. Do not post, email, submit forms, open PRs from his accounts, or create accounts.
 
 ## Live
 
@@ -657,3 +657,12 @@ submission.
 - A temporary Chrome profile and local server kept this check off production, with no analytics or order writes.
 - The production log query still returned `Unavailable` twice; the known Yandex Cloud logging outage is recorded in `~/.agents/incidents.md`.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Site-only reconciliation guide (2026-12-18 11:58Z)
+
+- Resumed the goal after the owner's direct request. Asked which existing-account actions he allowed; he selected site-only work without accounts. No account actions were taken.
+- Added `/reconcile`: a Russian checklist for reconciling a Tochka statement with MoySklad payments. It explains matching keys, `summary`, `matched`, the `exceptions` types and the limit that equal amounts do not prove a match.
+- The guide links the demo, cash-gap article, annual and monthly checkout and support with tracked CTAs. The Tochka and MoySklad guides link to it. Added the route to OpenAPI, the sitemap (11 to 12 URLs) and `llms.txt`, with one canonical and description per page.
+- Gate: 40 suites / 435 tests, lint, build. Commit `3109259`; function version `d4emd94rrolcg1b36vph`, ACTIVE at 11:57:00Z. Live `/reconcile` returned 200 HTML with no-store, CSP and the security headers; the sitemap had 12 URLs and both connector guides carried the new tracked links.
+- Submitted 13 public URLs, including `/reconcile`, to IndexNow. Both `api.indexnow.org` and `yandex.com` returned HTTP 200.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
