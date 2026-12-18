@@ -22,12 +22,13 @@ function pageMeta(description, path, title = '', article = null) {
   const base = publicBaseUrl();
   const url = escapeHtml(`${base}${path}`);
   const image = escapeHtml(`${base}/fincontext-icon.png`);
+  const ogType = article ? 'article' : 'website';
   const lines = [
     `<meta name="description" content="${escapeHtml(description)}">`,
     FAVICON_TAG,
     `<link rel="canonical" href="${url}">`,
     `<link rel="alternate" type="application/rss+xml" title="FinContext MCP — руководства" href="${escapeHtml(`${base}/feed.xml`)}">`,
-    '<meta property="og:type" content="website">',
+    `<meta property="og:type" content="${ogType}">`,
   ];
   if (title) {
     lines.push(`<meta property="og:title" content="${escapeHtml(title)}">`);
@@ -45,6 +46,12 @@ function pageMeta(description, path, title = '', article = null) {
     `<meta name="twitter:image" content="${image}">`
   );
   if (article) {
+    if (article.datePublished) {
+      lines.push(`<meta property="article:published_time" content="${article.datePublished}T00:00:00.000Z">`);
+    }
+    if (article.dateModified) {
+      lines.push(`<meta property="article:modified_time" content="${article.dateModified}T00:00:00.000Z">`);
+    }
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': 'Article',

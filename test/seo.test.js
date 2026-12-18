@@ -75,15 +75,25 @@ describe('search metadata', () => {
     expect(data.datePublished).toBe(published);
     expect(data.dateModified).toBe('2026-12-18');
     expect(data.author.name).toBe('FinContext MCP');
+    expect(res.body.match(/property="og:type"/g)).toHaveLength(1);
+    expect(res.body).toContain('<meta property="og:type" content="article">');
+    expect(res.body).toContain(`<meta property="article:published_time" content="${published}T00:00:00.000Z">`);
+    expect(res.body).toContain('<meta property="article:modified_time" content="2026-12-18T00:00:00.000Z">');
   });
 
-  test('pageMeta only adds Article JSON-LD when the page opts in', () => {
-    expect(pageMeta('Описание', '/buy', 'Заголовок')).not.toContain('"@type":"Article"');
+  test('pageMeta only adds article JSON-LD and article Open Graph metadata when the page opts in', () => {
+    const plain = pageMeta('Описание', '/buy', 'Заголовок');
+    expect(plain).not.toContain('"@type":"Article"');
+    expect(plain).toContain('<meta property="og:type" content="website">');
+    expect(plain).not.toContain('article:published_time');
     const marked = pageMeta('Описание', '/guide', 'Заголовок', {
       datePublished: '2026-12-18',
       dateModified: '2026-12-18',
     });
     expect(marked).toContain('"@type":"Article"');
+    expect(marked).toContain('<meta property="og:type" content="article">');
+    expect(marked).toContain('<meta property="article:published_time" content="2026-12-18T00:00:00.000Z">');
+    expect(marked).toContain('<meta property="article:modified_time" content="2026-12-18T00:00:00.000Z">');
   });
 
   test.each(['/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/privacy'])(
