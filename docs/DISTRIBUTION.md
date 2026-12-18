@@ -1263,3 +1263,12 @@ submission.
 - Added 38 explicit `head` OpenAPI operations with unique IDs and matching gateway integrations. Final commit `0d7e70a`. Gate: 47 suites / 513 tests, lint and build passed. New mcp version `d4evk03jkbto2fl744l3` and sync version `d4e3uc8fmu2b5fkea2br` are ACTIVE at 16:19:05Z.
 - Live HEAD checks: `/`, `/buy`, `/about`, `/calculator`, `/robots.txt`, `/sitemap.xml`, `/llms.txt` return 200 with the expected content type. The five sensitive routes stay 405. Post-apply Terraform plan: no changes.
 - Traffic remains 22 uniques / 25 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Lead with the 30-day option on organic purchase links (2026-12-18 16:26Z)
+
+- After enabling HEAD, one new direct homepage visit appeared: 23 uniques / 26 pageviews, with no new checkout event. Search results still omit the project's own domain; the Habr articles and third-party MCP listings remain visible.
+- The observed calculator visitor clicked the annual checkout link and then opened the demo. Lower the commitment for hesitant visitors: homepage hero now puts the 30-day link before the annual link. The MCP and licence homepage blocks make the 30-day button primary and the annual button secondary.
+- The default `/calculator` result and footer now put `/buy?plan=monthly` first. An explicit `?plan=annual` keeps the annual link first. `/buy` still defaults to annual as required. Commit `0a91b7e`.
+- Gate: 47 suites / 513 tests, lint and build passed. New mcp version `d4eo91544oqd5a3a9ffv` and sync version `d4e5karf7knn5n2cmp9b` are ACTIVE at 16:22:42Z.
+- Live cache-busted checks confirmed monthly before annual on `/` and default `/calculator`; `?plan=annual` keeps annual before monthly. IndexNow accepted all 14 sitemap URLs at all three endpoints with HTTP 200. Post-apply Terraform plan: no changes.
+- Traffic is 23 uniques / 26 pageviews (direct 15, habr.com 8). Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.

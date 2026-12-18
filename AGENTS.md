@@ -212,6 +212,8 @@ endpoint.
   price or days from the request. Show both offers in the homepage Product JSON-LD and give each
   plan a direct tracked link in every purchase area; a prose mention still sends CTAs to annual.
   Keep annual as the `/buy` default, but show both plans as a visible two-card chooser above payment.
+  Homepage paid CTAs put the 30-day plan first (primary in the MCP and licence blocks), and the
+  default `/calculator` result is monthly-first; explicit `?plan=annual` keeps annual first.
   An annual-only link must name only the annual price; do not reuse `proOfferText`'s mixed
   two-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
 - Compute a renewal from its chain root: root licence expiry plus the stored `days` of every other
