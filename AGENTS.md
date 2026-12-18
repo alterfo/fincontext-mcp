@@ -70,6 +70,9 @@ endpoint.
   `src/landing.js` was the retired prototype and was deleted; do not restore it.
 - Keep the static homepage meta, Open Graph, Twitter and Product JSON-LD descriptions identical.
   The old "селлеров Wildberries и Ozon" wording survived a visible-copy update in those four fields.
+- Derive an alternate-link target from the page's own canonical URL in tests. When
+  `PUBLIC_BASE_URL` is overridden, `pageMeta` pages follow it but the static homepage keeps its
+  absolute gateway URL; comparing both to the env base failed the homepage discovery test.
 - Change a homepage title or description by replacing the shared literal across all fields; the
   Product JSON-LD key order differs, so a multi-field hunk with that long line fails to match.
 - Public pages use the FinContext MCP brand only. `aprox` survives in internal paths and the
