@@ -1028,3 +1028,11 @@ submission.
 - Traffic rose from 18 to 20 uniques and from 21 to 23 pageviews. The two new events are direct homepage pageviews at 14:44:54Z and 14:46:49Z, after the above-fold link went live. Their referrer was empty because of `noreferrer`; the UTM links went live at 14:49:32Z. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0.
 - Official MCP Registry 0.1.1 still has the old gateway as `websiteUrl` and names the public `/mcp` remote. Local `server.json` already has the new site. Did not republish because account-based publishing is paused; `docs/DEPLOY.md` now records both stale fields.
 - The learn pass at step 10231 recorded only the GitNexus CLI registry limitation in `~/.agents/incidents.md`. The goal remains active and unachieved.
+
+## Align the remaining public manifest homepages (2026-12-18 14:52Z)
+
+- `lhm.plugin.json` and `package.json` still sent readers to GitHub as their homepage. Set both to `https://fincontext.oleg-sidorkin.ru/`, matching `plugin.json` and `server.json`.
+- Added a manifest test that the four live-homepage fields resolve to the canonical product URL. The full Jest suite and lint pass: 47 suites, 506 tests, including Terraform validation through the required SOCKS proxy.
+- Re-submitted `/work/fincontext` to IndexNow after its final UTM edit. All three endpoints returned 200.
+- Traffic remains 20 uniques and 23 pageviews. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0.
+- The learn pass at step 10332 recorded that VitePress adds `rel=noreferrer` to external links; use `utm_source` when outbound attribution matters and verify it in built HTML. Wrote the rule to the owner-site `AGENTS.md` in commit `ed5b262`, not global. The goal remains active and unachieved.

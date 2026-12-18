@@ -51,4 +51,14 @@ describe('other public demo manifests', () => {
     expect(skill).toContain('demo: true');
     expect(skill).toContain('frozen sample data');
   });
+
+  test.each([
+    ['package.json', 'homepage'],
+    ['plugin.json', 'homepage'],
+    ['lhm.plugin.json', 'homepage'],
+    ['server.json', 'websiteUrl'],
+  ])('%s points at the live product site', (file, field) => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+    expect(new URL(manifest[field]).href).toBe('https://fincontext.oleg-sidorkin.ru/');
+  });
 });
