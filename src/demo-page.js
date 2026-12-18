@@ -8,6 +8,7 @@ const DEMO_CSS = `${PAGE_CSS}
   .tool:hover { border-color: #38bdf8; }
   .tool:disabled { opacity: .5; cursor: default; }
   .tool code { display: block; margin-top: 4px; color: #8fa0b5; font-size: 13px; }
+  .meaning { margin: 20px 0 0; padding: 14px 16px; border-left: 3px solid #38bdf8; border-radius: 8px; background: #11151c; }
   .output { margin: 20px 0 0; padding: 14px; white-space: pre-wrap; word-break: break-word; background: #11151c; border: 1px solid #2a3444; border-radius: 10px; color: inherit; font: 12px/1.5 ui-monospace, monospace; }
 `;
 
@@ -38,8 +39,10 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <button class="tool" type="button" data-tool="reconcile" data-track="demo_reconcile">Сверить выписку с учётом<code>reconcile</code></button>
 <button class="tool" type="button" data-tool="cashgap_forecast" data-track="demo_cashgap_forecast">Прогноз кассового разрыва<code>cashgap_forecast</code></button>
 <p id="msg" class="msg" role="status"></p>
+<p id="meaning" class="meaning" hidden></p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
-<p class="fine">На экране сырой JSON. Компания вымышленная, данные заморожены.</p>
+<p class="fine">Сначала короткая расшифровка, ниже — сырой JSON. Компания вымышленная, данные заморожены.</p>
+<p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> <a href="/buy" data-track="cta_buy_demo_result">Pro на год — ${proOfferText(price, monthlyPrice, monthlyDays)}</a> · ${proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays)}</p>
 <h2 id="connect">Подключить демо к MCP-клиенту</h2>
 <p>Укажите URL <code>${escapeHtml(`${base}/demo/mcp`)}</code> как Streamable HTTP без заголовков. Для клиентов с JSON-конфигом скопируйте готовый блок.</p>
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
@@ -52,11 +55,38 @@ ${COPY_HELPER}
 (function () {
   var out = document.getElementById('out');
   var msg = document.getElementById('msg');
+  var meaning = document.getElementById('meaning');
   var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-tool]'));
   var busy = false;
+  function rub(kop) {
+    return (Number(kop || 0) / 100).toLocaleString('ru-RU') + ' ₽';
+  }
+  function day(iso) {
+    var p = String(iso || '').split('-');
+    return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : String(iso || '');
+  }
+  function explain(tool, r) {
+    if (tool === 'get_cash_position') {
+      return 'На счетах ' + rub(r.total && r.total.amount) + '. Счетов: ' + (r.by_account || []).length + '.';
+    }
+    if (tool === 'check_payment') {
+      var labels = { found: 'найден', pending: 'ожидает подтверждения', not_found: 'не найден' };
+      return 'Статус платежа: ' + (labels[r.status] || r.status) + '. Совпадений: ' + (r.matches || []).length + '.';
+    }
+    if (tool === 'reconcile') {
+      var s = r.summary || {};
+      return 'Совпало операций: ' + (s.matched || 0) + '. Частичных: ' + (s.partial || 0) + ', без пары в учёте: ' + (s.unmatched_bank || 0) + ', без пары в банке: ' + (s.unmatched_ledger || 0) + '.';
+    }
+    if (tool === 'cashgap_forecast') {
+      if (r.gap && r.gap.will_occur) return 'Первый разрыв: ' + day(r.gap.first_gap_date) + '. Дефицит: ' + rub(r.gap.deficit_amount) + '.';
+      return 'На горизонте ' + (r.horizon_days || 0) + ' дней разрыва нет.';
+    }
+    return '';
+  }
   function run(tool) {
     if (busy) return;
     busy = true;
+    meaning.hidden = true;
     buttons.forEach(function (b) { b.disabled = true; });
     msg.textContent = 'Запрашиваю демо…';
     fetch('/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tool: tool }) })
@@ -64,6 +94,8 @@ ${COPY_HELPER}
       .then(function (x) {
         if (!x.ok) throw new Error((x.body && x.body.error) || 'Демо недоступно');
         out.textContent = JSON.stringify(x.body, null, 2);
+        meaning.textContent = explain(tool, x.body.result || {});
+        meaning.hidden = false;
         msg.textContent = 'Ответ на замороженных данных.';
       })
       .catch(function (e) { msg.textContent = 'Ошибка: ' + e.message; })

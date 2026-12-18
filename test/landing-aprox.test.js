@@ -188,6 +188,15 @@ describe('aprox landing', () => {
     const demo = await handler({ httpMethod: 'GET', path: '/demo' });
     expect(demo.statusCode).toBe(200);
     expect(demo.body).toContain('data-tool="get_cash_position"');
+    expect(demo.body).toContain('id="meaning"');
+    expect(demo.body).toContain('function explain(tool, r)');
+    expect(demo.body).toContain('Сначала короткая расшифровка');
+    expect(demo.body).toContain('id="demo-next"');
+    expect(demo.body).toContain('data-track="cta_buy_demo_result"');
+    expect(demo.body).toContain('data-track="cta_buy_monthly_demo_result"');
+    const resultCta = demo.body.indexOf('id="demo-next"');
+    expect(resultCta).toBeGreaterThan(demo.body.indexOf('<pre id="out"'));
+    expect(resultCta).toBeLessThan(demo.body.indexOf('<h2 id="connect">'));
   });
 });
 
