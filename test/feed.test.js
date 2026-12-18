@@ -24,7 +24,7 @@ describe('guide RSS feed', () => {
     else process.env.PUBLIC_BASE_URL = originalBase;
   });
 
-  test('serves a validly shaped RSS document for five guides with current page metadata', async () => {
+  test('serves a validly shaped RSS document for seven resources with current page metadata', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/feed.xml' });
     expect(res.statusCode).toBe(200);
     expect(res.headers['Content-Type']).toBe('application/rss+xml; charset=utf-8');
@@ -33,7 +33,7 @@ describe('guide RSS feed', () => {
     expect(res.body).toContain('<atom:link href="https://shop.example/feed.xml" rel="self" type="application/rss+xml" />');
     expect(res.body).toContain('<lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>');
     const items = [...res.body.matchAll(/<item>\n([\s\S]*?)\n<\/item>/g)].map((match) => match[1]);
-    expect(items).toHaveLength(5);
+    expect(items).toHaveLength(7);
     expect(items).toHaveLength(FEED_ARTICLES.length);
     for (let index = 0; index < items.length; index += 1) {
       const article = FEED_ARTICLES[index];
@@ -65,6 +65,8 @@ describe('guide RSS feed', () => {
     '/connect',
     '/tochka',
     '/moysklad',
+    '/about',
+    '/prompts',
     '/privacy',
   ])('%s advertises the feed once from its head', async (path) => {
     const res = await handler({ httpMethod: 'GET', path });
