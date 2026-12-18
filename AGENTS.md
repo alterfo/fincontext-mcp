@@ -277,6 +277,9 @@ endpoint.
 - Owner decision 2026-12-18: keep the public checkout USDT-only. Do not ask again to add YooKassa
   credentials or treat their absence as a pending blocker. Keep optional YooKassa code for
   self-hosted deployments, but focus site work on USDT conversion.
+- Owner decision 2026-12-19: the Pro licence covers one company and one deployed FinContext MCP
+  instance. Another company or a second instance needs a separate licence. State this on every
+  buyer-facing licence explanation, including the `/buy` and `/about` FAQs and the issued-key page.
 - Build the IndexNow payload after saving and parsing the sitemap, and check its URL count before
   posting. A leftover Node prelude read the not-yet-saved sitemap and printed ENOENT; the later
   script overwrote the file and the posts still returned 200.

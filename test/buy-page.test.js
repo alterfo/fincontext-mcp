@@ -147,7 +147,7 @@ describe('buy page', () => {
 
   test('buyPage answers purchase questions and links the demo and support', () => {
     const html = buyPage('49000.00', 'Оплата в USDT (TRC-20). Сумма в USDT фиксируется на момент заказа по курсу ЦБ.');
-    expect(html.match(/<details>/g)).toHaveLength(9);
+    expect(html.match(/<details>/g)).toHaveLength(10);
     expect(html).toContain('href="/demo?from=buy" data-track="cta_demo_buy"');
     expect(html).toContain('href="/calculator" data-track="cta_calculator_buy"');
     expect(html).toContain('href="/privacy" data-track="cta_privacy_buy"');
@@ -168,6 +168,7 @@ describe('buy page', () => {
       'Где хранятся данные?',
       'Облако оплачивается отдельно?',
       'Что понадобится для запуска?',
+      'На какую установку действует лицензия?',
       'Как правильно отправить USDT?',
       'Можно ли оплатить картой, через СБП или по счёту?',
       'Я закрыл страницу после отправки USDT. Что делать?',
@@ -176,14 +177,17 @@ describe('buy page', () => {
     expect(ld.mainEntity[4].acceptedAnswer.text).toContain('Лицензия облако не оплачивает');
     expect(ld.mainEntity[4].acceptedAnswer.text).toContain('две версии — около 40 ₽/мес');
     expect(ld.mainEntity[5].acceptedAnswer.text).toContain('read-only токены Точки');
-    expect(ld.mainEntity[6].name).toBe('Как правильно отправить USDT?');
-    expect(ld.mainEntity[6].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
-    expect(ld.mainEntity[7].acceptedAnswer.text).toContain('Публичная форма принимает только USDT');
-    expect(ld.mainEntity[7].acceptedAnswer.text).toContain('оплата по счёту не подключены');
-    expect(ld.mainEntity[8].acceptedAnswer.text).toContain('Серверный таймер проверит платёж каждые 5 минут');
-    expect(ld.mainEntity[8].acceptedAnswer.text).toContain('ссылку «Вернуться к последнему заказу»');
-    expect(ld.mainEntity[8].acceptedAnswer.text).toContain('адрес кошелька, с которого отправляли');
-    expect(ld.mainEntity[8].acceptedAnswer.text).not.toContain('email заказа');
+    expect(ld.mainEntity[6].acceptedAnswer.text).toContain(
+      'На одну компанию и один развёрнутый экземпляр FinContext MCP'
+    );
+    expect(ld.mainEntity[7].name).toBe('Как правильно отправить USDT?');
+    expect(ld.mainEntity[7].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
+    expect(ld.mainEntity[8].acceptedAnswer.text).toContain('Публичная форма принимает только USDT');
+    expect(ld.mainEntity[8].acceptedAnswer.text).toContain('оплата по счёту не подключены');
+    expect(ld.mainEntity[9].acceptedAnswer.text).toContain('Серверный таймер проверит платёж каждые 5 минут');
+    expect(ld.mainEntity[9].acceptedAnswer.text).toContain('ссылку «Вернуться к последнему заказу»');
+    expect(ld.mainEntity[9].acceptedAnswer.text).toContain('адрес кошелька, с которого отправляли');
+    expect(ld.mainEntity[9].acceptedAnswer.text).not.toContain('email заказа');
     expect(html).not.toContain('YooKassa');
     expect(html).toContain('href="/support?topic=usdt" data-track="cta_support_buy_usdt"');
     expect(html).toContain('href="/support?topic=presale" data-track="cta_support_presale_buy"');
@@ -193,7 +197,7 @@ describe('buy page', () => {
 
   test('buyPage uses YooKassa-only payment FAQ when card acquiring is configured', () => {
     const html = buyPage('49000.00', '', '', { paymentMethod: 'yookassa' });
-    expect(html.match(/<details>/g)).toHaveLength(7);
+    expect(html.match(/<details>/g)).toHaveLength(8);
     expect(html).toContain('Оплата проходит через YooKassa.');
     expect(html).not.toContain('Как правильно отправить USDT?');
     expect(html).not.toContain('Публичная форма принимает только USDT');
@@ -201,7 +205,7 @@ describe('buy page', () => {
     const ld = JSON.parse(
       html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
     );
-    expect(ld.mainEntity).toHaveLength(7);
+    expect(ld.mainEntity).toHaveLength(8);
     expect(ld.mainEntity.at(-1).name).toBe('Можно ли оплатить картой или через СБП?');
   });
 
@@ -221,13 +225,13 @@ describe('buy page', () => {
 
   test('buyPage omits payment-specific FAQ when no provider is available', () => {
     const html = buyPage('49000.00');
-    expect(html.match(/<details>/g)).toHaveLength(6);
+    expect(html.match(/<details>/g)).toHaveLength(7);
     expect(html).not.toContain('Как правильно отправить USDT?');
     expect(html).not.toContain('Оплата проходит через YooKassa.');
     const ld = JSON.parse(
       html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
     );
-    expect(ld.mainEntity).toHaveLength(6);
+    expect(ld.mainEntity).toHaveLength(7);
   });
 
   test('the checkout exposes both configured plan offers as Product JSON-LD', () => {
@@ -312,6 +316,7 @@ describe('buy page', () => {
     const html = licensePage({ status: 'paid', license: 'abc.def' });
     expect(html).toContain('abc.def');
     expect(html).toContain('FINCONTEXT_PRO_KEY');
+    expect(html).toContain('Лицензия Pro действует на одну компанию и один развёрнутый экземпляр FinContext MCP');
   });
 
   test('licensePage shows the actual key expiry date', () => {

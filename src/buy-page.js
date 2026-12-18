@@ -141,6 +141,11 @@ const BUY_FAQ = [
     answer:
       'Аккаунт Yandex Cloud, Terraform и read-only токены Точки. Для сверки подключите МойСклад. Пошаговая инструкция — на /connect, готовые вопросы для первого запроса — на /prompts.',
   },
+  {
+    question: 'На какую установку действует лицензия?',
+    answer:
+      'На одну компанию и один развёрнутый экземпляр FinContext MCP. Для другой компании или второго экземпляра нужна отдельная лицензия.',
+  },
 ];
 
 const PAYMENT_FAQ = {
@@ -535,7 +540,7 @@ ${FAVICON_TAG}
 <main>
 <p class="brand">FinContext MCP</p>
 <h1>Оплата получена</h1>
-<p class="lead">${validity} Сохраните ключ и ссылку на эту страницу.</p>
+<p class="lead">${validity} Лицензия Pro действует на одну компанию и один развёрнутый экземпляр FinContext MCP. Сохраните ключ и ссылку на эту страницу.</p>
 ${renewalLink}
 <textarea id="key" readonly>${escapeHtml(info.license)}</textarea>
 <p><button type="button" id="copy" data-track="license_copy_key">Скопировать ключ</button></p>

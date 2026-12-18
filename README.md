@@ -54,4 +54,4 @@ Agent Skill для каталогов навыков — [`skills/fincontext-cas
 
 ## Лицензия
 
-Код распространяется по [Apache-2.0](LICENSE). Pro-ключ не меняет лицензию кода: он разблокирует premium-инструменты (`reconcile`, `cashgap_forecast`). Ответ `cashgap_forecast` также содержит `alerts` по балансам и прогнозируемому разрыву.
+Код распространяется по [Apache-2.0](LICENSE). Pro-ключ не меняет лицензию кода: он разблокирует premium-инструменты (`reconcile`, `cashgap_forecast`). Ответ `cashgap_forecast` также содержит `alerts` по балансам и прогнозируемому разрыву. Pro-лицензия действует на одну компанию и один развёрнутый экземпляр FinContext MCP.

@@ -1388,3 +1388,10 @@ submission.
 - The USDT button now says «Получить адрес и сумму USDT». The payment instructions were reduced to two steps so the new label and the address step agree. The optional YooKassa flow still says «Оплатить».
 - The first version of the longer copy wrapped a step onto an extra line at 390×844 and pushed the button bottom from 840 to 864px, past the viewport. A tracker-blocked Chrome CDP check caught it before commit. After merging the first two steps, the button bottom is 814px and `scrollWidth` equals `clientWidth` at 390 for both plans.
 - Full gate: 48 suites, 532 tests passed; lint passed. Built and applied through Terraform; `$latest` is function version `d4ers7hmupmmavkieobd` (20:49:23Z). Both `/buy` variants serve the new copy. Traffic is still 24 uniques / 27 pageviews, and YDB still has no paid order. No account action or channel publication was made.
+
+## State the Pro licence scope after owner confirmation (2026-12-18 21:15Z)
+
+- In the anonymous funnel, two Habr visitors reached `/buy` without a `buy_submit` event. Public materials did not say how many companies or instances one Pro licence covers. Asked the owner; he chose one company and one deployed FinContext MCP instance. A second company or instance needs another licence.
+- Added the scope to the `/buy` and `/about` visible FAQs and FAQPage JSON-LD. The issued-key page now repeats it in the paid-licence lead. README, `llms-install.md` and `/llms.txt` state the same scope. The owner decision is recorded in `AGENTS.md`.
+- Local 390×844 checks before deploy kept the `/buy` button at 813.75px for annual and monthly and at 793.75px for both renewal variants. Width stayed 390 with no horizontal overflow. Full gate: 48 suites, 532 tests passed; lint passed.
+- Built and applied through Terraform. `$latest` is function version `d4e0uhjgefo2154sp1r4` (21:15:04Z). Both `/buy` variants, `/about` and `/llms.txt` serve the scope. Traffic is still 24 uniques / 27 pageviews; YDB has 1 pending order, 0 paid, 0 ₽. No channel action was taken.

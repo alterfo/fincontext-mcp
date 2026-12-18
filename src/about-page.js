@@ -32,6 +32,11 @@ function aboutPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 3
       answer:
         'Публичная форма принимает только USDT в сети Tron (TRC-20). Карты, СБП и оплата по счёту не подключены. Тарифы разовые, без автосписания.',
     },
+    {
+      question: 'На какую установку действует лицензия Pro?',
+      answer:
+        'На одну компанию и один развёрнутый экземпляр FinContext MCP. Для другой компании или второго экземпляра нужна отдельная лицензия.',
+    },
   ];
   const faqMarkup = faq
     .map((item) => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`)

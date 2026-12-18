@@ -440,6 +440,9 @@ describe('seo routes', () => {
         'Code: Apache-2.0. Pro license unlocks reconcile, cashgap_forecast and alerts; get_cash_position and check_payment need no key.'
       );
       expect(llms.body).toContain(
+        'License scope: one company, one deployed FinContext MCP instance.'
+      );
+      expect(llms.body).toContain(
         'Forecast assumptions: cashgap_forecast uses explicit balances and movements. Available credit lines and other undrawn financing are not included.'
       );
       expect(llms.body).toContain('including a connected reserve account; otherwise the projected gap is overstated');
