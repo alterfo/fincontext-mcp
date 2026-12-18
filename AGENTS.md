@@ -120,6 +120,9 @@ endpoint.
   so comparing to `innerWidth` alone hid a 679px demo overflow with `clientWidth` still 390.
   Chrome `--window-size=390` can crop a wider viewport; a table with horizontal scroll inside
   `.table-wrap` is still page-safe.
+- Also require the `/buy` submit button bottom to stay at or above 844px in a 390x844 viewport
+  after copy or plan-card changes. The monthly chooser pushed it to bottom 898px after an earlier
+  first-screen fix; a width-only check missed that regression.
 - Before a CDP clipboard-button check, call `Page.bringToFront` and
   `Emulation.setFocusEmulationEnabled`. With only granted permissions the headless write still failed
   `NotAllowedError` and the fallback showed the copy error.
