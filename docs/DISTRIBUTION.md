@@ -750,3 +750,13 @@ submission.
 - Deployed version `d4eelo0asahgbntkm5a4`, created 12:20:37Z and ACTIVE. Live GET query returned the correct amounts and prefilled fields; invalid input stayed hidden. Chrome CDP, with tracking blocked, confirmed a 60,500 ₽ balance updates the URL and survives reload with the same result.
 - Submitted `/calculator` to IndexNow; both endpoints returned HTTP 200.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Copy a calculator result link (2026-12-18 12:24Z)
+
+- Added a “Скопировать ссылку на расчёт” button to the calculator result. It copies the current result URL and shows clipboard feedback.
+- `llms.txt` now tells agents which query parameters prefill the calculator. Tests cover the copy button, clipboard payload, query guidance and the existing server result.
+- Gate: 44 suites / 470 tests, lint, build and whitespace checks passed. Feature commit `ca9f73b`.
+- Deployed version `d4erarvih1e630d1au5m`, created 12:23:45Z and ACTIVE. Live HTML has the copy button, feedback target and query guidance.
+- Chrome CDP at 390px, with tracking blocked, copied the live result URL exactly and showed “Ссылка скопирована.” No horizontal overflow.
+- Submitted `/calculator` and `/llms.txt` to IndexNow; both endpoints returned HTTP 200.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
