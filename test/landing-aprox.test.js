@@ -383,6 +383,7 @@ describe('privacy page', () => {
     const res = await handler({ httpMethod: 'GET', path: '/privacy' });
     expect(res.statusCode).toBe(200);
     expect(res.body).toContain('Политика конфиденциальности');
+    expect(res.body).toContain('h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.2; overflow-wrap: anywhere; }');
     const sitemap = await handler({ httpMethod: 'GET', path: '/sitemap.xml' });
     expect(sitemap.body).toContain('/privacy</loc>');
   });

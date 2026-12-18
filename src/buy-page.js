@@ -259,7 +259,7 @@ const PAGE_CSS = `
   body { margin: 0; background: #0a0a0c; color: #e8edf5; font: 16px/1.5 Inter, system-ui, sans-serif; }
   main { max-width: 640px; margin: 0 auto; padding: 36px 24px 80px; }
   .brand { margin: 0 0 22px; color: #38bdf8; font-weight: 700; letter-spacing: .02em; }
-  h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.2; }
+  h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.2; overflow-wrap: anywhere; }
   .lead { margin: 0 0 20px; color: #b6c2d4; }
   .price { margin: 0 0 20px; font-size: 36px; font-weight: 700; }
   .price span { font-size: 16px; font-weight: 400; color: #8fa0b5; }

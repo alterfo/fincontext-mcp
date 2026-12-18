@@ -94,6 +94,11 @@ describe('Audit PDMM landing — design system', () => {
       expect(fs.readFileSync(path.join(BUNDLE, rel))).toEqual(fs.readFileSync(path.join(LANDING, rel)));
     }
   });
+
+  test('long audit CTAs are allowed to wrap on 320px screens', () => {
+    expect(css).toContain('@media (max-width: 340px) {');
+    expect(css).toContain('.hero-actions .ds-btn, .cta-side .ds-btn { white-space: normal; max-width: 100%; }');
+  });
 });
 
 describe('Audit PDMM landing — served design assets', () => {

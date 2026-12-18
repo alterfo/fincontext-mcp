@@ -298,3 +298,6 @@ footer {
   .cta-card { padding: var(--space-6); }
   .slide { flex-basis: 82vw; }
 }
+@media (max-width: 340px) {
+  .hero-actions .ds-btn, .cta-side .ds-btn { white-space: normal; max-width: 100%; }
+}
