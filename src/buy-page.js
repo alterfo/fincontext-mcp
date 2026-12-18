@@ -397,9 +397,9 @@ ${cryptoPaymentSteps(paymentNote)}
 <form id="buyForm">
 <input type="hidden" id="renewal" value="${escapeHtml(renewal)}">
 <input type="hidden" id="plan" value="${selectedPlan}">
-<label for="email">Email для ключа и связи по заказу</label>
+<label for="email">Email для связи по заказу</label>
 <input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email" aria-describedby="email-hint">
-<div id="email-hint" class="hint">Только для выдачи ключа. Без рекламных рассылок.</div>
+<div id="email-hint" class="hint">Без рекламных рассылок.</div>
 <button type="submit">Оплатить</button>
 </form>
 <p id="msg" class="msg" role="status"></p>
