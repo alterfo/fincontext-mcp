@@ -324,7 +324,9 @@ endpoint.
 - API Gateway routes only methods declared in `infra/openapi.yaml.tftpl`. A new function method
   returns 405, and a new path returns 404, until the gateway spec gets that path and method and is
   applied separately. `test/infra.test.js` checks every literal handler path against OpenAPI.
-  `HEAD` still returns 405 when `GET` works.
+  `HEAD` needs both a handler mapping and an explicit `head` operation: the function-only deploy
+  still returned 405 until 38 public `head` operations were declared. Keep order, payment, metrics
+  and ticket routes out of the allowlist and assert both their 405 and the operation count.
 
 ## MCP Registry metadata
 
