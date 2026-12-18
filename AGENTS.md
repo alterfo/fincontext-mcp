@@ -148,9 +148,9 @@ endpoint.
 
 - Take a `docs/DISTRIBUTION.md` heading timestamp from the `date -u` output, not from memory; a
   guessed time needed an amend twice.
-- Append a new `docs/DISTRIBUTION.md` entry with a `*** End of File` anchor or a unique tail
-  heading. The repeated traffic bullet matched an older round twice; after editing, require the
-  new heading's line number to exceed the previous section heading and appear in the final lines.
+- Append a new `docs/DISTRIBUTION.md` entry at EOF with `*** End of File`, not a body bullet.
+  The repeated traffic bullet matched an older round in rounds 117, 132 and 143. After editing,
+  require the new heading's line number to exceed the previous section heading and appear last.
 - Copy the commit hash and function version id directly from tool output; a retyped id and a
   made-up duration were caught only in the pre-commit diff check.
 
