@@ -379,6 +379,8 @@ describe('installation docs', () => {
     const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
     expect(install).toContain('## Option 1 — try the demo endpoint (no setup)');
     expect(install).toContain('d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp');
+    expect(install).toContain('https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=annual');
+    expect(install).toContain('https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=monthly');
     expect(install).toContain('"type": "streamableHttp"');
     expect(install).toContain('The public `/mcp` path has no company data');
     const deploy = fs.readFileSync(path.join(root, 'docs/DEPLOY.md'), 'utf8');
@@ -393,7 +395,9 @@ describe('installation docs', () => {
     expect(readme).toContain('Исходный план и контекст (исторический): [`docs/PLAN.md`](docs/PLAN.md).');
     expect(readme).toContain('**Pro-лицензия стоит 49 000 ₽ в год или 5 900 ₽ на 30 дней.**');
     expect(readme).toContain('**Попробовать демо без ключа:**');
-    expect(readme).toContain('**Купить Pro-лицензию — 49 000 ₽/год или 5 900 ₽/мес:**');
+    expect(readme).toContain('[на год — 49 000 ₽](https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=annual)');
+    expect(readme).toContain('[на 30 дней — 5 900 ₽](https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=monthly)');
+    expect(readme).not.toContain('5 900 ₽/мес');
     expect(readme).toContain('На публичном сайте оплата в USDT (TRC-20)');
     const plan = fs.readFileSync(path.join(root, 'docs/PLAN.md'), 'utf8');
     expect(plan).toContain('> **Исторический документ.** Это исходный план, а не описание текущей реализации.');

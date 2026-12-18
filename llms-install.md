@@ -52,6 +52,6 @@ Set the paid key as `FINCONTEXT_PRO_KEY` in the function environment, or send it
 ## Links
 
 - Homepage: <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/>
-- Buy a Pro license: <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy>
+- Buy a Pro license: [annual — 49 000 ₽](https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=annual) · [30 days — 5 900 ₽](https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=monthly)
 - Support: <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/support> · osidorkin85@gmail.com
 - Privacy: <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/privacy>
