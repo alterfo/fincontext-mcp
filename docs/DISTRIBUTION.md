@@ -995,3 +995,11 @@ submission.
 - Checked every internal link from the 14 sitemap pages: 24 unique targets, none returned 4xx. A Cloud Logging group lookup returned `Unavailable`, so crawl activity could not be inspected there.
 - IndexNow accepted `/` at `api.indexnow.org`, `www.bing.com/indexnow` and `yandex.com/indexnow`, all HTTP 200. Traffic stayed at 17 uniques and 20 pageviews. Orders stayed at 1 pending, 0 paid, revenue 0 ₽. New support tickets: 0.
 - The learn pass at step 9921 found no new project signal; the Cloud Logging lookup was a transient service error. The goal remains active and unachieved.
+
+## Make the USDT-only buy answer explicit in metadata and FAQ (2026-12-18 13:54Z)
+
+- Removed the optional self-hosted YooKassa aside from the public USDT FAQ. The answer now says directly that cards, СБП and invoice payment are unavailable. Kept the YooKassa-only fixture and its FAQ unchanged.
+- Made `/buy` metadata provider-aware. The live USDT description now names both prices, the user benefit, USDT (TRC-20) and automatic key in 144 characters. YooKassa-only and providerless fixtures keep their own descriptions. Rule commit `56b1847`; feature commit `29804f6`.
+- Gate: 47 suites / 501 tests, lint, build and whitespace checks passed. Deployed version `d4eu90ecr9oq0it9i3ek`, created 13:54:32Z and ACTIVE. All four live `/buy` variants served the new USDT meta description, the eight-item FAQ, the explicit no-card/СБП/invoice answer and no YooKassa mention.
+- IndexNow returned 200 for `/buy` at `api.indexnow.org` and `www.bing.com/indexnow`. Yandex returned curl 92 HTTP/2 `INTERNAL_ERROR`; an HTTP/1.1 retry returned 200. Rule commit `8a1063e`.
+- Traffic stayed at 17 uniques and 20 pageviews. Orders stayed at 1 pending, 0 paid, revenue 0 ₽. New support tickets: 0. The learn pass at step 9960 found no new signals. The goal remains active and unachieved.
