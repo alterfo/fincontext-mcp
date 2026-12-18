@@ -74,6 +74,8 @@ endpoint.
   counts and positional test indices, then assert the new name at its actual index.
 - The homepage is the FinContext MCP page, not the old Aprox consulting offer. List only Tochka and
   MoySklad as connectors; do not restore Wildberries/Ozon/1C API claims, setup fees or retainers.
+- The public gateway homepage is USDT-only. Name USDT (TRC-20) beside the licence price and in
+  the visible FAQ and matching FAQPage answer; disclosing the method only at checkout is too late.
 - The homepage source is `landing-aprox/index.html`, copied to `functions/mcp/aprox-assets`.
   `src/landing.js` was the retired prototype and was deleted; do not restore it.
 - Keep the static homepage meta, Open Graph, Twitter and Product JSON-LD descriptions identical.
