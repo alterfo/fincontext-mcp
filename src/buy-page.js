@@ -132,6 +132,11 @@ const BUY_FAQ = [
     answer:
       'Да. Сервер и таблицы работают в вашем аккаунте Yandex Cloud по его тарифам. Лицензия облако не оплачивает, готового managed-сервиса нет.',
   },
+  {
+    question: 'Что понадобится для запуска?',
+    answer:
+      'Аккаунт Yandex Cloud, Terraform и read-only токены Точки. Для сверки подключите МойСклад. Пошаговая инструкция — на /connect, готовые вопросы для первого запроса — на /prompts.',
+  },
 ];
 
 function buyFaqMarkup() {
@@ -354,7 +359,7 @@ ${cryptoPaymentSteps(paymentNote)}
 <p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ и ссылку на неё.</p>
 ${savingsNote}
 <p class="fine">Хотите сначала проверить? <a href="${escapeHtml(demoHref)}" data-track="cta_demo_buy">Демо всех четырёх инструментов без ключа</a> · <a href="${escapeHtml(calcHref)}" data-track="cta_calculator_buy">Рассчитать кассовый разрыв</a>.</p>
-<p class="fine"><a href="/connect" data-track="cta_connect_buy">Как подключить сервер к Cline — пошаговая инструкция</a>.</p>
+<p class="fine"><a href="/connect" data-track="cta_connect_buy">Как подключить сервер к Cline — пошаговая инструкция</a> · <a href="/prompts" data-track="cta_prompts_buy">10 вопросов для первого запроса</a>.</p>
 <h2>Вопросы перед покупкой</h2>
 ${buyFaqMarkup()}
 <script type="application/ld+json">${buyFaqJsonLd()}</script>
