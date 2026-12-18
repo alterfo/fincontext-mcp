@@ -1255,3 +1255,11 @@ submission.
 - Gate: 47 suites / 511 tests, lint and build passed. Commit `bc2529c`. New mcp version `d4esng8djntoheqno1gb` and sync version `d4ecp822p9u6k5lbbrl6` are ACTIVE at 16:14:37Z.
 - The cache-busted `/about` was live after one poll with five visible details and five schema questions; the payment answer matches. IndexNow accepted `/about` at all three endpoints with HTTP 200. Post-apply Terraform plan: no changes.
 - Traffic remains 22 uniques / 25 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Enable HEAD for public pages (2026-12-18 16:19Z)
+
+- Bing's `site:fincontext.oleg-sidorkin.ru` query still returned unrelated pages. A live GET has no `noindex`, a self-canonical and HTTP 200, but HEAD returned 405. Search engines normally crawl with GET, yet HEAD was also failing link checkers and prefetchers.
+- Added an allowlist mapping HEAD to the existing public GET handlers. Asset, page and discovery routes return 200; `/stats`, `/license`, `/pay`, `/support/tickets` and `/crypto/status` remain 405. The first function-only deploy `481bd5d` still returned 405 because the API Gateway had no HEAD operations.
+- Added 38 explicit `head` OpenAPI operations with unique IDs and matching gateway integrations. Final commit `0d7e70a`. Gate: 47 suites / 513 tests, lint and build passed. New mcp version `d4evk03jkbto2fl744l3` and sync version `d4e3uc8fmu2b5fkea2br` are ACTIVE at 16:19:05Z.
+- Live HEAD checks: `/`, `/buy`, `/about`, `/calculator`, `/robots.txt`, `/sitemap.xml`, `/llms.txt` return 200 with the expected content type. The five sensitive routes stay 405. Post-apply Terraform plan: no changes.
+- Traffic remains 22 uniques / 25 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
