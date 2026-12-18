@@ -224,8 +224,9 @@ endpoint.
 - Append a new `docs/DISTRIBUTION.md` entry at EOF with `*** End of File`, not a body bullet.
   The repeated traffic bullet matched an older round in rounds 117, 132 and 143. After editing,
   require the new heading's line number to exceed the previous section heading and appear last.
-- Copy the commit hash and function version id directly from tool output; a retyped id and a
-  made-up duration were caught only in the pre-commit diff check.
+- Copy commit hashes, function version ids, IndexNow keys and other opaque ids directly from tool
+  output or the config that serves them. A retyped IndexNow key returned 404, and a retyped commit
+  id and made-up duration were caught only in the pre-commit diff check.
 - Do not mark the revenue goal blocked solely because account distribution is paused. The owner
   expects useful work to continue; his «давай делай мне деньги» was a direct resume. Call
   `update_goal` with `resume`, but do not treat that vague phrase as channel-specific permission.
