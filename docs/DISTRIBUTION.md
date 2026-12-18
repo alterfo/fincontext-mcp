@@ -636,3 +636,9 @@ submission.
 - Post-fix Chrome CDP visited all 11 public and order pages with zero CSP violations. The calculator example displayed its result, the demo loaded frozen data, the pay page showed its QR and amount, and the pending licence page loaded.
 - The same browser QA initially forgot to block `/tracker.js` and added 26 analytics rows from two temporary Chrome profiles. Checked the time window and path/event shape, deleted exactly those 26 rows, and verified the table returned to 29 rows and stats to 17 uniques / 20 pageviews. Those artifacts were not external visits; the repository rule now specifies this cleanup.
 - Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Document the response security policy (2026-12-18 09:34Z)
+
+- Added the HTML CSP, its allowed Google Fonts sources, and the HTML/JSON security headers to `docs/DEPLOY.md`.
+- Documented the required Chrome violation check after any CSP change. Documentation-only; no code or deploy change.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.

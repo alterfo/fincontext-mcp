@@ -303,6 +303,11 @@ MCP responses return `Access-Control-Allow-Origin: *`; browser preflight allows
 `X-FinContext-Pro-Key`, `MCP-Protocol-Version` and `Last-Event-ID`.
 Dynamic HTML and JSON responses, including licence pages, payment status and MCP results,
 carry `Cache-Control: no-store`.
+HTML responses also send `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` and a
+Content-Security-Policy. The policy allows same-origin scripts, inline scripts and styles, data
+images, and the Google Fonts stylesheet and font hosts used by the homepage. JSON responses carry
+the nosniff and frame-deny headers but no CSP. After changing the policy, exercise every served
+page in Chrome and check `Log.entryAdded` for CSP violations.
 
 Without a Pro-key the server exposes the open tools (`get_cash_position`,
 `check_payment`). With a valid Pro-key the premium tools (`reconcile`,
