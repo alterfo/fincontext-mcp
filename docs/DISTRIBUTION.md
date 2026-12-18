@@ -1045,3 +1045,10 @@ submission.
 - Live `/buy`, `/buy?plan=monthly` and `/buy?renew=…` returned 200 with `no-store`. Headless Chrome at 390×844 with tracker blocked: `innerWidth=clientWidth=scrollWidth=390`; submit-button bottom was 818, 818 and 839px; the presale link was present in all three variants. The presale support page returned the new prefill; plain `/support` kept its generic prompt.
 - Traffic remains 20 uniques and 23 pageviews, with no presale-link click yet. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0.
 - The learn pass at step 10393 added a safeguard to re-decode the transcript after intervening task work. The missed Terraform failure was already covered by the SOCKS-proxy rule. The goal remains active and unachieved.
+
+## Link the live product and demo from the owner CV (2026-12-18 15:03Z)
+
+- The public `/cv` project row linked only the GitHub repo. Replaced its proof cell with `сайт`, `демо`, `код` and `кейс`; the two product links carry `utm_source=oleg_site`.
+- Owner-site commit `b2b3807`; Deploy run `50321389708` passed. Live `/cv?v=b2b3807` at 15:03:42Z contains both tagged product links, the repo and the case link. The 41 site/SEO tests and pro build passed. Submitted `/cv` to IndexNow: all three endpoints returned 200.
+- The learn pass at step 10441 clarified that the SOCKS proxy is for `terraform init` and tests, not `terraform plan`/`apply`: a proxied plan failed at `endpointsResolver`; direct succeeded. Recorded the transient GitHub push retry too. Rule commit `4cc1c36`; incidents updated.
+- Traffic remains 20 uniques and 23 pageviews. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0. The goal remains active and unachieved.
