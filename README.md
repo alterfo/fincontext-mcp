@@ -48,7 +48,7 @@ Agent Skill для каталогов навыков — [`skills/fincontext-cas
 
 ## Статус
 
-Релиз [v0.1.1](https://github.com/alterfo/fincontext-mcp/releases/tag/v0.1.1): защита USDT-оплаты от повторного использования перевода.
+Текущая версия [v0.1.2](https://github.com/alterfo/fincontext-mcp/tree/v0.1.2): запись в официальном MCP Registry указывает на замороженное демо `/demo/mcp`. Записи 0.1.0 и 0.1.1 помечены deprecated.
 
 Инженерная сборка M1–M5: четыре MCP-инструмента, open/premium-разделение, offline Pro-ключ и деплой-модуль Terraform. Плюс лендинг со ссылкой на интерактивное демо `/demo` и CI (тесты + lint + сборка пакетов). Локальная проверка — `npm test` и `npm run inspect` (MCP Inspector, без деплоя).
 

@@ -20,6 +20,8 @@ describe('MCP registry manifest', () => {
     const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
     expect(readme).toContain('Опубликованная запись 0.1.2 указывает на публичный `/demo/mcp` с замороженными данными');
     expect(readme).not.toContain('Опубликованная запись 0.1.1 ещё указывает');
+    expect(readme).toContain('[v0.1.2](https://github.com/alterfo/fincontext-mcp/tree/v0.1.2)');
+    expect(readme).not.toContain('Релиз [v0.1.1]');
   });
 
   test('runtime, package and registry manifest versions match', () => {
