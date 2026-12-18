@@ -1209,3 +1209,11 @@ submission.
 - Live checks: old `/`, `/buy`, `/calculator`, `/support`, `/llms.txt` and `/og-image.png` return 301 to the matching canonical URLs with `Cache-Control: public, max-age=3600`. The calculator query parameters survive the redirect, and the chain ends at HTTP 200. The canonical homepage stays 200. Old `/demo/mcp` POST still returns 200 with `cashgap_forecast`.
 - Submitted the owner-site `/cv` and `/work/fincontext` pages to IndexNow first; the three endpoints returned 200. After the redirect, submitted the four legacy page URLs; all three endpoints again returned 200.
 - Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11274 found no new signals. The goal remains active and unachieved.
+
+## Answer the live Habr comment about reserve accounts (2026-12-18 16:03Z)
+
+- A fresh public search still surfaced the two FinContext Habr articles, smaller catalogues and the unrelated `fincontext.ai` product, but no page of this domain. One Habr article had 9K reach and a single comment (16 hours ago) pointing out that sellers forget reserve accounts when summing their balances.
+- Updated the homepage FAQ, both visibly and in its matching FAQPage JSON-LD: a connected reserve account is included in the total. Kept the existing statement that the sum covers every account returned by the Tochka connector.
+- Gate: 47 suites / 510 tests, lint and build passed. Commit `9e8a85d`. New mcp version `d4e416n9tcn45llhp4kn` and sync version `d4etea3bb8tt2n8tt3da` are ACTIVE at 16:03:02Z. Post-apply Terraform plan: no changes.
+- Live cache-busted homepage contains the new FAQ text both visibly and in JSON-LD. IndexNow accepted `/` at all three endpoints with HTTP 200.
+- Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11304 found no new signals. The goal remains active and unachieved.
