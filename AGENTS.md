@@ -159,6 +159,8 @@ endpoint.
   a wrong mapping authenticates as a garbage signature and YDB returns 403 `signature is invalid`.
 - Direct `signRequest` calls require `now: new Date()`; omitting it throws
   `Cannot read properties of undefined (reading 'toISOString')` inside `amzDate`.
+- Inline audit scripts get a fresh environment. Pass a YDB endpoint as a command prefix such as
+  `LEADS_ENDPOINT=$(terraform ... ) node ...`; an earlier shell assignment is not visible.
 - Payment configuration uses exact keys `crypto_usdt_address`, optional `crypto_trongrid_api_key`,
   `yookassa_shop_id` and `yookassa_secret_key`. A shortened name returns empty and falsely looks
   unconfigured; both payment providers are optional and presence checks must mask values.
