@@ -2,6 +2,11 @@ name: Publish MCP Registry
 
 on:
   workflow_dispatch:
+    inputs:
+      deprecate_versions:
+        description: 'Space-separated older versions to deprecate'
+        required: false
+        default: ''
   push:
     tags: ['v*']
 
@@ -30,3 +35,13 @@ jobs:
         run: ./mcp-publisher validate server.json
       - name: Publish manifest
         run: ./mcp-publisher publish --skip-existing server.json
+      - name: Deprecate superseded versions
+        if: ${{ inputs.deprecate_versions != '' }}
+        env:
+          DEPRECATE_VERSIONS: ${{ inputs.deprecate_versions }}
+        run: |
+          for version in $DEPRECATE_VERSIONS; do
+            ./mcp-publisher status --status deprecated \
+              --message "Superseded by the listing that points at the frozen demo endpoint." \
+              io.github.alterfo/fincontext-mcp "$version"
+          done

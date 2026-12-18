@@ -34,6 +34,8 @@ describe('MCP registry manifest', () => {
     expect(workflow).toContain('id-token: write');
     expect(workflow).toContain('./mcp-publisher login github-oidc');
     expect(workflow).toContain('./mcp-publisher publish --skip-existing server.json');
+    expect(workflow).toContain('deprecate_versions:');
+    expect(workflow).toContain('./mcp-publisher status --status deprecated');
   });
 
   test('README discloses the cash-gap forecast assumptions', () => {
