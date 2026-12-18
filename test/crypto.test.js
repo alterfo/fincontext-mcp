@@ -248,6 +248,38 @@ describe('crypto checkout', () => {
       const monthlyCheck = verifyLicense(monthlyPaid.license, { publicKey: publicKeyPem });
       expect(monthlyCheck.valid).toBe(true);
       expect(monthlyCheck.payload.exp - monthlyCheck.payload.iat).toBe(30 * 86400);
+
+      const trialRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'trial@shop.ru', plan: 'trial' }),
+      });
+      expect(trialRes.statusCode).toBe(200);
+      const trial = JSON.parse(trialRes.body);
+      expect(Number(trial.amount_usdt)).toBeGreaterThan(22);
+      expect(Number(trial.amount_usdt)).toBeLessThan(24);
+      expect(orders.get(trial.order).amount.S).toBe('1900.00');
+      expect(orders.get(trial.order).plan.S).toBe('trial');
+      expect(orders.get(trial.order).days.S).toBe('14');
+      transfers = [
+        {
+          to: 'TADDR',
+          type: 'Transfer',
+          value: String(Math.round(Number(trial.amount_usdt) * 1e6)),
+          transaction_id: 'tx-crypto-trial',
+          token_info: { address: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t' },
+        },
+      ];
+      const trialStatus = await handler({
+        httpMethod: 'GET',
+        path: '/crypto/status',
+        queryStringParameters: { order: trial.order },
+      });
+      const trialPaid = JSON.parse(trialStatus.body);
+      expect(trialPaid.status).toBe('paid');
+      const trialCheck = verifyLicense(trialPaid.license, { publicKey: publicKeyPem });
+      expect(trialCheck.valid).toBe(true);
+      expect(trialCheck.payload.exp - trialCheck.payload.iat).toBe(14 * 86400);
     } finally {
       random.mockRestore();
       fake.restore();

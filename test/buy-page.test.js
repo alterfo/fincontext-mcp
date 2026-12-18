@@ -157,7 +157,7 @@ describe('buy page', () => {
     expect(html).toContain('href="/support" data-track="cta_support_buy"');
     expect(html).toContain('href="/connect" data-track="cta_connect_buy"');
     expect(html).toContain('href="/prompts" data-track="cta_prompts_buy"');
-    expect(html).toContain('Автосписания нет. Лицензия разовая: на год или на месяц.');
+    expect(html).toContain('Автосписания нет. Лицензия разовая: на 14 дней, 30 дней или год.');
     expect(html).toContain('токены банков и учёта остаются в вашем Lockbox');
     expect(html).toContain('Комиссию сети оплатите сверх суммы');
     const ld = JSON.parse(

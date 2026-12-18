@@ -1403,3 +1403,10 @@ submission.
 - `/buy` now shows a three-card chooser. Homepage and all organic guide purchase links lead with the trial, then the 30-day plan; demo/calculator links preserve the trial context. Homepage, `/buy` Product JSON-LD, README, `llms-install.md`, `/llms.txt`, `initialize` and the upgrade error advertise the trial. `AGENTS.md` records the owner decision and the three-plan invariant.
 - Gate: 48 suites, 533 tests passed; lint and Terraform formatting passed. Tracker-blocked live Chrome at 390×844 showed button bottoms 824.5px annual, 824.5px monthly, 813.75px trial and 825.5px renewal annual. All are above 844px; `scrollWidth` equals `clientWidth` at 390 and no plan card overflows.
 - Built and applied through Terraform. `$latest` is function version `d4enfbfhvuhc09hj925m` (21:30:15Z). Fifteen live homepage/page/llms variants serve the trial. `/mcp` initialize returns both the trial price and purchase link. Traffic is still 24 uniques / 27 pageviews; YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or channel action was made.
+
+## Make the trial consistent in the FAQ and cover the USDT path (2026-12-18 21:32Z)
+
+- The buy FAQ still said «лицензия разовая: на год или на месяц». It now names all three terms: 14 days, 30 days and annual. All three live `/buy` variants serve the corrected answer.
+- Extended the real USDT checkout test to a trial order: the stored price is `1900.00`, plan is `trial`, days are `14`; an exact on-chain transfer produces a valid key lasting 14 days. This is the public payment path, not only the optional YooKassa path.
+- Full gate: 48 suites, 533 tests passed; lint passed. Built and applied through Terraform. `$latest` is function version `d4e26k1e4orci9jaf66i` (21:32:31Z). Resubmitted all 14 sitemap URLs to IndexNow at three endpoints, each returned HTTP 200.
+- Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or channel action was made.
