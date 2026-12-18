@@ -29,6 +29,7 @@ describe('client connection guide', () => {
     for (const anchor of funnel) expect(anchor).toContain('data-track="');
     expect(res.body).toContain('href="/demo" data-track="cta_demo_connect"');
     expect(res.body).toContain('href="/buy" data-track="cta_buy_connect"');
+    expect(res.body).toContain('data-track="cta_buy_connect">Купить на год — 49 000 ₽</a>');
     expect(res.body).toContain('href="/buy?plan=monthly" data-track="cta_buy_monthly_connect"');
     expect(res.body).toContain('href="/support" data-track="cta_support_connect"');
   });

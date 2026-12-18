@@ -103,6 +103,16 @@ describe('aprox landing', () => {
     expect(home.body).not.toContain('₽/мес.');
   });
 
+  test('annual checkout anchors name only the annual price', async () => {
+    for (const pagePath of ['/', '/calculator', '/connect', '/demo', '/cashgap', '/tochka', '/moysklad']) {
+      const res = await handler({ httpMethod: 'GET', path: pagePath });
+      expect(res.statusCode).toBe(200);
+      const annualLinks = [...res.body.matchAll(/<a\b[^>]*href=\\?"\/buy\\?"[^>]*>([\s\S]*?)<\/a>/g)];
+      expect(annualLinks.length).toBeGreaterThan(0);
+      for (const [, label] of annualLinks) expect(label).not.toContain('в год или');
+    }
+  });
+
   test('every homepage in-page navigation link points at an existing section', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     const ids = new Set([...home.body.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
@@ -198,6 +208,7 @@ describe('aprox landing', () => {
     expect(demo.body).toContain('data-track="cta_buy_demo_result"');
     expect(demo.body).toContain('data-track="cta_buy_demo_result">Pro на год — 49 000 ₽</a>');
     expect(demo.body).toContain('data-track="cta_buy_monthly_demo_result"');
+    expect(demo.body).toContain('data-track="cta_buy_demo">Купить на год — 49 000 ₽</a>');
     const resultCta = demo.body.indexOf('id="demo-next"');
     expect(resultCta).toBeGreaterThan(demo.body.indexOf('<pre id="out"'));
     expect(resultCta).toBeLessThan(demo.body.indexOf('<h2 id="connect">'));
@@ -277,7 +288,8 @@ describe('calculator', () => {
     expect(res.body).toContain('Калькулятор кассового разрыва');
     expect(res.body).toContain('href="/demo" data-track="cta_demo_calculator"');
     expect(res.body).toContain('href="/buy" data-track="cta_buy_calculator"');
-    expect(res.body).toContain('Лицензия Pro — 49 000 ₽ в год');
+    expect(res.body).toContain('data-track="cta_buy_calculator">Купить на год — 49 000 ₽</a>');
+    expect(res.body).toContain('data-track="cta_buy_calculator_result">Купить на год — 49 000 ₽</a>');
     expect(res.body).toContain('href="/cashgap" data-track="cta_article_calculator"');
     expect(res.body).toContain('href="/support" data-track="cta_support_calculator"');
     expect(res.body).toContain('cta_demo_calculator_result');
@@ -297,7 +309,8 @@ describe('calculator', () => {
     async (pagePath) => {
       const res = await handler({ httpMethod: 'GET', path: pagePath });
       expect(res.statusCode).toBe(200);
-      expect(res.body).toContain('49 000 ₽ в год или 5 900 ₽ на 30 дней');
+      expect(res.body).toContain('49 000 ₽');
+      expect(res.body).toContain('5 900 ₽');
       const monthlyLinks = res.body.match(/<a\b[^>]*href="\/buy\?plan=monthly"[^>]*>/g) || [];
       expect(monthlyLinks.length).toBeGreaterThan(0);
       for (const link of monthlyLinks) expect(link).toContain('data-track="cta_buy_monthly_');
@@ -345,7 +358,8 @@ describe('calculator', () => {
     expect(covered.out.innerHTML).toContain('data-track="cta_buy_calculator_result"');
     expect(covered.out.innerHTML).toContain('data-track="cta_buy_monthly_calculator_result"');
     expect(covered.out.innerHTML).toContain('href="/buy?plan=monthly"');
-    expect(covered.out.innerHTML).toContain('49 000 ₽ в год или 5 900 ₽ на 30 дней');
+    expect(covered.out.innerHTML).toContain('Купить на год — 49 000 ₽</a>');
+    expect(covered.out.innerHTML).toContain('Купить на 30 дней — 5 900 ₽</a>');
     expect(covered.events).toEqual(['calculator_result']);
 
     const short = run('0');
