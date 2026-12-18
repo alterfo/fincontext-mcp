@@ -9,6 +9,7 @@ const DEMO_CSS = `${PAGE_CSS}
   .tool:disabled { opacity: .5; cursor: default; }
   .tool code { display: block; margin-top: 4px; color: #8fa0b5; font-size: 13px; }
   .meaning { margin: 20px 0 0; padding: 14px 16px; border-left: 3px solid #38bdf8; border-radius: 8px; background: #11151c; }
+  #demo-next { margin: 16px 0 18px; padding: 12px 14px; border: 1px solid #38bdf8; border-radius: 10px; background: #0d2a3a; color: #e8edf5; }
   .output { margin: 20px 0 0; padding: 14px; white-space: pre-wrap; word-break: break-word; background: #11151c; border: 1px solid #2a3444; border-radius: 10px; color: inherit; font: 12px/1.5 ui-monospace, monospace; }
 `;
 
@@ -40,9 +41,9 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <button class="tool" type="button" data-tool="cashgap_forecast" data-track="demo_cashgap_forecast">Прогноз кассового разрыва<code>cashgap_forecast</code></button>
 <p id="msg" class="msg" role="status"></p>
 <p id="meaning" class="meaning" hidden></p>
-<pre id="out" class="output">Загружаю остаток на счетах…</pre>
-<p class="fine">Сначала короткая расшифровка, ниже — сырой JSON. Компания вымышленная, данные заморожены.</p>
 <p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> <a href="/buy" data-track="cta_buy_demo_result">Pro на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays)}</p>
+<p class="fine">Сначала короткая расшифровка, ниже — сырой JSON. Компания вымышленная, данные заморожены.</p>
+<pre id="out" class="output">Загружаю остаток на счетах…</pre>
 <h2 id="connect">Подключить демо к MCP-клиенту</h2>
 <p>Укажите URL <code>${escapeHtml(`${base}/demo/mcp`)}</code> как Streamable HTTP без заголовков. Для клиентов с JSON-конфигом скопируйте готовый блок.</p>
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>

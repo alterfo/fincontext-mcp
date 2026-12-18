@@ -210,7 +210,8 @@ describe('aprox landing', () => {
     expect(demo.body).toContain('data-track="cta_buy_monthly_demo_result"');
     expect(demo.body).toContain('data-track="cta_buy_demo">Купить на год — 49 000 ₽</a>');
     const resultCta = demo.body.indexOf('id="demo-next"');
-    expect(resultCta).toBeGreaterThan(demo.body.indexOf('<pre id="out"'));
+    expect(resultCta).toBeGreaterThan(demo.body.indexOf('id="meaning"'));
+    expect(resultCta).toBeLessThan(demo.body.indexOf('<pre id="out"'));
     expect(resultCta).toBeLessThan(demo.body.indexOf('<h2 id="connect">'));
   });
 });
