@@ -979,3 +979,11 @@ submission.
 - Gate: 47 suites / 499 tests, lint, build and whitespace checks passed. Deployed version `d4ei6ld0j1tu80iumgec`, created 13:47:13Z and ACTIVE. The live homepage has all 8 FAQ items, the new question and the price disclosure; its SHA-256 matches the reviewed source.
 - Resubmitted all 14 sitemap URLs to IndexNow at `api.indexnow.org`, `www.bing.com/indexnow` and `yandex.com/indexnow`; all returned HTTP 200. Traffic stayed at 17 uniques and 20 pageviews. Orders stayed at 1 pending, 0 paid, revenue 0 ₽. New support tickets: 0. The six existing lead rows are old test/debug entries; no new lead arrived.
 - The learn pass at step 9831 added only a harness incident: after compaction, old shadowed tool results can reappear. Filter by `sourceEventSeqs`, not JSONL line number. No project rule changed. The goal remains active and unachieved.
+
+## Put the configured price and USDT payment terms in the calculator FAQ (2026-12-18 13:50Z)
+
+- Calculator visitors saw purchase CTAs but no price explanation or payment method in its FAQ. Added «Сколько стоит лицензия Pro и как её оплатить?» after the licence question. The answer uses the configured annual price, monthly price and days, and states that the public form accepts only USDT on Tron (TRC-20).
+- Derived the answer with `formatRub` from the same configured values, passed the same seven-item list to visible `<details>` and FAQPage JSON-LD, and added a non-default 77 000 ₽ / 7 700 ₽ / 14-day test. Rule commit `2d7ade6`; feature commit `9a2a15b`.
+- Gate: 47 suites / 500 tests, lint, build and whitespace checks passed. Deployed version `d4ebcffudi1uj28e4uvc`, created 13:49:52Z and ACTIVE. Both `/calculator` and a prefilled query variant served the seven-item FAQ with matching visible and JSON-LD answers.
+- Submitted `/calculator` to IndexNow with an explicit key location at `api.indexnow.org`, `www.bing.com/indexnow` and `yandex.com/indexnow`; all returned HTTP 200. Traffic stayed at 17 uniques and 20 pageviews. Orders stayed at 1 pending, 0 paid, revenue 0 ₽. New support tickets: 0.
+- The learn pass at step 9881 recorded two project guardrails: parenthesize a jq `//` fallback before comparing it, and generate the IndexNow payload only after saving the sitemap. Rule commit `e1821d0`. The goal remains active and unachieved.
