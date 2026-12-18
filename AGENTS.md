@@ -141,6 +141,8 @@ endpoint.
   Keep annual as the `/buy` default, but show both plans as a visible two-card chooser above payment.
   An annual-only link must name only the annual price; do not reuse `proOfferText`'s mixed
   two-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
+- Extend a renewal from the maximum expiry in its renewal chain, not only the order named by
+  `renewal_of`. Paying again from an older order link must add a full term.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 

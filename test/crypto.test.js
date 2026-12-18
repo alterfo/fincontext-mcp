@@ -775,6 +775,33 @@ describe('crypto checkout', () => {
       expect(monthlyCheck.payload.exp).toBe(
         Math.floor(licenseExpiry(statusBody.license).getTime() / 1000) + 30 * 86400
       );
+      const againRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'renew@shop.ru', renewal_of: oldId }),
+      });
+      expect(againRes.statusCode).toBe(200);
+      const again = JSON.parse(againRes.body);
+      expect(orders.get(again.order).renewal_of.S).toBe(oldId);
+      transfers = [
+        {
+          to: 'TADDR',
+          type: 'Transfer',
+          value: String(Math.round(Number(again.amount_usdt) * 1e6)),
+          transaction_id: 'tx-renew-old-again',
+          token_info: { address: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t' },
+        },
+      ];
+      const againStatus = await handler({
+        httpMethod: 'GET',
+        path: '/crypto/status',
+        queryStringParameters: { order: again.order },
+      });
+      const againPaid = JSON.parse(againStatus.body);
+      expect(againPaid.status).toBe('paid');
+      const againCheck = verifyLicense(againPaid.license, { publicKey: publicKeyPem });
+      expect(againCheck.valid).toBe(true);
+      expect(againCheck.payload.exp).toBe(monthlyCheck.payload.exp + 365 * 86400);
     } finally {
       fake.restore();
       for (const key of Object.keys(env)) {

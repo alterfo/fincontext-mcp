@@ -193,12 +193,34 @@ async function deliverLicenseEmail(cfg, order) {
   }
 }
 
+function renewalRoot(byId, id) {
+  const seen = new Set();
+  let current = id;
+  while (byId.has(current) && !seen.has(current)) {
+    seen.add(current);
+    const parent = byId.get(current).renewal_of;
+    if (!parent) return current;
+    current = parent;
+  }
+  return current;
+}
+
 async function issueLicense(cfg, order, now = new Date()) {
   let base = now;
   if (order.renewal_of) {
     const prior = await loadOrder(cfg, order.renewal_of);
-    const priorExpiry = prior && prior.status === 'paid' ? licenseExpiry(prior.license) : null;
-    if (priorExpiry && priorExpiry.getTime() > base.getTime()) base = priorExpiry;
+    if (prior && prior.status === 'paid') {
+      let latest = licenseExpiry(prior.license);
+      const rows = await scanOrders(cfg, now);
+      const byId = new Map(rows.map((row) => [row.id, row]));
+      const root = renewalRoot(byId, prior.id);
+      for (const row of rows) {
+        if (row.status !== 'paid' || renewalRoot(byId, row.id) !== root) continue;
+        const expiry = licenseExpiry(row.license);
+        if (expiry && (!latest || expiry.getTime() > latest.getTime())) latest = expiry;
+      }
+      if (latest && latest.getTime() > base.getTime()) base = latest;
+    }
   }
   order.license = licenseFor(order, cfg, now, base);
   return order.license;
