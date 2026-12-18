@@ -449,3 +449,9 @@ submission.
 - Checked the live function environment by key and length only: `POSTBOX_ENDPOINT` is present, but `LEAD_NOTIFY_FROM` is absent. Buyer licence emails and renewal reminders are therefore skipped with `email_not_configured`; the copyable order link is the email-independent recovery path when the buyer leaves the original tab.
 - Gate: 39 suites / 426 tests, lint, build. Feature commit `6aa8077`; docs commit `22ccde7`; deployed function version `d4ed5gcetml42n73fimn` at 00:54:31Z. Chrome CDP at 390px with `/tracker.js` blocked, using the existing pending smoke-test order: `scrollWidth=390`, the new button is tracked, `navigator.clipboard.readText()` matched the expected order link exactly, and the success message appeared. No IndexNow submission because `/pay` is `noindex`.
 - Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Support 0, orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽. No new visitor event or buyer action appeared.
+
+## Sitemap freshness dates for crawlers (2026-12-18 00:58Z)
+
+- Added `SITEMAP_LASTMOD = '2026-12-18'` and a `<lastmod>` date to every URL in `/sitemap.xml`. Bumped the date for the current public-page changes; future content edits must bump the constant too.
+- Gate: 39 suites / 426 tests, lint, build. Feature commit `57ca637`; guidance commit `36c7c1a`; deployed function version `d4ed5k2unjk1ik5l3j4f` at 00:58:21Z. Live sitemap returned 200 and valid XML: all 11 rows carried `2026-12-18`. Both IndexNow endpoints returned 200 for all 11 sitemap URLs over HTTP/1.1.
+- Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Support 0, orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽. No new visitor event or buyer action appeared.
