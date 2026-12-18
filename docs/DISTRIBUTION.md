@@ -1410,3 +1410,10 @@ submission.
 - Extended the real USDT checkout test to a trial order: the stored price is `1900.00`, plan is `trial`, days are `14`; an exact on-chain transfer produces a valid key lasting 14 days. This is the public payment path, not only the optional YooKassa path.
 - Full gate: 48 suites, 533 tests passed; lint passed. Built and applied through Terraform. `$latest` is function version `d4e26k1e4orci9jaf66i` (21:32:31Z). Resubmitted all 14 sitemap URLs to IndexNow at three endpoints, each returned HTTP 200.
 - Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or channel action was made.
+
+## Advertise the trial in search and social descriptions (2026-12-18 21:34Z)
+
+- The homepage's four description copies still offered only the 49 000 ₽ annual plan. All four now lead with `Pro от 1 900 ₽ за 14 дней`; the 157-character description still names USDT and the keyless demo.
+- The `/buy` meta description used a separate builder that did not receive trial pricing. It now names all three configured offers and fits in 158 characters for the live USDT checkout. The homepage, default, monthly, trial and renewal variants serve the new descriptions.
+- Full gate: 48 suites, 533 tests passed; lint passed. Built and applied through Terraform. `$latest` is function version `d4eh6b3uettfsmcmhabt` (21:34:46Z). Resubmitted all 14 sitemap URLs to IndexNow at three endpoints, each returned HTTP 200.
+- Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or channel action was made.

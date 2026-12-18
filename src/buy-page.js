@@ -277,6 +277,20 @@ function proOfferText(price = '49000.00', monthlyPrice = '5900.00', monthlyDays 
   return text;
 }
 
+function metaOfferText(price, monthlyPrice, monthlyDays, trialPrice, trialDays) {
+  const offers = [];
+  if (Number(trialPrice) > 0) {
+    const days = Number(trialDays) > 0 ? Math.round(Number(trialDays)) : 14;
+    offers.push(`пробный ${days} дней — ${formatRub(trialPrice)}`);
+  }
+  if (Number(monthlyPrice) > 0) {
+    const days = Number(monthlyDays) > 0 ? Math.round(Number(monthlyDays)) : 30;
+    offers.push(`${days} дней — ${formatRub(monthlyPrice)}`);
+  }
+  offers.push(`год — ${formatRub(price)}`);
+  return offers.join(', ');
+}
+
 function proTrialLink(track, trialPrice = '1900.00', trialDays = 14, extraQuery = '') {
   const days = Number(trialDays) > 0 ? Math.round(Number(trialDays)) : 14;
   const href = `/buy?plan=trial${extraQuery ? `&${extraQuery}` : ''}`;
@@ -361,6 +375,7 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
   const emailOptional = paymentMethod === 'usdt';
   const faq = buyFaq(paymentMethod);
   const hasTrial = Number(plans.trialPrice) > 0;
+  const trialPrice = hasTrial ? plans.trialPrice : 0;
   const trialDays = Number(plans.trialDays) > 0 ? Number(plans.trialDays) : 14;
   const hasMonthly = Number(plans.monthlyPrice) > 0;
   const monthlyDays = Number(plans.monthlyDays) > 0 ? Number(plans.monthlyDays) : 30;
@@ -436,13 +451,19 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
   if (renewal) calcParams.set('renew', renewal);
   if (plans.source) calcParams.set('utm_source', plans.source);
   const calcHref = '/calculator' + (calcParams.toString() ? '?' + calcParams.toString() : '');
-  const metaOffer = proOfferText(price, hasMonthly ? plans.monthlyPrice : '0', monthlyDays);
+  const metaOffer = metaOfferText(
+    price,
+    hasMonthly ? plans.monthlyPrice : '0',
+    monthlyDays,
+    trialPrice,
+    trialDays
+  );
   const metaDescription =
     paymentMethod === 'usdt'
-      ? `Купить лицензию FinContext MCP Pro: ${metaOffer}. Прогноз разрыва, сверка, алерты. Оплата USDT (TRC-20), ключ автоматически.`
+      ? `Лицензия FinContext MCP Pro: ${metaOffer}. Прогноз разрыва, сверка, алерты. USDT (TRC-20), ключ автоматически.`
       : paymentMethod === 'yookassa'
-        ? `Купить лицензию FinContext MCP Pro: ${metaOffer}. Прогноз разрыва, сверка, алерты. Оплата через YooKassa, ключ автоматически.`
-        : `Купить лицензию FinContext MCP Pro: ${metaOffer}. Прогноз кассового разрыва, сверка и алерты; ключ после подтверждения оплаты.`;
+        ? `Лицензия FinContext MCP Pro: ${metaOffer}. Прогноз разрыва, сверка, алерты. YooKassa, ключ автоматически.`
+        : `Лицензия FinContext MCP Pro: ${metaOffer}. Прогноз разрыва, сверка и алерты; ключ после подтверждения оплаты.`;
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>

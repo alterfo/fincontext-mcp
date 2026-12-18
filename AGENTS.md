@@ -244,6 +244,9 @@ endpoint.
 - A new plan also changes FAQ answers that enumerate periods. Search for phrases such as
   «на год или на месяц», not only price literals and CTA links. The 14-day launch left the buy FAQ
   describing a two-term licence until the next round caught it.
+- Search and social descriptions have their own offer builder. When adding a plan, feed its price
+  and days into `metaOfferText`; `proOfferText` and the visible chooser do not update `/buy` metadata
+  automatically. Assert the entry price and the 160-character limit on `/` and every `/buy` variant.
 - Check `licenseEmailConfigured` and `var.lead_notify_from` before copy says email delivers the
   key. The current deployment has the sender empty: label the field `Email для связи по заказу`,
   and let the post-payment page deliver the key. Keep the email hint one line

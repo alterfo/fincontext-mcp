@@ -100,19 +100,23 @@ describe('buy page', () => {
     expect(buyPage('60000.00')).toContain('Около 5 000 \u20bd в месяц');
   });
 
-  test('buy page description advertises both configured plan prices', () => {
-    const both = buyPage('49000.00', '', '', { monthlyPrice: '5900.00', monthlyDays: 30 });
-    expect(both).toContain(
-      '<meta name="description" content="Купить лицензию FinContext MCP Pro: 49 000 ₽ в год или 5 900 ₽ на 30 дней. Прогноз кассового разрыва, сверка и алерты; ключ после подтверждения оплаты.">'
-    );
-    expect(both).toContain(
-      '<meta property="og:description" content="Купить лицензию FinContext MCP Pro: 49 000 ₽ в год или 5 900 ₽ на 30 дней.'
-    );
+  test('buy page description advertises all configured plan prices', () => {
+    const both = buyPage('49000.00', '', '', {
+      monthlyPrice: '5900.00',
+      monthlyDays: 30,
+      trialPrice: '1900.00',
+      trialDays: 14,
+    });
+    const allPrices =
+      'Лицензия FinContext MCP Pro: пробный 14 дней — 1 900 ₽, 30 дней — 5 900 ₽, год — 49 000 ₽. Прогноз разрыва, сверка и алерты; ключ после подтверждения оплаты.';
+    expect(allPrices.length).toBeLessThanOrEqual(160);
+    expect(both).toContain(`<meta name="description" content="${allPrices}">`);
+    expect(both).toContain(`<meta property="og:description" content="${allPrices}"`);
     const annualOnly = buyPage('49000.00');
     expect(annualOnly).toContain(
-      '<meta name="description" content="Купить лицензию FinContext MCP Pro: 49 000 ₽ в год. Прогноз кассового разрыва, сверка и алерты; ключ после подтверждения оплаты.">'
+      '<meta name="description" content="Лицензия FinContext MCP Pro: год — 49 000 ₽. Прогноз разрыва, сверка и алерты; ключ после подтверждения оплаты.">'
     );
-    expect(annualOnly).not.toContain('или 5 900 ₽');
+    expect(annualOnly).not.toContain('пробный');
   });
 
   test('the annual plan compares its price with twelve configured monthly periods', () => {
@@ -217,12 +221,17 @@ describe('buy page', () => {
       paymentMethod: 'usdt',
       monthlyPrice: '5900.00',
       monthlyDays: 30,
+      trialPrice: '1900.00',
+      trialDays: 14,
     });
+    const description =
+      'Лицензия FinContext MCP Pro: пробный 14 дней — 1 900 ₽, 30 дней — 5 900 ₽, год — 49 000 ₽. Прогноз разрыва, сверка, алерты. USDT (TRC-20), ключ автоматически.';
+    expect(description.length).toBeLessThanOrEqual(160);
     expect(html).toContain(
-      '<meta name="description" content="Купить лицензию FinContext MCP Pro: 49 000 ₽ в год или 5 900 ₽ на 30 дней. Прогноз разрыва, сверка, алерты. Оплата USDT (TRC-20), ключ автоматически.">'
+      `<meta name="description" content="${description}">`
     );
     expect(html).toContain(
-      '<meta property="og:description" content="Купить лицензию FinContext MCP Pro: 49 000 ₽ в год или 5 900 ₽ на 30 дней. Прогноз разрыва, сверка, алерты. Оплата USDT (TRC-20), ключ автоматически."'
+      `<meta property="og:description" content="${description}"`
     );
   });
 
