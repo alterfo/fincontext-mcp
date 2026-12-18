@@ -210,19 +210,42 @@ async function issueLicense(cfg, order, now = new Date()) {
   if (order.renewal_of) {
     const prior = await loadOrder(cfg, order.renewal_of);
     if (prior && prior.status === 'paid') {
-      let latest = licenseExpiry(prior.license);
       const rows = await scanOrders(cfg, now);
       const byId = new Map(rows.map((row) => [row.id, row]));
+      byId.set(order.id, order);
       const root = renewalRoot(byId, prior.id);
-      for (const row of rows) {
-        if (row.id === order.id || row.status !== 'paid' || renewalRoot(byId, row.id) !== root) continue;
-        const expiry = licenseExpiry(row.license);
-        if (expiry && (!latest || expiry.getTime() > latest.getTime())) latest = expiry;
+      const rootOrder = byId.get(root);
+      const rootExpiry = rootOrder && licenseExpiry(rootOrder.license);
+      if (rootExpiry) {
+        let priorDays = 0;
+        for (const row of byId.values()) {
+          if (row.id === order.id || row.id === root || row.status !== 'paid') continue;
+          if (renewalRoot(byId, row.id) !== root) continue;
+          priorDays += Number(row.days) > 0 ? Number(row.days) : cfg.days;
+        }
+        const chainExpiry = rootExpiry.getTime() + priorDays * 86400000;
+        if (chainExpiry > base.getTime()) base = new Date(chainExpiry);
+      } else {
+        let latest = licenseExpiry(prior.license);
+        for (const row of byId.values()) {
+          if (row.id === order.id || row.status !== 'paid' || renewalRoot(byId, row.id) !== root) continue;
+          const expiry = licenseExpiry(row.license);
+          if (expiry && (!latest || expiry.getTime() > latest.getTime())) latest = expiry;
+        }
+        if (latest && latest.getTime() > base.getTime()) base = latest;
       }
-      if (latest && latest.getTime() > base.getTime()) base = latest;
     }
   }
   order.license = licenseFor(order, cfg, now, base);
+  return order.license;
+}
+
+async function persistPaidOrder(cfg, order, now = new Date()) {
+  await saveOrder(cfg, order, now);
+  if (!order.license) {
+    await issueLicense(cfg, order, now);
+    await saveOrder(cfg, order, now);
+  }
   return order.license;
 }
 
@@ -614,8 +637,7 @@ async function handleYooKassa(event) {
     order.status = 'paid';
     order.payment_id = payment.id;
     order.paid_at = new Date().toISOString();
-    await issueLicense(cfg, order);
-    await saveOrder(cfg, order);
+    await persistPaidOrder(cfg, order);
     await deliverLicenseEmail(cfg, order);
     return response(200, { ok: true }, CORS_HEADERS);
   } catch (err) {
@@ -638,6 +660,7 @@ async function handleLicense(event) {
           '<body><h1>Заказ не найден</h1><p>Проверьте ссылку или напишите на почту поддержки.</p></body></html>'
       );
     }
+    if (order.status === 'paid' && !order.license) await persistPaidOrder(cfg, order);
     if (order.status !== 'paid' || !order.license) {
       return htmlResponse(
         200,
@@ -776,6 +799,7 @@ async function handleCryptoStatus(event) {
     const order = await loadOrder(cfg, id);
     if (!order) return response(404, { error: 'not_found' });
     if (order.status === 'paid') {
+      if (!order.license) await persistPaidOrder(cfg, order);
       if (!order.license_email_sent_at && licenseEmailConfigured()) await deliverLicenseEmail(cfg, order);
       return response(200, { status: 'paid', license: order.license || '' });
     }
@@ -812,8 +836,7 @@ async function handleCryptoStatus(event) {
     order.status = 'paid';
     order.payment_id = tx.transaction_id || '';
     order.paid_at = new Date().toISOString();
-    await issueLicense(cfg, order);
-    await saveOrder(cfg, order);
+    await persistPaidOrder(cfg, order);
     await deliverLicenseEmail(cfg, order);
     return response(200, { status: 'paid', license: order.license });
   } catch (err) {
@@ -923,8 +946,7 @@ async function confirmPendingCrypto() {
     order.status = 'paid';
     order.payment_id = tx.transaction_id || '';
     order.paid_at = new Date().toISOString();
-    await issueLicense(cfg, order);
-    await saveOrder(cfg, order);
+    await persistPaidOrder(cfg, order);
     await deliverLicenseEmail(cfg, order);
     paid += 1;
   }

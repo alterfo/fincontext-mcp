@@ -922,6 +922,141 @@ describe('crypto checkout', () => {
       const secondCheck = verifyLicense(secondBody.license, { publicKey: publicKeyPem });
       expect(secondCheck.valid).toBe(true);
       expect(secondCheck.payload.exp).toBe(firstCheck.payload.exp);
+
+      orders.get(buy.order).license.S = '';
+      const licensePage = await handler({
+        httpMethod: 'GET',
+        path: '/license',
+        queryStringParameters: { order: buy.order },
+      });
+      expect(licensePage.statusCode).toBe(200);
+      expect(licensePage.body).toContain('Оплата получена');
+      const recovered = JSON.parse(
+        (
+          await handler({
+            httpMethod: 'GET',
+            path: '/crypto/status',
+            queryStringParameters: { order: buy.order },
+          })
+        ).body
+      );
+      const recoveredCheck = verifyLicense(recovered.license, { publicKey: publicKeyPem });
+      expect(recoveredCheck.valid).toBe(true);
+      expect(recoveredCheck.payload.exp).toBe(firstCheck.payload.exp);
+    } finally {
+      fake.restore();
+      for (const key of Object.keys(env)) {
+        if (saved[key] === undefined) delete process.env[key];
+        else process.env[key] = saved[key];
+      }
+    }
+  });
+
+  test('two concurrent paid renewals from the same order keep both terms', async () => {
+    const { privateKeyPem, publicKeyPem } = generateKeyPair();
+    const env = {
+      CRYPTO_USDT_ADDRESS: 'TADDR',
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      ORDERS_YDB_DOCAPI: 'https://docapi.test/base',
+      LICENSE_PRIVATE_KEY: privateKeyPem,
+      LICENSE_PRICE: '49000.00',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+    const oldId = '44444444-4444-4444-8444-444444444444';
+    const created = new Date();
+    const oldLicense = licenseFor(
+      { email: 'renew@shop.ru' },
+      { days: 365, privateKey: privateKeyPem },
+      created
+    );
+    const oldExpirySec = Math.floor(licenseExpiry(oldLicense).getTime() / 1000);
+    const orders = new Map([
+      [
+        oldId,
+        orderItem({
+          id: oldId,
+          email: 'renew@shop.ru',
+          status: 'paid',
+          created_at: created.toISOString(),
+          paid_at: created.toISOString(),
+          amount: '49000.00',
+          method: 'crypto',
+          amount_usdt: '588.35',
+          payment_id: 'tx-old-concurrent-renewals',
+          license: oldLicense,
+        }),
+      ],
+    ]);
+    let transfers = [];
+    const fake = installHttps((call) => {
+      if (call.hostname === 'www.cbr-xml-daily.ru') {
+        return { status: 200, json: { Valute: { USD: { Value: 83.2852 } } } };
+      }
+      if (call.hostname === 'api.trongrid.io') {
+        return { status: 200, json: { data: transfers } };
+      }
+      if (call.hostname === 'docapi.test') {
+        const body = JSON.parse(call.body);
+        const target = String(call.headers['x-amz-target'] || '');
+        if (target.endsWith('.PutItem')) {
+          orders.set(body.Item.id.S, body.Item);
+          return { status: 200, json: {} };
+        }
+        if (target.endsWith('.GetItem')) {
+          const item = orders.get(body.Key.id.S);
+          return { status: 200, json: item ? { Item: item } : {} };
+        }
+        if (target.endsWith('.Scan')) {
+          return { status: 200, json: { Items: [...orders.values()] } };
+        }
+      }
+      return { status: 404, json: {} };
+    });
+    try {
+      const firstRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'renew@shop.ru', renewal_of: oldId }),
+      });
+      const secondRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'renew@shop.ru', renewal_of: oldId }),
+      });
+      expect(firstRes.statusCode).toBe(200);
+      expect(secondRes.statusCode).toBe(200);
+      const first = JSON.parse(firstRes.body);
+      const second = JSON.parse(secondRes.body);
+      expect(first.amount_usdt).not.toBe(second.amount_usdt);
+      transfers = [first, second].map((buy, index) => ({
+        to: 'TADDR',
+        type: 'Transfer',
+        value: String(Math.round(Number(buy.amount_usdt) * 1e6)),
+        transaction_id: 'tx-concurrent-renewal-' + index,
+        token_info: { address: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t' },
+      }));
+      const responses = await Promise.all(
+        [first, second].map((buy) =>
+          handler({
+            httpMethod: 'GET',
+            path: '/crypto/status',
+            queryStringParameters: { order: buy.order },
+          })
+        )
+      );
+      const expiries = responses.map((res) => {
+        const body = JSON.parse(res.body);
+        expect(body.status).toBe('paid');
+        const check = verifyLicense(body.license, { publicKey: publicKeyPem });
+        expect(check.valid).toBe(true);
+        return check.payload.exp;
+      });
+      expect(Math.max(...expiries)).toBe(oldExpirySec + 2 * 365 * 86400);
     } finally {
       fake.restore();
       for (const key of Object.keys(env)) {
