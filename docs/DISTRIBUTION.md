@@ -714,3 +714,12 @@ submission.
 - Live `/feed.xml` returned 200 with `application/rss+xml; charset=utf-8` and five items. All five titles and descriptions matched their live pages; the homepage advertises the feed.
 - Submitted the feed and all eleven pages with new discovery links to IndexNow. Both endpoints returned HTTP 200.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Answer reconciliation questions in the guide (2026-12-18 12:14Z)
+
+- Added four visible FAQ items to `/reconcile`: same-amount false matches, partial payments, unpaired operations and read-only behaviour.
+- The same questions and answers are in FAQPage JSON-LD inside the article. New tests require matching visible answers, unique questions and valid script placement.
+- Gate: 43 suites / 460 tests, lint and build passed.
+- Commit `db1b647`; deployed version `d4euju4c8ub12bbnhr5s`, created 12:14:17Z and ACTIVE. Live `/reconcile` returned 200 with all four visible answers, matching schema and `Cache-Control: no-store`.
+- Submitted `/reconcile` to IndexNow; both `api.indexnow.org` and `yandex.com` returned HTTP 200.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
