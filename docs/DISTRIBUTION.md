@@ -830,3 +830,12 @@ submission.
 - Live `/buy`, `/buy?plan=monthly`, `/calculator` and a contextual calculator all served the new links. Tracker-blocked Chrome at 390x844 clicked from the monthly checkout to the calculator, ran the example, and still saw the monthly plan first with the same source. Width and scrollWidth stayed 390; the checkout button bottom stayed at 818.203px.
 - IndexNow returned 200 for `/buy` and `/calculator` on both endpoints; sitemap lastmod is 2026-12-18.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Show both prices in the checkout description and clarify payment methods (2026-12-18 12:54Z)
+
+- `/buy` now builds its meta, OG and Twitter descriptions from the configured offers: 49 000 ₽ в год or 5 900 ₽ на 30 дней. Annual-only configurations mention only the annual price. The canonical URL stays `/buy`.
+- `/llms.txt` now says the public checkout accepts USDT (TRC-20) only and that YooKassa is optional in a self-hosted deployment. Existing prices and endpoint links are unchanged.
+- Gate: 45 suites / 478 tests, lint, build and whitespace checks passed. Feature commit `01bedff`; deployed version `d4erkqvc38jk13mrmm17`, created 12:54:01Z and ACTIVE.
+- Live default, monthly and renewal checkout variants served the same 151-character description in meta, OG and Twitter tags, with Product markup and canonical URL intact. `/llms.txt` served the payment clarification.
+- IndexNow returned 200 for `/buy` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- The learn rule about calculator result CTAs entering the DOM only after submit is committed as `d357b4c`.
