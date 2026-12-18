@@ -1,15 +1,32 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, formatRub, proMonthlyLink } = require('./buy-page');
+const { PAGE_CSS, pageMeta, formatRub, proMonthlyLink, publicBaseUrl } = require('./buy-page');
 
 function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
+  const title = 'Калькулятор кассового разрыва селлера — FinContext MCP';
+  const description =
+    'Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.';
+  const applicationLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Калькулятор кассового разрыва',
+    description,
+    url: `${publicBaseUrl()}/calculator`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    inLanguage: 'ru-RU',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'RUB' },
+    publisher: { '@type': 'Organization', name: 'FinContext MCP', url: `${publicBaseUrl()}/` },
+  }).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Калькулятор кассового разрыва селлера — FinContext MCP</title>
-${pageMeta('Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.', '/calculator', 'Калькулятор кассового разрыва селлера — FinContext MCP')}
+<title>${title}</title>
+${pageMeta(description, '/calculator', title)}
+<script type="application/ld+json">${applicationLd}</script>
 <style>${PAGE_CSS}
   input[type=number] { width: 100%; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }

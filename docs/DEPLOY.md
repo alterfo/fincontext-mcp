@@ -249,6 +249,7 @@ titles, descriptions and publication dates. Indexable pages advertise it with on
 source and deployed copy. The feed is separate from the sitemap and has no `/audit` entry.
 Article-marked guides switch Open Graph type to `article` and add `article:published_time` and
 `article:modified_time` as UTC midnight timestamps; other pages stay `website`.
+The calculator also publishes free `WebApplication` JSON-LD with category `FinanceApplication`.
 Every indexable page carries one meta description and one canonical URL built from
 `PUBLIC_BASE_URL`. The landing head also carries Open Graph and a Product JSON-LD with both
 offers, 49000 RUB/year and 5900 RUB for 30 days. Order-specific `/license` and `/pay` pages

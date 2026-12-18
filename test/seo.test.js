@@ -96,6 +96,23 @@ describe('search metadata', () => {
     expect(marked).toContain('<meta property="article:modified_time" content="2026-12-18T00:00:00.000Z">');
   });
 
+  test('calculator publishes free WebApplication structured data', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/calculator' });
+    const data = [...res.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .find((item) => item['@type'] === 'WebApplication');
+    expect(data).toBeDefined();
+    expect(data.name).toBe('Калькулятор кассового разрыва');
+    expect(data.description).toBe(res.body.match(/<meta name="description" content="([^"]*)"/)[1]);
+    expect(data.url).toBe(`${BASE}/calculator`);
+    expect(data.applicationCategory).toBe('FinanceApplication');
+    expect(data.isAccessibleForFree).toBe(true);
+    expect(data.inLanguage).toBe('ru-RU');
+    expect(data.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'RUB' });
+    expect(data.publisher.name).toBe('FinContext MCP');
+  });
+
+
   test.each(['/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/privacy'])(
     '%s has a social preview title, description and image',
     async (path) => {
