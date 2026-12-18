@@ -133,7 +133,19 @@ describe('search metadata', () => {
     expect(organization).toBeDefined();
     expect(organization.url).toBe(`${BASE}/about`);
     expect(organization.logo).toBe(`${BASE}/fincontext-icon.png`);
-    expect(organization.sameAs).toEqual(['https://github.com/alterfo/fincontext-mcp']);
+    expect(organization.sameAs).toEqual([
+      'https://github.com/alterfo/fincontext-mcp',
+      'https://habr.com/ru/articles/1121634/',
+      'https://habr.com/ru/articles/1121640/',
+      'https://vc.ru/life/3330711-kak-rasschitat-kassovyy-razryv-sellera',
+      'https://dev.to/amiwho/fincontext-mcp-a-self-hosted-mcp-server-for-russian-smb-cash-flow-4pn6',
+    ]);
+    expect(organization.founder).toEqual({
+      '@type': 'Person',
+      name: 'Олег Сидоркин',
+      url: 'https://oleg-sidorkin.ru/cv',
+      sameAs: ['https://github.com/alterfo'],
+    });
   });
 
 
