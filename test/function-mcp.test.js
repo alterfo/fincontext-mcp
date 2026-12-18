@@ -129,6 +129,18 @@ describe('MCP FaaS handler', () => {
     expect(js.headers['Content-Type']).toMatch(/javascript/);
   });
 
+  test('HEAD mirrors public GET routes but stays unavailable on order and metrics routes', async () => {
+    for (const path of ['/', '/buy', '/about', '/calculator', '/robots.txt', '/sitemap.xml', '/llms.txt', '/feed.xml']) {
+      const res = await handler({ httpMethod: 'HEAD', path });
+      expect(res.statusCode).toBe(200);
+      expect(res.headers['Content-Type']).toBeTruthy();
+    }
+    for (const path of ['/license', '/pay', '/stats', '/support/tickets', '/crypto/status']) {
+      const res = await handler({ httpMethod: 'HEAD', path });
+      expect(res.statusCode).toBe(405);
+    }
+  });
+
   test('GET / with a query string still serves the landing HTML', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/?utm=x' });
     expect(res.statusCode).toBe(200);

@@ -80,6 +80,15 @@ const HTML_HEADERS = {
 const INDEXNOW_KEY = 'e51652d33e564e8d502422b50d9e6c1c';
 const LEGACY_GATEWAY_HOST = 'd5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
 const SITEMAP_LASTMOD = '2026-12-18';
+const PUBLIC_HEAD_PATHS = new Set([
+  '/', '/styles.css', '/app.js', '/fincontext-icon.png', '/og-image.png', '/audit',
+  '/audit/styles.css', '/audit/app.js', '/audit/tokens.css', '/audit/components.css',
+  '/audit/fonts.css', '/tracker.js', '/audit/tracker.js', '/demo', '/buy',
+  '/cashgap', '/reconcile', '/calculator', '/prompts', '/about', '/connect',
+  '/tochka', '/moysklad', '/robots.txt', '/sitemap.xml', '/feed.xml', '/llms.txt',
+  `/${INDEXNOW_KEY}.txt`, '/privacy', '/support', '/.well-known/mcp.json',
+  '/.well-known/agent-discovery-board.txt',
+]);
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -1052,8 +1061,11 @@ module.exports.handler = async function handler(event, _context) {
     }
   }
 
-  const method = (event && event.httpMethod) || 'POST';
   const path = pathOf(event);
+  const requestedMethod = (event && event.httpMethod) || 'POST';
+  const method = requestedMethod === 'HEAD' && (PUBLIC_HEAD_PATHS.has(path) || path.startsWith('/audit/fonts/'))
+    ? 'GET'
+    : requestedMethod;
   const legacyRedirect = legacyHostRedirect(event, method, path);
   if (legacyRedirect) return legacyRedirect;
 
