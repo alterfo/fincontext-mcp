@@ -1012,3 +1012,10 @@ submission.
 - Final serving version `d4equvki35nbmphmfval` (mcp, 14:28:06.096Z, ACTIVE); sync version `d4e7c3g25kegifph1ucr`. Gate: 47 suites / 502 tests, lint, build, Terraform format and whitespace checks passed.
 - HTTPS serves a valid certificate for the requested hostname. All 14 pages returned 200 with their exact new canonical and no old hostname. `/demo/mcp` returned four tools and `/mcp` returned the two open tools. IndexNow accepted the 14 new sitemap URLs with 202 on all three endpoints.
 - Traffic stayed at 17 uniques and 20 pageviews. Orders stayed at 1 pending, 0 paid, revenue 0 ₽. New support tickets: 0. Rule commit `96bbac5` records that each rebuild changes Terraform's function `user_hash`. The goal remains active and unachieved.
+
+## Link the FinContext case to the live product site (2026-12-18 14:35Z)
+
+- The existing `/work/fincontext` case page on oleg-sidorkin.ru linked only the GitHub repo and still listed 1C as a current Pro feature. Added links to the product site and keyless demo, and removed 1C from that present-tense list; import from 1C remains only in the roadmap. Source commit `9cec935`.
+- Owner-site checks: 41 site/SEO tests passed and `SITE=pro npx vitepress build --outDir .vitepress/dist-pro` succeeded. Built HTML has both links and the corrected Pro sentence. GitHub Pages workflow `50316305031` completed successfully; Pages published for the source commit at 14:34:40Z, and the live page at 14:35:15Z serves the new links. Both destinations returned 200.
+- Traffic rose to 18 uniques and 21 pageviews: one new direct homepage visit. Paths: `/` 12/12, `/calculator` 5/5, `/buy` 2/2, `/demo` 2/2; sources: direct 10/10, habr.com 8/11. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0.
+- The learn pass at step 10142 recorded the HCL-regex, hostname-suffix, certificate/resolver and terraform-tfvars rules in commit `1c81969`. The goal remains active and unachieved.
