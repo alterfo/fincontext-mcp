@@ -50,6 +50,17 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> <a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo_result">Pro на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays, returnQuery)}</p>
 <p class="fine">Сначала короткая расшифровка, ниже — сырой JSON. Компания вымышленная, данные заморожены.</p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
+<section aria-labelledby="demo-examples">
+<h2 id="demo-examples">Что показывают четыре инструмента</h2>
+<p>Результаты сценария на 2 августа 2026 года:</p>
+<ul>
+  <li><code>get_cash_position</code> — остаток <strong>${formatRub(18000000)}</strong> на одном счёте Точки.</li>
+  <li><code>check_payment</code> — платёж <strong>${formatRub(3800000)}</strong> по документу 00003 <strong>найден</strong>, четыре совпадения.</li>
+  <li><code>reconcile</code> — <strong>6</strong> совпадений на <strong>${formatRub(32520000)}</strong>; одно частичное, две операции без пары.</li>
+  <li><code>cashgap_forecast</code> — <strong>разрыв 12 августа</strong> и дефицит <strong>${formatRub(10000000)}</strong> на горизонте 30 дней.</li>
+</ul>
+<p><a href="/cashgap" data-track="cta_cashgap_demo_examples">Как считается кассовый разрыв</a> · <a href="/reconcile" data-track="cta_reconcile_demo_examples">Как читать расхождения</a></p>
+</section>
 <h2 id="connect">Подключить демо к MCP-клиенту</h2>
 <p>Укажите URL <code>${escapeHtml(`${base}/demo/mcp`)}</code> как Streamable HTTP без заголовков. Для клиентов с JSON-конфигом скопируйте готовый блок.</p>
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
