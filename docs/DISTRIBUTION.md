@@ -1095,3 +1095,11 @@ submission.
 - After deploy, Chrome at 390×844 with the tracker blocked reports: heading 33.93px at 166–356px; demo 696–753px; annual 763–821px; monthly starts at 831px. Width is 390px throughout. Demo and annual checkout are now fully on the first screen.
 - Gate: 47 suites / 508 tests, lint and build passed. Commit `5021b92`. New mcp version `d4e7ma87e1p51hc64l97` and sync version `d4efjbus72b146t5on1a` are ACTIVE at 15:17:26Z. Post-apply Terraform plan: no changes.
 - Both `/styles.css` and `?v=5021b92` serve the new rules. Submitted `/` to IndexNow; all three endpoints returned 200 after the key URL check. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10642 found no new signals. The goal remains active and unachieved.
+
+## Balance the mobile headline and keep AI-агента intact (2026-12-18 15:20Z)
+
+- The 390px screenshot showed the h1 splitting `AI-` and `агента` across lines. Wrapped the phrase in `.nowrap` and added `text-wrap: balance` to the ≤620px heading rule. Wording is unchanged; desktop rules are unchanged.
+- Live Chrome at 390×844 with the tracker blocked: `headingSize=33.93px`, `headingTextWrap=balance`, `headingNowrap=true`, heading 166–356px. The demo and annual buttons remain at 696–753px and 763–821px; width 390px.
+- The calculator's first screen was also measured: its four inputs end at 633px and both actions sit at 649–699px. No calculator change was needed.
+- Gate: 47 suites / 508 tests, lint and build passed. Commit `e1a7946`. New mcp version `d4e7ekt5ctiqntl6hq6u` and sync version `d4e2t8ve8hnler06in8p` are ACTIVE at 15:19:52Z. Post-apply Terraform plan: no changes.
+- Both the plain and `?v=e1a7946` homepage/CSS variants serve the change. Submitted `/` to IndexNow; all three endpoints returned 200. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10684 found no new signals. The goal remains active and unachieved.
