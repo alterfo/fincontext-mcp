@@ -1191,3 +1191,12 @@ submission.
 - Live homepage HTML (plain and cache-busted) has no Google Fonts references. Chrome at 320, 360 and 390 px: zero Google font resources, `scrollWidth === clientWidth`, no overflowing text. The primary `Открыть демо без ключа` button remains fully above the fold at 320 px: 499–556 px.
 - IndexNow accepted `/` at api.indexnow.org, www.bing.com and yandex.com; all returned 200.
 - Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11175 found no new signals. The goal remains active and unachieved.
+
+## Add a 1200×630 Open Graph preview (2026-12-18 15:58Z)
+
+- Replaced the 400×400 icon with a purpose-built 1200×630 social card at `/og-image.png`. The card shows the product outcome for an AI agent and the current annual and monthly offers. It is 138,790 bytes and served by the gateway as `image/png`.
+- Every FinContext page using `pageMeta` now sets `summary_large_image`, `og:image:width=1200` and `og:image:height=630`. Article JSON-LD, the buy Product JSON-LD and the homepage Product JSON-LD use the preview. The favicon and organization logo remain the icon.
+- Gate: 47 suites / 509 tests, lint and build passed. Commit `3134a12`. New mcp version `d4ehd1p1p5d4i3sd70hg` and sync version `d4epja0sl42rjiv61jvd` are ACTIVE at 15:56:52Z. Post-apply Terraform plan: no changes.
+- Live checks: image HTTP 200, exact PNG hash, 1200×630 pixels. All 13 FinContext sitemap pages using `pageMeta` return 200 with the new preview metadata and no icon-based social preview. The remaining sitemap URL `/audit` is the separate Platform Maturity Audit page and was not changed.
+- IndexNow accepted the 13 changed pages plus `/og-image.png` at api.indexnow.org, www.bing.com and yandex.com; all returned 200.
+- Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11231 added no rule: the missing-proxy test failure is already documented, and the malformed sitemap tag extraction was corrected in the next command. The goal remains active and unachieved.
