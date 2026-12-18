@@ -461,3 +461,10 @@ submission.
 - Replaced the README's monthly price label pointing to the annual-default `/buy` with separate links for `?plan=annual` and `?plan=monthly` in the first-screen purchase line. Updated `llms-install.md` the same way and added assertions for both destinations.
 - Gate: 39 suites / 426 tests, lint, build. Public-doc commit `c967d6b`; guidance commit `bfbd1a5`. GitHub's default branch serves both direct links from the public README. Both live checkout URLs returned 200 and rendered distinct plan views. No function change and no deploy.
 - Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Support 0, orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽.
+
+## Syndicated claim correction and repository card (2026-12-18 01:03Z)
+
+- Web search found a phu.lt syndication of the older English dev.to article still claiming that Pro adds 1C and Kontur connectors and alerts, and quoting only the annual price. That connector claim is false for the current code. Account-based distribution is paused by the owner instruction, so the dev.to source and phu.lt copy were not edited.
+- Expanded the authoritative `/llms.txt` corrections block to name that obsolete 1C/Kontur claim explicitly; added the assertion. Gate: 39 suites / 426 tests, lint, build; feature commit `578112c`, guidance commit `53a2972`. Deployed version `d4eje3ckgmbt8l5d0ild` at 01:03:37Z; live `llms.txt` returned 200 with the correction. Both IndexNow endpoints returned 200 for `/llms.txt`.
+- Updated the public GitHub repository card to name the keyless demo and both licence prices: 49 000 ₽/year or 5 900 ₽/30 days. `gh repo view` returned the new description. Read-only leads scan: six old rows dated 2026-08-02, none with a message. Support 0. A `yc serverless function logs` read failed with rpc Unavailable, so no log conclusions were drawn.
+- Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽.
