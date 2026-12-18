@@ -51,6 +51,9 @@ describe('aprox landing', () => {
       .map((match) => JSON.parse(match[1]))
       .find((data) => data['@type'] === 'Product');
     expect(productLd.description).toBe(description);
+    expect(productLd.url).toBe('https://fincontext.oleg-sidorkin.ru/');
+    expect(productLd.brand).toEqual({ '@id': 'https://fincontext.oleg-sidorkin.ru/#organization' });
+    expect(productLd.sameAs).toEqual(['https://github.com/alterfo/fincontext-mcp']);
     expect(productLd.offers.map((offer) => offer.price)).toEqual(['5900', '49000']);
     expect(productLd.offers[0].url).toContain('/buy?plan=monthly');
     expect(home.body).toContain('<p class="lead">MCP-сервер для российского малого бизнеса.');
