@@ -131,6 +131,7 @@ describe('billing flow', () => {
       });
       expect(pendingPay.statusCode).toBe(302);
       expect(pendingPay.headers.Location).toBe(`/license?order=${buy.order}`);
+      expect(pendingPay.headers['Cache-Control']).toBe('no-store');
 
       const hookRes = await handler({
         httpMethod: 'POST',

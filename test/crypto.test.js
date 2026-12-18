@@ -212,6 +212,7 @@ describe('crypto checkout', () => {
 
       const redirect = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
       expect(redirect.statusCode).toBe(302);
+      expect(redirect.headers['Cache-Control']).toBe('no-store');
 
       const monthlyRes = await handler({
         httpMethod: 'POST',

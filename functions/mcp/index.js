@@ -797,10 +797,10 @@ async function handlePayPage(event) {
       );
     }
     if (order.status === 'paid') {
-      return { statusCode: 302, headers: { Location: `/license?order=${id}` }, body: '' };
+      return { statusCode: 302, headers: { Location: `/license?order=${id}`, 'Cache-Control': 'no-store' }, body: '' };
     }
     if (order.method !== 'crypto' || !order.amount_usdt) {
-      return { statusCode: 302, headers: { Location: `/license?order=${id}` }, body: '' };
+      return { statusCode: 302, headers: { Location: `/license?order=${id}`, 'Cache-Control': 'no-store' }, body: '' };
     }
     return htmlResponse(200, payPage(order, cryptoConfig()));
   } catch (err) {
