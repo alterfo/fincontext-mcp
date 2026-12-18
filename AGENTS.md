@@ -143,6 +143,9 @@ endpoint.
   two-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
 - Extend a renewal from the maximum expiry in its renewal chain, not only the order named by
   `renewal_of`. Paying again from an older order link must add a full term.
+- Exclude the order being issued from its own renewal-chain scan. A duplicate in-flight
+  confirmation can read its just-saved paid licence and add the same term again. Cover it with a
+  stale pending snapshot after the first confirmation.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 

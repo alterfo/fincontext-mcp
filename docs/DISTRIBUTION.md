@@ -544,3 +544,10 @@ submission.
 - Added the shared `FAVICON_TAG` to `pageMeta` and the three custom noindex heads: paid licence, pending licence and `/pay`. Every page now has exactly one icon link to the served PNG.
 - Gate: 39 suites / 429 tests, lint, build. Commit `c6ec499`. Deployed version `d4evdnephc636ugktfni` at 09:04:58Z, ACTIVE. Live audit: all 11 sitemap pages, `/pay` and pending `/license` returned 200 with one icon link and `Cache-Control: no-store`. The icon asset stayed 200.
 - Both IndexNow endpoints returned 200 for all 11 changed public URLs over HTTP/1.1. Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Exclude a renewal from counting its own saved licence (2026-12-18 09:08Z)
+
+- The round-144 chain scan introduced a duplicate-confirmation bug. If a second `/crypto/status` call arrived while the first was saving, it could read the order's own paid licence and add another term. The new deterministic test serves a stale pending snapshot after the first confirmation. Before the fix the second expiry was 365 days too long: expected `1860656880`, received `1892192880`.
+- `issueLicense` now skips the current order id when finding the maximum expiry in the renewal chain. The duplicate confirmation keeps the first confirmation's expiry.
+- Gate: 39 suites / 430 tests, lint, build. Commit `9081b1b`. Deployed version `d4emi0mpem2rgqobhans` at 09:08:25Z, ACTIVE. The fix is server-side only, so no public HTML changed and no IndexNow submission was needed. Production confirmation was not replayed because it would mutate the only pending smoke-test order.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
