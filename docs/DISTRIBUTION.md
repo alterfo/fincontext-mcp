@@ -1132,3 +1132,10 @@ submission.
 - Live after deploy: `/privacy` at 360 and 320 has scrollWidth equal to clientWidth, with no overflowing text. `/audit` at 320 has clientWidth=scrollWidth=320. The audit carousel remains inside its own horizontal scroller.
 - Gate: 47 suites / 509 tests, lint and build passed. Commit `b8bd528`. New mcp version `d4e6r360577p30vbpdjv` and sync version `d4emiilh4ofpu8ub31r4` are ACTIVE at 15:32:19Z. Post-apply Terraform plan: no changes.
 - Plain and cache-busted privacy HTML and audit CSS serve the fixes. Submitted `/privacy` and `/audit` to IndexNow; all three endpoints returned 200. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10832 found no new signals. The goal remains active and unachieved.
+
+## Reconfirm the mobile audit and resubmit the sitemap (2026-12-18 15:34Z)
+
+- Re-ran the full 14-page × 3-width audit against `?v=b8bd528`: 42 checks, 0 pages with page-level horizontal overflow.
+- Recorded the audit lesson in `AGENTS.md`: a document `scrollWidth` overshoot can come from text inside an in-bounds box, so check `el.scrollWidth > el.clientWidth` on leaf text elements as well as bounding boxes.
+- Built the IndexNow payload from the live sitemap after checking its host and 14-URL count. All three endpoints returned 200 for all 14 canonical URLs.
+- No production change. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.

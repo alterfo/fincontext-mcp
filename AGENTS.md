@@ -176,7 +176,8 @@ endpoint.
   `clientWidth === 390`. Mobile emulation can expand `innerWidth` to an overflowing layout width,
   so comparing to `innerWidth` alone hid a 679px demo overflow with `clientWidth` still 390.
   Chrome `--window-size=390` can crop a wider viewport; a table with horizontal scroll inside
-  `.table-wrap` is still page-safe.
+  `.table-wrap` is still page-safe. A document `scrollWidth` overshoot can come from text that
+  overflows inside an in-bounds box: check `el.scrollWidth > el.clientWidth` on leaf text elements too.
 - Put a class or id on the FAQ `<section>` before writing scoped `details` CSS; do not use the
   heading's id as a parent selector. Keep `aria-labelledby` pointing to the heading. A live CDP
   query found zero details because `#demo-faq` was only the `h2`, so the answer styles never applied.
