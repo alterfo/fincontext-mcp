@@ -168,11 +168,12 @@ const PAGE_CSS = `
 
 const BUY_MOBILE_CSS = `
   @media (max-width: 480px) {
-    main { padding-top: 20px; }
+    main { padding-top: 12px; }
     .brand { margin-bottom: 14px; }
     .lead { margin-bottom: 12px; }
     .price { margin-bottom: 10px; }
     .plan-options { margin: 12px 0; }
+    #buyForm button { margin-top: 8px; }
   }
 `;
 

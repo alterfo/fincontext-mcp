@@ -87,8 +87,9 @@ describe('buy page', () => {
   test('the narrow buy first screen compacts spacing above the pay button', () => {
     const html = buyPage('49000.00', 'Оплата в USDT (TRC-20). Сумма фиксируется по курсу ЦБ.');
     expect(html).toContain('@media (max-width: 480px) {');
-    expect(html).toContain('main { padding-top: 20px; }');
+    expect(html).toContain('main { padding-top: 12px; }');
     expect(html).toContain('.plan-options { margin: 12px 0; }');
+    expect(html).toContain('#buyForm button { margin-top: 8px; }');
   });
 
   test('buyPage remembers the last order and offers to resume it', () => {
