@@ -158,6 +158,47 @@ function buyFaqJsonLd() {
   return faqJsonLd(BUY_FAQ);
 }
 
+function buyProductJsonLd(price, plans = {}) {
+  const base = publicBaseUrl();
+  const offers = [];
+  const annualPrice = Number(price);
+  if (Number.isFinite(annualPrice) && annualPrice > 0) {
+    offers.push({
+      '@type': 'Offer',
+      name: 'Годовая лицензия — 12 месяцев',
+      price: String(annualPrice),
+      priceCurrency: 'RUB',
+      url: `${base}/buy`,
+      availability: 'https://schema.org/InStock',
+    });
+  }
+  const monthlyPrice = Number(plans.monthlyPrice);
+  const monthlyDays = Number(plans.monthlyDays) > 0 ? Math.round(Number(plans.monthlyDays)) : 30;
+  if (Number.isFinite(monthlyPrice) && monthlyPrice > 0) {
+    offers.push({
+      '@type': 'Offer',
+      name: `Месячная лицензия — ${monthlyDays} дней`,
+      price: String(monthlyPrice),
+      priceCurrency: 'RUB',
+      url: `${base}/buy?plan=monthly`,
+      availability: 'https://schema.org/InStock',
+    });
+  }
+  if (!offers.length) return '';
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'FinContext MCP Pro',
+    description:
+      'FinContext MCP Pro — лицензия на self-hosted MCP-сервер для российского малого бизнеса: прогноз кассового разрыва, сверка выписки с учётом и алерты.',
+    image: [`${base}/fincontext-icon.png`],
+    url: `${base}/buy`,
+    brand: { '@type': 'Brand', name: 'FinContext MCP' },
+    offers,
+  };
+  return `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`;
+}
+
 function formatRub(value) {
   const n = Number(value);
   if (!Number.isFinite(n)) return escapeHtml(value);
@@ -309,6 +350,7 @@ ${savingsNote}
 <h2>Вопросы перед покупкой</h2>
 ${buyFaqMarkup()}
 <script type="application/ld+json">${buyFaqJsonLd()}</script>
+${buyProductJsonLd(price, plans)}
 <p class="fine"><a href="/privacy" data-track="cta_privacy_buy">Политика конфиденциальности</a> · <a href="/support" data-track="cta_support_buy">Поддержка</a></p>
 </main>
 <script>

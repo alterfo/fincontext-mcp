@@ -147,6 +147,43 @@ describe('buy page', () => {
     expect(html).not.toContain('Контур');
   });
 
+  test('the checkout exposes both configured plan offers as Product JSON-LD', () => {
+    const html = buyPage('49000.00', '', '', { monthlyPrice: '5900.00', monthlyDays: 30 });
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]));
+    expect(blocks.map((ld) => ld['@type'])).toEqual(['FAQPage', 'Product']);
+    const product = blocks[1];
+    expect(product.name).toBe('FinContext MCP Pro');
+    expect(product.offers).toEqual([
+      {
+        '@type': 'Offer',
+        name: 'Годовая лицензия — 12 месяцев',
+        price: '49000',
+        priceCurrency: 'RUB',
+        url: 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy',
+        availability: 'https://schema.org/InStock',
+      },
+      {
+        '@type': 'Offer',
+        name: 'Месячная лицензия — 30 дней',
+        price: '5900',
+        priceCurrency: 'RUB',
+        url: 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=monthly',
+        availability: 'https://schema.org/InStock',
+      },
+    ]);
+    expect(product.image).toEqual([
+      'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/fincontext-icon.png',
+    ]);
+    const annualOnly = [
+      ...buyPage('49000.00').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+    ]
+      .map((match) => JSON.parse(match[1]))
+      .find((ld) => ld['@type'] === 'Product');
+    expect(annualOnly.offers).toHaveLength(1);
+    expect(annualOnly.offers[0].name).toBe('Годовая лицензия — 12 месяцев');
+  });
+
   test('the buy page offers a 30-day plan without changing the annual default', () => {
     const plans = { monthlyPrice: '5900.00', monthlyDays: 30 };
     const annual = buyPage('49000.00', 'Оплата в USDT (TRC-20).', '', {

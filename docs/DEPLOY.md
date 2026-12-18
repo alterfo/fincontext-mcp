@@ -149,9 +149,11 @@ renewal link in the calendar event. The browser creates the file locally; this p
 email and appears only when the reminder time is still in the future.
 The checkout page stores the last created order id in localStorage and offers a resume link
 to `/license?order=<id>` on the next visit.
-It also links the demo, privacy policy and support, and answers five questions inline:
+It also links the demo, privacy policy and support, and answers six questions inline:
 Pro tools, key delivery, no auto-renewal, and the self-hosted data boundary. The same
 questions and answers are emitted as `FAQPage` JSON-LD from one shared list.
+The checkout also emits `Product` JSON-LD with a `RUB` offer for each configured plan. The monthly
+offer is omitted when that plan is disabled; annual remains the default offer.
 An active key also offers `Продлить лицензию` at
 `/buy?renew=<order_id>&utm_source=license_renewal`. `POST /buy` accepts `renewal_of`
 only for an existing paid order with an expiry and stores it on the new order.
