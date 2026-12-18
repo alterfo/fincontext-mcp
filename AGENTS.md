@@ -56,6 +56,9 @@ endpoint.
   their pricing, connectors, or status.
 - Keep FAQPage JSON-LD in the visible FAQ body, not `<head>`. The metadata guard rejects
   Wildberries/Ozon there even inside a negative connector disclaimer.
+- `BUY_FAQ` drives both the visible `<details>` list and FAQPage JSON-LD in the same order.
+  When inserting or reordering a question, update the details count and every positional test
+  index together, and assert the new name at its actual index.
 - The homepage is the FinContext MCP page, not the old Aprox consulting offer. List only Tochka and
   MoySklad as connectors; do not restore Wildberries/Ozon/1C API claims, setup fees or retainers.
 - The homepage source is `landing-aprox/index.html`, copied to `functions/mcp/aprox-assets`.

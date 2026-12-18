@@ -566,3 +566,11 @@ submission.
 - Gate: 39 suites / 431 tests, lint, build. Commit `5e8c4c4`. Deployed version `d4efpi712rh6smqri55a` at 09:14:55Z, ACTIVE.
 - Live `/buy` contains the FAQ warning twice, in the visible answer and JSON-LD. At 390x844 all four buy variants keep the submit button inside the first screen: annual/renew at y=794 to 842, monthly at y=773 to 821; width 390. `/pay` is width 390, both copy buttons remain at y=658 to 770 and y=722 to 770, and the warning appears in the served HTML. Both IndexNow endpoints returned 200 for `/buy`.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Put the USDT fee warning above the copy buttons (2026-12-18 09:17Z)
+
+- After round 148 the screenshot at 390x844 showed the fee warning below the fold: users could copy amount and address without seeing it. Moved the one-transaction and fee-above-amount wording into the existing note directly above the copy buttons.
+- Kept the precise amount and rounding note below them. Added an assertion that the warning precedes `id="copy-amount"` in the served HTML.
+- Gate: 39 suites / 431 tests, lint, build. Commit `898ea9f`. Deployed version `d4enbu1qlquuc5u0jgte` at 09:17:26Z, ACTIVE.
+- At 390x844 the live page is width 390 with no overflow. The warning is visible before the buttons, which remain inside the first screen at y=700 to 748 and y=764 to 812. Live `/pay` is 200 no-store with the warning before the copy controls. No IndexNow because `/pay` is noindex and `/buy` did not change.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
