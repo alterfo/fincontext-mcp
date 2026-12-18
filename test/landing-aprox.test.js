@@ -151,6 +151,7 @@ describe('aprox landing', () => {
       .find((data) => data['@type'] === 'FAQPage');
     expect(faq.mainEntity).toHaveLength(8);
     expect(faq.mainEntity[6].name).toBe('Остаток считается по всем счетам?');
+    expect(faq.mainEntity[6].acceptedAnswer.text).toContain('Если резервный счёт подключён');
     expect(faq.mainEntity[7].name).toBe('Как оплатить лицензию?');
     expect(faq.mainEntity[7].acceptedAnswer.text).toContain('только USDT в сети Tron (TRC-20)');
     expect(home.body).toContain(
