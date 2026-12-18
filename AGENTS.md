@@ -193,6 +193,8 @@ endpoint.
   a wrong mapping authenticates as a garbage signature and YDB returns 403 `signature is invalid`.
   Load tfvars secret values with quoted-field `awk` into shell variables and never echo the
   assignment lines; an earlier name-only `grep` still printed the full values to the terminal.
+  Do not read these via `terraform console`: it returns `(sensitive value)`, which also leads to
+  YDB `AccessDeniedException`. Parse the quoted tfvars value directly instead.
 - Direct `signRequest` calls require `now: new Date()`; omitting it throws
   `Cannot read properties of undefined (reading 'toISOString')` inside `amzDate`.
 - Each bash call is a fresh shell, including for inline audit scripts. Re-read variables such as
