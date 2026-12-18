@@ -87,7 +87,7 @@ describe('analytics coverage', () => {
 
   test('every funnel link on every public content page carries a click event', async () => {
     const { handler } = require('../functions/mcp/index');
-    for (const pagePath of ['/', '/demo', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/buy', '/support', '/prompts', '/privacy']) {
+    for (const pagePath of ['/', '/about', '/demo', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/buy', '/support', '/prompts', '/privacy']) {
       const res = await handler({ httpMethod: 'GET', path: pagePath });
       const anchors = [...res.body.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
       const funnel = anchors.filter((a) =>

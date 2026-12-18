@@ -18,7 +18,7 @@ describe('search metadata', () => {
     else process.env.PUBLIC_BASE_URL = original;
   });
 
-  test.each(['/', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/prompts', '/privacy'])(
+  test.each(['/', '/about', '/audit', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/prompts', '/privacy'])(
     '%s has one description and one canonical URL',
     async (path) => {
       const res = await handler({ httpMethod: 'GET', path });
@@ -113,7 +113,7 @@ describe('search metadata', () => {
   });
 
 
-  test.each(['/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/prompts', '/privacy'])(
+  test.each(['/about', '/demo', '/buy', '/support', '/calculator', '/cashgap', '/reconcile', '/connect', '/tochka', '/moysklad', '/prompts', '/privacy'])(
     '%s has a social preview title, description and image',
     async (path) => {
       const res = await handler({ httpMethod: 'GET', path });

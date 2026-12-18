@@ -585,6 +585,17 @@ paths:
       responses:
         "200":
           description: Prompt library HTML page
+  /about:
+    get:
+      summary: About FinContext MCP and its current connector scope
+      operationId: aboutPage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: About page HTML
   /connect:
     get:
       summary: Cline and self-hosted MCP client setup guide
