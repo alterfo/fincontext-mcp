@@ -1139,3 +1139,10 @@ submission.
 - Recorded the audit lesson in `AGENTS.md`: a document `scrollWidth` overshoot can come from text inside an in-bounds box, so check `el.scrollWidth > el.clientWidth` on leaf text elements as well as bounding boxes.
 - Built the IndexNow payload from the live sitemap after checking its host and 14-URL count. All three endpoints returned 200 for all 14 canonical URLs.
 - No production change. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Correct the stale SkillFoxx claims for AI readers (2026-12-18 15:36Z)
+
+- Search surfaced `skillfoxx.ru/en/mcp/fincontext-mcp`, which lists an old "Repository checked" date and repeats the YooKassa, 1C and Kontur claims. It also calls the code proprietary and says Pro needs YooKassa. Its own "Not a fit" section correctly limits connectors to Tochka and MoySklad. The page has a `/en/submit?report=2092` link; nothing was submitted.
+- Added a dated correction to `/llms.txt`: the SkillFoxx listing repeats those claims, its scope is partly right, but the code is Apache-2.0 and public checkout is USDT-only. The site FAQ already answers both points.
+- Gate: 47 suites / 509 tests, lint and build passed. Commit `193b1cd`. New mcp version `d4et0ngrqumviu9p012h` and sync version `d4efsprcmm40iucdcfj3` are ACTIVE at 15:36:09Z. Post-apply Terraform plan: no changes. Both plain and cache-busted served llms.txt contain the correction.
+- Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10891 found no new signals. The goal remains active and unachieved.
