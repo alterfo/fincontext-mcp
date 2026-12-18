@@ -1074,3 +1074,10 @@ submission.
 - Gate: 47 suites / 507 tests, lint and build passed. Commit `e04825b`. New mcp version `d4eg216gtoehnd39bhpf` and sync version `d4ebrnq58bhravn9i5mq` are ACTIVE at 15:10:58Z. Post-apply Terraform plan: no changes.
 - Live `/connect` serves the new paragraph on both the query-free and `?v=e04825b` URLs with `no-store`. Headless Chrome at 390×844 with the tracker blocked: `innerWidth=clientWidth=scrollWidth=390`, the paragraph exists, and no code overflows. Submitted `/connect` to IndexNow; all three endpoints returned 200 after a 200 key URL check.
 - Traffic remains 20 uniques and 23 pageviews. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0. The learn pass at step 10552 found no new signals. The goal remains active and unachieved.
+
+## Scroll the demo result into view after a tool click (2026-12-18 15:13Z)
+
+- A tool click updated the explanation and JSON below the fold while `scrollY` stayed 0; a visitor could think the click did nothing. Manual clicks now scroll to the explanation after the response. The initial auto-loaded result does not scroll the page.
+- Gate: 47 suites / 507 tests, lint and build passed. Commit `6af79cd`. New mcp version `d4e4f4i99337o5ejht80` and sync version `d4epksgcppdcl5glp66a` are ACTIVE at 15:12:40Z. Post-apply Terraform plan: no changes.
+- Live `/demo` carries the marker on the plain and `?v=6af79cd` URLs with `no-store`. Headless Chrome at 390×844 with the tracker blocked: before the click `scrollY=0`, `meaningTop=713`, `outBottom=1522`; after `get_cash_position`, `scrollY=713`, `meaningTop=0`, `outBottom=809`, CTA top at 837 and bottom at 900. Widths are 390px. The full result is visible; the offer begins at the fold edge.
+- Submitted `/demo` to IndexNow; all three endpoints returned 200 after the key URL check. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10592 found no new signals. The goal remains active and unachieved.
