@@ -37,6 +37,7 @@ function payPage(order, info) {
 <p class="fine">Отправляйте только USDT в сети Tron (TRC-20). Перевод в другой сети не зачислится.</p>
 <p class="fine">Дробная часть суммы нужна, чтобы найти этот платёж. Отправьте ровно <strong>${amount} USDT</strong>, без округления, до 6 знаков после точки.</p>
 <p class="fine">Заказ <code>${escapeHtml(orderId)}</code>. Сохраните <a href="${licenseUrl}" data-track="pay_open_license">ссылку на страницу лицензии</a>: после подтверждения оплаты ключ появится там.</p>
+<p><button type="button" id="copy-license" data-track="pay_copy_license">Скопировать ссылку на заказ</button></p>
 <p><button type="button" id="check" data-track="pay_check">Проверить оплату</button></p>
 <p id="msg" class="msg" role="status"></p>
 <p class="fine">Платёж проверяется автоматически каждые 30 секунд. После подтверждения сети эта страница откроет лицензию. <a href="/support" data-track="pay_support">Поддержка</a></p>
@@ -53,6 +54,9 @@ ${COPY_HELPER}
   document.getElementById('copy').addEventListener('click', function () {
     var field = document.getElementById('address');
     copyText(field.value, field, 'Адрес скопирован.');
+  });
+  document.getElementById('copy-license').addEventListener('click', function () {
+    copyText(location.origin + '/license?order=' + encodeURIComponent(orderId), null, 'Ссылка на заказ скопирована. Сохраните её.');
   });
   function check() {
     fetch('/crypto/status?order=' + encodeURIComponent(orderId))

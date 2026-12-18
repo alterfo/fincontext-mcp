@@ -16,10 +16,12 @@ describe('checkout funnel events', () => {
     const html = payPage({ id: 'ord-1', amount_usdt: '500.00' }, { address: 'T-address' });
     expect(html).toContain('data-track="pay_copy_amount"');
     expect(html).toContain('data-track="pay_copy_address"');
+    expect(html).toContain('data-track="pay_copy_license"');
     expect(html).toContain('data-track="pay_check"');
     expect(html).toContain('data-track="pay_open_license"');
     expect(html).toContain("window.aproxTrack('pay_confirmed')");
     expect(html).toContain('if (window.aproxTrack) window.aproxTrack');
+    expect(html).toContain("copyText(location.origin + '/license?order=' + encodeURIComponent(orderId), null, 'Ссылка на заказ скопирована. Сохраните её.')");
     expect(html).toContain('Платёж проверяется автоматически каждые 30 секунд.');
     expect(html).toContain('После подтверждения сети эта страница откроет лицензию.');
     expect(html).toContain('setInterval(check, 30000)');
