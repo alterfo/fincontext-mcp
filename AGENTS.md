@@ -98,6 +98,10 @@ endpoint.
   copy. Keep them identical. Its `tokens.css`, `fonts.css`, `components.css` and `fonts/` are
   vendored from `../design-system`; refresh `tokens.css` and `components.css` from `dist/` when
   upstream changes.
+- Before tightening a CSP, enumerate every external stylesheet, font and script in all served
+  HTML, including `landing-aprox/index.html`. Exercise every page in Chrome and collect `Log.entryAdded`
+  CSP violations. A style-src that omitted Google Fonts blocked the homepage stylesheet; allow
+  `fonts.googleapis.com` in style-src and `fonts.gstatic.com` in font-src.
 
 ## Support
 
@@ -120,8 +124,9 @@ endpoint.
   Never print the `visitor` hash or the row `id`.
 - Keep the order-specific `/license?order=` link visible and copyable on `/pay`; the live
   environment can lack `LEAD_NOTIFY_FROM`, so the saved order link is an email-independent recovery path.
-- Headless-browser checks on the live site execute `/tracker.js` and add visit rows. Block
-  `/tracker.js` or separate those rows before reporting traffic; never present them as external visits.
+- Headless-browser checks on the live site execute `/tracker.js` and add visit rows. Block it in
+  CDP. If not blocked, delete only the distinct visitor groups matching the run's time window and
+  path/event shape, re-read stats, and never present those rows as external visits.
 - For a 390px layout check, use CDP `Emulation.setDeviceMetricsOverride` and require
   `document.documentElement.scrollWidth === document.documentElement.clientWidth` and
   `clientWidth === 390`. Mobile emulation can expand `innerWidth` to an overflowing layout width,

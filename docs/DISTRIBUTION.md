@@ -628,3 +628,11 @@ submission.
 - Live checks returned both headers on `/`, `/buy`, `/calculator`, `/pay`, `/license`, `/mcp` and the JSON-RPC ping. MCP preflight still returned `access-control-allow-origin: *` and the same allowed headers and methods.
 - `npm audit` reported 0 vulnerabilities for production and all dependencies; no package changes were needed.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Add a Content-Security-Policy for HTML pages (2026-12-18 09:34Z)
+
+- HTML responses now send a CSP limited to self, inline script and style, images from self or data, and the Google Fonts hosts. Other sources, objects, base changes, external form posts and framing are blocked. JSON responses keep no CSP.
+- Gate: 39 suites / 430 tests, lint, build. Commit `9b8558b`; version `d4e4r53dtoj7uqktnfdg` at 09:31:18Z. The first Chrome check caught that style-src blocked the homepage's `fonts.googleapis.com` stylesheet. Commit `45820c2` allowed the stylesheet and `fonts.gstatic.com`, then deployed `d4e3uuqlk4im6kaehu3c` at 09:32:30Z, ACTIVE.
+- Post-fix Chrome CDP visited all 11 public and order pages with zero CSP violations. The calculator example displayed its result, the demo loaded frozen data, the pay page showed its QR and amount, and the pending licence page loaded.
+- The same browser QA initially forgot to block `/tracker.js` and added 26 analytics rows from two temporary Chrome profiles. Checked the time window and path/event shape, deleted exactly those 26 rows, and verified the table returned to 29 rows and stats to 17 uniques / 20 pageviews. Those artifacts were not external visits; the repository rule now specifies this cleanup.
+- Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
