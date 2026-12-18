@@ -1225,3 +1225,10 @@ submission.
 - Re-encoded the favicon as a valid base64 SVG data URI on both copies of the homepage. Added `role="group"` to the checkout selector. New tests cover the encoded SVG and the role. Gate: 47 suites / 511 tests, lint and build passed. Commit `5f0ad86`.
 - New mcp version `d4efnjd366636s51gnok` and sync version `d4e0fa9ruk1h02nbfhap` are ACTIVE at 16:05:58Z. The cache-busted homepage and checkout were live after four polls; the Nu validator reported zero errors for both after the fix. Post-apply Terraform plan: no changes.
 - IndexNow accepted `/` and `/buy` at all three endpoints with HTTP 200. Traffic is now 22 uniques and 25 pageviews (direct 14, habr.com 8); orders remain 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Inspect the two engaged Habr sessions (2026-12-18 16:09Z)
+
+- Read the individual visit records, not only counters. Two Habr sessions came from article 1121640. At 04:22 the visitor opened `/calculator`, then tested all four demo tools. At 08:12 another visitor calculated a gap, clicked the annual purchase link, opened `/buy`, then opened `/demo`; the demo auto-loads `get_cash_position` without a click event.
+- No order or support ticket followed either session. At 16:06 two more direct homepage visits arrived from distinct visitor IDs. No user agent is recorded, so they cannot be classified as humans or crawlers. The counter now shows 22 uniques / 25 pageviews (direct 14, habr.com 8).
+- The funnel is working far enough to produce engaged sessions, but there is no evidence that a further copy change would solve the final step. No product change or deploy this round. Orders: 1 pending, 0 paid, 0 ₽. New support tickets: 0.
+- Learn pass found no new failure signal. The goal remains active and unachieved.
