@@ -1081,3 +1081,10 @@ submission.
 - Gate: 47 suites / 507 tests, lint and build passed. Commit `6af79cd`. New mcp version `d4e4f4i99337o5ejht80` and sync version `d4epksgcppdcl5glp66a` are ACTIVE at 15:12:40Z. Post-apply Terraform plan: no changes.
 - Live `/demo` carries the marker on the plain and `?v=6af79cd` URLs with `no-store`. Headless Chrome at 390×844 with the tracker blocked: before the click `scrollY=0`, `meaningTop=713`, `outBottom=1522`; after `get_cash_position`, `scrollY=713`, `meaningTop=0`, `outBottom=809`, CTA top at 837 and bottom at 900. Widths are 390px. The full result is visible; the offer begins at the fold edge.
 - Submitted `/demo` to IndexNow; all three endpoints returned 200 after the key URL check. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10592 found no new signals. The goal remains active and unachieved.
+
+## Return demo visitors to the tool buttons after a result (2026-12-18 15:15Z)
+
+- The new scroll to the result moved the four tool buttons off-screen. Added a `← Другие инструменты` link beneath the post-result offer, with `demo_back_to_tools` tracking, returning to `#demo-tools`.
+- Gate: 47 suites / 507 tests, lint and build passed. Commit `4b150f6`. New mcp version `d4ee8hnge05gn0ttqe2u` and sync version `d4ep9etaj5vka2h9mi79` are ACTIVE at 15:14:34Z. Post-apply Terraform plan: no changes.
+- Live `/demo` serves the back link on the plain and `?v=4b150f6` URLs. Chrome at 390×844 with the tracker blocked: the tool click scrolls to `scrollY=713`; clicking the back link lands at `scrollY=224`, and the last tool button ends at 429px inside the viewport. Widths remain 390px.
+- Resubmitted `/demo` to IndexNow; all three endpoints returned 200 after the key URL check. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10613 found no new signals. The goal remains active and unachieved.
