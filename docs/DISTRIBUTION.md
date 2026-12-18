@@ -558,3 +558,11 @@ submission.
 - `issueLicense` now adds the stored `days` of every other paid order in the same `renewal_of` tree to the root licence expiry. All confirmation paths first persist `status=paid` with `persistPaidOrder`, then issue and save the licence. Paid orders without a licence recover on `/license` or `/crypto/status`.
 - Gate: 39 suites / 431 tests, lint, build. Commit `e95b9b5`. Deployed version `d4e0ulorc85fn48njrid` at 09:12:16Z, ACTIVE. The change is server-side only, so no public HTML changed and no IndexNow submission was needed. Production confirmation was not replayed.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Warn USDT buyers about network fees and single-transaction payment (2026-12-18 09:15Z)
+
+- Payment matching requires one exact incoming transfer. The checkout and `/pay` did not explain that the network fee is paid on top, so a fee-short payment would stay pending.
+- Added one-transaction and fee-above-amount warnings to the `/pay` instruction and a sixth buy FAQ answer. The FAQ JSON-LD mirrors it.
+- Gate: 39 suites / 431 tests, lint, build. Commit `5e8c4c4`. Deployed version `d4efpi712rh6smqri55a` at 09:14:55Z, ACTIVE.
+- Live `/buy` contains the FAQ warning twice, in the visible answer and JSON-LD. At 390x844 all four buy variants keep the submit button inside the first screen: annual/renew at y=794 to 842, monthly at y=773 to 821; width 390. `/pay` is width 390, both copy buttons remain at y=658 to 770 and y=722 to 770, and the warning appears in the served HTML. Both IndexNow endpoints returned 200 for `/buy`.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.

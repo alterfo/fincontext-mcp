@@ -186,6 +186,9 @@ endpoint.
 - Payment configuration uses exact keys `crypto_usdt_address`, optional `crypto_trongrid_api_key`,
   `yookassa_shop_id` and `yookassa_secret_key`. A shortened name returns empty and falsely looks
   unconfigured; both payment providers are optional and presence checks must mask values.
+- USDT confirmation matches one exact incoming transfer amount. Tell buyers on `/pay` and in the
+  buy FAQ that the network fee is paid on top and the transfer must be one transaction; a
+  fee-short or split payment never matches.
 
 ## Yandex Cloud Function deploys
 
