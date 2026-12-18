@@ -84,6 +84,21 @@ describe('buy page', () => {
     expect(buyPage('60000.00')).toContain('Около 5 000 \u20bd в месяц');
   });
 
+  test('buy page description advertises both configured plan prices', () => {
+    const both = buyPage('49000.00', '', '', { monthlyPrice: '5900.00', monthlyDays: 30 });
+    expect(both).toContain(
+      '<meta name="description" content="Купить лицензию FinContext MCP Pro: 49 000 ₽ в год или 5 900 ₽ на 30 дней. Прогноз кассового разрыва, сверка и алерты; ключ после подтверждения оплаты.">'
+    );
+    expect(both).toContain(
+      '<meta property="og:description" content="Купить лицензию FinContext MCP Pro: 49 000 ₽ в год или 5 900 ₽ на 30 дней.'
+    );
+    const annualOnly = buyPage('49000.00');
+    expect(annualOnly).toContain(
+      '<meta name="description" content="Купить лицензию FinContext MCP Pro: 49 000 ₽ в год. Прогноз кассового разрыва, сверка и алерты; ключ после подтверждения оплаты.">'
+    );
+    expect(annualOnly).not.toContain('или 5 900 ₽');
+  });
+
   test('the annual plan compares its price with twelve configured monthly periods', () => {
     const annual = buyPage('49000.00', '', '', {
       monthlyPrice: '5900.00',

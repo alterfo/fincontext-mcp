@@ -322,13 +322,14 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
     selectedPlan === 'monthly'
       ? `${monthlyDays} дней — ${formatRub(plans.monthlyPrice)}`
       : `Год — ${formatRub(price)}`;
+  const metaDescription = `Купить лицензию FinContext MCP Pro: ${proOfferText(price, hasMonthly ? plans.monthlyPrice : '0', monthlyDays)}. Прогноз кассового разрыва, сверка и алерты; ключ после подтверждения оплаты.`;
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Купить лицензию — FinContext MCP Pro</title>
-${pageMeta('Купить лицензию FinContext MCP Pro: прогноз кассового разрыва с алертами и сверка. Оплата и выдача ключа на сайте.', '/buy', 'Купить лицензию — FinContext MCP Pro')}
+${pageMeta(metaDescription, '/buy', 'Купить лицензию — FinContext MCP Pro')}
 <style>${PAGE_CSS}${BUY_MOBILE_CSS}</style>
 </head>
 <body>

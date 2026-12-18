@@ -305,6 +305,7 @@ describe('seo routes', () => {
       expect(llms.body).toContain('https://example.test/demo');
       expect(llms.body).toContain('RUB/year; the key is issued after payment confirmation');
       expect(llms.body).toContain('Monthly plan: 5,900 RUB/month for 30 days, no auto-renewal');
+      expect(llms.body).toContain('Public checkout: USDT (TRC-20) only. YooKassa is optional in a self-hosted deployment.');
       expect(llms.body).toContain('https://example.test/buy?plan=monthly');
       expect(llms.body).toContain('https://example.test/reconcile');
       expect(llms.body).toContain('how many days the cash lasts when a marketplace payout is delayed');

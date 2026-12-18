@@ -929,6 +929,7 @@ function llmsTxt() {
     '- Implemented connectors: Tochka and MoySklad only. No 1C, Kontur, Wildberries or Ozon API connectors.',
     '- Code: Apache-2.0. Pro license unlocks reconcile, cashgap_forecast and alerts; get_cash_position and check_payment need no key.',
     '- Hosting: self-hosted in the customer Yandex Cloud. No managed production service.',
+    '- Public checkout: USDT (TRC-20) only. YooKassa is optional in a self-hosted deployment.',
     '',
     '## Corrections',
     '',
