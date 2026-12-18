@@ -47,6 +47,8 @@ describe('aprox landing', () => {
     expect(home.body).toContain(`<meta name="description" content="${description}" />`);
     expect(home.body).toContain(`<meta property="og:description" content="${description}" />`);
     expect(home.body).toContain(`<meta name="twitter:description" content="${description}" />`);
+    expect(home.body).not.toContain('fonts.googleapis.com');
+    expect(home.body).not.toContain('fonts.gstatic.com');
     const productLd = [...home.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1]))
       .find((data) => data['@type'] === 'Product');
