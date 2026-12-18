@@ -1288,3 +1288,11 @@ submission.
 - Gate: 47 suites / 514 tests, lint and build passed. New mcp version `d4ean6ik0hs6v8gmtdfh` and sync version `d4eukjuu2uns150h7v80` are ACTIVE at 16:31:05Z.
 - The pushed README raw URL contains the new section. Live `/llms.txt` showed the assumptions after five polls. IndexNow accepted all 14 sitemap URLs at all three endpoints with HTTP 200. Post-apply Terraform plan: no changes.
 - Traffic is 23 uniques / 26 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Lead with the monthly link in README and audit on-chain receipts (2026-12-18 16:34Z)
+
+- README and `llms-install.md` now list the 30-day purchase link before annual, matching the homepage and default calculator. `/buy` remains annual-first. Commit `9055a2f`.
+- Gate: 47 suites / 514 tests and lint passed. No build or deploy was needed because only repository documentation and tests changed.
+- The remote branch points at `9055a2f`, and the GitHub contents API serves the new README. `raw.githubusercontent.com` still served the previous link order through 12 cache-busted polls; do not use the lagging raw response to judge the push.
+- Audited the configured public wallet through TronGrid `GET /v1/accounts/<address>/transactions/trc20` for the official USDT contract, `only_to=true`, limit 200. The response was `success: true`, `count: 0`; no incoming USDT has reached the configured wallet, so no payment is missing a licence. Orders remain 1 pending, 0 paid, 0 ₽.
+- Traffic is 23 uniques / 26 pageviews. New support tickets 0. The goal remains active and unachieved.

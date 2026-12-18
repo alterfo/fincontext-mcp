@@ -217,6 +217,7 @@ endpoint.
   Keep annual as the `/buy` default, but show both plans as a visible two-card chooser above payment.
   Homepage paid CTAs put the 30-day plan first (primary in the MCP and licence blocks), and the
   default `/calculator` result is monthly-first; explicit `?plan=annual` keeps annual first.
+  `README.md` and `llms-install.md` also list the monthly purchase link before annual.
   An annual-only link must name only the annual price; do not reuse `proOfferText`'s mixed
   two-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
 - Compute a renewal from its chain root: root licence expiry plus the stored `days` of every other
@@ -238,6 +239,8 @@ endpoint.
 - Copy commit hashes, function version ids, IndexNow keys and other opaque ids directly from tool
   output or the config that serves them. A retyped IndexNow key returned 404, and a retyped commit
   id and made-up duration were caught only in the pre-commit diff check.
+- GitHub raw URLs can keep serving the old file after a push. Compare the remote branch commit and
+  fetch the file through the GitHub contents API before concluding the commit failed.
 - Do not mark the revenue goal blocked solely because account distribution is paused. The owner
   expects useful work to continue; his «давай делай мне деньги» was a direct resume. Call
   `update_goal` with `resume`, but do not treat that vague phrase as channel-specific permission.
