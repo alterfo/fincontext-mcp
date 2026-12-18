@@ -1296,3 +1296,11 @@ submission.
 - The remote branch points at `9055a2f`, and the GitHub contents API serves the new README. `raw.githubusercontent.com` still served the previous link order through 12 cache-busted polls; do not use the lagging raw response to judge the push.
 - Audited the configured public wallet through TronGrid `GET /v1/accounts/<address>/transactions/trc20` for the official USDT contract, `only_to=true`, limit 200. The response was `success: true`, `count: 0`; no incoming USDT has reached the configured wallet, so no payment is missing a licence. Orders remain 1 pending, 0 paid, 0 ₽.
 - Traffic is 23 uniques / 26 pageviews. New support tickets 0. The goal remains active and unachieved.
+
+## Stop promising key delivery by email at checkout (2026-12-18 16:40Z)
+
+- Terraform evaluated `var.lead_notify_from == ""` as `true`, so live checkout cannot send the key by email. The buy label now says `Email для связи по заказу`, and the hint is `Без рекламных рассылок.`. The page already says the key appears after payment. Commit `77f3065`.
+- Checked 390x844 in CDP: the longer hint pushed the submit bottom to 875–876px. The final one-line hint keeps default 840px, monthly 840px, annual renewal 841px and monthly renewal 841px, with no horizontal overflow. The old copy measured 840–841px.
+- Gate: 47 suites / 514 tests, lint and build passed. New mcp version `d4encr9mq0m66l0v56h9` and sync version `d4ei076oardi0uqm5hp0` are ACTIVE at 16:38:42Z. Live default, monthly and renewal `/buy` pages carry the corrected copy; Terraform post-apply plan reports no changes.
+- IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. `/crypto/status` for the pending order returned `pending` with no error. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽.
+- Traffic is 23 uniques / 26 pageviews. New support tickets 0. The goal remains active and unachieved.

@@ -220,6 +220,10 @@ endpoint.
   `README.md` and `llms-install.md` also list the monthly purchase link before annual.
   An annual-only link must name only the annual price; do not reuse `proOfferText`'s mixed
   two-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
+- Check `licenseEmailConfigured` and `var.lead_notify_from` before copy says email delivers the
+  key. The current deployment has the sender empty: label the field `Email для связи по заказу`,
+  and let the post-payment page deliver the key. Keep the email hint one line
+  (`Без рекламных рассылок.`); an extra line pushed the 390x844 submit button from 840–841 to 857+.
 - Compute a renewal from its chain root: root licence expiry plus the stored `days` of every other
   paid order in the same `renewal_of` tree. Do not trust only the named prior or a child's expiry.
   Persist the paid marker before the scan so concurrent paid renewals both count, and exclude the
