@@ -197,8 +197,12 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
   const termLead = selectedPlan === 'monthly' ? `на ${monthlyDays} дней` : 'на 12 месяцев';
   const termNote =
     selectedPlan === 'monthly'
-      ? `Оплата раз в ${monthlyDays} дней, без автосписания.`
-      : `Около ${formatRub(Number(price) / 12)} в месяц при годовой оплате. Платёж один раз в год.`;
+      ? renewal
+        ? `При активной лицензии новый срок добавится к ней. Оплата раз в ${monthlyDays} дней, без автосписания.`
+        : `Оплата раз в ${monthlyDays} дней, без автосписания.`
+      : renewal
+        ? `При активной лицензии новый срок добавится к ней. Около ${formatRub(Number(price) / 12)} в месяц, платёж раз в год.`
+        : `Около ${formatRub(Number(price) / 12)} в месяц при годовой оплате. Платёж один раз в год.`;
   const altPlan = selectedPlan === 'monthly' ? 'annual' : 'monthly';
   const altParams = new URLSearchParams();
   altParams.set('plan', altPlan);
@@ -237,7 +241,6 @@ ${pageMeta('Купить лицензию FinContext MCP Pro: прогноз к�
 ${hasMonthly ? `<div class="plan-options" aria-label="Выбор тарифа"><div class="plan-option plan-current" aria-current="true"><span>Выбранный тариф</span><strong>${escapeHtml(currentLabel)}</strong></div><a class="plan-option" href="${escapeHtml(altHref)}" data-track="buy_switch_plan">${escapeHtml(altLabel)}</a></div>` : ''}
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 ${cryptoPaymentSteps(paymentNote)}
-${renewal ? `<p class="fine">Если текущая лицензия ещё действует, новый срок добавится к ней.</p>` : ''}
 <form id="buyForm">
 <input type="hidden" id="renewal" value="${escapeHtml(renewal)}">
 <input type="hidden" id="plan" value="${selectedPlan}">

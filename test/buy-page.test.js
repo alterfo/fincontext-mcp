@@ -212,7 +212,16 @@ describe('buy page', () => {
     const html = buyPage('49000.00', '', 'ord-123');
     expect(html).toContain('id="renewal" value="ord-123"');
     expect(html).toContain('renewal_of: document.getElementById');
-    expect(html).toContain('новый срок добавится к ней');
+    expect(html).toContain('При активной лицензии новый срок добавится к ней. Около 4 083');
+    expect(html).not.toContain('Если текущая лицензия ещё действует');
+    expect((html.match(/новый срок добавится/g) || []).length).toBe(1);
+    const monthly = buyPage('49000.00', '', 'ord-123', {
+      monthlyPrice: '5900.00',
+      monthlyDays: 30,
+      selectedPlan: 'monthly',
+    });
+    expect(monthly).toContain('При активной лицензии новый срок добавится к ней. Оплата раз в 30 дней, без автосписания.');
+    expect((monthly.match(/новый срок добавится/g) || []).length).toBe(1);
   });
 
   test('paid licence offers a link copy and a downloadable key backup', () => {
