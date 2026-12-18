@@ -293,6 +293,9 @@ endpoint.
 - The Yandex provider prints `Failed to create version` as a warning and still reports
   `Apply complete`. Treat `Error while requesting API to create version` as a failed deploy: fix it,
   re-apply and verify the live endpoint.
+- Each `npm run build` rewrites the function archives and changes Terraform's `user_hash` even
+  without source edits. Run the last build before the final `terraform apply`; a later build leaves
+  pending function versions. Check `terraform plan` and apply again when needed.
 - The API Gateway can keep serving the previous HTML for more than 2 minutes after `Apply complete`.
   Re-poll the live URL (or `yc serverless function invoke fincontext-mcp --data '{"httpMethod":"GET","path":"/"}'`)
   before concluding the deploy failed. Re-poll each query variant separately: new `/buy` did not
