@@ -812,3 +812,12 @@ submission.
 - Live `/buy`, `/buy?plan=monthly`, `/demo?from=buy&plan=monthly` and `/demo` returned the expected variants. At 390x844 the return block stayed above the tools, the page had scrollWidth 390, and the monthly checkout submit button bottom stayed at 818.203px.
 - IndexNow returned 200 for `/buy` and `/demo` on both endpoints; sitemap lastmod is 2026-12-18.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Answer demo questions in the page and structured data (2026-12-18 12:47Z)
+
+- `/demo` now has four visible questions: whether the demo uses real bank data, whether it needs a key, how to connect it to an MCP client, and what follows the demo. The answers explain the frozen data, the free demo endpoint, and the Pro licence boundary.
+- A `FAQPage` JSON-LD block mirrors the same four answers. Tests pin the visible details to the schema and require the block inside the page body. The demo URL in the answer comes from `PUBLIC_BASE_URL`.
+- Gate: 45 suites / 477 tests, lint, build and whitespace checks passed. Feature commits `2822e03` and `bded99b`; final deployed version `d4eg2p2ou7p7mlp6l89l`, created 12:46:07Z and ACTIVE.
+- Live `/demo` and `/demo?from=buy&plan=monthly` serve the FAQ. The first CDP check caught that the CSS selector hit the `h2` instead of the section; the fix scoped it to `.demo-faq`. With all four answers opened at 390x844, scrollWidth was 390, the widest answer paragraph was 342, and the plan-return block remained.
+- IndexNow returned 200 for `/demo` on both endpoints; sitemap lastmod is 2026-12-18.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
