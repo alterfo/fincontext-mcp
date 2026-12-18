@@ -1,7 +1,7 @@
 'use strict';
 
 const qrcode = require('qrcode-generator');
-const { PAGE_CSS, escapeHtml, COPY_HELPER } = require('./buy-page');
+const { PAGE_CSS, escapeHtml, FAVICON_TAG, COPY_HELPER } = require('./buy-page');
 
 function addressQr(address) {
   const qr = qrcode(0, 'M');
@@ -23,6 +23,7 @@ function payPage(order, info) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оплата лицензии — FinContext MCP Pro</title>
 <meta name="robots" content="noindex, nofollow">
+${FAVICON_TAG}
 <style>${PAGE_CSS} .qr { display: inline-block; margin: 14px 0; padding: 8px; border-radius: 12px; background: #fff; } .qr svg { display: block; width: 180px; height: 180px; }</style>
 </head>
 <body>

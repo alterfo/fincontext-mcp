@@ -10,6 +10,8 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
+const FAVICON_TAG = '<link rel="icon" href="/fincontext-icon.png" type="image/png">';
+
 const FALLBACK_PUBLIC_BASE_URL = 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
 
 function publicBaseUrl() {
@@ -22,6 +24,7 @@ function pageMeta(description, path, title = '') {
   const image = escapeHtml(`${base}/fincontext-icon.png`);
   const lines = [
     `<meta name="description" content="${escapeHtml(description)}">`,
+    FAVICON_TAG,
     `<link rel="canonical" href="${url}">`,
     '<meta property="og:type" content="website">',
   ];
@@ -369,6 +372,7 @@ function licensePage(info) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ключ FinContext MCP Pro</title>
 <meta name="robots" content="noindex, nofollow">
+${FAVICON_TAG}
 <style>${PAGE_CSS}</style>
 </head>
 <body>
@@ -455,6 +459,7 @@ if (reminderButton) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ожидаем оплату — FinContext MCP Pro</title>
 <meta name="robots" content="noindex, nofollow">
+${FAVICON_TAG}
 <style>${PAGE_CSS}</style>
 </head>
 <body>
@@ -488,6 +493,7 @@ module.exports = {
   proOfferText,
   proMonthlyLink,
   escapeHtml,
+  FAVICON_TAG,
   pageMeta,
   publicBaseUrl,
   PAGE_CSS,

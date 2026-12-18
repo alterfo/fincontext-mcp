@@ -24,6 +24,7 @@ describe('search metadata', () => {
       const res = await handler({ httpMethod: 'GET', path });
       expect(res.statusCode).toBe(200);
       expect(res.body.match(/<meta name="description"/g)).toHaveLength(1);
+      expect(res.body.match(/<link rel="icon" /g)).toHaveLength(1);
       expect(res.body).toContain(`<link rel="canonical" href="${BASE}${path}"`);
       expect(res.body.match(/<link rel="canonical"/g)).toHaveLength(1);
     }
@@ -38,6 +39,7 @@ describe('search metadata', () => {
     expect(html).toContain('<meta property="og:description" content="Текст &quot;в кавычках&quot;">');
     expect(html).toContain('<meta property="og:url" content="https://shop.example/buy">');
     expect(html).toContain('<meta property="og:image" content="https://shop.example/fincontext-icon.png">');
+    expect(html).toContain('<link rel="icon" href="/fincontext-icon.png" type="image/png">');
   });
 
   test.each(['/demo', '/buy', '/support', '/calculator', '/cashgap', '/connect', '/tochka', '/moysklad', '/privacy'])(
@@ -64,6 +66,7 @@ describe('search metadata', () => {
     const pay = payPage({ id, amount_usdt: '588.35' }, { address: 'TADDR' });
     for (const html of [paid, pending, pay]) {
       expect(html).toContain('<meta name="robots" content="noindex, nofollow">');
+      expect(html.match(/<link rel="icon" /g)).toHaveLength(1);
     }
   });
 });
