@@ -13,7 +13,7 @@ tags:
 Use when the user asks about a Russian company's money: "сколько денег на счетах", "пришёл ли платёж", "сойдётся ли выписка с учётом", "хватит ли денег до конца месяца".
 
 The public FinContext MCP demo endpoint is Streamable HTTP at
-`https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp`.
+`https://fincontext.oleg-sidorkin.ru/demo/mcp`.
 It returns frozen sample data, not a real company's data, and unlocks all four tools without a key.
 For real cash data, deploy the server from this repository with Terraform; your own endpoint exposes
 the same tools.
@@ -35,7 +35,7 @@ the same tools.
 - Include `as_of` and surface the `warnings` list (pending/hold lines, excluded currencies).
 - For `check_payment`, report `status` (`found`, `pending`, `not_found`) and the explanation; name the matching fields.
 - For `cashgap_forecast`, repeat `scenario` and the assumptions; do not drop them. `first_gap_date` is the first negative day. `deficit_amount` is the deepest shortfall; `max_deficit_date` is the first day the balance reaches it, not necessarily the first gap date.
-- If a tool says the Pro licence is required, point to `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy`.
+- If a tool says the Pro licence is required, point to `https://fincontext.oleg-sidorkin.ru/buy`.
 
 ## Example prompts
 

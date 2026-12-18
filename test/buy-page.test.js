@@ -223,7 +223,7 @@ describe('buy page', () => {
         name: 'Годовая лицензия — 12 месяцев',
         price: '49000',
         priceCurrency: 'RUB',
-        url: 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy',
+        url: 'https://fincontext.oleg-sidorkin.ru/buy',
         availability: 'https://schema.org/InStock',
       },
       {
@@ -231,12 +231,12 @@ describe('buy page', () => {
         name: 'Месячная лицензия — 30 дней',
         price: '5900',
         priceCurrency: 'RUB',
-        url: 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=monthly',
+        url: 'https://fincontext.oleg-sidorkin.ru/buy?plan=monthly',
         availability: 'https://schema.org/InStock',
       },
     ]);
     expect(product.image).toEqual([
-      'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/fincontext-icon.png',
+      'https://fincontext.oleg-sidorkin.ru/fincontext-icon.png',
     ]);
     const annualOnly = [
       ...buyPage('49000.00').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
@@ -422,7 +422,7 @@ describe('buy page', () => {
     expect(html).toContain('https://YOUR_API_GATEWAY.apigw.yandexcloud.net/mcp');
     expect(html).toContain('terraform output -raw mcp_endpoint');
     expect(html).toContain('Публичный <code>/mcp</code> на этом сайте не содержит данных вашей компании.');
-    expect(html).not.toContain('https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp');
+    expect(html).not.toContain('https://fincontext.oleg-sidorkin.ru/mcp');
     expect(html).toContain('FINCONTEXT_PRO_KEY');
   });
 

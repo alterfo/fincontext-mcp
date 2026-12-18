@@ -8,8 +8,8 @@
     "name": "alterfo",
     "url": "https://github.com/alterfo"
   },
-  "homepage": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/",
+  "homepage": "https://fincontext.oleg-sidorkin.ru/",
   "repository": "https://github.com/alterfo/fincontext-mcp",
-  "privacyPolicyUrl": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/privacy",
+  "privacyPolicyUrl": "https://fincontext.oleg-sidorkin.ru/privacy",
   "keywords": ["mcp", "fintech", "cash-position", "reconciliation", "cash-gap", "yandex-cloud", "smb"]
 }

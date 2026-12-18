@@ -65,7 +65,7 @@ async function handleToolsCall(id, params, context) {
   ) {
     const upgradeUrl =
       context.upgradeUrl ||
-      'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?utm_source=mcp_upgrade';
+      'https://fincontext.oleg-sidorkin.ru/buy?utm_source=mcp_upgrade';
     const monthlyUpgradeUrl =
       context.monthlyUpgradeUrl || upgradeUrl.replace('/buy?', '/buy?plan=monthly&');
     return makeError(

@@ -98,7 +98,10 @@ the API Gateway. The default `*.apigw.yandexcloud.net` hostname remains availabl
    `<certificate-id>.cm.yandexcloud.net.`. Do not also add the TXT challenge:
    both records conflict.
 3. Wait for the certificate status to become `ISSUED`. The check can take hours.
-   Then run `terraform apply` to attach `custom_domains` to the gateway.
+   Add the routing record at the same DNS provider:
+   `<hostname> CNAME <api_gateway_domain>.` Use `terraform output -raw
+   api_gateway_domain` to read the service domain. Then run `terraform apply` to
+   attach `custom_domains` to the gateway. Wait for the hostname to resolve.
 4. Set `public_base_url = "https://<hostname>"` and run `terraform apply` again.
    This switches canonical URLs, sitemap links, emails and Buy return URLs.
 5. Verify `dig CNAME _acme-challenge.<subdomain>`, then check that HTTPS serves

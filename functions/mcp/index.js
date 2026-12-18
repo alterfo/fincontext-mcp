@@ -355,7 +355,7 @@ function pathOf(event) {
 }
 
 function publicBaseUrl() {
-  return siteBaseUrl() || 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
+  return siteBaseUrl() || 'https://fincontext.oleg-sidorkin.ru';
 }
 
 function buildContext(event) {

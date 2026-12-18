@@ -10,7 +10,7 @@ describe('client connection guide', () => {
     expect(res.headers['Content-Type']).toMatch(/text\/html/);
     expect(res.body).toContain('<title>Подключить FinContext MCP к Cline — инструкция</title>');
     expect(res.body).toContain('MCP Servers → Add Server → Remote (Streamable HTTP)');
-    expect(res.body).toContain('https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp');
+    expect(res.body).toContain('https://fincontext.oleg-sidorkin.ru/demo/mcp');
     expect(res.body).toContain('streamableHttp');
     expect(res.body).toContain('tools/list');
     expect(res.body).toContain('FINCONTEXT_PRO_KEY');

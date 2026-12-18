@@ -1,7 +1,7 @@
 {
   "author": "alterfo",
   "authorUrl": "https://github.com/alterfo",
-  "cloudEndpoint": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp",
+  "cloudEndpoint": "https://fincontext.oleg-sidorkin.ru/demo/mcp",
   "description": "Frozen demo of FinContext MCP for Russian SMB finance: cash position, payment check, reconciliation and cash-gap forecast. Self-host for live data.",
   "homepage": "https://github.com/alterfo/fincontext-mcp",
   "identifier": "alterfo-fincontext-mcp",

@@ -4,7 +4,7 @@ const { handler } = require('../functions/mcp/index');
 const { pageMeta, licensePage } = require('../src/buy-page');
 const { payPage } = require('../src/pay-page');
 
-const BASE = 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
+const BASE = 'https://fincontext.oleg-sidorkin.ru';
 
 describe('search metadata', () => {
   const original = process.env.PUBLIC_BASE_URL;

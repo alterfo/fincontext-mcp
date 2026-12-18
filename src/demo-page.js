@@ -38,7 +38,7 @@ function demoFaq(base) {
 }
 
 function demoPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, context = {}) {
-  const base = (process.env.PUBLIC_BASE_URL || 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net').replace(/\/+$/, '');
+  const base = (process.env.PUBLIC_BASE_URL || 'https://fincontext.oleg-sidorkin.ru').replace(/\/+$/, '');
   const faq = demoFaq(base);
   const renewal = /^[0-9a-f-]{36}$/i.test(context.renew || '') ? context.renew : '';
   const returnParams = new URLSearchParams();

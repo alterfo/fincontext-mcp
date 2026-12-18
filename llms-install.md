@@ -1,7 +1,7 @@
 # FinContext MCP — install instructions for Cline
 
 FinContext MCP gives an AI agent a consolidated view of a Russian SMB's money: live cash across bank accounts, payment status, statement reconciliation and a cash-gap forecast.
-To estimate a marketplace payout cash gap without installing anything, use the free calculator: https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/calculator.
+To estimate a marketplace payout cash gap without installing anything, use the free calculator: https://fincontext.oleg-sidorkin.ru/calculator.
 
 ## Option 1 — try the demo endpoint (no setup)
 
@@ -9,7 +9,7 @@ The public demo endpoint is a Streamable HTTP MCP server. It exposes all four to
 
 1. In Cline open **MCP Servers → Add Server → Remote (Streamable HTTP)**.
 2. Name: `fincontext`.
-3. URL: `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp`
+3. URL: `https://fincontext.oleg-sidorkin.ru/demo/mcp`
 4. Leave headers empty. Save, then ask Cline to call `get_cash_position` and `check_payment`.
 
 Equivalent JSON for clients that use an `mcpServers` file:
@@ -19,7 +19,7 @@ Equivalent JSON for clients that use an `mcpServers` file:
   "mcpServers": {
     "fincontext": {
       "type": "streamableHttp",
-      "url": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp"
+      "url": "https://fincontext.oleg-sidorkin.ru/demo/mcp"
     }
   }
 }
@@ -52,7 +52,7 @@ Set the paid key as `FINCONTEXT_PRO_KEY` in the function environment, or send it
 
 ## Links
 
-- Homepage: <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/>
-- Buy a Pro license: [annual — 49 000 ₽](https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=annual) · [30 days — 5 900 ₽](https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy?plan=monthly)
-- Support: <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/support> · osidorkin85@gmail.com
-- Privacy: <https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/privacy>
+- Homepage: <https://fincontext.oleg-sidorkin.ru/>
+- Buy a Pro license: [annual — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual) · [30 days — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly)
+- Support: <https://fincontext.oleg-sidorkin.ru/support> · osidorkin85@gmail.com
+- Privacy: <https://fincontext.oleg-sidorkin.ru/privacy>

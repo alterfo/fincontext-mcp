@@ -5,7 +5,7 @@
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "fincontext": {
-      "httpUrl": "https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/demo/mcp"
+      "httpUrl": "https://fincontext.oleg-sidorkin.ru/demo/mcp"
     }
   }
 }

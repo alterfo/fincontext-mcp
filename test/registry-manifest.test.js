@@ -46,8 +46,8 @@ describe('other public demo manifests', () => {
 
   test('the shipped skill uses the demo endpoint and tells agents its data is frozen', () => {
     const skill = fs.readFileSync(path.join(root, 'skills/fincontext-cash-control/SKILL.md'), 'utf8');
-    expect(skill).toContain('kocrdvxt.apigw.yandexcloud.net/demo/mcp');
-    expect(skill).not.toContain('kocrdvxt.apigw.yandexcloud.net/mcp');
+    expect(skill).toContain('fincontext.oleg-sidorkin.ru/demo/mcp');
+    expect(skill).not.toContain('fincontext.oleg-sidorkin.ru/mcp');
     expect(skill).toContain('demo: true');
     expect(skill).toContain('frozen sample data');
   });

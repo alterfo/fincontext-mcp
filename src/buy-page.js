@@ -12,7 +12,7 @@ function escapeHtml(value) {
 
 const FAVICON_TAG = '<link rel="icon" href="/fincontext-icon.png" type="image/png">';
 
-const FALLBACK_PUBLIC_BASE_URL = 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
+const FALLBACK_PUBLIC_BASE_URL = 'https://fincontext.oleg-sidorkin.ru';
 const REPOSITORY_URL = 'https://github.com/alterfo/fincontext-mcp';
 
 function publicBaseUrl() {
