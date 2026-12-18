@@ -49,4 +49,27 @@ describe('server-rendered demo examples', () => {
     expect(formatRub(forecast.gap.deficit_amount / 100)).toBe('10 000 000 ₽');
     expect(forecast.horizon_days).toBe(30);
   });
+
+  test('GET /demo pairs visible questions with FAQPage JSON-LD', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/demo' });
+    expect(res.statusCode).toBe(200);
+    const blocks = [...res.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    expect(blocks).toHaveLength(1);
+    const ld = JSON.parse(blocks[0][1]);
+    expect(ld['@type']).toBe('FAQPage');
+    expect(ld.mainEntity.map((item) => item.name)).toEqual([
+      'Демо использует мои банковские данные?',
+      'Нужен ли ключ для демо?',
+      'Как подключить демо к MCP-клиенту?',
+      'Что будет после демо?',
+    ]);
+    for (const item of ld.mainEntity) {
+      expect(res.body).toContain(
+        `<details><summary>${item.name}</summary><p>${item.acceptedAnswer.text}</p></details>`
+      );
+    }
+    expect(res.body.match(/<details>/g)).toHaveLength(4);
+    expect(res.body.indexOf('application/ld+json')).toBeGreaterThan(res.body.indexOf('<h2 id="demo-faq">'));
+    expect(ld.mainEntity[2].acceptedAnswer.text).toContain('/demo/mcp');
+  });
 });

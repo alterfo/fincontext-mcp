@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, escapeHtml, COPY_HELPER, formatRub, proMonthlyLink } = require('./buy-page');
+const { PAGE_CSS, pageMeta, escapeHtml, COPY_HELPER, formatRub, proMonthlyLink, faqJsonLd } = require('./buy-page');
 
 const DEMO_CSS = `${PAGE_CSS}
   main { max-width: 820px; }
@@ -10,11 +10,36 @@ const DEMO_CSS = `${PAGE_CSS}
   .tool code { display: block; margin-top: 4px; color: #8fa0b5; font-size: 13px; }
   .meaning { margin: 20px 0 0; padding: 14px 16px; border-left: 3px solid #38bdf8; border-radius: 8px; background: #11151c; }
   #demo-next, #demo-return { margin: 8px 0 18px; padding: 12px 14px; border: 1px solid #38bdf8; border-radius: 10px; background: #0d2a3a; color: #e8edf5; }
+  #demo-faq details { margin: 8px 0; }
+  #demo-faq summary { cursor: pointer; color: #e8edf5; }
+  #demo-faq details p { margin: 6px 0 12px; color: #b6c2d4; overflow-wrap: anywhere; }
   .output { margin: 20px 0 0; padding: 14px; white-space: pre-wrap; word-break: break-word; background: #11151c; border: 1px solid #2a3444; border-radius: 10px; color: inherit; font: 12px/1.5 ui-monospace, monospace; }
 `;
 
+function demoFaq(base) {
+  return [
+  {
+    question: 'Демо использует мои банковские данные?',
+    answer: 'Нет. Демо работает на замороженных данных вымышленной компании за 2 августа 2026 года. Банковские и учётные данные подключаются только на вашем сервере.',
+  },
+  {
+    question: 'Нужен ли ключ для демо?',
+    answer: 'Нет. Все четыре инструмента доступны на /demo и через POST /demo/mcp без ключа. Для сверки, прогноза кассового разрыва и алертов на своих данных нужна Pro-лицензия.',
+  },
+  {
+    question: 'Как подключить демо к MCP-клиенту?',
+    answer: `Укажите URL ${base}/demo/mcp как Streamable HTTP. Заголовок с ключом не нужен.`,
+  },
+  {
+    question: 'Что будет после демо?',
+    answer: 'Можно купить лицензию и развернуть сервер в своём Yandex Cloud. Пошаговая инструкция описывает установку, подключение банка и проверку первых запросов.',
+  },
+  ];
+}
+
 function demoPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, context = {}) {
   const base = (process.env.PUBLIC_BASE_URL || 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net').replace(/\/+$/, '');
+  const faq = demoFaq(base);
   const renewal = /^[0-9a-f-]{36}$/i.test(context.renew || '') ? context.renew : '';
   const returnParams = new URLSearchParams();
   if (renewal) returnParams.set('renew', renewal);
@@ -31,6 +56,9 @@ function demoPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30
   const monthlyFooterLink = proMonthlyLink('cta_buy_monthly_demo', monthlyPrice, monthlyDays, returnQuery);
   const footerPlanLinks =
     selectedPlan === 'monthly' ? `${monthlyFooterLink} · ${annualFooterLink}` : `${annualFooterLink} · ${monthlyFooterLink}`;
+  const faqMarkup = faq
+    .map((item) => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`)
+    .join('\n');
   const demoConfig = JSON.stringify(
     { mcpServers: { fincontext: { type: 'streamableHttp', url: `${base}/demo/mcp` } } },
     null,
@@ -77,6 +105,11 @@ ${fromBuy ? `<p class="fine" id="demo-return"><strong>Вернуться к оп
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг</button></p>
 <p class="fine">Для Cline: MCP Servers → Add Server → Remote (Streamable HTTP), имя <code>fincontext</code>, URL выше, заголовки пустые. <a href="/connect" data-track="cta_connect_demo">Пошаговая инструкция</a>.</p>
+<section aria-labelledby="demo-faq">
+<h2 id="demo-faq">Вопросы о демо</h2>
+${faqMarkup}
+</section>
+<script type="application/ld+json">${faqJsonLd(faq)}</script>
 <p class="fine">${footerPlanLinks} · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
 </main>
 <script>
