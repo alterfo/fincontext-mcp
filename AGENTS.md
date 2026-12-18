@@ -173,6 +173,9 @@ endpoint.
   require the new heading's line number to exceed the previous section heading and appear last.
 - Copy the commit hash and function version id directly from tool output; a retyped id and a
   made-up duration were caught only in the pre-commit diff check.
+- Do not mark the revenue goal blocked solely because account distribution is paused. The owner
+  expects useful work to continue; his «давай делай мне деньги» was a direct resume. Call
+  `update_goal` with `resume`, but do not treat that vague phrase as channel-specific permission.
 
 ## YDB Document API tables
 
