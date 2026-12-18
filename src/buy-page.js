@@ -214,6 +214,7 @@ const BUY_MOBILE_CSS = `
     .brand { margin-bottom: 14px; }
     .lead { margin-bottom: 12px; }
     .price { margin-bottom: 10px; }
+    .fine { margin-top: 16px; }
     .plan-options { margin: 12px 0; }
     #buyForm button { margin-top: 8px; }
   }
