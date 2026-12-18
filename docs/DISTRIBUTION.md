@@ -1176,3 +1176,10 @@ submission.
 - The USDT FAQ now has 9 visible questions and 9 matching FAQPage entries; YooKassa still has 7. Gate: 47 suites / 509 tests, lint and build passed. Commit `75296ea`. New mcp version `d4e9p0nglvk3gf3hecm4` and sync version `d4ee54lkbs6ifgro4i9m` are ACTIVE at 15:47:17Z.
 - Re-measured all four `/buy` variants at 390×844: default and monthly buttons end at 840 px; annual renewal and monthly renewal end at 841 px. Width equals scroll width at 390 and 320; no text overflow. Post-apply Terraform plan: no changes. `/buy` submitted to IndexNow; all three endpoints returned 200.
 - Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11061 found no new signals. The goal remains active and unachieved.
+
+## Put a concrete Yandex Cloud cost estimate in the checkout FAQ (2026-12-18 15:50Z)
+
+- Replaced the vague "cloud is billed separately" answer. It now says low-volume Cloud Functions, API Gateway and YDB fit their free tiers, while one Lockbox secret version costs about 20 ₽/month and two cost about 40 ₽/month at the 18.12.2026 official rates. One version is 0.0274 ₽/hour × 720 hours = 19.73 ₽; two = 39.46 ₽.
+- Pricing sources: Yandex Cloud functions, API Gateway, YDB Serverless and Lockbox official pricing docs. Low-volume free tiers checked: 1m function calls and 10 GB-hour; 100k gateway requests; 1m YDB RU and 720 GB-hour storage. These are indicative, not a provider quote.
+- Gate: 47 suites / 509 tests, lint and build passed. Commit `1645716`. New mcp version `d4eo2cr873021goohks8` and sync version `d4envup62u9mr8r76v2u` are ACTIVE at 15:49:33Z. Measured all four checkout variants locally before commit and on the live site after deploy: 840 or 841 px button bottoms, width equals scroll width. Post-apply Terraform plan: no changes. `/buy` submitted to IndexNow; all three endpoints returned 200.
+- Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11094 found no new signals. The goal remains active and unachieved.
