@@ -537,3 +537,10 @@ submission.
 - `issueLicense` now finds the root of the `renewal_of` chain and uses the maximum expiry across its paid orders before adding the new term. The same test now expects the latest monthly expiry plus 365 days and passes.
 - Gate: 39 suites / 429 tests, lint, build. Commit `0802813`. Deployed version `d4ei5hevhite70betr3p` at 09:01:41Z, status ACTIVE. The fix is server-side, so no public HTML changed and no IndexNow submission was needed. A production renewal was not replayed because it would mutate the only pending order or create a paid order.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Declare the served favicon on each server-rendered page (2026-12-18 09:05Z)
+
+- A live audit found no `<link rel="icon">` on the 11 public server-rendered pages. `/favicon.ico` returned 404, while `/fincontext-icon.png` returned 200 image/png, 7402 bytes. The home page already declared an inline icon.
+- Added the shared `FAVICON_TAG` to `pageMeta` and the three custom noindex heads: paid licence, pending licence and `/pay`. Every page now has exactly one icon link to the served PNG.
+- Gate: 39 suites / 429 tests, lint, build. Commit `c6ec499`. Deployed version `d4evdnephc636ugktfni` at 09:04:58Z, ACTIVE. Live audit: all 11 sitemap pages, `/pay` and pending `/license` returned 200 with one icon link and `Cache-Control: no-store`. The icon asset stayed 200.
+- Both IndexNow endpoints returned 200 for all 11 changed public URLs over HTTP/1.1. Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
