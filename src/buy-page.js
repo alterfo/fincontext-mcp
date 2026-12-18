@@ -394,7 +394,7 @@ ${savingsNote}
 <h2>Вопросы перед покупкой</h2>
 ${buyFaqMarkup(faq)}
 <script type="application/ld+json">${buyFaqJsonLd(faq)}</script>
-${paymentMethod === 'usdt' ? '<p class="fine">Не готовы платить в USDT? <a href="/support" data-track="cta_support_buy_payment">Напишите в поддержку, какой способ оплаты вам нужен</a>.</p>' : ''}
+${paymentMethod === 'usdt' ? '<p class="fine">Не готовы платить в USDT? <a href="/support?topic=payment" data-track="cta_support_buy_payment">Напишите в поддержку, какой способ оплаты вам нужен</a>.</p>' : ''}
 ${buyProductJsonLd(price, plans)}
 <p class="fine"><a href="/privacy" data-track="cta_privacy_buy">Политика конфиденциальности</a> · <a href="/support" data-track="cta_support_buy">Поддержка</a></p>
 </main>

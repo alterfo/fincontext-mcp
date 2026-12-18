@@ -32,6 +32,18 @@ describe('support tickets', () => {
     expect(res.body).toContain('supportForm');
   });
 
+  test('GET /support?topic=payment prefills the USDT payment feedback', async () => {
+    const res = await handler({
+      httpMethod: 'GET',
+      path: '/support',
+      queryStringParameters: { topic: 'payment' },
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('>Мне не подходит оплата в USDT. Нужен другой способ оплаты: </textarea>');
+    const normal = await handler({ httpMethod: 'GET', path: '/support' });
+    expect(normal.body).not.toContain('Мне не подходит оплата в USDT.');
+  });
+
   test('POST /support validates the email and the message', async () => {
     const badEmail = await handler({
       httpMethod: 'POST',

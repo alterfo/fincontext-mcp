@@ -2,7 +2,9 @@
 
 const { PAGE_CSS, pageMeta } = require('./buy-page');
 
-function supportPage() {
+function supportPage(topic = '') {
+  const paymentPrefill =
+    topic === 'payment' ? 'Мне не подходит оплата в USDT. Нужен другой способ оплаты: ' : '';
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -21,7 +23,7 @@ ${pageMeta('Поддержка FinContext MCP: опишите проблему �
 <label for="email">Email для ответа</label>
 <input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email">
 <label for="message" style="margin-top:16px">Что случилось</label>
-<textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="Например: после terraform apply функция возвращает 500"></textarea>
+<textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="Например: после terraform apply функция возвращает 500">${paymentPrefill}</textarea>
 <button type="submit">Отправить</button>
 </form>
 <p id="msg" class="msg" role="status"></p>

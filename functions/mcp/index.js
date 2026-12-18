@@ -1224,7 +1224,7 @@ module.exports.handler = async function handler(event, _context) {
   }
 
   if (method === 'GET' && path === '/support') {
-    return htmlResponse(200, supportPage());
+    return htmlResponse(200, supportPage(queryOf(event).topic));
   }
 
   if (path === '/support' && method === 'POST') {

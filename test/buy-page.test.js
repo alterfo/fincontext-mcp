@@ -164,7 +164,7 @@ describe('buy page', () => {
     expect(ld.mainEntity[6].name).toBe('Как правильно отправить USDT?');
     expect(ld.mainEntity[6].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
     expect(ld.mainEntity[7].acceptedAnswer.text).toContain('Публичная форма принимает только USDT');
-    expect(html).toContain('data-track="cta_support_buy_payment"');
+    expect(html).toContain('href="/support?topic=payment" data-track="cta_support_buy_payment"');
     expect(html).not.toContain('1С');
     expect(html).not.toContain('Контур');
   });
