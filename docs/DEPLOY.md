@@ -237,8 +237,9 @@ Every indexable page carries one meta description and one canonical URL built fr
 offers, 49000 RUB/year and 5900 RUB for 30 days. Order-specific `/license` and `/pay` pages
 are `noindex`. `GET
 /e51652d33e564e8d502422b50d9e6c1c.txt` is the IndexNow key; after a deploy submit the URLs to
-`https://api.indexnow.org/indexnow`. If `yandex.com/indexnow` fails with curl (92) HTTP/2
-`INTERNAL_ERROR`, retry the same JSON with `--http1.1`; HTTP 200 was observed on retry.
+`https://api.indexnow.org/indexnow`. If `yandex.com/indexnow` fails, including Node `fetch failed`
+or curl (92) HTTP/2 `INTERNAL_ERROR`, retry the same JSON with `curl --http1.1`; HTTP 200 was
+observed on retry.
 `GET /llms.txt` serves a plain-text description of both MCP
 endpoints, tools and pages for AI crawlers. The `/calculator` days-of-cash result covers
 expenses only; its closing balance after the delayed payout uses the monthly payout input and
