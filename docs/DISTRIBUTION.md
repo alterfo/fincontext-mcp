@@ -694,3 +694,12 @@ submission.
 - Commit `f1df970`; deployed version `d4e6huq798c0hook11j2`, created 12:07:32Z and ACTIVE. Live homepage has the 153-character description and both guide links; all five guide pages serve matching Article JSON-LD.
 - Submitted six changed URLs to IndexNow. Both `api.indexnow.org` and `yandex.com` returned HTTP 200.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Answer cash-gap questions in the guide (2026-12-18 12:10Z)
+
+- Added four visible FAQ items to `/cashgap`: the difference between a gap and a loss, the calculation, ways to cover a gap, and how `cashgap_forecast` works.
+- The same four questions and answers are in FAQPage JSON-LD inside the article. The shared helper now builds the buy-page FAQ and this guide FAQ from explicit question lists.
+- New tests require unique questions and exact parity between the visible answers and JSON-LD. Gate: 42 suites / 446 tests, lint and build passed.
+- Commit `9e3b9f6`; deployed version `d4ehtd1ghsouka3rkku6`, created 12:10:10Z and ACTIVE. Live `/cashgap` returned 200 with all four visible answers, matching schema and `Cache-Control: no-store`.
+- Submitted `/cashgap` to IndexNow; both `api.indexnow.org` and `yandex.com` returned HTTP 200.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
