@@ -133,6 +133,9 @@ endpoint.
   and `POST /support/tickets` with `{id, status, answer}`; the token is `VISITS_TOKEN`.
 - A daily 10:00 MSK scheduled task reads new tickets, fixes and deploys, files GitHub issues in
   `alterfo/fincontext-mcp`, and writes the answer back to the ticket.
+- Do not wrap a quoted heredoc in `$(...)` to load `VISITS_TOKEN`; bash returned `unexpected EOF`.
+  Parse tfvars and call curl from one Node heredoc via `execFileSync` arguments without printing
+  the token, then print only ticket counts.
 
 ## Analytics
 
