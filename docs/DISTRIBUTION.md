@@ -1200,3 +1200,12 @@ submission.
 - Live checks: image HTTP 200, exact PNG hash, 1200×630 pixels. All 13 FinContext sitemap pages using `pageMeta` return 200 with the new preview metadata and no icon-based social preview. The remaining sitemap URL `/audit` is the separate Platform Maturity Audit page and was not changed.
 - IndexNow accepted the 13 changed pages plus `/og-image.png` at api.indexnow.org, www.bing.com and yandex.com; all returned 200.
 - Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11231 added no rule: the missing-proxy test failure is already documented, and the malformed sitemap tag extraction was corrected in the next command. The goal remains active and unachieved.
+
+## Redirect legacy gateway links from the two new Habr articles (2026-12-18 16:01Z)
+
+- The two current FinContext articles on Habr, [1121634](https://habr.com/ru/articles/1121634/) and [1121640](https://habr.com/ru/articles/1121640/), point to the old `d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net` host. Both were about 21 hours old and showed 8.8K and 8.9K reach. Their landing, calculator, buy, support and demo links therefore bypassed the canonical domain.
+- Added a 301 from the legacy gateway host to the configured `public_base_url` for GET requests. The path and query string are preserved. `/mcp` and `/demo/mcp` are excluded, and POST requests are not redirected. The deployment documentation describes the cutover behavior.
+- Gate: 47 suites / 510 tests, lint and build passed. Commit `8c2edfd`. New mcp version `d4ebfj39urruttch12f2` and sync version `d4e4brohup3hg35tms6f` are ACTIVE at 16:00:39Z. Post-apply Terraform plan: no changes.
+- Live checks: old `/`, `/buy`, `/calculator`, `/support`, `/llms.txt` and `/og-image.png` return 301 to the matching canonical URLs with `Cache-Control: public, max-age=3600`. The calculator query parameters survive the redirect, and the chain ends at HTTP 200. The canonical homepage stays 200. Old `/demo/mcp` POST still returns 200 with `cashgap_forecast`.
+- Submitted the owner-site `/cv` and `/work/fincontext` pages to IndexNow first; the three endpoints returned 200. After the redirect, submitted the four legacy page URLs; all three endpoints again returned 200.
+- Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 11274 found no new signals. The goal remains active and unachieved.
