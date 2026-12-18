@@ -70,14 +70,27 @@ describe('buy page', () => {
     expect(html).toContain('type="email"');
   });
 
-  test('the USDT buy page explains the three payment steps before the form', () => {
+  test('the USDT buy page explains the two payment steps before the form', () => {
     const html = buyPage('49000.00', 'Оплата в USDT (TRC-20). Сумма фиксируется по курсу ЦБ.');
     expect(html).toContain('Как проходит оплата');
-    expect(html).toContain('получите точную сумму USDT и адрес кошелька');
-    expect(html).toContain('Отправьте её в сети Tron (TRC-20), без округления.');
+    expect(html).toContain('Нажмите «Получить адрес и сумму USDT» и отправьте точную сумму в сети Tron (TRC-20), без округления.');
     expect(html).toContain('После подтверждения сети страница откроет лицензию с ключом.');
+    const steps = html.match(/<ol class="steps">[\s\S]*?<\/ol>/)[0];
+    expect(steps.match(/<li>/g)).toHaveLength(2);
     expect(html.indexOf('Как проходит оплата')).toBeLessThan(html.indexOf('id="buyForm"'));
     expect(buyPage('49000.00')).not.toContain('Как проходит оплата');
+  });
+
+  test('the USDT button names the next step without promising an immediate charge', () => {
+    const usdt = buyPage('49000.00', 'Оплата в USDT (TRC-20).');
+    expect(usdt).toContain('<button type="submit">Получить адрес и сумму USDT</button>');
+    expect(usdt).not.toContain('<button type="submit">Оплатить</button>');
+
+    const yookassa = buyPage('49000.00', 'Оплата проходит через YooKassa.', '', {
+      paymentMethod: 'yookassa',
+    });
+    expect(yookassa).toContain('<button type="submit">Оплатить</button>');
+    expect(yookassa).not.toContain('Получить адрес и сумму USDT');
   });
 
   test('the monthly equivalent follows the configured annual price', () => {

@@ -309,8 +309,7 @@ function cryptoPaymentSteps(paymentNote) {
   if (!paymentNote.includes('USDT')) return '';
   return `<h2>Как проходит оплата</h2>
 <ol class="steps">
-<li>Нажмите «Оплатить» — получите точную сумму USDT и адрес кошелька.</li>
-<li>Отправьте её в сети Tron (TRC-20), без округления.</li>
+<li>Нажмите «Получить адрес и сумму USDT» и отправьте точную сумму в сети Tron (TRC-20), без округления.</li>
 <li>После подтверждения сети страница откроет лицензию с ключом.</li>
 </ol>`;
 }
@@ -324,6 +323,7 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
   const monthlyDays = Number(plans.monthlyDays) > 0 ? Number(plans.monthlyDays) : 30;
   const displayPrice = selectedPlan === 'monthly' ? plans.monthlyPrice : price;
   const term = selectedPlan === 'monthly' ? 'в месяц' : 'в год';
+  const submitLabel = paymentMethod === 'usdt' ? 'Получить адрес и сумму USDT' : 'Оплатить';
   const termLead = selectedPlan === 'monthly' ? `на ${monthlyDays} дней` : 'на 12 месяцев';
   const termNote =
     selectedPlan === 'monthly'
@@ -401,7 +401,7 @@ ${cryptoPaymentSteps(paymentNote)}
 <label for="email">Email для связи по заказу${emailOptional ? ' — необязательно' : ''}</label>
 <input id="email" name="email" type="email"${emailOptional ? '' : ' required'} placeholder="you@company.ru" autocomplete="email" aria-describedby="email-hint">
 <div id="email-hint" class="hint">Без рекламных рассылок.</div>
-<button type="submit">Оплатить</button>
+<button type="submit">${submitLabel}</button>
 </form>
 <p id="msg" class="msg" role="status"></p>
 <p id="resume" class="fine" hidden></p>

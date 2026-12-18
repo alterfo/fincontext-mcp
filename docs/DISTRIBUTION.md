@@ -1381,3 +1381,10 @@ submission.
 
 - The public JFYI post still showed one view, no reactions and no comments. Live traffic remained 24 uniques / 27 pageviews, with no visit attributed to `jfyi_ps`; YDB still had 1 pending order, 0 paid, 0 ₽ and 0 tickets. Glama reported the connector Healthy with 100% uptime over 24 hours, last tested 19:34, and four tools.
 - Asked whether to pin the post or publish a technical follow-up. The owner selected `Больше не публиковать`. No pin, comment, repost or second publication was made; the account will not be asked again. Recorded this decision in `AGENTS.md`. No runtime or site content changed this round.
+
+## Clarify the USDT checkout action (2026-12-18 20:49Z)
+
+- Anonymous visit sequences showed that two of the eight `habr.com` visitors reached `/buy`, and neither triggered `buy_submit`. One came from the calculator and, 19 seconds after landing on `/buy`, followed `cta_demo_buy`. The old button said «Оплатить», but the first click only creates the order and opens the page with the USDT amount and address.
+- The USDT button now says «Получить адрес и сумму USDT». The payment instructions were reduced to two steps so the new label and the address step agree. The optional YooKassa flow still says «Оплатить».
+- The first version of the longer copy wrapped a step onto an extra line at 390×844 and pushed the button bottom from 840 to 864px, past the viewport. A tracker-blocked Chrome CDP check caught it before commit. After merging the first two steps, the button bottom is 814px and `scrollWidth` equals `clientWidth` at 390 for both plans.
+- Full gate: 48 suites, 532 tests passed; lint passed. Built and applied through Terraform; `$latest` is function version `d4ers7hmupmmavkieobd` (20:49:23Z). Both `/buy` variants serve the new copy. Traffic is still 24 uniques / 27 pageviews, and YDB still has no paid order. No account action or channel publication was made.
