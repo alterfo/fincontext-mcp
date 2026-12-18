@@ -53,6 +53,6 @@ Set the paid key as `FINCONTEXT_PRO_KEY` in the function environment, or send it
 ## Links
 
 - Homepage: <https://fincontext.oleg-sidorkin.ru/>
-- Buy a Pro license: [annual — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual) · [30 days — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly)
+- Buy a Pro license: [30 days — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly) · [annual — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual)
 - Support: <https://fincontext.oleg-sidorkin.ru/support> · osidorkin85@gmail.com
 - Privacy: <https://fincontext.oleg-sidorkin.ru/privacy>

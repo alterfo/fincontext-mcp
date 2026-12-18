@@ -675,12 +675,18 @@ describe('installation docs', () => {
     expect(install).toContain('fincontext.oleg-sidorkin.ru/demo/mcp');
     expect(install).toContain('https://fincontext.oleg-sidorkin.ru/buy?plan=annual');
     expect(install).toContain('https://fincontext.oleg-sidorkin.ru/buy?plan=monthly');
+    expect(install.indexOf('https://fincontext.oleg-sidorkin.ru/buy?plan=monthly')).toBeLessThan(
+      install.indexOf('https://fincontext.oleg-sidorkin.ru/buy?plan=annual')
+    );
     expect(install).toContain('"type": "streamableHttp"');
     expect(install).toContain('The public `/mcp` path has no company data');
     const deploy = fs.readFileSync(path.join(root, 'docs/DEPLOY.md'), 'utf8');
     expect(deploy).toContain('"type": "streamableHttp"');
     expect(deploy).not.toContain('"type": "http"');
     expect(readme).toContain('%2Fdemo%2Fmcp');
+    expect(readme.indexOf('https://fincontext.oleg-sidorkin.ru/buy?plan=monthly')).toBeLessThan(
+      readme.indexOf('https://fincontext.oleg-sidorkin.ru/buy?plan=annual')
+    );
     expect(readme).toContain('подключает AI-агента к Точке и МойСклад');
     expect(readme).toContain('Других коннекторов пока нет: к 1С, Контуру, Wildberries и Ozon API-подключений нет.');
     expect(readme).not.toContain('ко всем банкам');
