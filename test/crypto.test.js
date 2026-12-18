@@ -4,7 +4,7 @@ const https = require('https');
 const { EventEmitter } = require('events');
 const { Readable } = require('stream');
 const { handler } = require('../functions/mcp/index');
-const { cryptoAmount, uniqueCryptoAmount, findMatchingTransfer } = require('../src/crypto');
+const { uniqueCryptoAmount, findMatchingTransfer } = require('../src/crypto');
 const { generateKeyPair, verifyLicense, licenseExpiry } = require('../src/license');
 const { orderItem, licenseFor } = require('../src/billing');
 
@@ -36,18 +36,11 @@ function installHttps(router) {
 }
 
 describe('crypto checkout', () => {
-  test('cryptoAmount adds a unique cents suffix', () => {
-    expect(cryptoAmount('49000.00', 83.2852, () => 0)).toBe('588.35');
-    expect(cryptoAmount('49000.00', 83.2852, () => 0.99)).toBe('589.33');
-  });
-
-  test('uniqueCryptoAmount skips amounts already quoted to pending orders', () => {
-    expect(uniqueCryptoAmount('49000.00', 83.2852, ['588.35'], () => 0)).toBe('588.36');
-    const all = Array.from({ length: 99 }, (_, i) => ((58834 + i + 1) / 100).toFixed(2));
-    const fallback = uniqueCryptoAmount('49000.00', 83.2852, all, () => 0);
-    expect(fallback).toBe('588.339826');
-    expect(all).not.toContain(fallback);
-    expect(uniqueCryptoAmount('49000.00', 83.2852, [...all, fallback], () => 0)).toBe('588.339827');
+  test('uniqueCryptoAmount skips six-decimal amounts already quoted to pending orders', () => {
+    expect(uniqueCryptoAmount('49000.00', 83.2852, ['588.339826'], () => 0)).toBe('588.339827');
+    expect(uniqueCryptoAmount('49000.00', 83.2852, ['589.329825', '588.339826'], () => 0.999999)).toBe('588.339827');
+    const all = Array.from({ length: 990000 }, (_, i) => ((588339825 + i + 1) / 1e6).toFixed(6));
+    expect(() => uniqueCryptoAmount('49000.00', 83.2852, all, () => 0)).toThrow('crypto_amount_exhausted');
   });
 
   test('findMatchingTransfer matches only the exact incoming transfer', () => {
@@ -128,7 +121,7 @@ describe('crypto checkout', () => {
       expect(secondBuyRes.statusCode).toBe(200);
       const secondBuy = JSON.parse(secondBuyRes.body);
       expect(secondBuy.amount_usdt).not.toBe(buy.amount_usdt);
-      expect(Number(secondBuy.amount_usdt) - Number(buy.amount_usdt)).toBeCloseTo(0.01, 8);
+      expect(secondBuy.amount_usdt).toBe('588.339827');
 
       const payRes = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
       expect(payRes.statusCode).toBe(200);
@@ -538,7 +531,7 @@ describe('crypto checkout', () => {
     }
   });
 
-  test('six-decimal fallback amount survives pay page and crypto status matching', async () => {
+  test('six-decimal micro-unit amount survives pay page and crypto status matching', async () => {
     const { privateKeyPem, publicKeyPem } = generateKeyPair();
     const env = {
       CRYPTO_USDT_ADDRESS: 'TADDR',

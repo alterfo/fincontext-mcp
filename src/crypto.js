@@ -26,25 +26,12 @@ async function fetchRubPerUsd(cfg) {
   return rate;
 }
 
-function cryptoAmount(priceRub, rubPerUsd, random = Math.random) {
-  const cents = Math.round((Number(priceRub) / rubPerUsd) * 100);
-  const suffix = 1 + Math.floor(random() * 99);
-  return ((cents + suffix) / 100).toFixed(2);
-}
-
 function uniqueCryptoAmount(priceRub, rubPerUsd, taken = [], random = Math.random) {
   const usd = Number(priceRub) / rubPerUsd;
-  const cents = Math.round(usd * 100);
+  const micro = Math.round(usd * 1e6);
   const used = new Set(
     Array.from(taken, (amount) => Math.round(Number(amount) * 1e6)).filter(Number.isFinite)
   );
-  const start = Math.floor(random() * 99);
-  for (let i = 0; i < 99; i += 1) {
-    const suffix = 1 + ((start + i) % 99);
-    const amount = ((cents + suffix) / 100).toFixed(2);
-    if (!used.has(Math.round(Number(amount) * 1e6))) return amount;
-  }
-  const micro = Math.round(usd * 1e6);
   const microStart = Math.floor(random() * 990000);
   for (let i = 0; i < 990000; i += 1) {
     const amount = micro + 1 + ((microStart + i) % 990000);
@@ -80,7 +67,6 @@ module.exports = {
   cryptoConfig,
   cryptoAvailable,
   fetchRubPerUsd,
-  cryptoAmount,
   uniqueCryptoAmount,
   scanTransfers,
   findMatchingTransfer,
