@@ -760,3 +760,12 @@ submission.
 - Chrome CDP at 390px, with tracking blocked, copied the live result URL exactly and showed “Ссылка скопирована.” No horizontal overflow.
 - Submitted `/calculator` and `/llms.txt` to IndexNow; both endpoints returned HTTP 200.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Remove checkout hesitation without inventing a guarantee (2026-12-18 12:26Z)
+
+- The annual and monthly checkout now says “Без регистрации.” near the price. The email field is labelled for key delivery and order contact, matching how the server uses it.
+- The full gate passed 44 suites / 470 tests, lint and build. Feature commit `088b52a`.
+- A 390x844 CDP check caught the renewal-monthly submit button at 863px, below the fold. Commit `408121e` tightens mobile fine-print spacing; recheck place it at 839px. Annual and monthly are at 818px with no horizontal overflow and tracking blocked.
+- Final deployed version `d4eauf0jqjthppc5obdq`, created 12:26:18Z and ACTIVE. Annual and monthly live pages carry the no-registration line and new email label, both prices, and their canonical URL.
+- Submitted `/buy` to IndexNow; both endpoints returned HTTP 200.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
