@@ -68,11 +68,13 @@ async function handleToolsCall(id, params, context) {
       'https://fincontext.oleg-sidorkin.ru/buy?utm_source=mcp_upgrade';
     const monthlyUpgradeUrl =
       context.monthlyUpgradeUrl || upgradeUrl.replace('/buy?', '/buy?plan=monthly&');
+    const trialUpgradeUrl =
+      context.trialUpgradeUrl || upgradeUrl.replace('/buy?', '/buy?plan=trial&');
     return makeError(
       id,
       ERROR.UPGRADE_REQUIRED,
-      `Tool "${name}" requires a FinContext MCP Pro key. Annual: ${upgradeUrl}. Monthly: ${monthlyUpgradeUrl}.`,
-      { upgrade_url: upgradeUrl, monthly_upgrade_url: monthlyUpgradeUrl }
+      `Tool "${name}" requires a FinContext MCP Pro key. Annual: ${upgradeUrl}. Monthly: ${monthlyUpgradeUrl}. Trial: ${trialUpgradeUrl}.`,
+      { upgrade_url: upgradeUrl, monthly_upgrade_url: monthlyUpgradeUrl, trial_upgrade_url: trialUpgradeUrl }
     );
   }
 

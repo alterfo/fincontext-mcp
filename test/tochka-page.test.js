@@ -25,9 +25,10 @@ describe('Tochka connector guide', () => {
     expect(html).toContain('12 345 \u20bd');
     expect(html).toContain('href="/moysklad" data-track="cta_moysklad_tochka"');
     const funnel = html.match(/<a [^>]*href="\/(buy|demo|connect|support)(?:[?#][^"]*)?"[^>]*>/g) || [];
-    expect(funnel).toHaveLength(5);
+    expect(funnel).toHaveLength(6);
     for (const anchor of funnel) expect(anchor).toContain('data-track="');
     expect(html).toContain('href="/buy?plan=monthly" data-track="cta_buy_monthly_tochka"');
+    expect(html).toContain('href="/buy?plan=trial" data-track="cta_buy_trial_tochka"');
   });
 
   test('sitemap and llms.txt list the Tochka guide', async () => {

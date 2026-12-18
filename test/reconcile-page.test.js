@@ -24,9 +24,10 @@ describe('bank reconciliation guide', () => {
     expect(html).toContain('12 345 \u20bd');
     expect(html).toContain('href="/cashgap" data-track="cta_cashgap_reconcile"');
     const funnel = html.match(/<a [^>]*href="\/(buy|demo|support)(?:[?#][^"]*)?"[^>]*>/g) || [];
-    expect(funnel).toHaveLength(4);
+    expect(funnel).toHaveLength(5);
     for (const anchor of funnel) expect(anchor).toContain('data-track="');
     expect(html).toContain('href="/buy?plan=monthly" data-track="cta_buy_monthly_reconcile"');
+    expect(html).toContain('href="/buy?plan=trial" data-track="cta_buy_trial_reconcile"');
   });
 
   test('the visible FAQ exactly matches the FAQPage JSON-LD inside the article', async () => {

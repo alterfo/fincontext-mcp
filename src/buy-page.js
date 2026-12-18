@@ -229,6 +229,18 @@ function buyProductJsonLd(price, plans = {}) {
       availability: 'https://schema.org/InStock',
     });
   }
+  const trialPrice = Number(plans.trialPrice);
+  const trialDays = Number(plans.trialDays) > 0 ? Math.round(Number(plans.trialDays)) : 14;
+  if (Number.isFinite(trialPrice) && trialPrice > 0) {
+    offers.push({
+      '@type': 'Offer',
+      name: `Пробная лицензия — ${trialDays} дней`,
+      price: String(trialPrice),
+      priceCurrency: 'RUB',
+      url: `${base}/buy?plan=trial`,
+      availability: 'https://schema.org/InStock',
+    });
+  }
   if (!offers.length) return '';
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -251,17 +263,42 @@ function formatRub(value) {
   return `${whole} \u20bd`;
 }
 
-function proOfferText(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
+function proOfferText(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, trialPrice = 0, trialDays = 14) {
   const annual = `${formatRub(price)} в год`;
-  if (!(Number(monthlyPrice) > 0)) return annual;
-  const days = Number(monthlyDays) > 0 ? Math.round(Number(monthlyDays)) : 30;
-  return `${annual} или ${formatRub(monthlyPrice)} на ${days} дней`;
+  let text = annual;
+  if (Number(monthlyPrice) > 0) {
+    const days = Number(monthlyDays) > 0 ? Math.round(Number(monthlyDays)) : 30;
+    text += ` или ${formatRub(monthlyPrice)} на ${days} дней`;
+  }
+  if (Number(trialPrice) > 0) {
+    const days = Number(trialDays) > 0 ? Math.round(Number(trialDays)) : 14;
+    text += `. Пробный тариф — ${formatRub(trialPrice)} на ${days} дней`;
+  }
+  return text;
 }
 
-function proMonthlyLink(track, monthlyPrice = '5900.00', monthlyDays = 30, extraQuery = '') {
+function proTrialLink(track, trialPrice = '1900.00', trialDays = 14, extraQuery = '') {
+  const days = Number(trialDays) > 0 ? Math.round(Number(trialDays)) : 14;
+  const href = `/buy?plan=trial${extraQuery ? `&${extraQuery}` : ''}`;
+  return `<a href="${escapeHtml(href)}" data-track="${escapeHtml(track)}">Пробный тариф на ${days} дней — ${formatRub(trialPrice)}</a>`;
+}
+
+function proMonthlyLink(
+  track,
+  monthlyPrice = '5900.00',
+  monthlyDays = 30,
+  extraQuery = '',
+  trialPrice = 0,
+  trialDays = 14
+) {
   const days = Number(monthlyDays) > 0 ? Math.round(Number(monthlyDays)) : 30;
   const href = `/buy?plan=monthly${extraQuery ? `&${extraQuery}` : ''}`;
-  return `<a href="${escapeHtml(href)}" data-track="${escapeHtml(track)}">Купить на ${days} дней — ${formatRub(monthlyPrice)}</a>`;
+  const monthly = `<a href="${escapeHtml(href)}" data-track="${escapeHtml(track)}">Купить на ${days} дней — ${formatRub(monthlyPrice)}</a>`;
+  if (!(Number(trialPrice) > 0)) return monthly;
+  const trialTrack = track.includes('cta_buy_monthly_')
+    ? track.replace('cta_buy_monthly_', 'cta_buy_trial_')
+    : `${track}_trial`;
+  return `${proTrialLink(trialTrack, trialPrice, trialDays, extraQuery)} · ${monthly}`;
 }
 
 const PAGE_CSS = `
@@ -281,11 +318,11 @@ const PAGE_CSS = `
   .msg { min-height: 24px; color: #f87171; }
   .fine { margin-top: 28px; color: #8fa0b5; font-size: 14px; }
   .hint { margin-top: 4px; color: #8fa0b5; font-size: 13px; line-height: 1.35; }
-  .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0 18px; }
-  .plan-option { display: flex; flex-direction: column; justify-content: center; min-height: 78px; padding: 12px 14px; border: 1px solid #2a3444; border-radius: 10px; }
+  .plan-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 22px 0 18px; }
+  .plan-option { display: flex; flex-direction: column; justify-content: center; min-height: 78px; padding: 10px 8px; border: 1px solid #2a3444; border-radius: 10px; text-align: center; }
   .plan-current { background: #11151c; }
   .plan-current span { font-size: 12px; color: #8fa0b5; }
-  .plan-current strong { font-size: 16px; line-height: 1.3; white-space: nowrap; }
+  .plan-option strong { font-size: 15px; line-height: 1.25; white-space: nowrap; }
   a.plan-option { border-color: #38bdf8; background: #0d2a3a; color: #e8edf5; font-weight: 600; text-align: center; text-decoration: none; }
   a.plan-option:hover { background: #123b52; }
   .steps { margin: 8px 0 10px; padding-left: 22px; color: #b6c2d4; }
@@ -323,15 +360,30 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
   const paymentMethod = plans.paymentMethod || (paymentNote.includes('USDT') ? 'usdt' : '');
   const emailOptional = paymentMethod === 'usdt';
   const faq = buyFaq(paymentMethod);
+  const hasTrial = Number(plans.trialPrice) > 0;
+  const trialDays = Number(plans.trialDays) > 0 ? Number(plans.trialDays) : 14;
   const hasMonthly = Number(plans.monthlyPrice) > 0;
-  const selectedPlan = hasMonthly && plans.selectedPlan === 'monthly' ? 'monthly' : 'annual';
   const monthlyDays = Number(plans.monthlyDays) > 0 ? Number(plans.monthlyDays) : 30;
-  const displayPrice = selectedPlan === 'monthly' ? plans.monthlyPrice : price;
-  const term = selectedPlan === 'monthly' ? 'в месяц' : 'в год';
+  const selectedPlan =
+    plans.selectedPlan === 'trial' && hasTrial
+      ? 'trial'
+      : plans.selectedPlan === 'monthly' && hasMonthly
+        ? 'monthly'
+        : 'annual';
+  const displayPrice =
+    selectedPlan === 'trial' ? plans.trialPrice : selectedPlan === 'monthly' ? plans.monthlyPrice : price;
+  const term = selectedPlan === 'trial' ? `за ${trialDays} дней` : selectedPlan === 'monthly' ? 'в месяц' : 'в год';
   const submitLabel = paymentMethod === 'usdt' ? 'Получить адрес и сумму USDT' : 'Оплатить';
-  const termLead = selectedPlan === 'monthly' ? `на ${monthlyDays} дней` : 'на 12 месяцев';
+  const termLead =
+    selectedPlan === 'trial'
+      ? `на ${trialDays} дней`
+      : selectedPlan === 'monthly'
+        ? `на ${monthlyDays} дней`
+        : 'на 12 месяцев';
   const termNote =
-    selectedPlan === 'monthly'
+    selectedPlan === 'trial'
+      ? `${renewal ? 'При активной лицензии новый срок добавится к ней. ' : ''}Разовый платёж за ${trialDays} дней, без автосписания.`
+      : selectedPlan === 'monthly'
       ? renewal
         ? `При активной лицензии новый срок добавится к ней. Оплата раз в ${monthlyDays} дней, без автосписания.`
         : `Оплата раз в ${monthlyDays} дней, без автосписания.`
@@ -348,32 +400,42 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
     savings > 0
       ? `<p class="fine">12 периодов по ${monthlyDays} дней стоят ${formatRub(monthlyYear)}. Годовой тариф — ${formatRub(price)}: дешевле на ${formatRub(savings)}.</p>`
       : '';
-  const altPlan = selectedPlan === 'monthly' ? 'annual' : 'monthly';
-  const altParams = new URLSearchParams();
-  altParams.set('plan', altPlan);
-  if (renewal) altParams.set('renew', renewal);
-  if (plans.source) altParams.set('utm_source', plans.source);
-  const altHref = '/buy?' + altParams.toString();
+  const planChoices = [];
+  if (hasTrial) {
+    planChoices.push({ code: 'trial', name: `Пробный — ${trialDays} дн.`, price: plans.trialPrice });
+  }
+  if (hasMonthly) {
+    planChoices.push({ code: 'monthly', name: `${monthlyDays} дней`, price: plans.monthlyPrice });
+  }
+  planChoices.push({ code: 'annual', name: 'Год', price });
+  const planHref = (code) => {
+    const params = new URLSearchParams();
+    params.set('plan', code);
+    if (renewal) params.set('renew', renewal);
+    if (plans.source) params.set('utm_source', plans.source);
+    return '/buy?' + params.toString();
+  };
+  const planChooser =
+    planChoices.length > 1
+      ? `<div class="plan-options" role="group" aria-label="Выбор тарифа">${planChoices
+          .map((choice) =>
+            choice.code === selectedPlan
+              ? `<div class="plan-option plan-current" aria-current="true"><span>${escapeHtml(choice.name)}</span><strong>${formatRub(choice.price)}</strong></div>`
+              : `<a class="plan-option" href="${escapeHtml(planHref(choice.code))}" data-track="buy_switch_plan"><span>${escapeHtml(choice.name)}</span><strong>${formatRub(choice.price)}</strong></a>`
+          )
+          .join('')}</div>`
+      : '';
   const demoParams = new URLSearchParams();
   demoParams.set('from', 'buy');
-  if (selectedPlan === 'monthly') demoParams.set('plan', 'monthly');
+  if (selectedPlan !== 'annual') demoParams.set('plan', selectedPlan);
   if (renewal) demoParams.set('renew', renewal);
   if (plans.source) demoParams.set('utm_source', plans.source);
   const demoHref = '/demo' + (demoParams.toString() ? '?' + demoParams.toString() : '');
   const calcParams = new URLSearchParams();
-  if (selectedPlan === 'monthly') calcParams.set('plan', 'monthly');
+  if (selectedPlan !== 'annual') calcParams.set('plan', selectedPlan);
   if (renewal) calcParams.set('renew', renewal);
   if (plans.source) calcParams.set('utm_source', plans.source);
   const calcHref = '/calculator' + (calcParams.toString() ? '?' + calcParams.toString() : '');
-  const altLabel = hasMonthly
-    ? altPlan === 'monthly'
-      ? `Купить на месяц — ${formatRub(plans.monthlyPrice)}`
-      : `Купить на год — ${formatRub(price)}`
-    : '';
-  const currentLabel =
-    selectedPlan === 'monthly'
-      ? `${monthlyDays} дней — ${formatRub(plans.monthlyPrice)}`
-      : `Год — ${formatRub(price)}`;
   const metaOffer = proOfferText(price, hasMonthly ? plans.monthlyPrice : '0', monthlyDays);
   const metaDescription =
     paymentMethod === 'usdt'
@@ -397,7 +459,7 @@ ${pageMeta(metaDescription, '/buy', 'Купить лицензию — FinContex
 <p class="lead">Лицензия ${termLead}. Открывает прогноз кассового разрыва, сверку и алерты в ответе прогноза.</p>
 <p class="price">${formatRub(displayPrice)} <span>${term}</span></p>
 <p class="fine">Без регистрации. ${termNote}</p>
-${hasMonthly ? `<div class="plan-options" role="group" aria-label="Выбор тарифа"><div class="plan-option plan-current" aria-current="true"><span>Выбранный тариф</span><strong>${escapeHtml(currentLabel)}</strong></div><a class="plan-option" href="${escapeHtml(altHref)}" data-track="buy_switch_plan">${escapeHtml(altLabel)}</a></div>` : ''}
+${planChooser}
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 ${cryptoPaymentSteps(paymentNote)}
 <form id="buyForm">
@@ -497,7 +559,7 @@ function licensePage(info) {
     }
   }
   if (status === 'paid' && info.license) {
-    const planQuery = info.plan === 'monthly' ? '&plan=monthly' : '';
+    const planQuery = info.plan === 'monthly' || info.plan === 'trial' ? `&plan=${info.plan}` : '';
     const renewalHref = orderId
       ? `/buy?renew=${encodeURIComponent(orderId)}&utm_source=license_renewal${planQuery}`
       : '';
@@ -659,6 +721,7 @@ module.exports = {
   licensePage,
   formatRub,
   proOfferText,
+  proTrialLink,
   proMonthlyLink,
   escapeHtml,
   FAVICON_TAG,

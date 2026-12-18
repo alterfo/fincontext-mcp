@@ -62,8 +62,9 @@ describe('aprox landing', () => {
     expect(productLd.image).toEqual(['https://fincontext.oleg-sidorkin.ru/og-image.png']);
     expect(productLd.brand).toEqual({ '@id': 'https://fincontext.oleg-sidorkin.ru/#organization' });
     expect(productLd.sameAs).toEqual(['https://github.com/alterfo/fincontext-mcp']);
-    expect(productLd.offers.map((offer) => offer.price)).toEqual(['5900', '49000']);
-    expect(productLd.offers[0].url).toContain('/buy?plan=monthly');
+    expect(productLd.offers.map((offer) => offer.price)).toEqual(['1900', '5900', '49000']);
+    expect(productLd.offers[0].url).toContain('/buy?plan=trial');
+    expect(productLd.offers[1].url).toContain('/buy?plan=monthly');
     expect(home.body).toContain('<p class="lead">MCP-сервер для российского малого бизнеса.');
     const head = home.body.match(/<head>([\s\S]*?)<\/head>/)[1];
     expect(head).not.toContain('Wildberries');
@@ -319,21 +320,33 @@ describe('aprox landing', () => {
     expect(res.body).toContain('Лицензия Pro');
   });
 
-  test('landing offers direct annual and 30-day checkout links', async () => {
+  test('landing offers direct trial, monthly and annual checkout links', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     const annualLinks = home.body.match(/<a\b[^>]*href="\/buy"[^>]*>[^<]*<\/a>/g) || [];
     const monthlyLinks = home.body.match(/<a\b[^>]*href="\/buy\?plan=monthly"[^>]*>[^<]*<\/a>/g) || [];
+    const trialLinks = home.body.match(/<a\b[^>]*href="\/buy\?plan=trial"[^>]*>[^<]*<\/a>/g) || [];
     expect(annualLinks).toHaveLength(3);
     expect(monthlyLinks).toHaveLength(3);
+    expect(trialLinks).toHaveLength(3);
     for (const link of annualLinks) expect(link).toContain('49 000 ₽');
     for (const link of monthlyLinks) {
       expect(link).toContain('5 900 ₽');
       expect(link).toContain('data-track="cta_buy_monthly_');
     }
+    for (const link of trialLinks) {
+      expect(link).toContain('1 900 ₽');
+      expect(link).toContain('data-track="cta_buy_trial_');
+    }
+    expect(home.body).toContain('data-track="cta_buy_trial_hero" href="/buy?plan=trial"');
+    expect(home.body).toContain('data-track="cta_buy_trial_mcp" href="/buy?plan=trial"');
+    expect(home.body).toContain('data-track="cta_buy_trial_license" href="/buy?plan=trial"');
     expect(home.body).toContain('data-track="cta_buy_monthly_hero" href="/buy?plan=monthly"');
     expect(home.body).toContain('data-track="cta_buy_monthly_mcp" href="/buy?plan=monthly"');
     expect(home.body).toContain('data-track="cta_buy_monthly_license" href="/buy?plan=monthly"');
     for (const prefix of ['hero', 'mcp', 'license']) {
+      expect(home.body.indexOf(`data-track="cta_buy_trial_${prefix}"`)).toBeLessThan(
+        home.body.indexOf(`data-track="cta_buy_monthly_${prefix}"`)
+      );
       expect(home.body.indexOf(`data-track="cta_buy_monthly_${prefix}"`)).toBeLessThan(
         home.body.indexOf(`data-track="cta_buy_${prefix}"`)
       );
@@ -351,6 +364,7 @@ describe('aprox landing', () => {
     for (const link of monthlyLinks) expect(link).toContain('data-track="');
     for (const event of [
       'cta_buy_mcp', 'cta_buy_license',
+      'cta_buy_trial_hero', 'cta_buy_trial_mcp', 'cta_buy_trial_license',
       'cta_buy_monthly_hero', 'cta_buy_monthly_mcp', 'cta_buy_monthly_license',
       'cta_calculator_license', 'cta_support_license'
     ]) {
@@ -697,7 +711,7 @@ describe('installation docs', () => {
     expect(readme).toContain('токены Точки и МойСклад (read-only)');
     expect(readme).not.toContain('1С-Контур');
     expect(readme).toContain('Исходный план и контекст (исторический): [`docs/PLAN.md`](docs/PLAN.md).');
-    expect(readme).toContain('**Pro-лицензия стоит 49 000 ₽ в год или 5 900 ₽ на 30 дней.**');
+    expect(readme).toContain('**Pro-лицензия стоит 49 000 ₽ в год или 5 900 ₽ на 30 дней. Пробный тариф — 1 900 ₽ на 14 дней.**');
     expect(readme).toContain('**Попробовать демо без ключа:**');
     expect(readme).toContain('[на год — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual)');
     expect(readme).toContain('[на 30 дней — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly)');

@@ -90,6 +90,7 @@ describe('billing flow', () => {
             id: `pay-${paymentSeq}`,
             status: 'pending',
             amount: body.amount,
+            description: body.description,
             metadata: body.metadata,
             confirmation: { confirmation_url: 'https://pay.test/confirm' },
           };
@@ -198,6 +199,35 @@ describe('billing flow', () => {
       expect(monthlyCheck.valid).toBe(true);
       expect(monthlyCheck.payload.exp - monthlyCheck.payload.iat).toBe(30 * 86400);
       expect(monthlyLicense.body).toContain('utm_source=license_renewal&amp;plan=monthly');
+
+      const trialBuyRes = await handler({
+        httpMethod: 'POST',
+        path: '/buy',
+        body: JSON.stringify({ email: 'trial@shop.ru', plan: 'trial' }),
+      });
+      expect(trialBuyRes.statusCode).toBe(200);
+      const trialBuy = JSON.parse(trialBuyRes.body);
+      expect(payment.id).toBe('pay-3');
+      expect(payment.amount.value).toBe('1900.00');
+      expect(payment.description).toContain('14 дней');
+      expect(payment.metadata.order_id).toBe(trialBuy.order);
+      const trialHook = await handler({
+        httpMethod: 'POST',
+        path: '/yookassa',
+        body: JSON.stringify({ event: 'payment.succeeded', object: { id: 'pay-3' } }),
+      });
+      expect(trialHook.statusCode).toBe(200);
+      const trialLicense = await handler({
+        httpMethod: 'GET',
+        path: '/license',
+        queryStringParameters: { order: trialBuy.order },
+      });
+      const trialMatch = trialLicense.body.match(/<textarea[^>]*>([^<]+)<\/textarea>/);
+      expect(trialMatch).toBeTruthy();
+      const trialCheck = verifyLicense(trialMatch[1], { publicKey: publicKeyPem });
+      expect(trialCheck.valid).toBe(true);
+      expect(trialCheck.payload.exp - trialCheck.payload.iat).toBe(14 * 86400);
+      expect(trialLicense.body).toContain('utm_source=license_renewal&amp;plan=trial');
     } finally {
       fake.restore();
       if (prevKey === undefined) delete process.env.LICENSE_PRIVATE_KEY;

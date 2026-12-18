@@ -53,7 +53,7 @@ Set the paid key as `FINCONTEXT_PRO_KEY` in the function environment, or send it
 ## Links
 
 - Homepage: <https://fincontext.oleg-sidorkin.ru/>
-- Buy a Pro license: [30 days — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly) · [annual — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual)
+- Buy a Pro license: [trial, 14 days — 1 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=trial) · [30 days — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly) · [annual — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual)
 - License scope: one company, one deployed FinContext MCP instance. Another company or second instance needs a separate license.
 - Support: <https://fincontext.oleg-sidorkin.ru/support> · osidorkin85@gmail.com
 - Privacy: <https://fincontext.oleg-sidorkin.ru/privacy>

@@ -25,7 +25,7 @@ const CASHGAP_FAQ = [
   },
 ];
 
-function cashgapPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
+function cashgapPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, trialPrice = '1900.00', trialDays = 14) {
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -84,7 +84,7 @@ ${CASHGAP_FAQ.map(
 </details>`
 ).join('\n')}
 <script type="application/ld+json">${faqJsonLd(CASHGAP_FAQ)}</script>
-<p>Лицензия Pro — <strong>${proOfferText(price, monthlyPrice, monthlyDays)}</strong>. <a href="/demo" data-track="cta_demo_cashgap">Демо всех четырёх инструментов без ключа</a> · ${proMonthlyLink('cta_buy_monthly_cashgap', monthlyPrice, monthlyDays)} · <a href="/buy" data-track="cta_buy_cashgap">Купить на год</a> · <a href="/support" data-track="cta_support_cashgap">Поддержка</a></p>
+<p>Лицензия Pro — <strong>${proOfferText(price, monthlyPrice, monthlyDays, trialPrice, trialDays)}</strong>. <a href="/demo" data-track="cta_demo_cashgap">Демо всех четырёх инструментов без ключа</a> · ${proMonthlyLink('cta_buy_monthly_cashgap', monthlyPrice, monthlyDays, '', trialPrice, trialDays)} · <a href="/buy" data-track="cta_buy_cashgap">Купить на год</a> · <a href="/support" data-track="cta_support_cashgap">Поддержка</a></p>
 </article>
 </main>
 <script src="/tracker.js"></script>

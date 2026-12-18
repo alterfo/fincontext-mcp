@@ -188,20 +188,20 @@ It also links the demo, privacy policy and support, and answers six questions in
 Pro tools, key delivery, no auto-renewal, and the self-hosted data boundary. The same
 questions and answers are emitted as `FAQPage` JSON-LD from one shared list.
 The checkout also emits `Product` JSON-LD with a `RUB` offer for each configured plan. The monthly
-offer is omitted when that plan is disabled; annual remains the default offer.
+and trial offers are omitted when those plans are disabled; annual remains the default offer.
 An active key also offers `Продлить лицензию` at
 `/buy?renew=<order_id>&utm_source=license_renewal`. `POST /buy` accepts `renewal_of`
 only for an existing paid order with an expiry and stores it on the new order.
 After payment, the new expiry is `max(now, previous expiry)` plus the days stored on the
 new order. Annual orders use `license_days` (default 365); monthly orders use
-`license_monthly_days` (default 30). An
+`license_monthly_days` (default 30); trial orders use `license_trial_days` (default 14). An
 expired previous key starts from now. An invalid renewal reference returns 400
 `invalid_renewal`.
 
-`POST /buy` accepts `plan: "monthly"` for the 30-day plan; any other value selects the
-annual plan. The handler takes price and term from configuration, never from the request.
-The monthly price is `license_monthly_price` (default `5900.00`). Neither plan auto-renews
-or charges again.
+`POST /buy` accepts `plan: "monthly"` for the 30-day plan and `plan: "trial"` for the 14-day plan;
+any other value selects the annual plan. The handler takes price and term from configuration, never
+from the request. The monthly price is `license_monthly_price` (default `5900.00`); the trial price
+is `license_trial_price` (default `1900.00`). None of the plans auto-renews or charges again.
 
 After a paid order is saved, the handler emails the key and the absolute `/license` link to
 `order.email`. Orders without an email are skipped; their key remains available on `/license`.
@@ -222,10 +222,11 @@ charge or extend automatically. Without a configured Postbox sender no reminder 
 
 Calling a Pro tool without an entitlement returns JSON-RPC error `-32001` with
 `data.upgrade_url = <PUBLIC_BASE_URL>/buy?utm_source=mcp_upgrade` and
-`data.monthly_upgrade_url = <PUBLIC_BASE_URL>/buy?plan=monthly&utm_source=mcp_upgrade`, so the MCP
-client can offer both checkouts and attribute the visit.
-The `initialize` result also carries the configured Pro annual and monthly prices, the demo
-MCP link and both checkout links with `utm_source=mcp_initialize` in `instructions`.
+`data.monthly_upgrade_url = <PUBLIC_BASE_URL>/buy?plan=monthly&utm_source=mcp_upgrade` and
+`data.trial_upgrade_url = <PUBLIC_BASE_URL>/buy?plan=trial&utm_source=mcp_upgrade`, so the MCP
+client can offer all checkouts and attribute the visit.
+The `initialize` result also carries the configured Pro annual, monthly and trial prices, the demo
+MCP link and all checkout links with `utm_source=mcp_initialize` in `instructions`.
 The frozen `/demo/mcp` initialize instructions and each demo tool result carry
 `/buy?utm_source=mcp_demo`, so demo-to-checkout traffic is attributed.
 
@@ -233,6 +234,7 @@ YooKassa needs these in `terraform.tfvars` (all optional):
 `yookassa_shop_id`, `yookassa_secret_key`, `license_private_key`,
 `license_price` (default `49000.00`), `license_days` (default `365`),
 `license_monthly_price` (default `5900.00`), `license_monthly_days` (default `30`),
+`license_trial_price` (default `1900.00`), `license_trial_days` (default `14`),
 `orders_table` (default `orders`). `license_private_key` is a PKCS8 Ed25519 PEM;
 Terraform base64-encodes it because Cloud Function env values cannot hold
 newlines. It must match `EMBEDDED_PUBLIC_KEY_PEM` in `src/license.js`.
@@ -299,8 +301,8 @@ Article-marked guides switch Open Graph type to `article` and add `article:publi
 `article:modified_time` as UTC midnight timestamps; other pages stay `website`.
 The calculator also publishes free `WebApplication` JSON-LD with category `FinanceApplication`.
 Every indexable page carries one meta description and one canonical URL built from
-`PUBLIC_BASE_URL`. The landing head also carries Open Graph and a Product JSON-LD with both
-offers, 49000 RUB/year and 5900 RUB for 30 days. Order-specific `/license` and `/pay` pages
+`PUBLIC_BASE_URL`. The landing head also carries Open Graph and a Product JSON-LD with three
+offers: 49000 RUB/year, 5900 RUB for 30 days and 1900 RUB for 14 days. Order-specific `/license` and `/pay` pages
 are `noindex`. `GET
 /e51652d33e564e8d502422b50d9e6c1c.txt` is the IndexNow key; after a deploy submit the URLs to
 `https://api.indexnow.org/indexnow`. If `yandex.com/indexnow` fails, including Node `fetch failed`

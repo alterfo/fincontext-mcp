@@ -21,13 +21,16 @@ const pricedPages = [
   ['connect', connectPage, 'connect'],
 ];
 
-describe('monthly-first purchase links on organic pages', () => {
-  test.each(pricedPages)('%s shows the 30-day link before annual', (_name, render, suffix) => {
+describe('paid-plan purchase links on organic pages', () => {
+  test.each(pricedPages)('%s shows trial, then the 30-day link, before annual', (_name, render, suffix) => {
     const html = render();
+    const trial = html.indexOf(`data-track="cta_buy_trial_${suffix}"`);
     const monthly = html.indexOf(`data-track="cta_buy_monthly_${suffix}"`);
     const annual = html.indexOf(`data-track="cta_buy_${suffix}"`);
+    expect(trial).toBeGreaterThan(-1);
     expect(monthly).toBeGreaterThan(-1);
     expect(annual).toBeGreaterThan(-1);
+    expect(trial).toBeLessThan(monthly);
     expect(monthly).toBeLessThan(annual);
   });
 

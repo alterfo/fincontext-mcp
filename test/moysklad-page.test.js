@@ -25,9 +25,10 @@ describe('MoySklad connector guide', () => {
     const html = moyskladPage('12345.00');
     expect(html).toContain('12 345 \u20bd');
     const funnel = html.match(/<a [^>]*href="\/(buy|demo|connect|tochka|support)(?:[?#][^"]*)?"[^>]*>/g) || [];
-    expect(funnel).toHaveLength(6);
+    expect(funnel).toHaveLength(7);
     for (const anchor of funnel) expect(anchor).toContain('data-track="');
     expect(html).toContain('href="/buy?plan=monthly" data-track="cta_buy_monthly_moysklad"');
+    expect(html).toContain('href="/buy?plan=trial" data-track="cta_buy_trial_moysklad"');
   });
 
   test('the Tochka guide links the MoySklad guide and the sitemap and llms.txt list it', async () => {

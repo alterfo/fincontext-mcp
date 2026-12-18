@@ -20,8 +20,10 @@ describe('MCP FaaS handler', () => {
     expect(body.result.instructions).toContain('/demo/mcp');
     expect(body.result.instructions).toContain('/buy?utm_source=mcp_initialize');
     expect(body.result.instructions).toContain('/buy?plan=monthly&utm_source=mcp_initialize');
+    expect(body.result.instructions).toContain('/buy?plan=trial&utm_source=mcp_initialize');
     expect(body.result.instructions).toContain('RUB/year');
     expect(body.result.instructions).toContain('5,900 RUB/month for 30 days');
+    expect(body.result.instructions).toContain('1,900 RUB for 14 days');
   });
 
   test('dynamic HTML and JSON responses are not stored by caches', async () => {
@@ -65,6 +67,7 @@ describe('MCP FaaS handler', () => {
     expect(body.error.code).toBe(-32001);
     expect(body.error.data.upgrade_url).toBeDefined();
     expect(body.error.data.monthly_upgrade_url).toContain('/buy?plan=monthly&utm_source=mcp_upgrade');
+    expect(body.error.data.trial_upgrade_url).toContain('/buy?plan=trial&utm_source=mcp_upgrade');
     expect(body.error.message).toContain('/buy?utm_source=mcp_upgrade');
   });
 
@@ -87,6 +90,9 @@ describe('MCP FaaS handler', () => {
       );
       expect(body.error.data.monthly_upgrade_url).toBe(
         'https://example.test/buy?plan=monthly&utm_source=mcp_upgrade'
+      );
+      expect(body.error.data.trial_upgrade_url).toBe(
+        'https://example.test/buy?plan=trial&utm_source=mcp_upgrade'
       );
     } finally {
       if (prev === undefined) delete process.env.PUBLIC_BASE_URL;

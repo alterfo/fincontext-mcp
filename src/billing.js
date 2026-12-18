@@ -8,6 +8,8 @@ const DEFAULT_PRICE = '49000.00';
 const DEFAULT_DAYS = 365;
 const DEFAULT_MONTHLY_PRICE = '5900.00';
 const DEFAULT_MONTHLY_DAYS = 30;
+const DEFAULT_TRIAL_PRICE = '1900.00';
+const DEFAULT_TRIAL_DAYS = 14;
 
 function decodePrivateKey(raw) {
   if (!raw) return '';
@@ -24,6 +26,8 @@ function billingConfig(env = process.env) {
     days: Number(env.LICENSE_DAYS) > 0 ? Number(env.LICENSE_DAYS) : DEFAULT_DAYS,
     monthlyPrice: env.LICENSE_MONTHLY_PRICE || DEFAULT_MONTHLY_PRICE,
     monthlyDays: Number(env.LICENSE_MONTHLY_DAYS) > 0 ? Number(env.LICENSE_MONTHLY_DAYS) : DEFAULT_MONTHLY_DAYS,
+    trialPrice: env.LICENSE_TRIAL_PRICE || DEFAULT_TRIAL_PRICE,
+    trialDays: Number(env.LICENSE_TRIAL_DAYS) > 0 ? Number(env.LICENSE_TRIAL_DAYS) : DEFAULT_TRIAL_DAYS,
     privateKey: decodePrivateKey(env.LICENSE_PRIVATE_KEY || ''),
     publicBaseUrl: (env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''),
     keyId: env.YC_STATIC_KEY_ID || '',
@@ -35,12 +39,15 @@ function billingConfig(env = process.env) {
 }
 
 function normalizePlan(value) {
-  return value === 'monthly' ? 'monthly' : 'annual';
+  return value === 'monthly' || value === 'trial' ? value : 'annual';
 }
 
 function planFor(plan, cfg) {
   if (normalizePlan(plan) === 'monthly') {
     return { plan: 'monthly', price: cfg.monthlyPrice, days: cfg.monthlyDays };
+  }
+  if (normalizePlan(plan) === 'trial') {
+    return { plan: 'trial', price: cfg.trialPrice, days: cfg.trialDays };
   }
   return { plan: 'annual', price: cfg.price, days: cfg.days };
 }
@@ -89,7 +96,7 @@ function authHeader(cfg) {
 async function createPayment(cfg, order) {
   if (!isBillingConfigured(cfg)) throw new Error('yookassa_not_configured');
   const returnUrl = `${cfg.publicBaseUrl}/license?order=${order.id}`;
-  const term = order.plan === 'monthly' ? '1 месяц' : '12 месяцев';
+  const term = order.plan === 'monthly' ? '1 месяц' : order.plan === 'trial' ? `${order.days} дней` : '12 месяцев';
   const payload = {
     amount: { value: order.amount, currency: 'RUB' },
     capture: true,

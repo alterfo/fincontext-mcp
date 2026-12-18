@@ -76,18 +76,25 @@ const CALCULATOR_FAQ = [
   },
 ];
 
-function calculatorFaq(price, monthlyPrice, monthlyDays) {
+function calculatorFaq(price, monthlyPrice, monthlyDays, trialPrice, trialDays) {
   return [
     ...CALCULATOR_FAQ.slice(0, 5),
     {
       question: 'Сколько стоит лицензия Pro и как её оплатить?',
-      answer: `${formatRub(price)} в год или ${formatRub(monthlyPrice)} на ${monthlyDays} дней. Публичная форма принимает только USDT в сети Tron (TRC-20); ключ выдаётся автоматически после подтверждения платежа.`,
+      answer: `${formatRub(price)} в год или ${formatRub(monthlyPrice)} на ${monthlyDays} дней. Пробный тариф — ${formatRub(trialPrice)} на ${trialDays} дней. Публичная форма принимает только USDT в сети Tron (TRC-20); ключ выдаётся автоматически после подтверждения платежа.`,
     },
     ...CALCULATOR_FAQ.slice(5),
   ];
 }
 
-function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, query = null) {
+function calculatorPage(
+  price = '49000.00',
+  monthlyPrice = '5900.00',
+  monthlyDays = 30,
+  query = null,
+  trialPrice = '1900.00',
+  trialDays = 14
+) {
   const title = 'Калькулятор кассового разрыва селлера — FinContext MCP';
   const description =
     'Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.';
@@ -96,27 +103,41 @@ function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDay
   const context = query && typeof query === 'object' ? query : {};
   const renewal = /^[0-9a-f-]{36}$/i.test(context.renew || '') ? context.renew : '';
   const source = context.utm_source || '';
-  const selectedPlan = context.plan === 'monthly' ? 'monthly' : 'annual';
+  const selectedPlan = context.plan === 'monthly' || context.plan === 'trial' ? context.plan : 'annual';
   const returnParams = new URLSearchParams();
   if (renewal) returnParams.set('renew', renewal);
   if (source) returnParams.set('utm_source', source);
   const returnQuery = returnParams.toString();
   const annualHref = '/buy' + (returnQuery ? '?' + returnQuery : '');
   const demoParams = new URLSearchParams();
-  if (selectedPlan === 'monthly') demoParams.set('plan', 'monthly');
+  if (selectedPlan !== 'annual') demoParams.set('plan', selectedPlan);
   if (renewal) demoParams.set('renew', renewal);
   if (source) demoParams.set('utm_source', source);
   const demoHref = '/demo' + (demoParams.toString() ? '?' + demoParams.toString() : '');
   const annualResultLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_calculator_result">Купить на год — ${formatRub(price)}</a>`;
-  const monthlyResultLink = proMonthlyLink('cta_buy_monthly_calculator_result', monthlyPrice, monthlyDays, returnQuery);
+  const monthlyResultLink = proMonthlyLink(
+    'cta_buy_monthly_calculator_result',
+    monthlyPrice,
+    monthlyDays,
+    returnQuery,
+    trialPrice,
+    trialDays
+  );
   const monthlyFirst = context.plan !== 'annual';
   const resultPlanLinks =
     monthlyFirst ? `${monthlyResultLink} · ${annualResultLink}` : `${annualResultLink} · ${monthlyResultLink}`;
   const annualFooterLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_calculator">Купить на год — ${formatRub(price)}</a>`;
-  const monthlyFooterLink = proMonthlyLink('cta_buy_monthly_calculator', monthlyPrice, monthlyDays, returnQuery);
+  const monthlyFooterLink = proMonthlyLink(
+    'cta_buy_monthly_calculator',
+    monthlyPrice,
+    monthlyDays,
+    returnQuery,
+    trialPrice,
+    trialDays
+  );
   const footerPlanLinks =
     monthlyFirst ? `${monthlyFooterLink} · ${annualFooterLink}` : `${annualFooterLink} · ${monthlyFooterLink}`;
-  const faqItems = calculatorFaq(price, monthlyPrice, monthlyDays);
+  const faqItems = calculatorFaq(price, monthlyPrice, monthlyDays, trialPrice, trialDays);
   const faqMarkup = faqItems.map(
     (item) => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`
   ).join('\n');

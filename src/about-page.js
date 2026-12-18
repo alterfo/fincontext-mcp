@@ -2,7 +2,7 @@
 
 const { PAGE_CSS, pageMeta, proOfferText, proMonthlyLink, escapeHtml, faqJsonLd } = require('./buy-page');
 
-function aboutPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
+function aboutPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, trialPrice = '1900.00', trialDays = 14) {
   const title = 'О FinContext MCP — проект alterfo, не fincontext.ai';
   const description =
     'Что такое FinContext MCP от alterfo: Точка и МойСклад, без 1С и Контура. Это не сервис fincontext.ai. Демо, исходники и лицензия.';
@@ -20,7 +20,7 @@ function aboutPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 3
     {
       question: 'Какие инструменты открывает лицензия Pro?',
       answer:
-        `Pro-ключ открывает reconcile и cashgap_forecast, включая алерты в ответе прогноза. get_cash_position и check_payment доступны без ключа. ${proOfferText(price, monthlyPrice, monthlyDays)}.`,
+        `Pro-ключ открывает reconcile и cashgap_forecast, включая алерты в ответе прогноза. get_cash_position и check_payment доступны без ключа. ${proOfferText(price, monthlyPrice, monthlyDays, trialPrice, trialDays)}.`,
     },
     {
       question: 'Где проверить исходники и инструкцию?',
@@ -66,7 +66,7 @@ ${pageMeta(description, '/about', title, true)}
 
 <h2>Только Точка и МойСклад</h2>
 <p>Сейчас реализованы два read-only коннектора: Точка и МойСклад. Коннекторов к 1С, Контуру, Wildberries и Ozon API нет.</p>
-<p>Без лицензии доступны <code>get_cash_position</code> и <code>check_payment</code>. Pro-ключ открывает <code>reconcile</code> и <code>cashgap_forecast</code>, включая алерты в ответе прогноза. ${escapeHtml(proOfferText(price, monthlyPrice, monthlyDays))}.</p>
+<p>Без лицензии доступны <code>get_cash_position</code> и <code>check_payment</code>. Pro-ключ открывает <code>reconcile</code> и <code>cashgap_forecast</code>, включая алерты в ответе прогноза. ${escapeHtml(proOfferText(price, monthlyPrice, monthlyDays, trialPrice, trialDays))}.</p>
 
 <h2>FinContext.ai — не этот проект</h2>
 <p>У нас не связанные код, сайт и лицензия. <code>fincontext.ai</code> — отдельный продукт; мы не отвечаем за его описание, тарифы или коннекторы. Часть каталогов и старых копий статей смешивает оба проекта и приписывает нам 1С или Контур.</p>
@@ -74,7 +74,7 @@ ${pageMeta(description, '/about', title, true)}
 
 <h2>Проверить самостоятельно</h2>
 <p>В <a href="/demo" data-track="cta_demo_about">демо</a> все четыре инструмента работают без ключа на замороженных данных. <a href="/prompts" data-track="cta_prompts_about">10 готовых вопросов</a> помогают начать с агентом, а <a href="/connect" data-track="cta_connect_about">инструкция по подключению</a> показывает готовый JSON для Cline.</p>
-<p>${proMonthlyLink('cta_buy_monthly_about', monthlyPrice, monthlyDays)} · <a href="/buy" data-track="cta_buy_about">Купить на год</a> · <a href="/support" data-track="cta_support_about">Поддержка</a> · <a href="/privacy" data-track="cta_privacy_about">Политика конфиденциальности</a></p>
+<p>${proMonthlyLink('cta_buy_monthly_about', monthlyPrice, monthlyDays, '', trialPrice, trialDays)} · <a href="/buy" data-track="cta_buy_about">Купить на год</a> · <a href="/support" data-track="cta_support_about">Поддержка</a> · <a href="/privacy" data-track="cta_privacy_about">Политика конфиденциальности</a></p>
 
 <h2>Вопросы о проекте</h2>
 ${faqMarkup}

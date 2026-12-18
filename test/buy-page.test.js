@@ -58,6 +58,9 @@ describe('buy page', () => {
   test('formatRub renders a ruble amount', () => {
     expect(formatRub('49000.00')).toBe('49 000 \u20bd');
     expect(proOfferText('49000.00', '5900.00', 30)).toBe('49 000 \u20bd в год или 5 900 \u20bd на 30 дней');
+    expect(proOfferText('49000.00', '5900.00', 30, '1900.00', 14)).toBe(
+      '49 000 \u20bd в год или 5 900 \u20bd на 30 дней. Пробный тариф — 1 900 \u20bd на 14 дней'
+    );
     expect(proOfferText('49000.00', '0', 30)).toBe('49 000 \u20bd в год');
   });
 
@@ -234,8 +237,13 @@ describe('buy page', () => {
     expect(ld.mainEntity).toHaveLength(7);
   });
 
-  test('the checkout exposes both configured plan offers as Product JSON-LD', () => {
-    const html = buyPage('49000.00', '', '', { monthlyPrice: '5900.00', monthlyDays: 30 });
+  test('the checkout exposes all three configured plan offers as Product JSON-LD', () => {
+    const html = buyPage('49000.00', '', '', {
+      monthlyPrice: '5900.00',
+      monthlyDays: 30,
+      trialPrice: '1900.00',
+      trialDays: 14,
+    });
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1]));
     expect(blocks.map((ld) => ld['@type'])).toEqual(['FAQPage', 'Product']);
@@ -258,6 +266,14 @@ describe('buy page', () => {
         url: 'https://fincontext.oleg-sidorkin.ru/buy?plan=monthly',
         availability: 'https://schema.org/InStock',
       },
+      {
+        '@type': 'Offer',
+        name: 'Пробная лицензия — 14 дней',
+        price: '1900',
+        priceCurrency: 'RUB',
+        url: 'https://fincontext.oleg-sidorkin.ru/buy?plan=trial',
+        availability: 'https://schema.org/InStock',
+      },
     ]);
     expect(product.image).toEqual([
       'https://fincontext.oleg-sidorkin.ru/og-image.png',
@@ -271,8 +287,8 @@ describe('buy page', () => {
     expect(annualOnly.offers[0].name).toBe('Годовая лицензия — 12 месяцев');
   });
 
-  test('the buy page offers a 30-day plan without changing the annual default', () => {
-    const plans = { monthlyPrice: '5900.00', monthlyDays: 30 };
+  test('the buy page offers trial and monthly plans without changing the annual default', () => {
+    const plans = { monthlyPrice: '5900.00', monthlyDays: 30, trialPrice: '1900.00', trialDays: 14 };
     const annual = buyPage('49000.00', 'Оплата в USDT (TRC-20).', '', {
       ...plans,
       selectedPlan: 'annual',
@@ -294,22 +310,32 @@ describe('buy page', () => {
     );
     expect(annual).not.toContain('Email для ключа');
     expect(annual).toContain('<div class="plan-options" role="group" aria-label="Выбор тарифа">');
-    expect(annual).toContain('<span>Выбранный тариф</span><strong>Год — 49 000 ₽</strong>');
-    expect(annual).toContain('data-track="buy_switch_plan">Купить на месяц — 5 900 ₽</a>');
-    expect(annual).toContain('href="/buy?plan=monthly"');
+    expect(annual).toContain('<span>Год</span><strong>49 000 ₽</strong>');
+    expect(annual).toContain('href="/buy?plan=trial" data-track="buy_switch_plan"><span>Пробный — 14 дн.</span><strong>1 900 ₽</strong></a>');
+    expect(annual).toContain('href="/buy?plan=monthly" data-track="buy_switch_plan"><span>30 дней</span><strong>5 900 ₽</strong></a>');
     const monthly = buyPage('49000.00', 'Оплата в USDT (TRC-20).', '', {
       ...plans,
       selectedPlan: 'monthly',
     });
     expect(monthly).toContain('Лицензия на 30 дней.');
     expect(monthly).toContain('Без регистрации.');
-    expect(monthly).toContain('<span>Выбранный тариф</span><strong>30 дней — 5 900 ₽</strong>');
+    expect(monthly).toContain('<span>30 дней</span><strong>5 900 ₽</strong>');
     expect(monthly).toContain('5 900 ₽ <span>в месяц</span>');
     expect(monthly).toContain('Оплата раз в 30 дней, без автосписания.');
-    expect(monthly).toContain('data-track="buy_switch_plan">Купить на год — 49 000 ₽</a>');
+    expect(monthly).toContain('href="/buy?plan=trial" data-track="buy_switch_plan"><span>Пробный — 14 дн.</span><strong>1 900 ₽</strong></a>');
+    expect(monthly).toContain('href="/buy?plan=annual" data-track="buy_switch_plan"><span>Год</span><strong>49 000 ₽</strong></a>');
     expect(monthly).toContain('href="/buy?plan=annual"');
     expect(monthly).toContain('id="plan" value="monthly"');
     expect(monthly).toContain("plan: document.getElementById('plan').value");
+    const trial = buyPage('49000.00', 'Оплата в USDT (TRC-20).', '', {
+      ...plans,
+      selectedPlan: 'trial',
+    });
+    expect(trial).toContain('Лицензия на 14 дней.');
+    expect(trial).toContain('1 900 ₽ <span>за 14 дней</span>');
+    expect(trial).toContain('Разовый платёж за 14 дней, без автосписания.');
+    expect(trial).toContain('id="plan" value="trial"');
+    expect(trial).toContain('<span>Пробный — 14 дн.</span><strong>1 900 ₽</strong>');
   });
 
   test('licensePage shows the license for a paid order', () => {
@@ -359,6 +385,14 @@ describe('buy page', () => {
       plan: 'monthly',
     });
     expect(monthly).toContain('href="/buy?renew=ord-123&amp;utm_source=license_renewal&amp;plan=monthly"');
+    const trial = licensePage({
+      status: 'paid',
+      license: 'abc.def',
+      orderId: 'ord-123',
+      expiresAt: '2099-12-17T20:40:00.000Z',
+      plan: 'trial',
+    });
+    expect(trial).toContain('href="/buy?renew=ord-123&amp;utm_source=license_renewal&amp;plan=trial"');
     const expired = licensePage({
       status: 'paid',
       license: 'abc.def',
@@ -387,6 +421,13 @@ describe('buy page', () => {
     });
     expect(monthly).toContain('При активной лицензии новый срок добавится к ней. Оплата раз в 30 дней, без автосписания.');
     expect((monthly.match(/новый срок добавится/g) || []).length).toBe(1);
+    const trial = buyPage('49000.00', '', 'ord-123', {
+      trialPrice: '1900.00',
+      trialDays: 14,
+      selectedPlan: 'trial',
+    });
+    expect(trial).toContain('При активной лицензии новый срок добавится к ней. Разовый платёж за 14 дней, без автосписания.');
+    expect((trial.match(/новый срок добавится/g) || []).length).toBe(1);
   });
 
   test('paid licence offers a link copy and a downloadable key backup', () => {
@@ -498,7 +539,8 @@ describe('buy page', () => {
     expect(res.statusCode).toBe(200);
     expect(res.headers['Content-Type']).toContain('text/html');
     expect(res.body).toContain('FinContext MCP Pro');
-    expect(res.body).toContain('Купить на месяц — 5 900 ₽');
+    expect(res.body).toContain('href="/buy?plan=monthly"');
+    expect(res.body).toContain('<span>Пробный — 14 дн.</span><strong>1 900 ₽</strong>');
     const monthly = await handler({
       httpMethod: 'GET',
       path: '/buy',
@@ -506,5 +548,12 @@ describe('buy page', () => {
     });
     expect(monthly.body).toContain('5 900 ₽ <span>в месяц</span>');
     expect(monthly.body).toContain('id="plan" value="monthly"');
+    const trial = await handler({
+      httpMethod: 'GET',
+      path: '/buy',
+      queryStringParameters: { plan: 'trial' },
+    });
+    expect(trial.body).toContain('1 900 ₽ <span>за 14 дней</span>');
+    expect(trial.body).toContain('id="plan" value="trial"');
   });
 });

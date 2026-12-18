@@ -109,6 +109,9 @@ describe('tools/call routing', () => {
     expect(res.error.data.monthly_upgrade_url).toBe(
       'https://fincontext.oleg-sidorkin.ru/buy?plan=monthly&utm_source=mcp_upgrade'
     );
+    expect(res.error.data.trial_upgrade_url).toBe(
+      'https://fincontext.oleg-sidorkin.ru/buy?plan=trial&utm_source=mcp_upgrade'
+    );
   });
 });
 

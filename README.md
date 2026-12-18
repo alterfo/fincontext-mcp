@@ -4,10 +4,10 @@
 
 - **Доверие by design:** клиент разворачивает сервер у себя (Terraform → его Yandex Cloud), токены Точки и МойСклад (read-only) лежат в его Lockbox и к разработчику не уходят. Код разворачивается у клиента и открыт для независимого аудита безопасности.
 - **Стек:** Yandex Cloud Functions + API Gateway + YDB + Lockbox; JS.
-- **Pro-лицензия стоит 49 000 ₽ в год или 5 900 ₽ на 30 дней.** Оба тарифа разовые, без автосписания. Код под Apache-2.0; `get_cash_position` и `check_payment` бесплатны, `reconcile`, `cashgap_forecast` и алерты открывает Pro-ключ. На публичном сайте оплата в USDT (TRC-20), ключ выдаётся автоматически после подтверждения; YooKassa можно включить в своём облаке.
+- **Pro-лицензия стоит 49 000 ₽ в год или 5 900 ₽ на 30 дней. Пробный тариф — 1 900 ₽ на 14 дней.** Все три тарифа разовые, без автосписания. Код под Apache-2.0; `get_cash_position` и `check_payment` бесплатны, `reconcile`, `cashgap_forecast` и алерты открывает Pro-ключ. На публичном сайте оплата в USDT (TRC-20), ключ выдаётся автоматически после подтверждения; YooKassa можно включить в своём облаке.
 
 **Посчитать кассовый разрыв без установки:** <https://fincontext.oleg-sidorkin.ru/calculator>.
-**Попробовать демо без ключа:** <https://fincontext.oleg-sidorkin.ru/demo> · **Купить Pro-лицензию:** [на 30 дней — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly) · [на год — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual) · **Лендинг:** <https://fincontext.oleg-sidorkin.ru/> · **Поддержка:** <https://fincontext.oleg-sidorkin.ru/support>
+**Попробовать демо без ключа:** <https://fincontext.oleg-sidorkin.ru/demo> · **Купить Pro-лицензию:** [пробный на 14 дней — 1 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=trial) · [на 30 дней — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly) · [на год — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual) · **Лендинг:** <https://fincontext.oleg-sidorkin.ru/> · **Поддержка:** <https://fincontext.oleg-sidorkin.ru/support>
 
 Сервер опубликован в официальном MCP Registry: `io.github.alterfo/fincontext-mcp` (<https://registry.modelcontextprotocol.io/v0/servers?search=fincontext-mcp>), метаданные — [`server.json`](server.json). Опубликованная запись 0.1.2 указывает на публичный `/demo/mcp` с замороженными данными. Для боевых данных — свой endpoint из Terraform.
 

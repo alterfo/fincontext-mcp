@@ -18,6 +18,8 @@ describe('billing', () => {
     expect(cfg.days).toBe(365);
     expect(cfg.monthlyPrice).toBe('5900.00');
     expect(cfg.monthlyDays).toBe(30);
+    expect(cfg.trialPrice).toBe('1900.00');
+    expect(cfg.trialDays).toBe(14);
     expect(cfg.ordersTable).toBe('orders');
     expect(cfg.shopId).toBe('');
     expect(isBillingConfigured(cfg)).toBe(false);
@@ -27,8 +29,14 @@ describe('billing', () => {
     const cfg = billingConfig({});
     expect(planFor('annual', cfg)).toEqual({ plan: 'annual', price: '49000.00', days: 365 });
     expect(planFor('monthly', cfg)).toEqual({ plan: 'monthly', price: '5900.00', days: 30 });
+    expect(planFor('trial', cfg)).toEqual({ plan: 'trial', price: '1900.00', days: 14 });
     expect(planFor('anything-else', cfg).plan).toBe('annual');
     expect(planFor('monthly', billingConfig({ LICENSE_MONTHLY_PRICE: '7500.00', LICENSE_MONTHLY_DAYS: '31' })).days).toBe(31);
+    expect(planFor('trial', billingConfig({ LICENSE_TRIAL_PRICE: '2500.00', LICENSE_TRIAL_DAYS: '10' }))).toEqual({
+      plan: 'trial',
+      price: '2500.00',
+      days: 10,
+    });
   });
 
   test('billingConfig decodes a base64 LICENSE_PRIVATE_KEY', () => {
@@ -71,6 +79,14 @@ describe('billing', () => {
     const license = licenseFor({ email: 'buyer@shop.ru', days: 30 }, { days: 365, privateKey: privateKeyPem }, now);
     const check = verifyLicense(license, { publicKey: publicKeyPem, now: Math.floor(now.getTime() / 1000) });
     expect(check.payload.exp).toBe(Math.floor(now.getTime() / 1000) + 30 * 86400);
+  });
+
+  test('licenseFor honours a trial order term', () => {
+    const { publicKeyPem, privateKeyPem } = generateKeyPair();
+    const now = new Date('2026-12-17T10:00:00.000Z');
+    const license = licenseFor({ email: 'buyer@shop.ru', days: 14 }, { days: 365, privateKey: privateKeyPem }, now);
+    const check = verifyLicense(license, { publicKey: publicKeyPem, now: Math.floor(now.getTime() / 1000) });
+    expect(check.payload.exp).toBe(Math.floor(now.getTime() / 1000) + 14 * 86400);
   });
 
   test('orderItem and decodeItem round-trip', () => {

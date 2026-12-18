@@ -25,7 +25,7 @@ const RECONCILE_FAQ = [
   },
 ];
 
-function reconcilePage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
+function reconcilePage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, trialPrice = '1900.00', trialDays = 14) {
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -91,8 +91,8 @@ ${RECONCILE_FAQ.map(
 <h2>Проверить на демо</h2>
 <p>В <a href="/demo" data-track="cta_demo_reconcile">демо</a> кнопка «Сверить выписку с учётом» вызывает <code>reconcile</code> на замороженных данных. Ключ и подключение не нужны.</p>
 <p>Если банк и учёт сходятся, но денег до выплаты не хватает, это уже кассовый разрыв. Его считает отдельный инструмент, а пример разобран в <a href="/cashgap" data-track="cta_cashgap_reconcile">статье о кассовом разрыве</a>.</p>
-<p>Pro-лицензия открывает <code>reconcile</code> и <code>cashgap_forecast</code>. Цена — <strong>${proOfferText(price, monthlyPrice, monthlyDays)}</strong>.</p>
-<p>${proMonthlyLink('cta_buy_monthly_reconcile', monthlyPrice, monthlyDays)} · <a href="/buy" data-track="cta_buy_reconcile">Купить на год</a> · <a href="/support" data-track="cta_support_reconcile">Поддержка</a></p>
+<p>Pro-лицензия открывает <code>reconcile</code> и <code>cashgap_forecast</code>. Цена — <strong>${proOfferText(price, monthlyPrice, monthlyDays, trialPrice, trialDays)}</strong>.</p>
+<p>${proMonthlyLink('cta_buy_monthly_reconcile', monthlyPrice, monthlyDays, '', trialPrice, trialDays)} · <a href="/buy" data-track="cta_buy_reconcile">Купить на год</a> · <a href="/support" data-track="cta_support_reconcile">Поддержка</a></p>
 </article>
 </main>
 <script src="/tracker.js"></script>

@@ -18,7 +18,7 @@ describe('shareable calculator results', () => {
 
   test('calculator FAQ follows configured plan prices and days', () => {
     const html = calculatorPage('77000.00', '7700.00', 14);
-    expect(html).toContain('77 000 ₽ в год или 7 700 ₽ на 14 дней. Публичная форма принимает только USDT в сети Tron (TRC-20)');
+    expect(html).toContain('77 000 ₽ в год или 7 700 ₽ на 14 дней. Пробный тариф — 1 900 ₽ на 14 дней. Публичная форма принимает только USDT в сети Tron (TRC-20)');
   });
 
   test('plain calculator stays hidden, empty, and uses a GET form', async () => {
@@ -61,7 +61,7 @@ describe('shareable calculator results', () => {
     expect(faq.mainEntity[3].acceptedAnswer.text).toContain('кредитные линии он тоже не учитывает');
     expect(res.body).toContain('кредитные линии он тоже не учитывает');
     expect(faq.mainEntity[5].acceptedAnswer.text).toContain(
-      '49 000 ₽ в год или 5 900 ₽ на 30 дней. Публичная форма принимает только USDT в сети Tron (TRC-20)'
+      '49 000 ₽ в год или 5 900 ₽ на 30 дней. Пробный тариф — 1 900 ₽ на 14 дней. Публичная форма принимает только USDT в сети Tron (TRC-20)'
     );
   });
 

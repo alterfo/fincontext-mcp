@@ -27,10 +27,11 @@ describe('client connection guide', () => {
   test('every guide call to action is tracked', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/connect' });
     const funnel = res.body.match(/<a [^>]*href="\/(buy|demo|support)(?:[?#][^"]*)?"[^>]*>/g) || [];
-    expect(funnel.length).toBe(4);
+    expect(funnel.length).toBe(5);
     for (const anchor of funnel) expect(anchor).toContain('data-track="');
     expect(res.body).toContain('href="/demo" data-track="cta_demo_connect"');
     expect(res.body).toContain('href="/buy" data-track="cta_buy_connect"');
+    expect(res.body).toContain('href="/buy?plan=trial" data-track="cta_buy_trial_connect"');
     expect(res.body).toContain('data-track="cta_buy_connect">Купить на год — 49 000 ₽</a>');
     expect(res.body).toContain('href="/buy?plan=monthly" data-track="cta_buy_monthly_connect"');
     expect(res.body).toContain('href="/support" data-track="cta_support_connect"');

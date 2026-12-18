@@ -409,13 +409,14 @@ function buildContext(event) {
     unlockedModules: modules,
     upgradeUrl,
     monthlyUpgradeUrl: `${base}/buy?plan=monthly&utm_source=mcp_upgrade`,
+    trialUpgradeUrl: `${base}/buy?plan=trial&utm_source=mcp_upgrade`,
     instructions:
       'FinContext MCP gives an AI agent a consolidated financial picture of a Russian SMB. ' +
       'get_cash_position and check_payment work without a licence. ' +
-      `reconcile and cashgap_forecast require FinContext MCP Pro (${proPriceLabel()} RUB/year or ${proMonthlyPriceLabel()} RUB/month for 30 days). ` +
+      `reconcile and cashgap_forecast require FinContext MCP Pro (${proPriceLabel()} RUB/year, ${proMonthlyPriceLabel()} RUB/month for 30 days or ${proTrialPriceLabel()} RUB for ${billingConfig().trialDays} days). ` +
       'The licensed cashgap_forecast response includes balance and gap alerts. ' +
       `Try all four tools on frozen data at ${base}/demo/mcp. ` +
-      `Buy an annual licence at ${base}/buy?utm_source=mcp_initialize or a 30-day licence at ${base}/buy?plan=monthly&utm_source=mcp_initialize.`,
+      `Buy an annual licence at ${base}/buy?utm_source=mcp_initialize, a 30-day licence at ${base}/buy?plan=monthly&utm_source=mcp_initialize or a trial at ${base}/buy?plan=trial&utm_source=mcp_initialize.`,
   };
 }
 
@@ -507,7 +508,7 @@ async function handleJsonRpc(event) {
     result.result.serverInfo = { ...result.result.serverInfo, name: 'fincontext-mcp-demo' };
     result.result.instructions =
       'Frozen demo data (August 2026), not a real company. All four tools are unlocked. ' +
-      `For live data and a Pro licence (${proPriceLabel()} RUB/year or ${proMonthlyPriceLabel()} RUB/month for 30 days), buy at ${publicBaseUrl()}/buy?utm_source=mcp_demo.`;
+      `For live data and a Pro licence (${proPriceLabel()} RUB/year, ${proMonthlyPriceLabel()} RUB/month for 30 days or ${proTrialPriceLabel()} RUB for ${billingConfig().trialDays} days), buy at ${publicBaseUrl()}/buy?utm_source=mcp_demo.`;
   }
   return response(200, result, CORS_HEADERS);
 }
@@ -965,6 +966,12 @@ function proMonthlyPriceLabel() {
   return Number.isFinite(price) ? Math.round(price).toLocaleString('en-US') : String(raw);
 }
 
+function proTrialPriceLabel() {
+  const raw = billingConfig().trialPrice;
+  const price = Number(raw);
+  return Number.isFinite(price) ? Math.round(price).toLocaleString('en-US') : String(raw);
+}
+
 function robotsTxt() {
   const base = siteBaseUrl();
   return `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`;
@@ -1022,7 +1029,7 @@ function llmsTxt() {
     `- [Home](${base}/): what the server does and links to the demo.`,
     `- [About the project](${base}/about): the alterfo project and its Tochka/MoySklad-only scope, not fincontext.ai.`,
     `- [Demo](${base}/demo): all four tools on frozen data without a key.`,
-    `- [Buy Pro license](${base}/buy): ${price} RUB/year; the key is issued after payment confirmation. Monthly plan: ${monthlyPrice} RUB/month for 30 days, no auto-renewal: ${base}/buy?plan=monthly.`,
+    `- [Buy Pro license](${base}/buy): ${price} RUB/year; the key is issued after payment confirmation. Monthly plan: ${monthlyPrice} RUB/month for 30 days, no auto-renewal: ${base}/buy?plan=monthly. Trial: ${proTrialPriceLabel()} RUB for ${billingConfig().trialDays} days: ${base}/buy?plan=trial.`,
     `- [Calculator](${base}/calculator): how many days the cash lasts when a marketplace payout is delayed. Query parameters balance, monthly, payout and delay prefill and render the result.`,
     `- [Prompts for an AI agent](${base}/prompts): ten ready questions for cash, payments, reconciliation and forecast.`,
     `- [Cash-gap forecast](${base}/cashgap): formula, worked example, five ways to close a gap, reserve-account and credit-line guidance.`,
@@ -1172,7 +1179,7 @@ module.exports.handler = async function handler(event, _context) {
       plan: q.plan || '',
       renew: q.renew || '',
       source: q.utm_source || '',
-    }));
+    }, b.trialPrice, b.trialDays));
   }
 
   if (path === '/demo' && method === 'POST') {
@@ -1209,6 +1216,8 @@ module.exports.handler = async function handler(event, _context) {
         selectedPlan: normalizePlan(q.plan),
         monthlyPrice: bcfg.monthlyPrice,
         monthlyDays: bcfg.monthlyDays,
+        trialPrice: bcfg.trialPrice,
+        trialDays: bcfg.trialDays,
         source: q.utm_source || '',
         paymentMethod: yookassaReady ? 'yookassa' : cryptoReady ? 'usdt' : '',
       })
@@ -1237,41 +1246,41 @@ module.exports.handler = async function handler(event, _context) {
 
   if (method === 'GET' && path === '/cashgap') {
     const b = billingConfig();
-    return htmlResponse(200, cashgapPage(b.price, b.monthlyPrice, b.monthlyDays));
+    return htmlResponse(200, cashgapPage(b.price, b.monthlyPrice, b.monthlyDays, b.trialPrice, b.trialDays));
   }
   if (method === 'GET' && path === '/reconcile') {
     const b = billingConfig();
-    return htmlResponse(200, reconcilePage(b.price, b.monthlyPrice, b.monthlyDays));
+    return htmlResponse(200, reconcilePage(b.price, b.monthlyPrice, b.monthlyDays, b.trialPrice, b.trialDays));
   }
 
   if (method === 'GET' && path === '/calculator') {
     const b = billingConfig();
-    return htmlResponse(200, calculatorPage(b.price, b.monthlyPrice, b.monthlyDays, queryOf(event)));
+    return htmlResponse(200, calculatorPage(b.price, b.monthlyPrice, b.monthlyDays, queryOf(event), b.trialPrice, b.trialDays));
   }
 
   if (method === 'GET' && path === '/prompts') {
     const b = billingConfig();
-    return htmlResponse(200, promptsPage(b.price, b.monthlyPrice, b.monthlyDays));
+    return htmlResponse(200, promptsPage(b.price, b.monthlyPrice, b.monthlyDays, b.trialPrice, b.trialDays));
   }
 
   if (method === 'GET' && path === '/about') {
     const b = billingConfig();
-    return htmlResponse(200, aboutPage(b.price, b.monthlyPrice, b.monthlyDays));
+    return htmlResponse(200, aboutPage(b.price, b.monthlyPrice, b.monthlyDays, b.trialPrice, b.trialDays));
   }
 
   if (method === 'GET' && path === '/connect') {
     const b = billingConfig();
-    return htmlResponse(200, connectPage(b.price, b.monthlyPrice, b.monthlyDays));
+    return htmlResponse(200, connectPage(b.price, b.monthlyPrice, b.monthlyDays, b.trialPrice, b.trialDays));
   }
 
   if (method === 'GET' && path === '/tochka') {
     const b = billingConfig();
-    return htmlResponse(200, tochkaPage(b.price, b.monthlyPrice, b.monthlyDays));
+    return htmlResponse(200, tochkaPage(b.price, b.monthlyPrice, b.monthlyDays, b.trialPrice, b.trialDays));
   }
 
   if (method === 'GET' && path === '/moysklad') {
     const b = billingConfig();
-    return htmlResponse(200, moyskladPage(b.price, b.monthlyPrice, b.monthlyDays));
+    return htmlResponse(200, moyskladPage(b.price, b.monthlyPrice, b.monthlyDays, b.trialPrice, b.trialDays));
   }
 
   if (method === 'GET' && path === '/.well-known/mcp.json') {

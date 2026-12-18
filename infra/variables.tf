@@ -186,6 +186,18 @@ variable "license_monthly_days" {
   default     = 30
 }
 
+variable "license_trial_price" {
+  type        = string
+  description = "14-day trial Pro license price, RUB with two decimals."
+  default     = "1900.00"
+}
+
+variable "license_trial_days" {
+  type        = number
+  description = "How many days a trial Pro license stays valid."
+  default     = 14
+}
+
 variable "orders_table" {
   type        = string
   description = "YDB Document API table for paid license orders (created via DynamoDB CreateTable)."

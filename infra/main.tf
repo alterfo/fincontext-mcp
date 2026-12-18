@@ -40,6 +40,8 @@ locals {
       LICENSE_DAYS          = tostring(var.license_days)
       LICENSE_MONTHLY_PRICE = var.license_monthly_price
       LICENSE_MONTHLY_DAYS  = tostring(var.license_monthly_days)
+      LICENSE_TRIAL_PRICE   = var.license_trial_price
+      LICENSE_TRIAL_DAYS    = tostring(var.license_trial_days)
       ORDERS_TABLE          = var.orders_table
       SUPPORT_TABLE         = var.support_table
     },

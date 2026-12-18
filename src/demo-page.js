@@ -37,7 +37,14 @@ function demoFaq(base) {
   ];
 }
 
-function demoPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, context = {}) {
+function demoPage(
+  price = '49000.00',
+  monthlyPrice = '5900.00',
+  monthlyDays = 30,
+  context = {},
+  trialPrice = '1900.00',
+  trialDays = 14
+) {
   const base = (process.env.PUBLIC_BASE_URL || 'https://fincontext.oleg-sidorkin.ru').replace(/\/+$/, '');
   const faq = demoFaq(base);
   const renewal = /^[0-9a-f-]{36}$/i.test(context.renew || '') ? context.renew : '';
@@ -46,20 +53,41 @@ function demoPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30
   if (context.source) returnParams.set('utm_source', context.source);
   const returnQuery = returnParams.toString();
   const annualHref = '/buy' + (returnQuery ? '?' + returnQuery : '');
-  const selectedPlan = context.plan === 'monthly' ? 'monthly' : 'annual';
+  const selectedPlan = context.plan === 'monthly' || context.plan === 'trial' ? context.plan : 'annual';
   const fromBuy = context.from === 'buy';
   const annualResultLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo_result">Pro на год — ${formatRub(price)}</a>`;
-  const monthlyResultLink = proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays, returnQuery);
+  const monthlyResultLink = proMonthlyLink(
+    'cta_buy_monthly_demo_result',
+    monthlyPrice,
+    monthlyDays,
+    returnQuery,
+    trialPrice,
+    trialDays
+  );
   const resultLinks =
-    selectedPlan === 'monthly' ? `${monthlyResultLink} · ${annualResultLink}` : `${annualResultLink} · ${monthlyResultLink}`;
+    selectedPlan !== 'annual' ? `${monthlyResultLink} · ${annualResultLink}` : `${annualResultLink} · ${monthlyResultLink}`;
   const annualAfterLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo_after_result">Pro на год — ${formatRub(price)}</a>`;
-  const monthlyAfterLink = proMonthlyLink('cta_buy_monthly_demo_after_result', monthlyPrice, monthlyDays, returnQuery);
+  const monthlyAfterLink = proMonthlyLink(
+    'cta_buy_monthly_demo_after_result',
+    monthlyPrice,
+    monthlyDays,
+    returnQuery,
+    trialPrice,
+    trialDays
+  );
   const afterResultLinks =
-    selectedPlan === 'monthly' ? `${monthlyAfterLink} · ${annualAfterLink}` : `${annualAfterLink} · ${monthlyAfterLink}`;
+    selectedPlan !== 'annual' ? `${monthlyAfterLink} · ${annualAfterLink}` : `${annualAfterLink} · ${monthlyAfterLink}`;
   const annualFooterLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo">Купить на год — ${formatRub(price)}</a>`;
-  const monthlyFooterLink = proMonthlyLink('cta_buy_monthly_demo', monthlyPrice, monthlyDays, returnQuery);
+  const monthlyFooterLink = proMonthlyLink(
+    'cta_buy_monthly_demo',
+    monthlyPrice,
+    monthlyDays,
+    returnQuery,
+    trialPrice,
+    trialDays
+  );
   const footerPlanLinks =
-    selectedPlan === 'monthly' ? `${monthlyFooterLink} · ${annualFooterLink}` : `${annualFooterLink} · ${monthlyFooterLink}`;
+    selectedPlan !== 'annual' ? `${monthlyFooterLink} · ${annualFooterLink}` : `${annualFooterLink} · ${monthlyFooterLink}`;
   const faqMarkup = faq
     .map((item) => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`)
     .join('\n');

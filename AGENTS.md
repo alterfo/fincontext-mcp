@@ -66,7 +66,7 @@ endpoint.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
-- Keep the README's first screen buyer-oriented: state the annual and 30-day prices, the live
+- Keep the README's first screen buyer-oriented: state the annual, 30-day and 14-day trial prices, the live
   USDT-only public checkout and automatic key, YooKassa as self-hosted only, and a keyless
   `/demo` link. Give each plan its own direct purchase link there and in `llms-install.md`;
   do not send a monthly price label to the annual-default `/buy` URL.
@@ -120,7 +120,7 @@ endpoint.
 - Keep calculator amount inputs at `step=1` and accept whole rubles in query results. The old
   `step=1000` rejected ordinary amounts such as 60,500 ₽. Derive test expectations from the
   formula: a zero payout can still leave a gap when the delay exceeds the balance.
-- Generate the calculator FAQ's price answer from the configured price, monthly price and days.
+- Generate the calculator FAQ's price answer from the configured annual, monthly and trial prices and days.
   Feed that same list to the visible `<details>` and FAQPage JSON-LD; update its count and
   positional indices when inserting a question. Keep the credit-line exclusion and reserve-account
   caveat in README and `/llms.txt` too; tests cover all three surfaces.
@@ -228,18 +228,19 @@ endpoint.
   every 15 seconds and likewise. Both redirect or reload when paid; keep the copy aligned.
 - Render the buy page's USDT steps only when `paymentNote` names USDT, so a YooKassa deployment
   does not show crypto wallet instructions.
-- Keep both manual plans: annual `license_price`/`license_days` and monthly
-  `license_monthly_price`/`license_monthly_days` (30 days) selectable with `/buy?plan=monthly`.
-  Store `plan` and `days` on the order, issue and renew from `order.days`, and never accept
-  price or days from the request. Show both offers in the homepage Product JSON-LD and give each
-  plan a direct tracked link in every purchase area; a prose mention still sends CTAs to annual.
-  Keep annual as the `/buy` default, but show both plans as a visible two-card chooser above payment.
-  Homepage paid CTAs and every organic guide page put the 30-day plan first, and the default
-  `/calculator` result is monthly-first; explicit `?plan=annual` keeps annual first. Footer
-  purchase links on privacy, support and the 404 page also select `/buy?plan=monthly`.
-  `README.md` and `llms-install.md` list the monthly purchase link before annual.
+- Keep all three manual plans: annual `license_price`/`license_days`, monthly
+  `license_monthly_price`/`license_monthly_days` (30 days; `/buy?plan=monthly`) and trial
+  `license_trial_price`/`license_trial_days` (14 days; `/buy?plan=trial`). Store `plan` and `days`
+  on the order, issue and renew from `order.days`, and never accept price or days from the request.
+  Show all offers in the homepage Product JSON-LD and give each plan a direct tracked link in every
+  purchase area; a prose mention still sends CTAs to annual. Keep annual as the `/buy` default, but
+  show all plans as a visible three-card chooser above payment. Homepage paid CTAs and every organic
+  guide page put the trial first, then monthly and annual. The default `/calculator` result is
+  trial-first; explicit `?plan=annual` keeps annual first. Footer purchase links on privacy, support
+  and the 404 page also select `/buy?plan=monthly`. `README.md` and `llms-install.md` list trial,
+  then monthly, then annual.
   An annual-only link must name only the annual price; do not reuse `proOfferText`'s mixed
-  two-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
+  multi-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
 - Check `licenseEmailConfigured` and `var.lead_notify_from` before copy says email delivers the
   key. The current deployment has the sender empty: label the field `Email для связи по заказу`,
   and let the post-payment page deliver the key. Keep the email hint one line
@@ -280,6 +281,8 @@ endpoint.
 - Owner decision 2026-12-19: the Pro licence covers one company and one deployed FinContext MCP
   instance. Another company or a second instance needs a separate licence. State this on every
   buyer-facing licence explanation, including the `/buy` and `/about` FAQs and the issued-key page.
+- Owner decision 2026-12-19: add a 14-day paid trial for 1 900 ₽. It includes the same Pro tools,
+  is a one-off payment without auto-renewal, and leaves the 30-day and annual plans in place.
 - Build the IndexNow payload after saving and parsing the sitemap, and check its URL count before
   posting. A leftover Node prelude read the not-yet-saved sitemap and printed ENOENT; the later
   script overwrote the file and the posts still returned 200.
