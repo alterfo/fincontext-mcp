@@ -38,6 +38,8 @@ endpoint.
   `apply_patch` needs a separate `*** Update File` header per file. A rejected patch changes
   nothing, so split and retry with the exact current lines. Read the full untruncated line before
   copying a long template-literal hunk; `cut` output hides its tail and rejects the patch.
+- After a fake handler save, re-read the current map entry before mutating a test order.
+  PutItem replaces the map object, so a previously captured item silently misses persisted state.
 - To assert a CTA's visible text and destination together, match the complete anchor (`<a ...>text</a>`).
   A regex that stops at the opening tag contains attributes but not the link text.
 - ESLint rejects literal repeated spaces in regex (`no-regex-spaces`). Use string

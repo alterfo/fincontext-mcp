@@ -582,3 +582,12 @@ submission.
 - Extended the timer regression: after clearing the stored licence and email marker of a paid order, the next tick restored a valid signed key for the same buyer, sent the licence email, and returned `repaired: 1`.
 - Gate: 39 suites / 431 tests, lint, build. Commit `44bb4fc`. Deployed version `d4eu53efp459ijct9rtp` at 09:19:22Z, ACTIVE. A live timer invocation returned 200 with `pending:1, paid:0, repaired:0, reminders:0`; no orders changed.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽; no paid order lacks a licence. Support tickets 0. The goal remains active and unachieved.
+
+## Check for payment as soon as the buyer returns to the tab (2026-12-18 09:21Z)
+
+- After paying in a wallet app, a buyer returning to the browser waited for the next timer: 30 seconds on `/pay` or 15 seconds on the pending `/license` page. Both pages now call the existing check on `visibilitychange` when the document becomes visible.
+- Kept the initial page load timer-only so opening `/pay` does not immediately show a not-found message before the buyer has paid. Added assertions for the listener and the 15-second licence polling call.
+- Gate: 39 suites / 431 tests, lint, build. Commit `155ead8`. Deployed version `d4e7ei1cor2gvob0cbg1` at 09:20:56Z, ACTIVE.
+- Live CDP simulation: before a synthetic `visibilitychange` both pages had 0 `/crypto/status` requests; afterward `/pay` had 1 and the pending-licence page had 1 with its pending state intact. The `/pay` layout at 390x844 is unchanged: width 390, copy buttons at y=700 to 748 and y=764 to 812. No IndexNow because the changed pages are `noindex`.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+- Learn: recorded that a saved fake order object becomes stale after PutItem replaces the map entry; re-read the current map entry before mutating a test fixture. Written to repo AGENTS.
