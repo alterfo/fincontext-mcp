@@ -42,6 +42,7 @@ ${pageMeta('Поддержка FinContext MCP: опишите проблему �
 <button type="submit">Отправить</button>
 </form>
 <p id="msg" class="msg" role="status"></p>
+<p id="savedTicketWrap" class="fine" hidden><a id="savedTicket" href="/support" data-track="support_ticket_resume">Открыть последнее обращение</a></p>
 <p class="fine">Обращение попадёт в очередь поддержки. <a href="/buy?plan=monthly" data-track="cta_buy_support">Купить лицензию</a></p>
 </main>
 <script>
@@ -49,6 +50,15 @@ ${pageMeta('Поддержка FinContext MCP: опишите проблему �
   var form = document.getElementById('supportForm');
   var msg = document.getElementById('msg');
   var btn = form.querySelector('button');
+  var savedWrap = document.getElementById('savedTicketWrap');
+  var savedLink = document.getElementById('savedTicket');
+  try {
+    var savedId = localStorage.getItem('fincontext_last_ticket') || '';
+    if (/^[0-9a-f-]{36}$/i.test(savedId)) {
+      savedLink.href = '/support?ticket=' + encodeURIComponent(savedId);
+      savedWrap.hidden = false;
+    }
+  } catch (_err) {}
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     msg.textContent = '';
@@ -69,6 +79,7 @@ ${pageMeta('Поддержка FinContext MCP: опишите проблему �
           link.textContent = 'Открыть обращение';
           link.setAttribute('data-track', 'support_ticket_open');
           msg.appendChild(link);
+          try { localStorage.setItem('fincontext_last_ticket', data.id); } catch (_err) {}
           return;
         }
         msg.textContent = 'Не удалось отправить обращение. Попробуйте ещё раз.';
@@ -90,7 +101,7 @@ function supportTicketPage(ticket) {
   const answer = String(ticket.answer || '');
   const answerBlock = answer
     ? `<h2>Ответ поддержки</h2><div class="ticket-answer">${escapeHtml(answer)}</div>`
-    : `<p class="fine">${status === 'new' ? 'Ответ появится на этой странице.' : 'Ответа пока нет.'} Сохраните ссылку: она открывает только ваше обращение.</p>`;
+    : `<p class="fine">${status === 'new' ? 'Ответ появится на этой странице. Она сама проверит его через 30 секунд.' : 'Ответа пока нет.'} Сохраните ссылку: она открывает только ваше обращение.</p>`;
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -99,6 +110,7 @@ function supportTicketPage(ticket) {
 <title>Обращение в поддержку — FinContext MCP</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+${status === 'new' && !answer ? '<meta http-equiv="refresh" content="30">' : ''}
 ${FAVICON_TAG}
 <style>${PAGE_CSS} .ticket-message, .ticket-answer { white-space: pre-wrap; overflow-wrap: anywhere; }</style>
 </head>

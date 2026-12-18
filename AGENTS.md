@@ -166,6 +166,9 @@ endpoint.
 - The form links after submit to `/support?ticket=<uuid>`, the buyer-facing answer view. Load only
   that ticket with `GetItem`, show its message/status/answer but never email, and keep `no-store`,
   `no-referrer`, `noindex` and no tracker on the bearer page. Do not replace it with a full scan.
+  Remember only the last ticket UUID in localStorage and offer to reopen it, with the privacy notice
+  naming that storage. An unanswered new ticket page meta-refreshes every 30 seconds; an answered
+  or closed page must not refresh automatically.
 - A daily 10:00 MSK scheduled task reads new tickets, fixes and deploys, files GitHub issues in
   `alterfo/fincontext-mcp`, and writes the answer back to the ticket.
 - Do not wrap a quoted heredoc in `$(...)` to load `VISITS_TOKEN`; bash returned `unexpected EOF`.

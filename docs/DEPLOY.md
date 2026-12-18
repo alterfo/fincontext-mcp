@@ -342,7 +342,10 @@ uses the same token as `/stats` (`visits_token`).
 After a successful submit the form links to `/support?ticket=<id>`. That page reads that one ticket
 with `GetItem` and shows its message, status and support answer without the email address. The UUID
 is a private bearer link: do not share the URL. The response and page are `no-store`, `noindex` and
-`no-referrer`; the status page does not load analytics.
+`no-referrer`; the status page does not load analytics. The form stores only the last ticket UUID
+in this browser's localStorage so it can offer to reopen that ticket after a reload. The privacy
+notice names this storage. A new unanswered status page refreshes itself every 30 seconds; an
+answered or closed page does not refresh automatically.
 
 ## Connect an MCP client
 

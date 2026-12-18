@@ -5,6 +5,7 @@ const { EventEmitter } = require('events');
 const { Readable } = require('stream');
 const { handler } = require('../functions/mcp/index');
 const { normalizeTicket, ticketItem, supportConfig } = require('../src/support');
+const { supportTicketPage } = require('../src/support-page');
 const { decodeItems } = require('../src/visits');
 
 function installHttps(router) {
@@ -61,6 +62,10 @@ describe('support tickets', () => {
     expect(res.body).toContain('supportForm');
     expect(res.body).toContain("link.href = '/support?ticket=' + encodeURIComponent(data.id)");
     expect(res.body).toContain("link.textContent = 'Открыть обращение'");
+    expect(res.body).toContain("localStorage.getItem('fincontext_last_ticket')");
+    expect(res.body).toContain("localStorage.setItem('fincontext_last_ticket', data.id)");
+    expect(res.body).toContain('<p id="savedTicketWrap" class="fine" hidden>');
+    expect(res.body).toContain('data-track="support_ticket_resume"');
   });
 
   test('GET /support?topic=usdt prefills the USDT payment help request', async () => {
@@ -186,6 +191,7 @@ describe('support tickets', () => {
       expect(res.body).not.toContain('Ответ <важный>');
       expect(res.body).not.toContain('buyer@shop.ru');
       expect(res.body).not.toContain('supportForm');
+      expect(res.body).not.toContain('http-equiv="refresh"');
     } finally {
       fake.restore();
       for (const key of Object.keys(env)) {
@@ -193,6 +199,22 @@ describe('support tickets', () => {
         else process.env[key] = saved[key];
       }
     }
+  });
+
+  test('an unanswered ticket page checks itself after 30 seconds without a tracker', () => {
+    const html = supportTicketPage({
+      id: '33333333-3333-4333-8333-333333333333',
+      email: 'buyer@shop.ru',
+      message: 'Не получается оплатить.',
+      status: 'new',
+      answer: '',
+    });
+    expect(html).toContain('<meta http-equiv="refresh" content="30">');
+    expect(html).toContain('Она сама проверит его через 30 секунд.');
+    expect(html).toContain('Ожидает ответа');
+    expect(html).not.toContain('buyer@shop.ru');
+    expect(html).not.toContain('<script');
+    expect(html).not.toContain('supportForm');
   });
 
   test('GET /support?ticket= returns a private 404 for an unknown or malformed id', async () => {
