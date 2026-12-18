@@ -164,7 +164,7 @@ describe('buy page', () => {
     expect(ld.mainEntity[6].name).toBe('Как правильно отправить USDT?');
     expect(ld.mainEntity[6].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
     expect(ld.mainEntity[7].acceptedAnswer.text).toContain('Публичная форма принимает только USDT');
-    expect(html).toContain('href="/support?topic=payment" data-track="cta_support_buy_payment"');
+    expect(html).toContain('href="/support?topic=usdt" data-track="cta_support_buy_usdt"');
     expect(html).not.toContain('1С');
     expect(html).not.toContain('Контур');
   });
@@ -175,7 +175,7 @@ describe('buy page', () => {
     expect(html).toContain('Оплата проходит через YooKassa.');
     expect(html).not.toContain('Как правильно отправить USDT?');
     expect(html).not.toContain('Публичная форма принимает только USDT');
-    expect(html).not.toContain('cta_support_buy_payment');
+    expect(html).not.toContain('cta_support_buy_usdt');
     const ld = JSON.parse(
       html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
     );

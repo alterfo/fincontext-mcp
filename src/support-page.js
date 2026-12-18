@@ -3,8 +3,15 @@
 const { PAGE_CSS, pageMeta } = require('./buy-page');
 
 function supportPage(topic = '') {
+  const usdtHelp = topic === 'usdt';
+  const lead = usdtHelp
+    ? 'Опишите, что не получается при оплате в USDT: сеть перевода, сумму или статус заказа.'
+    : 'Опишите, что не работает: версию, шаг установки и текст ошибки.';
+  const messagePlaceholder = usdtHelp
+    ? 'Например: отправил USDT в сети TRC-20, но заказ всё ещё ожидает оплату'
+    : 'Например: после terraform apply функция возвращает 500';
   const paymentPrefill =
-    topic === 'payment' ? 'Мне не подходит оплата в USDT. Нужен другой способ оплаты: ' : '';
+    usdtHelp ? 'Не получается оплатить лицензию в USDT. Что именно не получается: ' : '';
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -18,12 +25,12 @@ ${pageMeta('Поддержка FinContext MCP: опишите проблему �
 <main>
 <p class="brand">FinContext MCP</p>
 <h1>Поддержка FinContext MCP</h1>
-<p class="lead">Опишите, что не работает: версию, шаг установки и текст ошибки.</p>
+<p class="lead">${lead}</p>
 <form id="supportForm">
 <label for="email">Email для ответа</label>
 <input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email">
 <label for="message" style="margin-top:16px">Что случилось</label>
-<textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="Например: после terraform apply функция возвращает 500">${paymentPrefill}</textarea>
+<textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="${messagePlaceholder}">${paymentPrefill}</textarea>
 <button type="submit">Отправить</button>
 </form>
 <p id="msg" class="msg" role="status"></p>

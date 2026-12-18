@@ -32,16 +32,17 @@ describe('support tickets', () => {
     expect(res.body).toContain('supportForm');
   });
 
-  test('GET /support?topic=payment prefills the USDT payment feedback', async () => {
+  test('GET /support?topic=usdt prefills the USDT payment help request', async () => {
     const res = await handler({
       httpMethod: 'GET',
       path: '/support',
-      queryStringParameters: { topic: 'payment' },
+      queryStringParameters: { topic: 'usdt' },
     });
     expect(res.statusCode).toBe(200);
-    expect(res.body).toContain('>Мне не подходит оплата в USDT. Нужен другой способ оплаты: </textarea>');
+    expect(res.body).toContain('>Не получается оплатить лицензию в USDT. Что именно не получается: </textarea>');
+    expect(res.body).toContain('Опишите, что не получается при оплате в USDT');
     const normal = await handler({ httpMethod: 'GET', path: '/support' });
-    expect(normal.body).not.toContain('Мне не подходит оплата в USDT.');
+    expect(normal.body).not.toContain('Не получается оплатить лицензию в USDT.');
   });
 
   test('POST /support validates the email and the message', async () => {
