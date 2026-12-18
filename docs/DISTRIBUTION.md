@@ -1060,3 +1060,10 @@ submission.
 - Gate: 47 suites / 507 tests, lint and build passed. Feature commit `b252023`. New mcp version `d4evgtmkk676tasavkj4` and sync version `d4e0o394gfbbmnc6qehh` are ACTIVE at 15:05:11Z. Post-apply Terraform plan: no changes.
 - Live `/demo` contains the post-result CTA and returns `no-store`. Headless Chrome at 390×844 with tracker blocked: `innerWidth=clientWidth=scrollWidth=390`; after loading a result, `outBottom=1522`, the new CTA starts at 1550px, and the meaning text is visible. A cache-busted URL was required for that browser check.
 - Traffic remains 20 uniques and 23 pageviews. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0. The learn pass at step 10470 found no new signals. The goal remains active and unachieved.
+
+## Re-submit the updated demo and inspect the anonymous funnel (2026-12-18 15:09Z)
+
+- Re-submitted the changed `/demo` URL to IndexNow after the post-result CTA deploy. Parsed the key from the served OpenAPI route, verified its key URL returns 200 and 32 bytes, then got 200 from api.indexnow.org, bing.com and yandex.com.
+- Grouped 32 anonymous visit rows by visitor id (20 visitors). Two engaged paths exist. One is calculator submit/result → buy → demo (7 rows), with no demo-tool event after landing. The other is calculator → demo → all four tools (7 rows), with no buy click. The remaining 18 visitors logged one pageview each. This supports keeping the demo funnel as the conversion focus.
+- The lone pending order has an `example.com` email: no real lead. Traffic remains 20 uniques / 23 pageviews; 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+- Learn pass at step 10501 added a cache-busted DOM-check rule (`1b7c5de`). A later retyped IndexNow key returned 404; expanded the opaque-ID rule and verified the parsed key (`edd6986`).
