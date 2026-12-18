@@ -232,6 +232,13 @@ endpoint.
   script overwrote the file and the posts still returned 200.
 - If `yandex.com/indexnow` returns curl 92 `HTTP/2 stream ... INTERNAL_ERROR`, retry with
   `--http1.1`; it returned 200 after `api.indexnow.org` and `www.bing.com/indexnow` had succeeded.
+- Owner decision 2026-12-18: use `fincontext.oleg-sidorkin.ru`, a subdomain of the existing
+  `oleg-sidorkin.ru` zone at REG.RU. Do not create accounts; use the owner's signed-in browser
+  when authorized. Keep the raw API Gateway domain working as an alias.
+- The Certificate Manager `--full` output may list both CNAME and TXT DNS challenges. With
+  `DNS_CNAME`, add only the CNAME; adding TXT too breaks validation. The check can take hours to
+  days, and REG.RU can publish the saved record several minutes later. Verify its authoritative
+  nameserver and a public resolver before treating the record as missing.
 
 ## YDB Document API tables
 
