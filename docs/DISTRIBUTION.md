@@ -906,3 +906,12 @@ submission.
 - The live Habr article points to the homepage, calculator, buy and support, but not to the newer prompt page. Its reach was 8.7K; the article offers no direct link to the project page or prompt library.
 - IndexNow returned 200 for `/feed.xml` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - The learn pass at step 9600 recorded that pageMeta with article=true inserts Article JSON-LD before FAQPage; tests must select it by @type. Rule commit `642c65b`.
+
+## Clarify the checkout's card, СБП and invoice options (2026-12-18 13:13Z)
+
+- The live Habr article mentions YooKassa as optional, while the public checkout takes USDT (TRC-20) only. Added an eighth buy FAQ that states this boundary plainly.
+- The visible FAQ and FAQPage JSON-LD now say that cards and СБП are not connected, and that YooKassa belongs only to a separate self-hosted installation. No new payment method was promised.
+- Gate: 47 suites / 495 tests, lint, build and whitespace checks passed. Feature commit `01bdda2`; deployed version `d4ebrmtv00fqoc97bhbp`, created 13:13:14Z and ACTIVE.
+- Live default, monthly and both renewal checkout variants served eight FAQs with the payment question last and the matching answer in JSON-LD. Chrome at 390×844 kept width/scrollWidth 390 and the pay button bottom at 818.203px with the answer open.
+- IndexNow returned 200 for `/buy` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- The learn pass at step 9631 found no new signals.
