@@ -821,3 +821,12 @@ submission.
 - Live `/demo` and `/demo?from=buy&plan=monthly` serve the FAQ. The first CDP check caught that the CSS selector hit the `h2` instead of the section; the fix scoped it to `.demo-faq`. With all four answers opened at 390x844, scrollWidth was 390, the widest answer paragraph was 342, and the plan-return block remained.
 - IndexNow returned 200 for `/demo` on both endpoints; sitemap lastmod is 2026-12-18.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Offer the calculator from checkout and keep its context (2026-12-18 12:52Z)
+
+- `/buy` now offers a tracked "Рассчитать кассовый разрыв" link next to the demo. Its URL carries the selected monthly plan, renewal and source context.
+- `/calculator` preserves that context in its result and footer buy links, puts the chosen monthly plan first, and forwards it to demo. Formula inputs and existing default URLs are unchanged.
+- Gate: 45 suites / 477 tests, lint, build and whitespace checks passed. Feature commit `01adaa4`; deployed version `d4eljvmbhlfaf3ssektf`, created 12:51:03Z and ACTIVE.
+- Live `/buy`, `/buy?plan=monthly`, `/calculator` and a contextual calculator all served the new links. Tracker-blocked Chrome at 390x844 clicked from the monthly checkout to the calculator, ran the example, and still saw the monthly plan first with the same source. Width and scrollWidth stayed 390; the checkout button bottom stayed at 818.203px.
+- IndexNow returned 200 for `/buy` and `/calculator` on both endpoints; sitemap lastmod is 2026-12-18.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
