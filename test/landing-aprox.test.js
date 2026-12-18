@@ -97,6 +97,53 @@ describe('aprox landing', () => {
     expect(home.body).not.toContain('коннекторы 1С и Контур');
   });
 
+  test('legacy API Gateway GET links redirect permanently to the canonical site', async () => {
+    const legacyHost = 'd5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
+    const res = await handler({
+      httpMethod: 'GET',
+      path: '/calculator',
+      headers: { host: legacyHost },
+      queryStringParameters: {
+        balance: '180000',
+        monthly: '600000',
+        payout: '400000',
+        delay: '14',
+        utm_source: 'habr',
+      },
+    });
+    expect(res.statusCode).toBe(301);
+    expect(res.headers['Cache-Control']).toBe('public, max-age=3600');
+    const target = new URL(res.headers.Location);
+    expect(target.origin).toBe('https://fincontext.oleg-sidorkin.ru');
+    expect(target.pathname).toBe('/calculator');
+    expect(target.searchParams.get('balance')).toBe('180000');
+    expect(target.searchParams.get('monthly')).toBe('600000');
+    expect(target.searchParams.get('payout')).toBe('400000');
+    expect(target.searchParams.get('delay')).toBe('14');
+    expect(target.searchParams.get('utm_source')).toBe('habr');
+
+    const root = await handler({ httpMethod: 'GET', path: '/', headers: { Host: legacyHost } });
+    expect(root.statusCode).toBe(301);
+    expect(root.headers.Location).toBe('https://fincontext.oleg-sidorkin.ru/');
+
+    const canonical = await handler({
+      httpMethod: 'GET',
+      path: '/',
+      headers: { host: 'fincontext.oleg-sidorkin.ru' },
+    });
+    expect(canonical.statusCode).toBe(200);
+
+    const api = await handler({ httpMethod: 'GET', path: '/demo/mcp', headers: { host: legacyHost } });
+    expect(api.statusCode).not.toBe(301);
+    const rpc = await handler({
+      httpMethod: 'POST',
+      path: '/demo/mcp',
+      headers: { host: legacyHost },
+      body: '{"jsonrpc":"2.0","id":1,"method":"tools/list"}',
+    });
+    expect(rpc.statusCode).toBe(200);
+  });
+
   test('homepage FAQ schema matches the visible buyer answers', async () => {
     const home = await handler({ httpMethod: 'GET', path: '/' });
     const faq = [...home.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

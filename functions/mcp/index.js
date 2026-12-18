@@ -78,6 +78,7 @@ const HTML_HEADERS = {
   ...SECURITY_HEADERS,
 };
 const INDEXNOW_KEY = 'e51652d33e564e8d502422b50d9e6c1c';
+const LEGACY_GATEWAY_HOST = 'd5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
 const SITEMAP_LASTMOD = '2026-12-18';
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -357,6 +358,35 @@ function pathOf(event) {
 
 function publicBaseUrl() {
   return siteBaseUrl() || 'https://fincontext.oleg-sidorkin.ru';
+}
+
+function legacyHostRedirect(event, method, path) {
+  if (method !== 'GET' || path === '/mcp' || path === '/demo/mcp') return null;
+  const headers = (event && event.headers) || {};
+  const domainName = event && event.requestContext && event.requestContext.domainName;
+  const host = String(headers.host || headers.Host || domainName || '')
+    .split(':')[0]
+    .replace(/\.$/, '')
+    .toLowerCase();
+  if (host !== LEGACY_GATEWAY_HOST) return null;
+
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(queryOf(event))) {
+    if (Array.isArray(value)) {
+      for (const item of value) params.append(key, String(item));
+    } else if (value !== undefined && value !== null) {
+      params.append(key, String(value));
+    }
+  }
+  const query = params.toString();
+  return {
+    statusCode: 301,
+    headers: {
+      Location: `${publicBaseUrl()}${path}${query ? `?${query}` : ''}`,
+      'Cache-Control': 'public, max-age=3600',
+    },
+    body: '',
+  };
 }
 
 function buildContext(event) {
@@ -1024,6 +1054,8 @@ module.exports.handler = async function handler(event, _context) {
 
   const method = (event && event.httpMethod) || 'POST';
   const path = pathOf(event);
+  const legacyRedirect = legacyHostRedirect(event, method, path);
+  if (legacyRedirect) return legacyRedirect;
 
   if (method === 'OPTIONS') {
     return response(204, null, CORS_HEADERS);
