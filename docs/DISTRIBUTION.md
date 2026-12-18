@@ -915,3 +915,12 @@ submission.
 - Live default, monthly and both renewal checkout variants served eight FAQs with the payment question last and the matching answer in JSON-LD. Chrome at 390×844 kept width/scrollWidth 390 and the pay button bottom at 818.203px with the answer open.
 - IndexNow returned 200 for `/buy` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - The learn pass at step 9631 found no new signals.
+
+## Declare the official FinContext MCP website and organization identity (2026-12-18 13:15Z)
+
+- Added homepage WebSite and Organization JSON-LD. The organization points to `/about`, the project icon and the alterfo GitHub repository.
+- Article JSON-LD on all seven article pages now gives author and publisher the same `/about` URL and GitHub `sameAs` link. This uses the disambiguation page to identify the project explicitly.
+- Gate: 47 suites / 496 tests, lint, build and whitespace checks passed. Feature commit `e6daa3f`; deployed version `d4e598aem0om6o8tq42b`, created 13:15:04Z and ACTIVE.
+- Read the live homepage as four valid JSON-LD blocks: Product, WebSite, Organization and FAQPage. All eight changed URLs served the new identity, and all seven Article blocks matched the author and publisher links.
+- IndexNow accepted the homepage and seven article URLs on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- The learn pass at step 9651 found no new signals.
