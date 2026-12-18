@@ -115,6 +115,11 @@ endpoint.
   HTML, including `landing-aprox/index.html`. Exercise every page in Chrome and collect `Log.entryAdded`
   CSP violations. A style-src that omitted Google Fonts blocked the homepage stylesheet; allow
   `fonts.googleapis.com` in style-src and `fonts.gstatic.com` in font-src.
+- Do not nest a regex containing both quote styles in a single-quoted bash argument. Use separate
+  fixed-string greps or a Node heredoc; an apostrophe in the pattern caused `unexpected EOF` twice.
+- When a new public-page link is added, bump an anchor-count assertion only if that link matches the
+  assertion's regex. The `/connect` funnel regex counts `/buy`, `/demo` and `/support` only, so the
+  new tracked `/prompts` link correctly left its count at 4; changing it to 5 failed the suite.
 
 ## Support
 
