@@ -332,6 +332,11 @@ describe('aprox landing', () => {
     expect(home.body).toContain('data-track="cta_buy_monthly_hero" href="/buy?plan=monthly"');
     expect(home.body).toContain('data-track="cta_buy_monthly_mcp" href="/buy?plan=monthly"');
     expect(home.body).toContain('data-track="cta_buy_monthly_license" href="/buy?plan=monthly"');
+    for (const prefix of ['hero', 'mcp', 'license']) {
+      expect(home.body.indexOf(`data-track="cta_buy_monthly_${prefix}"`)).toBeLessThan(
+        home.body.indexOf(`data-track="cta_buy_${prefix}"`)
+      );
+    }
   });
 
   test('landing tracks every link into the funnel pages', async () => {
@@ -485,6 +490,20 @@ describe('calculator', () => {
     expect(res.body).toContain('cta_demo_calculator_result');
     expect(res.body).toContain('cta_buy_calculator_result');
     expect(res.body).toContain('cta_buy_monthly_calculator_result');
+    expect(res.body.indexOf('data-track="cta_buy_monthly_calculator_result"')).toBeLessThan(
+      res.body.indexOf('data-track="cta_buy_calculator_result"')
+    );
+    expect(res.body.indexOf('data-track="cta_buy_monthly_calculator"')).toBeLessThan(
+      res.body.indexOf('data-track="cta_buy_calculator"')
+    );
+    const annualChoice = await handler({
+      httpMethod: 'GET',
+      path: '/calculator',
+      queryStringParameters: { plan: 'annual' },
+    });
+    expect(annualChoice.body.indexOf('data-track="cta_buy_calculator_result"')).toBeLessThan(
+      annualChoice.body.indexOf('data-track="cta_buy_monthly_calculator_result"')
+    );
     expect(res.body).toContain('data-track="calculator_submit">Посчитать</button>');
     expect(res.body).toContain('id="example" class="secondary" data-track="calculator_example">Посчитать пример</button>');
     expect(res.body).toContain('<label for="balance">Остаток на всех счетах, ₽</label>');

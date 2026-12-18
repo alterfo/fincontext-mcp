@@ -109,12 +109,13 @@ function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDay
   const demoHref = '/demo' + (demoParams.toString() ? '?' + demoParams.toString() : '');
   const annualResultLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_calculator_result">Купить на год — ${formatRub(price)}</a>`;
   const monthlyResultLink = proMonthlyLink('cta_buy_monthly_calculator_result', monthlyPrice, monthlyDays, returnQuery);
+  const monthlyFirst = context.plan !== 'annual';
   const resultPlanLinks =
-    selectedPlan === 'monthly' ? `${monthlyResultLink} · ${annualResultLink}` : `${annualResultLink} · ${monthlyResultLink}`;
+    monthlyFirst ? `${monthlyResultLink} · ${annualResultLink}` : `${annualResultLink} · ${monthlyResultLink}`;
   const annualFooterLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_calculator">Купить на год — ${formatRub(price)}</a>`;
   const monthlyFooterLink = proMonthlyLink('cta_buy_monthly_calculator', monthlyPrice, monthlyDays, returnQuery);
   const footerPlanLinks =
-    selectedPlan === 'monthly' ? `${monthlyFooterLink} · ${annualFooterLink}` : `${annualFooterLink} · ${monthlyFooterLink}`;
+    monthlyFirst ? `${monthlyFooterLink} · ${annualFooterLink}` : `${annualFooterLink} · ${monthlyFooterLink}`;
   const faqItems = calculatorFaq(price, monthlyPrice, monthlyDays);
   const faqMarkup = faqItems.map(
     (item) => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`
