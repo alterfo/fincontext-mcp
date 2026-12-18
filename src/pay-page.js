@@ -74,6 +74,9 @@ ${COPY_HELPER}
   }
   document.getElementById('check').addEventListener('click', check);
   setInterval(check, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') check();
+  });
 })();
 </script>
 <script src="/tracker.js"></script>

@@ -25,6 +25,8 @@ describe('checkout funnel events', () => {
     expect(html).toContain('Платёж проверяется автоматически каждые 30 секунд.');
     expect(html).toContain('После подтверждения сети эта страница откроет лицензию.');
     expect(html).toContain('setInterval(check, 30000)');
+    expect(html).toContain("document.addEventListener('visibilitychange'");
+    expect(html).toContain("document.visibilityState === 'visible'");
   });
 
   test('paid and pending licence pages track renewal and support actions', () => {
@@ -43,5 +45,8 @@ describe('checkout funnel events', () => {
     const pending = licensePage({ status: 'pending', orderId: 'ord-1', method: 'crypto' });
     expect(pending).toContain('data-track="license_back_to_pay"');
     expect(pending).toContain("window.aproxTrack('license_activated')");
+    expect(pending).toContain('setInterval(check, 15000)');
+    expect(pending).toContain("document.addEventListener('visibilitychange'");
+    expect(pending).toContain("document.visibilityState === 'visible'");
   });
 });

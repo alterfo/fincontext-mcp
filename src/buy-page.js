@@ -479,9 +479,13 @@ ${cryptoPending ? `<script>
 (function () {
   var id = '${escapeHtml(orderId)}';
   if (!id) return;
-  setInterval(function () {
+  function check() {
     fetch('/crypto/status?order=' + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (d) { if (d && d.status === 'paid') { if (window.aproxTrack) window.aproxTrack('license_activated'); window.location.reload(); } });
-  }, 15000);
+  }
+  setInterval(check, 15000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') check();
+  });
 })();
 </script>` : ''}
 <script src="/tracker.js"></script>
