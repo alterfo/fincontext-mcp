@@ -13,6 +13,7 @@ function escapeHtml(value) {
 const FAVICON_TAG = '<link rel="icon" href="/fincontext-icon.png" type="image/png">';
 
 const FALLBACK_PUBLIC_BASE_URL = 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
+const REPOSITORY_URL = 'https://github.com/alterfo/fincontext-mcp';
 
 function publicBaseUrl() {
   return (process.env.PUBLIC_BASE_URL || FALLBACK_PUBLIC_BASE_URL).replace(/\/+$/, '');
@@ -61,10 +62,17 @@ function pageMeta(description, path, title = '', article = null) {
       mainEntityOfPage: { '@type': 'WebPage', '@id': `${base}${path}` },
       image: [`${base}/fincontext-icon.png`],
       inLanguage: 'ru-RU',
-      author: { '@type': 'Organization', name: 'FinContext MCP', url: base },
+      author: {
+        '@type': 'Organization',
+        name: 'FinContext MCP',
+        url: `${base}/about`,
+        sameAs: [REPOSITORY_URL],
+      },
       publisher: {
         '@type': 'Organization',
         name: 'FinContext MCP',
+        url: `${base}/about`,
+        sameAs: [REPOSITORY_URL],
         logo: { '@type': 'ImageObject', url: `${base}/fincontext-icon.png` },
       },
       datePublished: article.datePublished,

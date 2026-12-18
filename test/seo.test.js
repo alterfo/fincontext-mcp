@@ -75,6 +75,10 @@ describe('search metadata', () => {
     expect(data.datePublished).toBe(published);
     expect(data.dateModified).toBe('2026-12-18');
     expect(data.author.name).toBe('FinContext MCP');
+    expect(data.author.url).toBe(`${BASE}/about`);
+    expect(data.author.sameAs).toContain('https://github.com/alterfo/fincontext-mcp');
+    expect(data.publisher.url).toBe(`${BASE}/about`);
+    expect(data.publisher.sameAs).toContain('https://github.com/alterfo/fincontext-mcp');
     expect(res.body.match(/property="og:type"/g)).toHaveLength(1);
     expect(res.body).toContain('<meta property="og:type" content="article">');
     expect(res.body).toContain(`<meta property="article:published_time" content="${published}T00:00:00.000Z">`);
@@ -110,6 +114,23 @@ describe('search metadata', () => {
     expect(data.inLanguage).toBe('ru-RU');
     expect(data.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'RUB' });
     expect(data.publisher.name).toBe('FinContext MCP');
+  });
+
+  test('homepage declares the FinContext MCP website and organization identity', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/' });
+    const blocks = [...res.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]));
+    const site = blocks.find((item) => item['@type'] === 'WebSite');
+    const organization = blocks.find((item) => item['@type'] === 'Organization');
+    expect(site).toBeDefined();
+    expect(site.name).toBe('FinContext MCP');
+    expect(site.url).toBe(`${BASE}/`);
+    expect(site.inLanguage).toBe('ru-RU');
+    expect(site.publisher).toEqual({ '@id': `${BASE}/#organization` });
+    expect(organization).toBeDefined();
+    expect(organization.url).toBe(`${BASE}/about`);
+    expect(organization.logo).toBe(`${BASE}/fincontext-icon.png`);
+    expect(organization.sameAs).toEqual(['https://github.com/alterfo/fincontext-mcp']);
   });
 
 
