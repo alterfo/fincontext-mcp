@@ -26,6 +26,7 @@ function pageMeta(description, path, title = '', article = null) {
     `<meta name="description" content="${escapeHtml(description)}">`,
     FAVICON_TAG,
     `<link rel="canonical" href="${url}">`,
+    `<link rel="alternate" type="application/rss+xml" title="FinContext MCP — руководства" href="${escapeHtml(`${base}/feed.xml`)}">`,
     '<meta property="og:type" content="website">',
   ];
   if (title) {

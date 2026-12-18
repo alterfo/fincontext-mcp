@@ -49,6 +49,7 @@ const { connectPage } = require('../../src/connect-page');
 const { tochkaPage } = require('../../src/tochka-page');
 const { moyskladPage } = require('../../src/moysklad-page');
 const { demoPage } = require('../../src/demo-page');
+const { feedXml } = require('../../src/feed');
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -1181,6 +1182,10 @@ module.exports.handler = async function handler(event, _context) {
 
   if (method === 'GET' && path === '/sitemap.xml') {
     return assetResponse(200, sitemapXml(), 'application/xml; charset=utf-8');
+  }
+
+  if (method === 'GET' && path === '/feed.xml') {
+    return assetResponse(200, feedXml(), 'application/rss+xml; charset=utf-8');
   }
 
   if (method === 'GET' && path === '/llms.txt') {

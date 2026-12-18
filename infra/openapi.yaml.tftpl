@@ -508,6 +508,17 @@ paths:
       responses:
         "200":
           description: sitemap.xml
+  /feed.xml:
+    get:
+      summary: Guide RSS feed
+      operationId: feedXml
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: RSS feed
   /llms.txt:
     get:
       summary: llms.txt for AI crawlers
