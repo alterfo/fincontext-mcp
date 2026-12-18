@@ -9,7 +9,7 @@ const DEMO_CSS = `${PAGE_CSS}
   .tool:disabled { opacity: .5; cursor: default; }
   .tool code { display: block; margin-top: 4px; color: #8fa0b5; font-size: 13px; }
   .meaning { margin: 20px 0 0; padding: 14px 16px; border-left: 3px solid #38bdf8; border-radius: 8px; background: #11151c; }
-  #demo-next { margin: 8px 0 18px; padding: 12px 14px; border: 1px solid #38bdf8; border-radius: 10px; background: #0d2a3a; color: #e8edf5; }
+  #demo-next, #demo-return { margin: 8px 0 18px; padding: 12px 14px; border: 1px solid #38bdf8; border-radius: 10px; background: #0d2a3a; color: #e8edf5; }
   .output { margin: 20px 0 0; padding: 14px; white-space: pre-wrap; word-break: break-word; background: #11151c; border: 1px solid #2a3444; border-radius: 10px; color: inherit; font: 12px/1.5 ui-monospace, monospace; }
 `;
 
@@ -21,6 +21,16 @@ function demoPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30
   if (context.source) returnParams.set('utm_source', context.source);
   const returnQuery = returnParams.toString();
   const annualHref = '/buy' + (returnQuery ? '?' + returnQuery : '');
+  const selectedPlan = context.plan === 'monthly' ? 'monthly' : 'annual';
+  const fromBuy = context.from === 'buy';
+  const annualResultLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo_result">Pro на год — ${formatRub(price)}</a>`;
+  const monthlyResultLink = proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays, returnQuery);
+  const resultLinks =
+    selectedPlan === 'monthly' ? `${monthlyResultLink} · ${annualResultLink}` : `${annualResultLink} · ${monthlyResultLink}`;
+  const annualFooterLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo">Купить на год — ${formatRub(price)}</a>`;
+  const monthlyFooterLink = proMonthlyLink('cta_buy_monthly_demo', monthlyPrice, monthlyDays, returnQuery);
+  const footerPlanLinks =
+    selectedPlan === 'monthly' ? `${monthlyFooterLink} · ${annualFooterLink}` : `${annualFooterLink} · ${monthlyFooterLink}`;
   const demoConfig = JSON.stringify(
     { mcpServers: { fincontext: { type: 'streamableHttp', url: `${base}/demo/mcp` } } },
     null,
@@ -40,6 +50,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <p class="brand"><a href="/" style="color:inherit;text-decoration:none">FinContext MCP</a></p>
 <h1>Демо FinContext MCP</h1>
 <p class="lead">Вымышленная компания, данные за 2 августа 2026. Ключ не нужен: все четыре инструмента открыты.</p>
+${fromBuy ? `<p class="fine" id="demo-return"><strong>Вернуться к оплате:</strong> ${resultLinks}</p>` : ''}
 <p>Нажмите кнопку. Ответ вернёт тот же обработчик, который доступен MCP-клиенту на <code>POST /demo/mcp</code>.</p>
 <button class="tool" type="button" data-tool="get_cash_position" data-track="demo_get_cash_position">Остаток на счетах<code>get_cash_position</code></button>
 <button class="tool" type="button" data-tool="check_payment" data-track="demo_check_payment">Проверить платёж<code>check_payment</code></button>
@@ -47,7 +58,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <button class="tool" type="button" data-tool="cashgap_forecast" data-track="demo_cashgap_forecast">Прогноз кассового разрыва<code>cashgap_forecast</code></button>
 <p id="msg" class="msg" role="status"></p>
 <p id="meaning" class="meaning" hidden></p>
-<p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> <a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo_result">Pro на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_demo_result', monthlyPrice, monthlyDays, returnQuery)}</p>
+<p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> ${resultLinks}</p>
 <p class="fine">Сначала короткая расшифровка, ниже — сырой JSON. Компания вымышленная, данные заморожены.</p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
 <section aria-labelledby="demo-examples">
@@ -66,7 +77,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг</button></p>
 <p class="fine">Для Cline: MCP Servers → Add Server → Remote (Streamable HTTP), имя <code>fincontext</code>, URL выше, заголовки пустые. <a href="/connect" data-track="cta_connect_demo">Пошаговая инструкция</a>.</p>
-<p class="fine"><a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo">Купить на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_demo', monthlyPrice, monthlyDays, returnQuery)} · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
+<p class="fine">${footerPlanLinks} · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
 </main>
 <script>
 ${COPY_HELPER}

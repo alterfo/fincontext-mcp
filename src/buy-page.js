@@ -303,6 +303,8 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
   if (plans.source) altParams.set('utm_source', plans.source);
   const altHref = '/buy?' + altParams.toString();
   const demoParams = new URLSearchParams();
+  demoParams.set('from', 'buy');
+  if (selectedPlan === 'monthly') demoParams.set('plan', 'monthly');
   if (renewal) demoParams.set('renew', renewal);
   if (plans.source) demoParams.set('utm_source', plans.source);
   const demoHref = '/demo' + (demoParams.toString() ? '?' + demoParams.toString() : '');

@@ -126,7 +126,7 @@ describe('aprox landing', () => {
     const renew = '11111111-1111-4111-8111-111111111111';
     const context = { renew, utm_source: 'license_renewal' };
     const buy = await handler({ httpMethod: 'GET', path: '/buy', queryStringParameters: context });
-    expect(buy.body).toContain(`href="/demo?renew=${renew}&amp;utm_source=license_renewal" data-track="cta_demo_buy"`);
+    expect(buy.body).toContain(`href="/demo?from=buy&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_demo_buy"`);
     const demo = await handler({ httpMethod: 'GET', path: '/demo', queryStringParameters: context });
     expect(demo.body).toContain(`href="/buy?renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_demo_result"`);
     expect(demo.body).toContain(`href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_monthly_demo_result"`);
@@ -135,6 +135,31 @@ describe('aprox landing', () => {
     const invalid = await handler({ httpMethod: 'GET', path: '/demo', queryStringParameters: { renew: 'not-a-renewal', utm_source: 'x' } });
     expect(invalid.body).not.toContain('not-a-renewal');
     expect(invalid.body).toContain('href="/buy?utm_source=x" data-track="cta_buy_demo_result"');
+  });
+
+  test('monthly checkout keeps plan and buy origin through demo', async () => {
+    const renew = '22222222-2222-4222-8222-222222222222';
+    const context = { plan: 'monthly', renew, utm_source: 'calculator' };
+    const buy = await handler({ httpMethod: 'GET', path: '/buy', queryStringParameters: context });
+    expect(buy.body).toContain(
+      `href="/demo?from=buy&amp;plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_demo_buy"`
+    );
+    const demo = await handler({
+      httpMethod: 'GET',
+      path: '/demo',
+      queryStringParameters: { from: 'buy', plan: 'monthly', renew, utm_source: 'calculator' },
+    });
+    expect(demo.body).toContain('<p class="fine" id="demo-return">');
+    expect(demo.body.indexOf('id="demo-return"')).toBeLessThan(demo.body.indexOf('data-tool="get_cash_position"'));
+    expect(demo.body.indexOf('data-track="cta_buy_monthly_demo_result"')).toBeLessThan(
+      demo.body.indexOf('data-track="cta_buy_demo_result"')
+    );
+    expect(demo.body).toContain(
+      `href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_monthly_demo_result"`
+    );
+    expect(demo.body).toContain(
+      `href="/buy?renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_demo_result"`
+    );
   });
 
   test('every public page carries only the FinContext MCP brand', async () => {

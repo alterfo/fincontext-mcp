@@ -1075,6 +1075,8 @@ module.exports.handler = async function handler(event, _context) {
     const b = billingConfig();
     const q = queryOf(event);
     return htmlResponse(200, demoPage(b.price, b.monthlyPrice, b.monthlyDays, {
+      from: q.from || '',
+      plan: q.plan || '',
       renew: q.renew || '',
       source: q.utm_source || '',
     }));
