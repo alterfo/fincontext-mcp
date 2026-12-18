@@ -129,6 +129,7 @@ function cashgapForecast(input = {}) {
   const assumptions = [
     `Projected ${horizon} day(s) forward from ${start}.`,
     `Starting cash position: ${opening} kopecks (${currency}).`,
+    'Available credit lines and other undrawn financing are not included.',
     includeRecurring
       ? 'Recurring inflows/outflows included per their rules.'
       : 'Recurring flows excluded; only one-off scheduled flows projected.',

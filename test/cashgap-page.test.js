@@ -35,5 +35,6 @@ describe('cash-gap guide FAQ', () => {
     expect(res.body).toContain('Разрыв = 260 000 − 180 000 = 80 000 ₽.');
     expect(CASHGAP_FAQ[1].answer).toContain('ожидаемые поступления до той же даты');
     expect(CASHGAP_FAQ[3].answer).toContain('первый день разрыва, максимальный дефицит и дата его достижения');
+    expect(CASHGAP_FAQ[3].answer).toContain('Кредитные линии и другое финансирование не входят в расчёт');
   });
 });

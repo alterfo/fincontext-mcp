@@ -213,6 +213,7 @@ describe('cashgap_forecast — output contract & determinism', () => {
     expect(out.horizon_days).toBe(365);
     expect(Array.isArray(out.assumptions)).toBe(true);
     expect(out.assumptions.length).toBeGreaterThan(0);
+    expect(out.assumptions).toContain('Available credit lines and other undrawn financing are not included.');
   });
 
   test('defaults: horizon 30, base scenario, RUB, zero starting position', () => {

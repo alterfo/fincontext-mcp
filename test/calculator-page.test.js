@@ -58,6 +58,8 @@ describe('shareable calculator results', () => {
     const afterHeading = res.body.slice(res.body.indexOf('<h2 id="calculator-faq">'));
     expect(afterHeading).toContain('<script type="application/ld+json">');
     expect(faq.mainEntity[3].acceptedAnswer.text).toContain('до 365 дней');
+    expect(faq.mainEntity[3].acceptedAnswer.text).toContain('кредитные линии он тоже не учитывает');
+    expect(res.body).toContain('кредитные линии он тоже не учитывает');
     expect(faq.mainEntity[5].acceptedAnswer.text).toContain(
       '49 000 ₽ в год или 5 900 ₽ на 30 дней. Публичная форма принимает только USDT в сети Tron (TRC-20)'
     );
