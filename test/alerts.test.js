@@ -38,7 +38,13 @@ describe('evaluateAlerts', () => {
   test('emits a cash_gap alert from a forecast that projects a gap', () => {
     const forecast = {
       horizon_days: 30,
-      gap: { will_occur: true, first_gap_date: '2026-08-20', min_balance: -12345, deficit_amount: 12345 },
+      gap: {
+        will_occur: true,
+        first_gap_date: '2026-08-20',
+        min_balance: -12345,
+        deficit_amount: 12345,
+        max_deficit_date: '2026-08-22',
+      },
     };
     const alerts = evaluateAlerts({
       position: position([{ account_id: 'a1', source: 'tochka', balance: 100000000, currency: 'RUB' }]),
@@ -48,6 +54,10 @@ describe('evaluateAlerts', () => {
     expect(alerts[0]).toMatchObject({ type: 'cash_gap', severity: 'critical' });
     expect(alerts[0].data.deficit_amount).toBe(12345);
     expect(alerts[0].data.first_gap_date).toBe('2026-08-20');
+    expect(alerts[0].data.max_deficit_date).toBe('2026-08-22');
+    expect(alerts[0].message).toBe(
+      'Projected cash gap starts on 2026-08-20. Maximum deficit: 12345 kopecks, first reached on 2026-08-22.'
+    );
   });
 
   test('no cash_gap alert when the forecast projects no gap', () => {

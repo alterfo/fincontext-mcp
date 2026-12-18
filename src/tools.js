@@ -67,7 +67,7 @@ const TOOLS = [
     premium: true,
     module: 'forecast',
     description:
-      'Project daily cash balances over a horizon, flag any cash gap (deficit), and list balance and gap alerts when licensed for alerts.',
+      'Project daily cash balances over a horizon. The gap gives first_gap_date (first negative day) and deficit_amount with max_deficit_date (deepest shortfall). Lists balance and gap alerts when licensed for alerts.',
     inputSchema: {
       type: 'object',
       properties: {

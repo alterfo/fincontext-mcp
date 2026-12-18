@@ -72,6 +72,7 @@ describe('cashgap_forecast — gap detection', () => {
     });
     expect(out.gap.will_occur).toBe(true);
     expect(out.gap.first_gap_date).toBe('2026-03-02');
+    expect(out.gap.max_deficit_date).toBe('2026-03-03');
     expect(out.gap.min_balance).toBe(-40000);
     expect(out.gap.deficit_amount).toBe(40000);
   });
@@ -80,6 +81,7 @@ describe('cashgap_forecast — gap detection', () => {
     const out = cashgapForecast({ as_of: '2026-03-01', current_position: -5000, horizon_days: 2 });
     expect(out.gap.will_occur).toBe(true);
     expect(out.gap.first_gap_date).toBe('2026-03-01');
+    expect(out.gap.max_deficit_date).toBe('2026-03-01');
     expect(out.gap.min_balance).toBe(-5000);
     expect(out.gap.deficit_amount).toBe(5000);
   });
@@ -88,6 +90,7 @@ describe('cashgap_forecast — gap detection', () => {
     const out = cashgapForecast({ as_of: '2026-03-01', current_position: 10000, horizon_days: 2 });
     expect(out.gap.will_occur).toBe(false);
     expect(out.gap).not.toHaveProperty('first_gap_date');
+    expect(out.gap).not.toHaveProperty('max_deficit_date');
     expect(out.gap).not.toHaveProperty('deficit_amount');
   });
 });

@@ -57,7 +57,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
   <li><code>get_cash_position</code> — остаток <strong>${formatRub(18000000)}</strong> на одном счёте Точки.</li>
   <li><code>check_payment</code> — платёж <strong>${formatRub(3800000)}</strong> по документу 00003 <strong>найден</strong>, четыре совпадения.</li>
   <li><code>reconcile</code> — <strong>6</strong> совпадений на <strong>${formatRub(32520000)}</strong>; одно частичное, две операции без пары.</li>
-  <li><code>cashgap_forecast</code> — <strong>разрыв 12 августа</strong> и дефицит <strong>${formatRub(10000000)}</strong> на горизонте 30 дней.</li>
+  <li><code>cashgap_forecast</code> — <strong>первый разрыв 12 августа</strong>; максимальный дефицит <strong>${formatRub(10000000)}</strong> с 16 августа на горизонте 30 дней.</li>
 </ul>
 <p><a href="/cashgap" data-track="cta_cashgap_demo_examples">Как считается кассовый разрыв</a> · <a href="/reconcile" data-track="cta_reconcile_demo_examples">Как читать расхождения</a></p>
 </section>
@@ -96,7 +96,10 @@ ${COPY_HELPER}
       return 'Совпало операций: ' + (s.matched || 0) + '. Частичных: ' + (s.partial || 0) + ', без пары в учёте: ' + (s.unmatched_bank || 0) + ', без пары в банке: ' + (s.unmatched_ledger || 0) + '.';
     }
     if (tool === 'cashgap_forecast') {
-      if (r.gap && r.gap.will_occur) return 'Первый разрыв: ' + day(r.gap.first_gap_date) + '. Дефицит: ' + rub(r.gap.deficit_amount) + '.';
+      if (r.gap && r.gap.will_occur) {
+        return 'Первый разрыв: ' + day(r.gap.first_gap_date) + '. Максимальный дефицит: ' + rub(r.gap.deficit_amount) +
+          (r.gap.max_deficit_date ? ' — с ' + day(r.gap.max_deficit_date) : '') + '.';
+      }
       return 'На горизонте ' + (r.horizon_days || 0) + ' дней разрыва нет.';
     }
     return '';

@@ -17,7 +17,9 @@ describe('server-rendered demo examples', () => {
     expect(res.body).toContain('остаток <strong>18 000 000 ₽</strong>');
     expect(res.body).toContain('платёж <strong>3 800 000 ₽</strong> по документу 00003');
     expect(res.body).toContain('<strong>6</strong> совпадений на <strong>32 520 000 ₽</strong>');
-    expect(res.body).toContain('<strong>разрыв 12 августа</strong> и дефицит <strong>10 000 000 ₽</strong>');
+    expect(res.body).toContain(
+      '<strong>первый разрыв 12 августа</strong>; максимальный дефицит <strong>10 000 000 ₽</strong> с 16 августа'
+    );
     expect(res.body).toContain('href="/cashgap" data-track="cta_cashgap_demo_examples"');
     expect(res.body).toContain('href="/reconcile" data-track="cta_reconcile_demo_examples"');
   });
@@ -42,6 +44,7 @@ describe('server-rendered demo examples', () => {
       will_occur: true,
       first_gap_date: '2026-08-12',
       deficit_amount: 1000000000,
+      max_deficit_date: '2026-08-16',
     });
     expect(formatRub(forecast.gap.deficit_amount / 100)).toBe('10 000 000 ₽');
     expect(forecast.horizon_days).toBe(30);

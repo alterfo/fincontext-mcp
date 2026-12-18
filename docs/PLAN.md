@@ -164,7 +164,8 @@ JSON-RPC поверх streamable-HTTP. Ниже — контракты; `tools/l
 
 ### `cashgap_forecast` (premium)
 - **in:** `{ horizon_days: int=30, scenario?: "base"|"conservative"="base", include_recurring?: bool=true }`
-- **out:** `{ horizon_days, current_position, daily: [{date, projected_balance, inflows, outflows}], gap: {will_occur, first_gap_date?, min_balance, deficit_amount?}, assumptions: [] }`
+- **out:** `{ horizon_days, current_position, daily: [{date, projected_balance, inflows, outflows}], gap: {will_occur, first_gap_date?, max_deficit_date?, min_balance, deficit_amount?}, assumptions: [] }`
+- `first_gap_date` — первый день с отрицательным остатком. `deficit_amount = -min_balance` — максимальная нехватка за горизонт, а `max_deficit_date` — первый день, когда остаток достигает этого минимума. Не называйте максимальную нехватку суммой на `first_gap_date`.
 - `assumptions` явно перечисляет допущения (регулярные платежи, дебиторка) — прогноз без чёрного ящика.
 
 ### `reconcile` (premium — ядро ценности)

@@ -199,8 +199,12 @@ describe('MCP FaaS handler', () => {
     const body = JSON.parse(res.body);
     expect(body.result.gap.will_occur).toBe(true);
     expect(body.result.gap.first_gap_date).toBe('2026-08-12');
+    expect(body.result.gap.max_deficit_date).toBe('2026-08-16');
     expect(body.result.gap.deficit_amount).toBe(1000000000);
-    expect(body.result.alerts.map((alert) => alert.type)).toContain('cash_gap');
+    const gapAlert = body.result.alerts.find((alert) => alert.type === 'cash_gap');
+    expect(gapAlert.data.max_deficit_date).toBe('2026-08-16');
+    expect(gapAlert.message).toContain('starts on 2026-08-12');
+    expect(gapAlert.message).toContain('Maximum deficit: 1000000000 kopecks, first reached on 2026-08-16');
   });
 
   test('POST /demo rejects an unknown tool with 404', async () => {

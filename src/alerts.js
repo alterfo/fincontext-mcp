@@ -43,14 +43,18 @@ function accountAlerts(position, thresholds) {
 function forecastAlerts(forecast) {
   const out = [];
   if (forecast && forecast.gap && forecast.gap.will_occur) {
+    const maxDate = forecast.gap.max_deficit_date
+      ? `, first reached on ${forecast.gap.max_deficit_date}`
+      : '';
     out.push({
       type: 'cash_gap',
       severity: 'critical',
       account_id: null,
       source: null,
-      message: `Projected cash gap on ${forecast.gap.first_gap_date}: deficit ${forecast.gap.deficit_amount} kopecks.`,
+      message: `Projected cash gap starts on ${forecast.gap.first_gap_date}. Maximum deficit: ${forecast.gap.deficit_amount} kopecks${maxDate}.`,
       data: {
         first_gap_date: forecast.gap.first_gap_date,
+        max_deficit_date: forecast.gap.max_deficit_date,
         min_balance: forecast.gap.min_balance,
         deficit_amount: forecast.gap.deficit_amount,
         horizon_days: forecast.horizon_days,

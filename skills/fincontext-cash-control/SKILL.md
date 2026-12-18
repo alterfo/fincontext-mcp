@@ -34,7 +34,7 @@ the same tools.
 - Amounts are minor units (kopecks). Convert: `1234500` -> `12 345,00 RUB`.
 - Include `as_of` and surface the `warnings` list (pending/hold lines, excluded currencies).
 - For `check_payment`, report `status` (`found`, `pending`, `not_found`) and the explanation; name the matching fields.
-- For `cashgap_forecast`, repeat `scenario` and the assumptions; do not drop them.
+- For `cashgap_forecast`, repeat `scenario` and the assumptions; do not drop them. `first_gap_date` is the first negative day. `deficit_amount` is the deepest shortfall; `max_deficit_date` is the first day the balance reaches it, not necessarily the first gap date.
 - If a tool says the Pro licence is required, point to `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/buy`.
 
 ## Example prompts

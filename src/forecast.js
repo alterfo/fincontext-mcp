@@ -103,6 +103,7 @@ function cashgapForecast(input = {}) {
 
   let running = opening;
   let minBalance = opening;
+  let minBalanceDate = opening < 0 ? start : null;
   let firstGapDate = opening < 0 ? start : null;
   const daily = [];
   for (let d = 1; d <= horizon; d += 1) {
@@ -110,7 +111,10 @@ function cashgapForecast(input = {}) {
     running = running + b.inflows - b.outflows;
     const date = addDaysDate(start, d);
     daily.push({ date, projected_balance: running, inflows: b.inflows, outflows: b.outflows });
-    if (running < minBalance) minBalance = running;
+    if (running < minBalance) {
+      minBalance = running;
+      minBalanceDate = date;
+    }
     if (running < 0 && firstGapDate === null) firstGapDate = date;
   }
 
@@ -119,6 +123,7 @@ function cashgapForecast(input = {}) {
   if (willOccur) {
     gap.first_gap_date = firstGapDate;
     gap.deficit_amount = -minBalance;
+    gap.max_deficit_date = minBalanceDate;
   }
 
   const assumptions = [
