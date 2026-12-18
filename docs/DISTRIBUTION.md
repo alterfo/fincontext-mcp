@@ -962,3 +962,12 @@ submission.
 - Live default, monthly and both renewal checkout variants each linked to the payment-topic support page. That page served the prefilled message; the normal `/support` form remained unprefilled.
 - IndexNow returned 200 for `/buy` and `/support` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. New support tickets: 0. The goal remains active and unachieved.
 - The learn pass at step 9780 recorded the failed heredoc-in-command-substitution token lookup in rule commit `a499862`.
+
+## Keep checkout USDT-only and turn the feedback link into USDT help (2026-12-18 13:44Z)
+
+- Asked the owner about adding YooKassa credentials after repeated zero-revenue rounds. He chose to keep the public checkout USDT-only. Recorded that decision in `AGENTS.md` with rule commit `565c8f2`; do not ask again or treat the missing credentials as a blocker. Optional YooKassa code remains for self-hosted deployments.
+- Replaced the payment-method demand CTA with a USDT-help CTA: «Не получается оплатить в USDT? Напишите в поддержку, что именно не получается». It opens `/support?topic=usdt`, with a USDT-specific lead, placeholder and prefilled message about the failed payment. The ordinary support form is unchanged.
+- Gate: 47 suites / 499 tests, lint, build and whitespace checks passed. Feature commit `56e44aa`; deployed version `d4edk2g54mmsv4c43p8g`, created 13:44:06Z and ACTIVE.
+- Live default, monthly and both renewal checkout variants served the new link and no old payment-demand CTA. The USDT support variant served all three help-specific fields; the normal support variant stayed unprefilled.
+- IndexNow returned 200 for `/buy` and `/support` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. New support tickets: 0. The goal remains active and unachieved.
+- The learn pass at step 9810 found no new signals.
