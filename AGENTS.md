@@ -148,7 +148,8 @@ endpoint.
   paid order in the same `renewal_of` tree. Do not trust only the named prior or a child's expiry.
   Persist the paid marker before the scan so concurrent paid renewals both count, and exclude the
   current order so a duplicate confirmation cannot count it twice. Test concurrent renewals and a
-  stale pending snapshot; recover paid orders that lack a licence.
+  stale pending snapshot; recover paid orders that lack a licence on request paths and let the
+  timer repair them before scanning pending USDT transfers.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 

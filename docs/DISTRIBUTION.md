@@ -574,3 +574,11 @@ submission.
 - Gate: 39 suites / 431 tests, lint, build. Commit `898ea9f`. Deployed version `d4enbu1qlquuc5u0jgte` at 09:17:26Z, ACTIVE.
 - At 390x844 the live page is width 390 with no overflow. The warning is visible before the buttons, which remain inside the first screen at y=700 to 748 and y=764 to 812. Live `/pay` is 200 no-store with the warning before the copy controls. No IndexNow because `/pay` is noindex and `/buy` did not change.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Repair paid orders missing a licence on the timer (2026-12-18 09:19Z)
+
+- Paid orders without a licence were recovered only when `/license` or `/crypto/status` was requested. A failed licence save could therefore stay unhealed if nobody reopened the order.
+- The timer now repairs such orders before scanning pending USDT transfers. It counts repaired orders in the result and catches one repair failure without blocking the rest of the tick.
+- Extended the timer regression: after clearing the stored licence and email marker of a paid order, the next tick restored a valid signed key for the same buyer, sent the licence email, and returned `repaired: 1`.
+- Gate: 39 suites / 431 tests, lint, build. Commit `44bb4fc`. Deployed version `d4eu53efp459ijct9rtp` at 09:19:22Z, ACTIVE. A live timer invocation returned 200 with `pending:1, paid:0, repaired:0, reminders:0`; no orders changed.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽; no paid order lacks a licence. Support tickets 0. The goal remains active and unachieved.
