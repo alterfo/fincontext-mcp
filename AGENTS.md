@@ -65,6 +65,9 @@ endpoint.
   their pricing, connectors, or status.
 - Keep FAQPage JSON-LD in the visible FAQ body, not `<head>`. The metadata guard rejects
   Wildberries/Ozon there even inside a negative connector disclaimer.
+- A page that passes `article=true` to `pageMeta` emits Article JSON-LD before its FAQPage block.
+  In tests, find `@type === 'FAQPage'` among all JSON-LD scripts; taking the first script reads
+  the Article and fails.
 - `BUY_FAQ` drives both the visible `<details>` list and FAQPage JSON-LD in the same order.
   When inserting or reordering a question, update the details count and every positional test
   index together, and assert the new name at its actual index.
