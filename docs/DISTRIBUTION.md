@@ -649,3 +649,11 @@ submission.
 - Added assertions to the paid and non-crypto redirect tests. Gate: 39 suites / 430 tests, lint, build. Commit `d00c3bc`.
 - Deployed version `d4euil534nn7063e2li2` at 09:36:16Z, ACTIVE. No paid or non-crypto order exists live, so the two branches were verified by handler tests, not a live 302.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Verify the paid licence page under the CSP in Chrome (2026-12-18 09:37Z)
+
+- The live site still has no paid order, so served a synthetic paid licence page from a local HTTP server with the exact production CSP.
+- Chrome at 390×844 rendered the key and client config. The backup and renewal buttons downloaded their JSON and ICS files; no CSP violation or error was logged.
+- A temporary Chrome profile and local server kept this check off production, with no analytics or order writes.
+- The production log query still returned `Unavailable` twice; the known Yandex Cloud logging outage is recorded in `~/.agents/incidents.md`.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
