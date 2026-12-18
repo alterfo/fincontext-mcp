@@ -944,3 +944,12 @@ submission.
 - IndexNow returned 200 for `/buy` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - The next revenue lever needs owner action: `yookassa_shop_id` and `yookassa_secret_key` are still absent. With them, the provider-aware checkout and its YooKassa FAQ are ready.
 - The learn pass at step 9730 recorded the false FAQPage polling predicate in rule commit `83660a7`.
+
+## Answer the reserve-account question in the cash-gap calculator (2026-12-18 13:30Z)
+
+- Read both live Habr articles and their comment pages. The main article has no comments; the calculator article has one. The reader noted that people often forget balances on reserve accounts.
+- Added a sixth calculator FAQ: count the reserve account when its money is available for payments, otherwise the gap is overstated. It also says FinContext MCP returns balances for every account the Tochka connector returns.
+- The visible FAQ and FAQPage JSON-LD use the same question in the same position. Gate: 47 suites / 498 tests, lint, build and whitespace checks passed.
+- Feature commit `dcd91fc`; deployed version `d4etmfjrncnuot1jancg`, created 13:30:01Z and ACTIVE. Live `/calculator` and its query-result variant both served six details and the matching JSON-LD answer.
+- IndexNow returned 200 for `/calculator` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- The learn pass at step 9752 found no new signals.
