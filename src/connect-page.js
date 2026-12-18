@@ -73,6 +73,7 @@ ${pageMeta('Как подключить FinContext MCP к Cline через Strea
   <li>Возьмите адрес из <code>terraform output -raw mcp_endpoint</code>.</li>
   <li>Передайте Pro-ключ в <code>FINCONTEXT_PRO_KEY</code> или в заголовке <code>X-FinContext-Pro-Key</code>.</li>
 </ol>
+<p>Можно начать без Pro-ключа: <code>get_cash_position</code> и <code>check_payment</code> работают бесплатно. Ключ нужен для <code>reconcile</code> и <code>cashgap_forecast</code>. Проверьте открытые инструменты на своих данных и купите лицензию позже.</p>
 <p>Для боевого сервера нужны аккаунт Yandex Cloud, <code>yc</code> и Terraform. Токены Точки и МойСклад остаются в вашем Lockbox.</p>
 <p><a href="https://github.com/alterfo/fincontext-mcp/blob/fincontext-mcp-engineering-build/docs/DEPLOY.md">Подробная инструкция по деплою</a></p>
 
