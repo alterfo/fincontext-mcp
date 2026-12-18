@@ -134,7 +134,7 @@ describe('buy page', () => {
 
   test('buyPage answers purchase questions and links the demo and support', () => {
     const html = buyPage('49000.00', 'Оплата в USDT (TRC-20). Сумма в USDT фиксируется на момент заказа по курсу ЦБ.');
-    expect(html.match(/<details>/g)).toHaveLength(8);
+    expect(html.match(/<details>/g)).toHaveLength(9);
     expect(html).toContain('href="/demo?from=buy" data-track="cta_demo_buy"');
     expect(html).toContain('href="/calculator" data-track="cta_calculator_buy"');
     expect(html).toContain('href="/privacy" data-track="cta_privacy_buy"');
@@ -157,6 +157,7 @@ describe('buy page', () => {
       'Что понадобится для запуска?',
       'Как правильно отправить USDT?',
       'Можно ли оплатить картой, через СБП или по счёту?',
+      'Я закрыл страницу после отправки USDT. Что делать?',
     ]);
     expect(ld.mainEntity[0].acceptedAnswer.text).toContain('Сверка выписки с учётом');
     expect(ld.mainEntity[4].acceptedAnswer.text).toContain('Лицензия облако не оплачивает');
@@ -165,6 +166,8 @@ describe('buy page', () => {
     expect(ld.mainEntity[6].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
     expect(ld.mainEntity[7].acceptedAnswer.text).toContain('Публичная форма принимает только USDT');
     expect(ld.mainEntity[7].acceptedAnswer.text).toContain('оплата по счёту не подключены');
+    expect(ld.mainEntity[8].acceptedAnswer.text).toContain('Серверный таймер проверит платёж каждые 5 минут');
+    expect(ld.mainEntity[8].acceptedAnswer.text).toContain('ссылку «Вернуться к последнему заказу»');
     expect(html).not.toContain('YooKassa');
     expect(html).toContain('href="/support?topic=usdt" data-track="cta_support_buy_usdt"');
     expect(html).toContain('href="/support?topic=presale" data-track="cta_support_presale_buy"');
