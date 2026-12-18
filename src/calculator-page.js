@@ -76,6 +76,17 @@ const CALCULATOR_FAQ = [
   },
 ];
 
+function calculatorFaq(price, monthlyPrice, monthlyDays) {
+  return [
+    ...CALCULATOR_FAQ.slice(0, 5),
+    {
+      question: 'Сколько стоит лицензия Pro и как её оплатить?',
+      answer: `${formatRub(price)} в год или ${formatRub(monthlyPrice)} на ${monthlyDays} дней. Публичная форма принимает только USDT в сети Tron (TRC-20); ключ выдаётся автоматически после подтверждения платежа.`,
+    },
+    ...CALCULATOR_FAQ.slice(5),
+  ];
+}
+
 function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, query = null) {
   const title = 'Калькулятор кассового разрыва селлера — FinContext MCP';
   const description =
@@ -104,7 +115,8 @@ function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDay
   const monthlyFooterLink = proMonthlyLink('cta_buy_monthly_calculator', monthlyPrice, monthlyDays, returnQuery);
   const footerPlanLinks =
     selectedPlan === 'monthly' ? `${monthlyFooterLink} · ${annualFooterLink}` : `${annualFooterLink} · ${monthlyFooterLink}`;
-  const faqMarkup = CALCULATOR_FAQ.map(
+  const faqItems = calculatorFaq(price, monthlyPrice, monthlyDays);
+  const faqMarkup = faqItems.map(
     (item) => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`
   ).join('\n');
   const resultCta =
@@ -171,7 +183,7 @@ ${pageMeta(description, '/calculator', title)}
 <h2 id="calculator-faq">Вопросы о расчёте</h2>
 ${faqMarkup}
 </section>
-<script type="application/ld+json">${faqJsonLd(CALCULATOR_FAQ)}</script>
+<script type="application/ld+json">${faqJsonLd(faqItems)}</script>
 <p class="fine"><a href="${escapeHtml(demoHref)}" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · ${footerPlanLinks} · <a href="/support" data-track="cta_support_calculator">Поддержка</a></p>
 </main>
 <script>

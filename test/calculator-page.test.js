@@ -1,6 +1,7 @@
 'use strict';
 
 const { handler } = require('../functions/mcp/index');
+const { calculatorPage } = require('../src/calculator-page');
 
 function resultOf(body) {
   const match = body.match(/<div id="result" class="result"([^>]*)>([\s\S]*?)<\/div>/);
@@ -13,6 +14,11 @@ describe('shareable calculator results', () => {
     const res = await handler({ httpMethod: 'GET', path: '/llms.txt' });
     expect(res.statusCode).toBe(200);
     expect(res.body).toContain('Query parameters balance, monthly, payout and delay prefill and render the result.');
+  });
+
+  test('calculator FAQ follows configured plan prices and days', () => {
+    const html = calculatorPage('77000.00', '7700.00', 14);
+    expect(html).toContain('77 000 ₽ в год или 7 700 ₽ на 14 дней. Публичная форма принимает только USDT в сети Tron (TRC-20)');
   });
 
   test('plain calculator stays hidden, empty, and uses a GET form', async () => {
@@ -39,6 +45,7 @@ describe('shareable calculator results', () => {
       'Учитывать ли резервный счёт?',
       'Насколько точен расчёт?',
       'Нужна ли лицензия для калькулятора?',
+      'Сколько стоит лицензия Pro и как её оплатить?',
       'Что делать, если разрыв уже есть?',
     ]);
     for (const item of faq.mainEntity) {
@@ -46,11 +53,14 @@ describe('shareable calculator results', () => {
         `<details><summary>${item.name}</summary><p>${item.acceptedAnswer.text}</p></details>`
       );
     }
-    expect(res.body.match(/<details>/g)).toHaveLength(6);
+    expect(res.body.match(/<details>/g)).toHaveLength(7);
     expect(res.body).toContain('<section class="calc-faq" aria-labelledby="calculator-faq">');
     const afterHeading = res.body.slice(res.body.indexOf('<h2 id="calculator-faq">'));
     expect(afterHeading).toContain('<script type="application/ld+json">');
     expect(faq.mainEntity[3].acceptedAnswer.text).toContain('до 365 дней');
+    expect(faq.mainEntity[5].acceptedAnswer.text).toContain(
+      '49 000 ₽ в год или 5 900 ₽ на 30 дней. Публичная форма принимает только USDT в сети Tron (TRC-20)'
+    );
   });
 
   test('GET query renders and prefills the same cash-gap result as the client', async () => {
