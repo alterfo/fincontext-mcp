@@ -53,6 +53,9 @@ endpoint.
   A regex that stops at the opening tag contains attributes but not the link text.
 - ESLint rejects literal repeated spaces in regex (`no-regex-spaces`). Use string
   `split`/`startsWith`/`endsWith` checks or a counted quantifier instead.
+- To assert an HCL block in a JS test, do not use `[^}]*`: `${...}` interpolation ends that
+  match. Slice at unique resource markers or assert short exact substrings. A certificate test
+  failed twice this way.
 - Only advertise paid capabilities reachable through an MCP tool response. Connector claims need
   files under `src/connectors/` (currently `tochka` and `moysklad`); alerts must reach a tool result.
   Keep the landing, `/buy`, `llms.txt`, licence modules and tool schemas in sync.
@@ -114,6 +117,8 @@ endpoint.
 - When replacing shared visible copy or result markup, grep tests for the old literal in the same
   change. The calculator result is one string used by server and client; an old hint assertion
   failed after the copy-link button replaced it.
+- When migrating a hostname, grep separately for the full hostname and its unique suffix. A test
+  that asserted only the gateway suffix survived the full-hostname replacement and failed later.
 - Bump `SITEMAP_LASTMOD` when public page content changes; every sitemap URL emits that date as
   `<lastmod>`.
 - Use Cline's documented `type: "streamableHttp"` in client JSON; do not rely on an undocumented
@@ -235,10 +240,12 @@ endpoint.
 - Owner decision 2026-12-18: use `fincontext.oleg-sidorkin.ru`, a subdomain of the existing
   `oleg-sidorkin.ru` zone at REG.RU. Do not create accounts; use the owner's signed-in browser
   when authorized. Keep the raw API Gateway domain working as an alias.
-- The Certificate Manager `--full` output may list both CNAME and TXT DNS challenges. With
-  `DNS_CNAME`, add only the CNAME; adding TXT too breaks validation. The check can take hours to
-  days, and REG.RU can publish the saved record several minutes later. Verify its authoritative
-  nameserver and a public resolver before treating the record as missing.
+- Plain `yc certificate-manager certificate get` omits the challenge list; add `--full` to see
+  both the CNAME and TXT challenges. With `DNS_CNAME`, add only the CNAME; adding TXT too breaks
+  validation. The check can take hours to days, and REG.RU can publish the saved record several
+  minutes later. Verify its authoritative nameserver and a public resolver before treating the
+  record as missing. The macOS system resolver can still return NXDOMAIN after dig sees the
+  record; use curl `--resolve` to test HTTPS in the meantime.
 
 ## YDB Document API tables
 
@@ -251,7 +258,8 @@ endpoint.
 - Local terraform: export `YC_TOKEN=$(yc iam create-token)` (the provider has no token in config);
   run `terraform init` and `npm test` with `HTTPS_PROXY=socks5h://127.0.0.1:3333`. Without the
   proxy the optional terraform validate test fails at init; targeted runs of
-  `test/infra.test.js` need the proxy too.
+  `test/infra.test.js` need the proxy too. Run `terraform fmt` on an edited
+  `infra/terraform.tfvars`; the gate's `fmt -check` includes it.
 - For read-only order or visit scans, map the tfvars value `yc_static_key_secret` to
   `YC_STATIC_KEY_SECRET`; do not invent `YC_STATIC_ACCESS_KEY`. Check exact tfvars key names first:
   a wrong mapping authenticates as a garbage signature and YDB returns 403 `signature is invalid`.
