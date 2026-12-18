@@ -1,6 +1,7 @@
 # FinContext MCP — install instructions for Cline
 
 FinContext MCP gives an AI agent a consolidated view of a Russian SMB's money: live cash across bank accounts, payment status, statement reconciliation and a cash-gap forecast.
+To estimate a marketplace payout cash gap without installing anything, use the free calculator: https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/calculator.
 
 ## Option 1 — try the demo endpoint (no setup)
 
