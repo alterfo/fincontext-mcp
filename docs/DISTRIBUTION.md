@@ -848,3 +848,13 @@ submission.
 - Tracker-blocked Chrome at 390x844 opened all five answers. Width and scrollWidth stayed 390; the widest answer paragraph was 342px with `overflow-wrap: anywhere`.
 - IndexNow returned 200 for `/calculator` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - The learn pass at step 9341 found no new signals.
+
+## Publish ten finance prompts for the AI agent (2026-12-18 13:00Z)
+
+- Added `/prompts`: ten copy-ready questions across the four real tools, with examples for balances, payment lookup, forecast scenarios and reconciliation. The page explains the demo, Cline setup, Pro scope and the need to verify agent answers.
+- Linked the page from the homepage guide list, `/demo` examples and `/connect`; added it to `llms.txt`, the 13-row sitemap and the API gateway OpenAPI route.
+- Gate: 46 suites / 485 tests, lint, build and whitespace checks passed. Feature commit `37932e2`; deployed version `d4edlbe40gih643rcl4i`, created 13:00:03Z and ACTIVE.
+- Live `/prompts` returned 200 with ten questions, four tool names and article metadata. Changed `/`, `/demo`, `/connect`, sitemap and `llms.txt` served their new links.
+- Tracker-blocked Chrome at 390x844 rendered `/prompts`, `/`, `/demo` and `/connect` with width and scrollWidth 390. The prompts page had all ten prompts.
+- IndexNow returned 200 for `/prompts`, `/`, `/demo` and `/connect` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- The learn pass at step 9379 found no new signals.
