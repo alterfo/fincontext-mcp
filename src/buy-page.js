@@ -124,6 +124,13 @@ function formatRub(value) {
   return `${whole} \u20bd`;
 }
 
+function proOfferText(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
+  const annual = `${formatRub(price)} в год`;
+  if (!(Number(monthlyPrice) > 0)) return annual;
+  const days = Number(monthlyDays) > 0 ? Math.round(Number(monthlyDays)) : 30;
+  return `${annual} или ${formatRub(monthlyPrice)} на ${days} дней`;
+}
+
 const PAGE_CSS = `
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -444,6 +451,7 @@ module.exports = {
   buyPage,
   licensePage,
   formatRub,
+  proOfferText,
   escapeHtml,
   pageMeta,
   publicBaseUrl,

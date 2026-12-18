@@ -1,8 +1,9 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, formatRub } = require('./buy-page');
+const { PAGE_CSS, pageMeta, proOfferText } = require('./buy-page');
 
-function calculatorPage(price = '49000.00') {
+function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
+  const offer = proOfferText(price, monthlyPrice, monthlyDays);
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -35,12 +36,13 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
 <div id="result" class="result" hidden></div>
 <p class="fine"><a href="/cashgap" data-track="cta_article_calculator">Как посчитать кассовый разрыв: статья</a></p>
 <p class="fine">Расчёт грубый: без налогов, процентов по кредитам и сезонности. FinContext MCP считает разрыв точнее — по вашим счетам и выплатам.</p>
-<p class="fine"><a href="/demo" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · <a href="/buy" data-track="cta_buy_calculator">Лицензия Pro — ${formatRub(price)} в год</a> · <a href="/support" data-track="cta_support_calculator">Поддержка</a></p>
+<p class="fine"><a href="/demo" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · <a href="/buy" data-track="cta_buy_calculator">Лицензия Pro — ${offer}</a> · <a href="/support" data-track="cta_support_calculator">Поддержка</a></p>
 </main>
 <script>
 (function () {
   var form = document.getElementById('calcForm');
   var out = document.getElementById('result');
+  var resultCta = '<p class="fine"><a href="/demo" data-track="cta_demo_calculator_result">Посмотреть, как считает FinContext MCP</a> · <a href="/buy" data-track="cta_buy_calculator_result">Лицензия Pro — ${offer}</a></p>';
   var money = function (n) { return Math.round(n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' ') + ' ₽'; };
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -59,7 +61,7 @@ ${pageMeta('Посчитайте, на сколько дней хватит де
     var after = balance - daily * delay + payout;
     html += '<p>После задержанной выплаты остаток составит <strong>' + money(after) + '</strong>.</p>';
     if (after < 0) html += '<p>Выплаты не хватит: нужно ещё <strong>' + money(-after) + '</strong>.</p>';
-    out.innerHTML = html;
+    out.innerHTML = html + resultCta;
     out.hidden = false;
     if (window.aproxTrack) window.aproxTrack('calculator_result');
   });

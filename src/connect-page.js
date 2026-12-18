@@ -1,8 +1,8 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, escapeHtml, publicBaseUrl } = require('./buy-page');
+const { PAGE_CSS, pageMeta, escapeHtml, publicBaseUrl, proOfferText } = require('./buy-page');
 
-function connectPage() {
+function connectPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
   const demoUrl = `${publicBaseUrl()}/demo/mcp`;
   const config = JSON.stringify(
     {
@@ -75,7 +75,7 @@ ${pageMeta('Как подключить FinContext MCP к Cline через Strea
 
 <h2>Что дальше</h2>
 <p>Лицензия Pro открывает <code>reconcile</code> и <code>cashgap_forecast</code>. В демо доступны оба инструмента.</p>
-<p><a href="/demo" data-track="cta_demo_connect">Открыть демо</a> · <a href="/buy" data-track="cta_buy_connect">Купить лицензию — 49 000 ₽/год</a> · <a href="/support" data-track="cta_support_connect">Поддержка</a></p>
+<p><a href="/demo" data-track="cta_demo_connect">Открыть демо</a> · <a href="/buy" data-track="cta_buy_connect">Купить лицензию — ${proOfferText(price, monthlyPrice, monthlyDays)}</a> · <a href="/support" data-track="cta_support_connect">Поддержка</a></p>
 </article>
 </main>
 <script src="/tracker.js"></script>

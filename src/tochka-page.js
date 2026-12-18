@@ -1,8 +1,8 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, formatRub } = require('./buy-page');
+const { PAGE_CSS, pageMeta, proOfferText } = require('./buy-page');
 
-function tochkaPage(price = '49000.00') {
+function tochkaPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -51,7 +51,7 @@ ${pageMeta('FinContext MCP читает счета, остатки и выпис
 
 <h2>Проверить до покупки</h2>
 <p>В <a href="/demo" data-track="cta_demo_tochka">демо</a> открыты все четыре инструмента на замороженных данных. Оно не обращается к вашему банку. Подключение к Cline разобрано в <a href="/connect" data-track="cta_connect_tochka">отдельной инструкции</a>.</p>
-<p>Без лицензии доступны <code>get_cash_position</code> и <code>check_payment</code>. Pro-лицензия — <strong>${formatRub(price)} в год</strong>, она открывает сверку и прогноз.</p>
+<p>Без лицензии доступны <code>get_cash_position</code> и <code>check_payment</code>. Pro-лицензия — <strong>${proOfferText(price, monthlyPrice, monthlyDays)}</strong>, она открывает сверку и прогноз.</p>
 <p><a href="/buy" data-track="cta_buy_tochka">Купить лицензию</a> · <a href="/support" data-track="cta_support_tochka">Поддержка</a></p>
 </article>
 </main>

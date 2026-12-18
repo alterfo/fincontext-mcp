@@ -2,7 +2,7 @@
 
 const vm = require('vm');
 const { handler } = require('../functions/mcp/index');
-const { buyPage, licensePage, formatRub, COPY_HELPER } = require('../src/buy-page');
+const { buyPage, licensePage, formatRub, proOfferText, COPY_HELPER } = require('../src/buy-page');
 
 describe('clipboard fallback', () => {
   function setup({ rejectClipboard, execResult }) {
@@ -57,6 +57,8 @@ describe('clipboard fallback', () => {
 describe('buy page', () => {
   test('formatRub renders a ruble amount', () => {
     expect(formatRub('49000.00')).toBe('49 000 \u20bd');
+    expect(proOfferText('49000.00', '5900.00', 30)).toBe('49 000 \u20bd в год или 5 900 \u20bd на 30 дней');
+    expect(proOfferText('49000.00', '0', 30)).toBe('49 000 \u20bd в год');
   });
 
   test('buyPage shows the price and posts email to /buy', () => {

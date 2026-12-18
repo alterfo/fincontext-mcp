@@ -990,7 +990,8 @@ module.exports.handler = async function handler(event, _context) {
   }
 
   if (method === 'GET' && path === '/demo') {
-    return htmlResponse(200, demoPage());
+    const b = billingConfig();
+    return htmlResponse(200, demoPage(b.price, b.monthlyPrice, b.monthlyDays));
   }
 
   if (path === '/demo' && method === 'POST') {
@@ -1051,23 +1052,28 @@ module.exports.handler = async function handler(event, _context) {
   }
 
   if (method === 'GET' && path === '/cashgap') {
-    return htmlResponse(200, cashgapPage());
+    const b = billingConfig();
+    return htmlResponse(200, cashgapPage(b.price, b.monthlyPrice, b.monthlyDays));
   }
 
   if (method === 'GET' && path === '/calculator') {
-    return htmlResponse(200, calculatorPage(billingConfig().price));
+    const b = billingConfig();
+    return htmlResponse(200, calculatorPage(b.price, b.monthlyPrice, b.monthlyDays));
   }
 
   if (method === 'GET' && path === '/connect') {
-    return htmlResponse(200, connectPage());
+    const b = billingConfig();
+    return htmlResponse(200, connectPage(b.price, b.monthlyPrice, b.monthlyDays));
   }
 
   if (method === 'GET' && path === '/tochka') {
-    return htmlResponse(200, tochkaPage(billingConfig().price));
+    const b = billingConfig();
+    return htmlResponse(200, tochkaPage(b.price, b.monthlyPrice, b.monthlyDays));
   }
 
   if (method === 'GET' && path === '/moysklad') {
-    return htmlResponse(200, moyskladPage(billingConfig().price));
+    const b = billingConfig();
+    return htmlResponse(200, moyskladPage(b.price, b.monthlyPrice, b.monthlyDays));
   }
 
   if (method === 'GET' && path === '/.well-known/mcp.json') {

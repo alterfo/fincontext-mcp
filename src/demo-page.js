@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, escapeHtml, COPY_HELPER } = require('./buy-page');
+const { PAGE_CSS, pageMeta, escapeHtml, COPY_HELPER, proOfferText } = require('./buy-page');
 
 const DEMO_CSS = `${PAGE_CSS}
   main { max-width: 820px; }
@@ -11,7 +11,7 @@ const DEMO_CSS = `${PAGE_CSS}
   .output { margin: 20px 0 0; padding: 14px; white-space: pre-wrap; word-break: break-word; background: #11151c; border: 1px solid #2a3444; border-radius: 10px; color: inherit; font: 12px/1.5 ui-monospace, monospace; }
 `;
 
-function demoPage() {
+function demoPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30) {
   const base = (process.env.PUBLIC_BASE_URL || 'https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net').replace(/\/+$/, '');
   const demoConfig = JSON.stringify(
     { mcpServers: { fincontext: { type: 'streamableHttp', url: `${base}/demo/mcp` } } },
@@ -45,7 +45,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <textarea id="demo-config" readonly>${escapeHtml(demoConfig)}</textarea>
 <p><button type="button" id="copy-config">Скопировать конфиг</button></p>
 <p class="fine">Для Cline: MCP Servers → Add Server → Remote (Streamable HTTP), имя <code>fincontext</code>, URL выше, заголовки пустые. <a href="/connect" data-track="cta_connect_demo">Пошаговая инструкция</a>.</p>
-<p class="fine"><a href="/buy" data-track="cta_buy_demo">Купить лицензию Pro — 49 000 ₽/год</a> · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
+<p class="fine"><a href="/buy" data-track="cta_buy_demo">Купить лицензию Pro — ${proOfferText(price, monthlyPrice, monthlyDays)}</a> · <a href="/">На главную</a> · <a href="/calculator" data-track="cta_calculator_demo">Калькулятор</a> · <a href="/support" data-track="cta_support_demo">Поддержка</a></p>
 </main>
 <script>
 ${COPY_HELPER}
