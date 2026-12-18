@@ -501,3 +501,10 @@ submission.
 - Added a seven-page regression check that annual `/buy` anchors do not mention the monthly offer. Gate: 39 suites / 427 tests, lint, build. Commit `d0313a8`.
 - Deployed version `d4eaq30ncujill0dmgue` at 08:44:07Z. Live `/calculator`, `/demo`, and `/connect` returned 200 with `Cache-Control: no-store`; served bytes had the annual-only labels and no old mixed labels. Tracker-blocked Chrome CDP at 390px rendered calculator and demo result CTAs and the connect CTA with `clientWidth=390`, `scrollWidth=390`. Both IndexNow endpoints returned 200 for the three changed URLs over HTTP/1.1.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Move the demo checkout above raw JSON and into the first screen (2026-12-18 08:48Z)
+
+- Measured the live `/demo` at 390x844 after the initial result. The summary started at y=713, the 588px raw JSON block ran from y=785, and the checkout CTA was at y=1492, below both the raw output and the first screen.
+- Moved the tracked annual and monthly CTA above the raw JSON, directly after the summary. Added an accented callout around it. After the margin adjustment: summary y=713, CTA y=773 to 841, raw JSON y=952. Viewport height is 844, `clientWidth=390`, `scrollWidth=390`.
+- Gate: 39 suites / 427 tests, lint, build. Commits `013a897` and `f580345`. Deployed interim version `d4emhf72jmp0ou561g6k` at 08:46:55Z; final version `d4e847i8m7pjgtlldque` at 08:47:38Z. Live `/demo` returned 200 with no-store and the CTA before `<pre id="out">`.
+- Both IndexNow endpoints returned 200 for `/demo` over HTTP/1.1. Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
