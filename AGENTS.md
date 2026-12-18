@@ -145,6 +145,8 @@ endpoint.
   instead; a later retry after the first quote rule still produced `unexpected EOF`.
 - In a shell polling loop, exit Node with a number (`process.exit(ok ? 0 : 1)`). Passing a
   boolean throws `ERR_INVALID_ARG_TYPE`, so the loop can sleep until it times out.
+- In `node -e`, the first positional argument after the script is `process.argv[1]`, not `[2]`;
+  pass a label as a second argument or index `[1]`.
 - Do not call `rg` in bash here; it is not installed. Use the grep tool for repository searches.
 - When a new public-page link is added, bump an anchor-count assertion only if that link matches the
   assertion's regex. The `/connect` funnel regex counts `/buy`, `/demo` and `/support` only, so the
@@ -312,6 +314,8 @@ endpoint.
 
 - For `yc` output use `--format json > file`; `-o` is not supported. `yc serverless trigger list`
   returns `.rule` as an object, so print only name/status or inspect keys before using `@tsv`.
+- Yandex function version lists use `created_at`, not `createdAt`; filtering `status=ACTIVE`
+  includes many old versions. Select the version tagged `$latest` as the deployed one.
 - `scripts/package-functions.js` stages `src`, explicit assets and explicit runtime packages, not all
   of `node_modules`. A new runtime `require` must be copied into the zip and covered by
   `test/package-functions.test.js`; Jest resolves workspace packages and cannot catch a bundle gap.
