@@ -934,3 +934,13 @@ submission.
 - IndexNow returned 200 for `/buy` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - A public Bing site query returned no project URLs. Robots, sitemap and all three crawler user-agent requests remain reachable, so this is not a crawl block. Third-party results still repeat YooKassa and 1C/Kontur claims.
 - The learn pass at step 9671 found no new signals.
+
+## Ask USDT-only checkout visitors about the payment method they need (2026-12-18 13:28Z)
+
+- Added one tracked link after the USDT FAQ: «Не готовы платить в USDT? Напишите в поддержку, какой способ оплаты вам нужен». It records payment-method demand without promising card acquiring.
+- The link appears only on the USDT checkout branch, not on YooKassa deployments. FAQPage JSON-LD is unchanged.
+- Gate: 47 suites / 498 tests, lint, build and whitespace checks passed. Feature commit `65d7d9e`; deployed version `d4eqv1huglfkd0ep4053`, created 13:28:45Z and ACTIVE.
+- Live default, monthly and both renewal checkout variants each served exactly one link to `/support` with the expected text and `data-track="cta_support_buy_payment"`.
+- IndexNow returned 200 for `/buy` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- The next revenue lever needs owner action: `yookassa_shop_id` and `yookassa_secret_key` are still absent. With them, the provider-aware checkout and its YooKassa FAQ are ready.
+- The learn pass at step 9730 recorded the false FAQPage polling predicate in rule commit `83660a7`.
