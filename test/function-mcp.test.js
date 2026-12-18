@@ -26,8 +26,12 @@ describe('MCP FaaS handler', () => {
   test('dynamic HTML and JSON responses are not stored by caches', async () => {
     const page = await handler({ httpMethod: 'GET', path: '/buy' });
     expect(page.headers['Cache-Control']).toBe('no-store');
+    expect(page.headers['X-Content-Type-Options']).toBe('nosniff');
+    expect(page.headers['X-Frame-Options']).toBe('DENY');
     const rpc = await handler(post({ jsonrpc: '2.0', id: 3, method: 'initialize', params: {} }));
     expect(rpc.headers['Cache-Control']).toBe('no-store');
+    expect(rpc.headers['X-Content-Type-Options']).toBe('nosniff');
+    expect(rpc.headers['X-Frame-Options']).toBe('DENY');
   });
 
   test('POST tools/list without a Pro-key returns only the open tools', async () => {
