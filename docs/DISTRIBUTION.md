@@ -508,3 +508,10 @@ submission.
 - Moved the tracked annual and monthly CTA above the raw JSON, directly after the summary. Added an accented callout around it. After the margin adjustment: summary y=713, CTA y=773 to 841, raw JSON y=952. Viewport height is 844, `clientWidth=390`, `scrollWidth=390`.
 - Gate: 39 suites / 427 tests, lint, build. Commits `013a897` and `f580345`. Deployed interim version `d4emhf72jmp0ou561g6k` at 08:46:55Z; final version `d4e847i8m7pjgtlldque` at 08:47:38Z. Live `/demo` returned 200 with no-store and the CTA before `<pre id="out">`.
 - Both IndexNow endpoints returned 200 for `/demo` over HTTP/1.1. Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Fit the mobile checkout submit button inside the first screen (2026-12-18 08:50Z)
+
+- Measured the live `/buy` at 390x844. The email field was visible, but the pay button started at y=850, below a 844px viewport. This followed the observed 08:12Z visitor who spent 18 seconds on `/buy` and then opened the demo.
+- Added checkout-only spacing below 480px. The first pass put the button at y=810 to 858, still clipped; the final rules put it at y=794 to 842. On `/buy?plan=monthly` it sits at y=773 to 821. Both pages keep `clientWidth=390` and `scrollWidth=390`.
+- Gate: 39 suites / 428 tests, lint, build. Commits `a334887` and `396876e`. Interim version `d4enl0efagl8hesnhajs` at 08:49:57Z; final version `d4eln5ima9otf3bpgd9f` at 08:50:25Z. Live `/buy` returned 200 with no-store and the tightened CSS.
+- Both IndexNow endpoints returned 200 for `/buy` over HTTP/1.1. Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
