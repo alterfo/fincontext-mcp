@@ -480,11 +480,18 @@ footer {
 }
 @media (max-width: 620px) {
   body { font-size: 16px; }
-  .hero { padding-top: 48px; padding-bottom: 72px; }
-  .hero h1 { font-size: clamp(30px, 8.7vw, 36px); margin-bottom: 16px; text-wrap: balance; }
+  .hero { padding-top: 24px; padding-bottom: 48px; }
+  .hero h1 { font-size: clamp(28px, 8vw, 32px); margin-bottom: 16px; text-wrap: balance; }
   .hero h1 .nowrap { white-space: nowrap; }
-  .hero-actions { margin-top: 22px; gap: 10px; }
+  .hero .lead { font-size: 15px; line-height: 1.6; }
+  .hero .hero-proof { display: none; }
+  .hero-actions { margin-top: 16px; gap: 10px; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
   .domain-grid, .steps, .row2 { grid-template-columns: 1fr; }
   .cta-card, .about-card { padding: 26px; }
   .slide { flex-basis: 82vw; }
+}
+@media (max-width: 340px) {
+  .hero.wrap { padding-left: 16px; padding-right: 16px; }
+  .btn { max-width: 100%; white-space: normal; text-align: center; justify-content: center; }
 }

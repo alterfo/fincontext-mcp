@@ -21,14 +21,18 @@ describe('aprox landing', () => {
     ).toBe(true);
   });
 
-  test('mobile hero styles bring the demo and annual checkout actions above the fold', () => {
+  test('mobile hero styles keep the demo and both checkout actions above the fold', () => {
     const css = fs.readFileSync(path.join(root, 'landing-aprox/styles.css'), 'utf8');
-    expect(css).toContain('.hero { padding-top: 48px; padding-bottom: 72px; }');
-    expect(css).toContain('.hero h1 { font-size: clamp(30px, 8.7vw, 36px); margin-bottom: 16px; text-wrap: balance; }');
-    expect(css).toContain('.hero-actions { margin-top: 22px; gap: 10px; }');
-    expect(fs.readFileSync(path.join(root, 'landing-aprox/index.html'), 'utf8')).toContain(
-      'прогноз для <span class="nowrap">AI-агента</span>'
-    );
+    expect(css).toContain('.hero { padding-top: 24px; padding-bottom: 48px; }');
+    expect(css).toContain('.hero h1 { font-size: clamp(28px, 8vw, 32px); margin-bottom: 16px; text-wrap: balance; }');
+    expect(css).toContain('.hero .lead { font-size: 15px; line-height: 1.6; }');
+    expect(css).toContain('.hero .hero-proof { display: none; }');
+    expect(css).toContain('.hero-actions { margin-top: 16px; gap: 10px; }');
+    expect(css).toContain('.hero-actions .btn { width: 100%; justify-content: center; }');
+    expect(css).toContain('.btn { max-width: 100%; white-space: normal; text-align: center; justify-content: center; }');
+    const html = fs.readFileSync(path.join(root, 'landing-aprox/index.html'), 'utf8');
+    expect(html).toContain('прогноз для <span class="nowrap">AI-агента</span>');
+    expect(html).toContain('<p class="hero-proof">');
   });
 
   test('landing exposes the served social preview image', async () => {
