@@ -479,3 +479,11 @@ submission.
 
 - After the round-136 audit, two new `habr.com` visitors raised the totals from 15 to 17 uniques and from 15 to 20 pageviews. At 04:21Z one went from `/calculator` to `/demo` and called all four demo tools. At 08:11Z another submitted the calculator, clicked the result CTA to `/buy`, then clicked the demo CTA and opened `/demo`. No `buy_submit` event, new order, lead, or support ticket followed.
 - This is the first observed calculator, demo, and calculator-to-buy activity. The 08:12Z visitor spent 18 seconds on `/buy` before choosing the demo instead of the purchase form. Orders remain 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support 0.
+
+## Plain-language demo results with result-level checkout links (2026-12-18 08:35Z)
+
+- Added a short Russian summary above the raw JSON on `/demo` for each of the four tools, plus annual and monthly tracked links directly below the result and before the MCP config. The annual link names only `49 000 ₽`; the separate monthly link is `/buy?plan=monthly` for `5 900 ₽` over 30 days.
+- The 390px live check exposed a pre-existing overflow from the inline `/demo/mcp` URL: `scrollWidth=679` while `clientWidth=390`; mobile `innerWidth` had expanded to 679 and hid it. Added shared inline-code `overflow-wrap: anywhere` and changed the documented check to compare `scrollWidth` with `clientWidth` and require `clientWidth === 390`.
+- Gate: 39 suites / 426 tests, lint, build. Commits `3f21e3a`, `dcd0f25`, `c8cf716`, `4dae3c4`; privacy guidance `e217102`. Deployed interim versions `d4ejr8s131d9tjsd2a87` and `d4e467f44j58kvhihpk6`; final version `d4e3di441gg9vgbhoe2m` at 08:34:35Z. Live `/demo` returned 200 with `Cache-Control: no-store`.
+- Tracker-blocked Chrome CDP at 390px ran all four demo tools. Each rendered a plain summary; e.g. `На счетах 18 000 000 ₽. Счетов: 1.` and `Первый разрыв: 12.08.2026. Дефицит: 10 000 000 ₽.` The page stayed at `scrollWidth=390`. Annual and monthly result links carried their distinct `data-track` values. Both IndexNow endpoints returned 200 for `/demo` over HTTP/1.1.
+- Traffic stayed at 17 uniques, 20 pageviews and 20 `page` events; no new visitor event appeared after the previous audit. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0.
