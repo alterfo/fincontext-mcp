@@ -141,11 +141,11 @@ endpoint.
   Keep annual as the `/buy` default, but show both plans as a visible two-card chooser above payment.
   An annual-only link must name only the annual price; do not reuse `proOfferText`'s mixed
   two-plan phrase on a link whose destination is `/buy`. Keep the monthly price in `proMonthlyLink`.
-- Extend a renewal from the maximum expiry in its renewal chain, not only the order named by
-  `renewal_of`. Paying again from an older order link must add a full term.
-- Exclude the order being issued from its own renewal-chain scan. A duplicate in-flight
-  confirmation can read its just-saved paid licence and add the same term again. Cover it with a
-  stale pending snapshot after the first confirmation.
+- Compute a renewal from its chain root: root licence expiry plus the stored `days` of every other
+  paid order in the same `renewal_of` tree. Do not trust only the named prior or a child's expiry.
+  Persist the paid marker before the scan so concurrent paid renewals both count, and exclude the
+  current order so a duplicate confirmation cannot count it twice. Test concurrent renewals and a
+  stale pending snapshot; recover paid orders that lack a licence.
 - Long inline code or URLs can widen a 390px page even when `pre` blocks scroll internally. Apply
   `overflow-wrap: anywhere` to inline `code` and re-run the CDP check after adding code samples.
 
@@ -180,6 +180,9 @@ endpoint.
 - Each bash call is a fresh shell, including for inline audit scripts. Re-read variables such as
   `sid` in the same command. Pass a YDB endpoint as a command prefix such as
   `LEADS_ENDPOINT=$(terraform ... ) node ...`; an earlier assignment is not visible.
+  Do not put the same variable in two prefixes: the second expands before the first assigns, so
+  `DOMAIN=$(terraform ... ) DOMAIN="$DOMAIN" node ...` became `https:///`. Assign it first on its
+  own line, then pass the value to the child.
 - Payment configuration uses exact keys `crypto_usdt_address`, optional `crypto_trongrid_api_key`,
   `yookassa_shop_id` and `yookassa_secret_key`. A shortened name returns empty and falsely looks
   unconfigured; both payment providers are optional and presence checks must mask values.

@@ -551,3 +551,10 @@ submission.
 - `issueLicense` now skips the current order id when finding the maximum expiry in the renewal chain. The duplicate confirmation keeps the first confirmation's expiry.
 - Gate: 39 suites / 430 tests, lint, build. Commit `9081b1b`. Deployed version `d4emi0mpem2rgqobhans` at 09:08:25Z, ACTIVE. The fix is server-side only, so no public HTML changed and no IndexNow submission was needed. Production confirmation was not replayed because it would mutate the only pending smoke-test order.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Sum every paid renewal term before adding the current order (2026-12-18 09:12Z)
+
+- A new concurrent test paid two annual renewals from the same old order. Before the fix the maximum expiry was `old + 365` days instead of `old + 730`; both confirmations scanned before either paid marker was saved.
+- `issueLicense` now adds the stored `days` of every other paid order in the same `renewal_of` tree to the root licence expiry. All confirmation paths first persist `status=paid` with `persistPaidOrder`, then issue and save the licence. Paid orders without a licence recover on `/license` or `/crypto/status`.
+- Gate: 39 suites / 431 tests, lint, build. Commit `e95b9b5`. Deployed version `d4e0ulorc85fn48njrid` at 09:12:16Z, ACTIVE. The change is server-side only, so no public HTML changed and no IndexNow submission was needed. Production confirmation was not replayed.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
