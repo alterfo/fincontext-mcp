@@ -42,6 +42,7 @@ ${FAVICON_TAG}
 <p><button type="button" id="check" data-track="pay_check">Проверить оплату</button></p>
 <p id="msg" class="msg" role="status"></p>
 <p class="fine">Платёж проверяется автоматически каждые 30 секунд. После подтверждения сети эта страница откроет лицензию. <a href="/support" data-track="pay_support">Поддержка</a></p>
+<p class="fine">Если закрыть эту страницу, серверный таймер проверит платёж каждые 5 минут. Ключ появится по сохранённой ссылке.</p>
 </main>
 <script>
 ${COPY_HELPER}

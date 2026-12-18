@@ -24,6 +24,7 @@ describe('checkout funnel events', () => {
     expect(html).toContain("copyText(location.origin + '/license?order=' + encodeURIComponent(orderId), null, 'Ссылка на заказ скопирована. Сохраните её.')");
     expect(html).toContain('Платёж проверяется автоматически каждые 30 секунд.');
     expect(html).toContain('После подтверждения сети эта страница откроет лицензию.');
+    expect(html).toContain('Если закрыть эту страницу, серверный таймер проверит платёж каждые 5 минут. Ключ появится по сохранённой ссылке.');
     expect(html).toContain('setInterval(check, 30000)');
     expect(html).toContain("document.addEventListener('visibilitychange'");
     expect(html).toContain("document.visibilityState === 'visible'");
