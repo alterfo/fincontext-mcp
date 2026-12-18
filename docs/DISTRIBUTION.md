@@ -1036,3 +1036,12 @@ submission.
 - Re-submitted `/work/fincontext` to IndexNow after its final UTM edit. All three endpoints returned 200.
 - Traffic remains 20 uniques and 23 pageviews. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0.
 - The learn pass at step 10332 recorded that VitePress adds `rel=noreferrer` to external links; use `utm_source` when outbound attribution matters and verify it in built HTML. Wrote the rule to the owner-site `AGENTS.md` in commit `ed5b262`, not global. The goal remains active and unachieved.
+
+## Add a pre-sale question path on the buy page (2026-12-18 14:58Z)
+
+- One Habr visitor submitted the calculator, opened `/buy`, then opened `/demo` and stopped before checkout. Added a visible pre-sale question link after the buy FAQ: `Остались вопросы по задаче или запуску?` → `/support?topic=presale`, tracked as `cta_support_presale_buy`.
+- `/support?topic=presale` now asks for the task, bank and accounting setup, and prefills `Вопрос до покупки: `. The generic support and USDT-help topics are unchanged.
+- Gate: 47 suites / 507 tests, lint and build passed. Feature commit `c723d7a`. Terraform apply updated both functions: new mcp version `d4e5spj0hpc1rqpkpd27` and sync version `d4e3emvh6ohe7f11a97t`, both ACTIVE at 14:57:15Z.
+- Live `/buy`, `/buy?plan=monthly` and `/buy?renew=…` returned 200 with `no-store`. Headless Chrome at 390×844 with tracker blocked: `innerWidth=clientWidth=scrollWidth=390`; submit-button bottom was 818, 818 and 839px; the presale link was present in all three variants. The presale support page returned the new prefill; plain `/support` kept its generic prompt.
+- Traffic remains 20 uniques and 23 pageviews, with no presale-link click yet. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0.
+- The learn pass at step 10393 added a safeguard to re-decode the transcript after intervening task work. The missed Terraform failure was already covered by the SOCKS-proxy rule. The goal remains active and unachieved.
