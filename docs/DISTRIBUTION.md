@@ -897,3 +897,12 @@ submission.
 - Both IndexNow endpoints returned 200 for `/about` and `/`. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - Checked crawler access: YandexBot and Googlebot user agents got HTTP 200, robots.txt allows `/` and advertises the sitemap. The crypto and sync triggers are ACTIVE. Function log read failed with RPC `Unavailable`, so there is no log-based verification this round.
 - The learn pass at step 9540 found no new signals.
+
+## Include the project and prompt pages in RSS (2026-12-18 13:12Z)
+
+- Added `/about` and `/prompts` to the public RSS feed. It now exposes seven resources with their live page titles and descriptions.
+- Extended feed tests to check the seven items, dates, links and RSS alternate tags on both new pages. Gate: 47 suites / 495 tests, lint, build and whitespace checks passed.
+- Feature commit `4227048`; deployed version `d4ekcuc2go6bp0ut6ec5`, created 13:12:10Z and ACTIVE. Live feed returned seven items, including both new links, with lastBuildDate 18 Dec 2026.
+- The live Habr article points to the homepage, calculator, buy and support, but not to the newer prompt page. Its reach was 8.7K; the article offers no direct link to the project page or prompt library.
+- IndexNow returned 200 for `/feed.xml` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews; orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- The learn pass at step 9600 recorded that pageMeta with article=true inserts Article JSON-LD before FAQPage; tests must select it by @type. Rule commit `642c65b`.
