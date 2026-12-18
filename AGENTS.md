@@ -103,6 +103,9 @@ endpoint.
 - Keep calculator amount inputs at `step=1` and accept whole rubles in query results. The old
   `step=1000` rejected ordinary amounts such as 60,500 ₽. Derive test expectations from the
   formula: a zero payout can still leave a gap when the delay exceeds the balance.
+- Generate the calculator FAQ's price answer from the configured price, monthly price and days.
+  Feed that same list to the visible `<details>` and FAQPage JSON-LD; update its count and
+  positional indices when inserting a question.
 - When replacing shared visible copy or result markup, grep tests for the old literal in the same
   change. The calculator result is one string used by server and client; an old hint assertion
   failed after the copy-link button replaced it.
