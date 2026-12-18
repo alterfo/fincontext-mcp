@@ -295,6 +295,7 @@ const BUY_MOBILE_CSS = `
     #buyForm button { margin-top: 8px; }
     .renewal .lead { margin-bottom: 8px; }
     .renewal .fine { margin-top: 8px; }
+    .renewal .steps { margin-bottom: 4px; }
   }
 `;
 

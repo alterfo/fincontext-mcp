@@ -339,6 +339,7 @@ describe('buy page', () => {
     expect(html).toContain('<body class="renewal">');
     expect(html).toContain('.renewal .lead { margin-bottom: 8px; }');
     expect(html).toContain('.renewal .fine { margin-top: 8px; }');
+    expect(html).toContain('.renewal .steps { margin-bottom: 4px; }');
     expect(html).toContain('id="renewal" value="ord-123"');
     expect(html).toContain('renewal_of: document.getElementById');
     expect(html).toContain('При активной лицензии новый срок добавится к ней. Около 4 083');
