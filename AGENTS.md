@@ -267,6 +267,9 @@ endpoint.
   Re-poll the live URL (or `yc serverless function invoke fincontext-mcp --data '{"httpMethod":"GET","path":"/"}'`)
   before concluding the deploy failed. Re-poll each query variant separately: new `/buy` did not
   imply new `/buy?plan=monthly`, whose old cached page lacked the new JSON-LD.
+- When polling for changed FAQPage JSON-LD, parse the JSON or match a complete serialized section.
+  A needle spanning adjacent question `name` fields omits each `acceptedAnswer`, so all four
+  variants showed `old` after they already served the new order. Fix the predicate before waiting.
 - API Gateway routes only methods declared in `infra/openapi.yaml.tftpl`. A new function method
   returns 405, and a new path returns 404, until the gateway spec gets that path and method and is
   applied separately. `test/infra.test.js` checks every literal handler path against OpenAPI.
