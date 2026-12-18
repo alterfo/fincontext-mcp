@@ -437,15 +437,15 @@ submission.
 - Gate: 39 suites / 426 tests, lint, build. Feature commit `c4a4a12`; docs commit `dbe2afa`; deployed function version `d4e7dpp0tokq8adk48gu` at 00:48:49Z. All six live pages returned 200 and `Cache-Control: no-store`; each monthly anchor carries `data-track`. Chrome CDP at 390px with `/tracker.js` blocked: the worked example kept `scrollWidth=390`, and clicking `cta_buy_monthly_calculator_result` opened `/buy?plan=monthly` with `5 900 ₽ в месяц` and the 30-day lead. Both IndexNow endpoints returned 200 for the six changed URLs over HTTP/1.1.
 - Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Support 0, orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽. No new visitor event or buyer action appeared.
 
+## Two-card licence chooser on the annual-default buy page (2026-12-18 00:52Z)
+
+- Replaced the small plan switch on `/buy` with a visible two-card chooser above payment. The annual plan remains the default for old links; the monthly card is a direct tracked link to `?plan=monthly`, and the selected card stays marked with `aria-current`. Both labels now show the exact price without splitting the number.
+- Gate: 39 suites / 426 tests, lint, build. Feature commit `a66ab5f`; rule commit `c3b4187`; deployed function version `d4ealdbut0jhnvsur32n` at 00:51:57Z. Live `/buy` and `/buy?plan=monthly` returned 200 and `Cache-Control: no-store`. Chrome CDP at 390px with `/tracker.js` blocked: `scrollWidth=390`, two cards, annual default with `buy_switch_plan` to monthly, and the monthly state with the annual alternative and form plan `monthly`. Both IndexNow endpoints returned 200 for `/buy` over HTTP/1.1.
+- Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Support 0, orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽. No new visitor event or buyer action appeared.
+
 ## Copyable order recovery link on the USDT pay page (2026-12-18 00:55Z)
 
 - Added the tracked `pay_copy_license` button to `/pay`. It copies the absolute order-specific `/license?order=<id>` URL through the existing copy helper. The visible link stays in place, and the page remains `noindex, nofollow`.
 - Checked the live function environment by key and length only: `POSTBOX_ENDPOINT` is present, but `LEAD_NOTIFY_FROM` is absent. Buyer licence emails and renewal reminders are therefore skipped with `email_not_configured`; the copyable order link is the email-independent recovery path when the buyer leaves the original tab.
 - Gate: 39 suites / 426 tests, lint, build. Feature commit `6aa8077`; docs commit `22ccde7`; deployed function version `d4ed5gcetml42n73fimn` at 00:54:31Z. Chrome CDP at 390px with `/tracker.js` blocked, using the existing pending smoke-test order: `scrollWidth=390`, the new button is tracked, `navigator.clipboard.readText()` matched the expected order link exactly, and the success message appeared. No IndexNow submission because `/pay` is `noindex`.
-- Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Support 0, orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽. No new visitor event or buyer action appeared.
-
-## Two-card licence chooser on the annual-default buy page (2026-12-18 00:52Z)
-
-- Replaced the small plan switch on `/buy` with a visible two-card chooser above payment. The annual plan remains the default for old links; the monthly card is a direct tracked link to `?plan=monthly`, and the selected card stays marked with `aria-current`. Both labels now show the exact price without splitting the number.
-- Gate: 39 suites / 426 tests, lint, build. Feature commit `a66ab5f`; rule commit `c3b4187`; deployed function version `d4ealdbut0jhnvsur32n` at 00:51:57Z. Live `/buy` and `/buy?plan=monthly` returned 200 and `Cache-Control: no-store`. Chrome CDP at 390px with `/tracker.js` blocked: `scrollWidth=390`, two cards, annual default with `buy_switch_plan` to monthly, and the monthly state with the annual alternative and form plan `monthly`. Both IndexNow endpoints returned 200 for `/buy` over HTTP/1.1.
 - Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Support 0, orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽. No new visitor event or buyer action appeared.
