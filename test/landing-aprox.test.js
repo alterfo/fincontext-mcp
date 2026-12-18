@@ -19,6 +19,11 @@ describe('aprox landing', () => {
         .readFileSync(path.join(root, 'landing-aprox/fincontext-icon.png'))
         .equals(fs.readFileSync(path.join(root, 'functions/mcp/aprox-assets/fincontext-icon.png')))
     ).toBe(true);
+    expect(
+      fs
+        .readFileSync(path.join(root, 'landing-aprox/og-image.png'))
+        .equals(fs.readFileSync(path.join(root, 'functions/mcp/aprox-assets/og-image.png')))
+    ).toBe(true);
   });
 
   test('mobile hero compacts on short phones and keeps the primary demo action above the fold', () => {
@@ -54,6 +59,7 @@ describe('aprox landing', () => {
       .find((data) => data['@type'] === 'Product');
     expect(productLd.description).toBe(description);
     expect(productLd.url).toBe('https://fincontext.oleg-sidorkin.ru/');
+    expect(productLd.image).toEqual(['https://fincontext.oleg-sidorkin.ru/og-image.png']);
     expect(productLd.brand).toEqual({ '@id': 'https://fincontext.oleg-sidorkin.ru/#organization' });
     expect(productLd.sameAs).toEqual(['https://github.com/alterfo/fincontext-mcp']);
     expect(productLd.offers.map((offer) => offer.price)).toEqual(['5900', '49000']);
@@ -63,16 +69,27 @@ describe('aprox landing', () => {
     expect(head).not.toContain('Wildberries');
     expect(head).not.toContain('Ozon');
     expect(home.body).toContain(
-      'property="og:image" content="https://fincontext.oleg-sidorkin.ru/fincontext-icon.png"'
+      'property="og:image" content="https://fincontext.oleg-sidorkin.ru/og-image.png"'
     );
     expect(home.body).toContain(
-      'name="twitter:image" content="https://fincontext.oleg-sidorkin.ru/fincontext-icon.png"'
+      'name="twitter:image" content="https://fincontext.oleg-sidorkin.ru/og-image.png"'
     );
+    expect(home.body).toContain('property="og:image:width" content="1200"');
+    expect(home.body).toContain('property="og:image:height" content="630"');
+    expect(home.body).toContain('name="twitter:card" content="summary_large_image"');
     const image = await handler({ httpMethod: 'GET', path: '/fincontext-icon.png' });
     expect(image.statusCode).toBe(200);
     expect(image.headers['Content-Type']).toBe('image/png');
     expect(image.isBase64Encoded).toBe(true);
     expect(Buffer.from(image.body, 'base64').equals(fs.readFileSync(path.join(root, 'fincontext-icon.png')))).toBe(true);
+    const preview = await handler({ httpMethod: 'GET', path: '/og-image.png' });
+    expect(preview.statusCode).toBe(200);
+    expect(preview.headers['Content-Type']).toBe('image/png');
+    expect(preview.isBase64Encoded).toBe(true);
+    const previewBytes = Buffer.from(preview.body, 'base64');
+    expect(previewBytes.equals(fs.readFileSync(path.join(root, 'landing-aprox/og-image.png')))).toBe(true);
+    expect(previewBytes.readUInt32BE(16)).toBe(1200);
+    expect(previewBytes.readUInt32BE(20)).toBe(630);
   });
 
   test('landing does not promise unimplemented 1C and Kontur connectors', async () => {

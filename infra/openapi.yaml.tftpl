@@ -88,6 +88,17 @@ paths:
       responses:
         "200":
           description: PNG image
+  /og-image.png:
+    get:
+      summary: FinContext Open Graph social preview
+      operationId: fincontextOgImage
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        service_account_id: ${service_account_id}
+      responses:
+        "200":
+          description: 1200x630 PNG social preview
   /audit:
     get:
       summary: Platform Maturity Audit landing page

@@ -196,10 +196,12 @@ describe('infra Terraform module — referential integrity', () => {
     expect(tpl).toMatch(/operationId: demoPreflight\b/);
   });
 
-  test('openapi exposes the landing social preview icon', () => {
+  test('openapi exposes the landing social preview assets', () => {
     const tpl = read('openapi.yaml.tftpl');
     expect(tpl).toMatch(/^ {2}\/fincontext-icon.png:\s*$/m);
     expect(tpl).toMatch(/operationId: aproxIcon\b/);
+    expect(tpl).toMatch(/^ {2}\/og-image.png:\s*$/m);
+    expect(tpl).toMatch(/operationId: fincontextOgImage\b/);
   });
 
   test('openapi exposes every literal handler path', () => {

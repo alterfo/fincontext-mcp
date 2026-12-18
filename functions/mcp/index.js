@@ -105,6 +105,7 @@ const APROX_HTML = fs.readFileSync(path.join(APROX_DIR, 'index.html'), 'utf8');
 const APROX_CSS = fs.readFileSync(path.join(APROX_DIR, 'styles.css'), 'utf8');
 const APROX_JS = fs.readFileSync(path.join(APROX_DIR, 'app.js'), 'utf8');
 const APROX_ICON = fs.readFileSync(path.join(APROX_DIR, 'fincontext-icon.png'));
+const APROX_OG_IMAGE = fs.readFileSync(path.join(APROX_DIR, 'og-image.png'));
 
 const TRACKER_JS = (() => {
   const candidates = [
@@ -1041,6 +1042,9 @@ module.exports.handler = async function handler(event, _context) {
   }
   if (method === 'GET' && path === '/fincontext-icon.png') {
     return binaryAssetResponse(200, APROX_ICON, 'image/png');
+  }
+  if (method === 'GET' && path === '/og-image.png') {
+    return binaryAssetResponse(200, APROX_OG_IMAGE, 'image/png');
   }
 
   if (method === 'GET' && path === '/audit') {

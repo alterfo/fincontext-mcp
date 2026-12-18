@@ -22,7 +22,8 @@ function publicBaseUrl() {
 function pageMeta(description, path, title = '', article = null) {
   const base = publicBaseUrl();
   const url = escapeHtml(`${base}${path}`);
-  const image = escapeHtml(`${base}/fincontext-icon.png`);
+  const imageUrl = `${base}/og-image.png`;
+  const image = escapeHtml(imageUrl);
   const ogType = article ? 'article' : 'website';
   const lines = [
     `<meta name="description" content="${escapeHtml(description)}">`,
@@ -39,10 +40,10 @@ function pageMeta(description, path, title = '', article = null) {
     `<meta property="og:description" content="${escapeHtml(description)}">`,
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:image" content="${image}">`,
-    '<meta property="og:image:width" content="400">',
-    '<meta property="og:image:height" content="400">',
-    '<meta property="og:image:alt" content="FinContext MCP">',
-    '<meta name="twitter:card" content="summary">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta property="og:image:alt" content="FinContext MCP — финансовый контекст для AI-агента">',
+    '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:description" content="${escapeHtml(description)}">`,
     `<meta name="twitter:image" content="${image}">`
   );
@@ -60,7 +61,7 @@ function pageMeta(description, path, title = '', article = null) {
       description,
       url: `${base}${path}`,
       mainEntityOfPage: { '@type': 'WebPage', '@id': `${base}${path}` },
-      image: [`${base}/fincontext-icon.png`],
+      image: [imageUrl],
       inLanguage: 'ru-RU',
       author: {
         '@type': 'Organization',
@@ -230,7 +231,7 @@ function buyProductJsonLd(price, plans = {}) {
     name: 'FinContext MCP Pro',
     description:
       'FinContext MCP Pro — лицензия на self-hosted MCP-сервер для российского малого бизнеса: прогноз кассового разрыва, сверка выписки с учётом и алерты.',
-    image: [`${base}/fincontext-icon.png`],
+    image: [`${base}/og-image.png`],
     url: `${base}/buy`,
     brand: { '@type': 'Brand', name: 'FinContext MCP' },
     offers,

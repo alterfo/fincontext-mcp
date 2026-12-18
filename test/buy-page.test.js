@@ -241,7 +241,7 @@ describe('buy page', () => {
       },
     ]);
     expect(product.image).toEqual([
-      'https://fincontext.oleg-sidorkin.ru/fincontext-icon.png',
+      'https://fincontext.oleg-sidorkin.ru/og-image.png',
     ]);
     const annualOnly = [
       ...buyPage('49000.00').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),

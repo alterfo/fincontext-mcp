@@ -38,7 +38,10 @@ describe('search metadata', () => {
     expect(html).toContain('<meta property="og:title" content="Заголовок &quot;Pro&quot;">');
     expect(html).toContain('<meta property="og:description" content="Текст &quot;в кавычках&quot;">');
     expect(html).toContain('<meta property="og:url" content="https://shop.example/buy">');
-    expect(html).toContain('<meta property="og:image" content="https://shop.example/fincontext-icon.png">');
+    expect(html).toContain('<meta property="og:image" content="https://shop.example/og-image.png">');
+    expect(html).toContain('<meta property="og:image:width" content="1200">');
+    expect(html).toContain('<meta property="og:image:height" content="630">');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
     expect(html).toContain('<link rel="icon" href="/fincontext-icon.png" type="image/png">');
   });
 
@@ -70,7 +73,7 @@ describe('search metadata', () => {
     expect(data.description).toBe(description);
     expect(data.url).toBe(`${BASE}${path}`);
     expect(data.mainEntityOfPage).toEqual({ '@type': 'WebPage', '@id': `${BASE}${path}` });
-    expect(data.image).toEqual([`${BASE}/fincontext-icon.png`]);
+    expect(data.image).toEqual([`${BASE}/og-image.png`]);
     expect(data.inLanguage).toBe('ru-RU');
     expect(data.datePublished).toBe(published);
     expect(data.dateModified).toBe('2026-12-18');
@@ -141,7 +144,7 @@ describe('search metadata', () => {
       expect(res.statusCode).toBe(200);
       expect(res.body.match(/property="og:title"/g)).toHaveLength(1);
       expect(res.body.match(/property="og:description"/g)).toHaveLength(1);
-      expect(res.body).toContain(`property="og:image" content="${BASE}/fincontext-icon.png"`);
+      expect(res.body).toContain(`property="og:image" content="${BASE}/og-image.png"`);
       expect(res.body.match(/name="twitter:card"/g)).toHaveLength(1);
     }
   );
