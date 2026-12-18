@@ -165,6 +165,8 @@ describe('infra Terraform module — referential integrity', () => {
     for (const name of ['mcp_endpoint', 'service_account_id', 'ydb_database_path', 'lockbox_secret_ids', 'sync_function_id']) {
       expect(outputs).toMatch(new RegExp(`output\\s+"${name}"`));
     }
+    expect(read('main.tf')).toContain('public_host = var.custom_domain_name != "" ? var.custom_domain_name : yandex_api_gateway.mcp.domain');
+    expect(outputs).toContain('value       = "https://${local.public_host}/mcp"');
   });
 
   test('openapi template placeholders are all supplied by the templatefile call', () => {

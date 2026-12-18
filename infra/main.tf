@@ -3,6 +3,7 @@ locals {
     app     = "fincontext-mcp"
     managed = "terraform"
   }
+  public_host = var.custom_domain_name != "" ? var.custom_domain_name : yandex_api_gateway.mcp.domain
 
   base_environment = {
     YDB_DATABASE_PATH   = yandex_ydb_database_serverless.fincontext.database_path

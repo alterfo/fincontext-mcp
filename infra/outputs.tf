@@ -5,7 +5,7 @@ output "api_gateway_domain" {
 
 output "mcp_endpoint" {
   description = "Full MCP endpoint URL for the client's MCP configuration."
-  value       = "https://${yandex_api_gateway.mcp.domain}/mcp"
+  value       = "https://${local.public_host}/mcp"
 }
 
 output "service_account_id" {
@@ -38,7 +38,7 @@ output "sync_function_id" {
 
 output "visits_stats_url" {
   description = "Token-protected JSON endpoint with the first-party visit stats."
-  value       = "https://${yandex_api_gateway.mcp.domain}/stats?token=${var.visits_token}&days=30"
+  value       = "https://${local.public_host}/stats?token=${var.visits_token}&days=30"
   sensitive   = true
 }
 
