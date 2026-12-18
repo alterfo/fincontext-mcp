@@ -515,3 +515,11 @@ submission.
 - Added checkout-only spacing below 480px. The first pass put the button at y=810 to 858, still clipped; the final rules put it at y=794 to 842. On `/buy?plan=monthly` it sits at y=773 to 821. Both pages keep `clientWidth=390` and `scrollWidth=390`.
 - Gate: 39 suites / 428 tests, lint, build. Commits `a334887` and `396876e`. Interim version `d4enl0efagl8hesnhajs` at 08:49:57Z; final version `d4eln5ima9otf3bpgd9f` at 08:50:25Z. Live `/buy` returned 200 with no-store and the tightened CSS.
 - Both IndexNow endpoints returned 200 for `/buy` over HTTP/1.1. Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Preserve renewal context through the demo round trip (2026-12-18 08:55Z)
+
+- Fixed the renewal path from `/buy?renew=…&utm_source=license_renewal` through `/demo`. The buy page demo link now carries both values; GET `/demo` validates `renew` and forwards both values to the annual and monthly result and footer CTAs. An invalid `renew` is dropped, and links without context are unchanged.
+- Added a round-trip regression check with annual, monthly, result and footer links. Gate: 39 suites / 429 tests, lint, build. Commit `65b01e4`. Also recorded the vertical first-screen budget rule in `AGENTS.md`, commit `402ad02`.
+- Deployed version `d4eb2ku7ccqs5709maje` at 08:53:59Z. Live `/buy` and `/demo` with synthetic context returned 200 with no-store and the expected escaped links. Tracker-blocked Chrome CDP at 390px clicked `/buy` to `/demo`; location and all four return CTAs retained `renew` and `utm_source`; `clientWidth=390`, `scrollWidth=390`. Both IndexNow endpoints returned 200 for `/buy` and `/demo` over HTTP/1.1.
+- The same 390x844 check measured `/buy?renew=…`: the existing renewal note adds 74px and puts the form bottom at 916px, below the viewport. The non-renewal annual and monthly first-screen fits from round 141 are unchanged. The renewal variant is the next candidate.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals; no new visitor arrived. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
