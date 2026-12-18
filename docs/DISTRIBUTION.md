@@ -684,3 +684,13 @@ submission.
 - Gate: 41 suites / 437 tests, lint, build. Commit `c4e6230`; version `d4evvep31g1t6rk0nk1q`, ACTIVE at 12:04:04Z. Live `/demo/mcp` returned `max_deficit_date` 2026-08-16 and the corrected alert; live `/demo` showed the updated wording.
 - Resubmitted the changed `/demo` URL to IndexNow; both endpoints returned HTTP 200.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Make guide pages discoverable with metadata and homepage links (2026-12-18 12:08Z)
+
+- Shortened the homepage meta description from 198 to 153 characters. The meta, Open Graph, Twitter and Product JSON-LD descriptions still match.
+- Added two tracked links from the homepage to the in-depth `/cashgap` and `/reconcile` guides.
+- Added opt-in Article JSON-LD to `/cashgap`, `/reconcile`, `/connect`, `/tochka` and `/moysklad`. Each block uses the page title, description, canonical URL, image, publisher and publication dates. Other pages do not receive article markup.
+- Added tests for the snippet length, tracked guide anchors, Article fields and opt-in behaviour. Gate: 41 suites / 444 tests, lint and build passed.
+- Commit `f1df970`; deployed version `d4e6huq798c0hook11j2`, created 12:07:32Z and ACTIVE. Live homepage has the 153-character description and both guide links; all five guide pages serve matching Article JSON-LD.
+- Submitted six changed URLs to IndexNow. Both `api.indexnow.org` and `yandex.com` returned HTTP 200.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
