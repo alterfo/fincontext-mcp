@@ -330,7 +330,8 @@ GitHub OIDC, validates the manifest and publishes with `--skip-existing`. An exp
 `mcp-publisher` token is not a blocker; no device login is needed. To publish changed metadata,
 bump `server.json`, `package.json` and `src/mcp.js` together, push the commit, then push the matching
 `vX.Y.Z` tag. Verify the live registry's new `isLatest` record and both MCP endpoints' initialize
-`serverInfo.version`. Glama
+`serverInfo.version`. A manual workflow dispatch accepts `deprecate_versions`; 0.1.0 and 0.1.1 are
+now deprecated so clients do not select their obsolete endpoints. Glama
 imports streamable-HTTP servers from the registry on an hourly schedule. `GET /.well-known/mcp.json`
 serves the descriptor that the open mcpub directory checks before listing the endpoint; it points
 at the frozen demo `/demo/mcp` and says so in its description.

@@ -376,3 +376,5 @@ endpoint.
   `server.json`, `package.json` and `src/mcp.js` together, push the matching `vX.Y.Z` tag to run
   `.github/workflows/publish-mcp.yml` with GitHub OIDC, then verify both live initialize
   `serverInfo.version` values. An expired local publisher token does not block the OIDC path.
+  Retire stale records through the manual `deprecate_versions` workflow input, then verify their
+  registry metadata says `deprecated` and no longer `isLatest`.
