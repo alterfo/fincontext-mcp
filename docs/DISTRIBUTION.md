@@ -1088,3 +1088,10 @@ submission.
 - Gate: 47 suites / 507 tests, lint and build passed. Commit `4b150f6`. New mcp version `d4ee8hnge05gn0ttqe2u` and sync version `d4ep9etaj5vka2h9mi79` are ACTIVE at 15:14:34Z. Post-apply Terraform plan: no changes.
 - Live `/demo` serves the back link on the plain and `?v=4b150f6` URLs. Chrome at 390×844 with the tracker blocked: the tool click scrolls to `scrollY=713`; clicking the back link lands at `scrollY=224`, and the last tool button ends at 429px inside the viewport. Widths remain 390px.
 - Resubmitted `/demo` to IndexNow; all three endpoints returned 200 after the key URL check. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10613 found no new signals. The goal remains active and unachieved.
+
+## Bring the homepage checkout actions above the mobile fold (2026-12-18 15:17Z)
+
+- At 390×844 the hero heading was 38px across five lines. The demo button sat at 786–844px, and the annual and monthly buttons started at 858 and 930px. Tightened the ≤620px hero: top padding 92→48px, h1 clamp 30–36px, smaller bottom margins. Desktop is unchanged.
+- After deploy, Chrome at 390×844 with the tracker blocked reports: heading 33.93px at 166–356px; demo 696–753px; annual 763–821px; monthly starts at 831px. Width is 390px throughout. Demo and annual checkout are now fully on the first screen.
+- Gate: 47 suites / 508 tests, lint and build passed. Commit `5021b92`. New mcp version `d4e7ma87e1p51hc64l97` and sync version `d4efjbus72b146t5on1a` are ACTIVE at 15:17:26Z. Post-apply Terraform plan: no changes.
+- Both `/styles.css` and `?v=5021b92` serve the new rules. Submitted `/` to IndexNow; all three endpoints returned 200 after the key URL check. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10642 found no new signals. The goal remains active and unachieved.
