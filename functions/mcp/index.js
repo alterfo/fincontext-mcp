@@ -1106,9 +1106,11 @@ module.exports.handler = async function handler(event, _context) {
   if (method === 'GET' && path === '/buy') {
     const bcfg = billingConfig();
     const q = queryOf(event);
-    const paymentNote = billingReady(bcfg)
+    const yookassaReady = billingReady(bcfg);
+    const cryptoReady = cryptoAvailable(cryptoConfig());
+    const paymentNote = yookassaReady
       ? ''
-      : cryptoAvailable(cryptoConfig())
+      : cryptoReady
         ? 'Оплата в USDT (TRC-20). Сумма в USDT фиксируется на момент заказа по курсу ЦБ.'
         : '';
     const renew = q.renew || '';
@@ -1120,6 +1122,7 @@ module.exports.handler = async function handler(event, _context) {
         monthlyPrice: bcfg.monthlyPrice,
         monthlyDays: bcfg.monthlyDays,
         source: q.utm_source || '',
+        paymentMethod: yookassaReady ? 'yookassa' : cryptoReady ? 'usdt' : '',
       })
     );
   }

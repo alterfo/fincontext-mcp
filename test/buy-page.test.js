@@ -133,7 +133,7 @@ describe('buy page', () => {
   });
 
   test('buyPage answers purchase questions and links the demo and support', () => {
-    const html = buyPage('49000.00');
+    const html = buyPage('49000.00', 'Оплата в USDT (TRC-20). Сумма в USDT фиксируется на момент заказа по курсу ЦБ.');
     expect(html.match(/<details>/g)).toHaveLength(8);
     expect(html).toContain('href="/demo?from=buy" data-track="cta_demo_buy"');
     expect(html).toContain('href="/calculator" data-track="cta_calculator_buy"');
@@ -151,21 +151,45 @@ describe('buy page', () => {
     expect(ld.mainEntity.map((item) => item.name)).toEqual([
       'Что входит в лицензию Pro?',
       'Как я получу ключ?',
-      'Как правильно отправить USDT?',
       'Это подписка с автосписанием?',
       'Где хранятся данные?',
       'Облако оплачивается отдельно?',
       'Что понадобится для запуска?',
+      'Как правильно отправить USDT?',
       'Можно ли оплатить картой, через СБП или по счёту?',
     ]);
     expect(ld.mainEntity[0].acceptedAnswer.text).toContain('Сверка выписки с учётом');
-    expect(ld.mainEntity[2].name).toBe('Как правильно отправить USDT?');
-    expect(ld.mainEntity[2].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
-    expect(ld.mainEntity[5].acceptedAnswer.text).toContain('Лицензия облако не оплачивает');
-    expect(ld.mainEntity[6].acceptedAnswer.text).toContain('read-only токены Точки');
+    expect(ld.mainEntity[4].acceptedAnswer.text).toContain('Лицензия облако не оплачивает');
+    expect(ld.mainEntity[5].acceptedAnswer.text).toContain('read-only токены Точки');
+    expect(ld.mainEntity[6].name).toBe('Как правильно отправить USDT?');
+    expect(ld.mainEntity[6].acceptedAnswer.text).toContain('Комиссию сети оплатите сверх суммы');
     expect(ld.mainEntity[7].acceptedAnswer.text).toContain('Публичная форма принимает только USDT');
     expect(html).not.toContain('1С');
     expect(html).not.toContain('Контур');
+  });
+
+  test('buyPage uses YooKassa-only payment FAQ when card acquiring is configured', () => {
+    const html = buyPage('49000.00', '', '', { paymentMethod: 'yookassa' });
+    expect(html.match(/<details>/g)).toHaveLength(7);
+    expect(html).toContain('Оплата проходит через YooKassa.');
+    expect(html).not.toContain('Как правильно отправить USDT?');
+    expect(html).not.toContain('Публичная форма принимает только USDT');
+    const ld = JSON.parse(
+      html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
+    );
+    expect(ld.mainEntity).toHaveLength(7);
+    expect(ld.mainEntity.at(-1).name).toBe('Можно ли оплатить картой или через СБП?');
+  });
+
+  test('buyPage omits payment-specific FAQ when no provider is available', () => {
+    const html = buyPage('49000.00');
+    expect(html.match(/<details>/g)).toHaveLength(6);
+    expect(html).not.toContain('Как правильно отправить USDT?');
+    expect(html).not.toContain('Оплата проходит через YooKassa.');
+    const ld = JSON.parse(
+      html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
+    );
+    expect(ld.mainEntity).toHaveLength(6);
   });
 
   test('the checkout exposes both configured plan offers as Product JSON-LD', () => {

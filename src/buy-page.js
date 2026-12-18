@@ -121,11 +121,6 @@ const BUY_FAQ = [
       'После подтверждения оплаты откроется страница лицензии. Ключ можно скопировать или скачать резервной копией.',
   },
   {
-    question: 'Как правильно отправить USDT?',
-    answer:
-      'Отправьте одной транзакцией ровно сумму со страницы оплаты в сети Tron (TRC-20). Комиссию сети оплатите сверх суммы: на адрес должно прийти ровно указанное количество. Перевод в другой сети или с другой суммой не подтвердится.',
-  },
-  {
     question: 'Это подписка с автосписанием?',
     answer:
       'Нет. Автосписания нет. Лицензия разовая: на год или на месяц. Продлить можно вручную на странице лицензии.',
@@ -145,15 +140,36 @@ const BUY_FAQ = [
     answer:
       'Аккаунт Yandex Cloud, Terraform и read-only токены Точки. Для сверки подключите МойСклад. Пошаговая инструкция — на /connect, готовые вопросы для первого запроса — на /prompts.',
   },
-  {
-    question: 'Можно ли оплатить картой, через СБП или по счёту?',
-    answer:
-      'Нет. Публичная форма принимает только USDT (TRC-20): карты и СБП не подключены. YooKassa — необязательный провайдер для отдельной self-hosted установки; на этом сайте её нет.',
-  },
 ];
 
-function buyFaqMarkup() {
-  return BUY_FAQ.map(
+const PAYMENT_FAQ = {
+  usdt: [
+    {
+      question: 'Как правильно отправить USDT?',
+      answer:
+        'Отправьте одной транзакцией ровно сумму со страницы оплаты в сети Tron (TRC-20). Комиссию сети оплатите сверх суммы: на адрес должно прийти ровно указанное количество. Перевод в другой сети или с другой суммой не подтвердится.',
+    },
+    {
+      question: 'Можно ли оплатить картой, через СБП или по счёту?',
+      answer:
+        'Нет. Публичная форма принимает только USDT (TRC-20): карты и СБП не подключены. YooKassa — необязательный провайдер для отдельной self-hosted установки; на этом сайте её нет.',
+    },
+  ],
+  yookassa: [
+    {
+      question: 'Можно ли оплатить картой или через СБП?',
+      answer:
+        'Оплата проходит через YooKassa. После ввода email откроется платёжная страница, где будут доступны её способы оплаты.',
+    },
+  ],
+};
+
+function buyFaq(paymentMethod) {
+  return PAYMENT_FAQ[paymentMethod] ? BUY_FAQ.concat(PAYMENT_FAQ[paymentMethod]) : BUY_FAQ;
+}
+
+function buyFaqMarkup(items) {
+  return items.map(
     (item) =>
       `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`
   ).join('\n');
@@ -172,8 +188,8 @@ function faqJsonLd(items) {
   }).replace(/</g, '\\u003c');
 }
 
-function buyFaqJsonLd() {
-  return faqJsonLd(BUY_FAQ);
+function buyFaqJsonLd(items) {
+  return faqJsonLd(items);
 }
 
 function buyProductJsonLd(price, plans = {}) {
@@ -290,6 +306,8 @@ function cryptoPaymentSteps(paymentNote) {
 }
 
 function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
+  const paymentMethod = plans.paymentMethod || (paymentNote.includes('USDT') ? 'usdt' : '');
+  const faq = buyFaq(paymentMethod);
   const hasMonthly = Number(plans.monthlyPrice) > 0;
   const selectedPlan = hasMonthly && plans.selectedPlan === 'monthly' ? 'monthly' : 'annual';
   const monthlyDays = Number(plans.monthlyDays) > 0 ? Number(plans.monthlyDays) : 30;
@@ -374,8 +392,8 @@ ${savingsNote}
 <p class="fine">Хотите сначала проверить? <a href="${escapeHtml(demoHref)}" data-track="cta_demo_buy">Демо всех четырёх инструментов без ключа</a> · <a href="${escapeHtml(calcHref)}" data-track="cta_calculator_buy">Рассчитать кассовый разрыв</a>.</p>
 <p class="fine"><a href="/connect" data-track="cta_connect_buy">Как подключить сервер к Cline — пошаговая инструкция</a> · <a href="/prompts" data-track="cta_prompts_buy">10 вопросов для первого запроса</a>.</p>
 <h2>Вопросы перед покупкой</h2>
-${buyFaqMarkup()}
-<script type="application/ld+json">${buyFaqJsonLd()}</script>
+${buyFaqMarkup(faq)}
+<script type="application/ld+json">${buyFaqJsonLd(faq)}</script>
 ${buyProductJsonLd(price, plans)}
 <p class="fine"><a href="/privacy" data-track="cta_privacy_buy">Политика конфиденциальности</a> · <a href="/support" data-track="cta_support_buy">Поддержка</a></p>
 </main>

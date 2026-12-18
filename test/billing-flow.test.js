@@ -73,6 +73,10 @@ describe('billing flow', () => {
     const prevKey = process.env.LICENSE_PRIVATE_KEY;
     process.env.LICENSE_PRIVATE_KEY = privateKeyPem;
 
+    const checkout = await handler({ httpMethod: 'GET', path: '/buy' });
+    expect(checkout.body).toContain('Оплата проходит через YooKassa.');
+    expect(checkout.body).not.toContain('Как правильно отправить USDT?');
+
     const orders = new Map();
     let payment = null;
     const payments = new Map();

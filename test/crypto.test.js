@@ -100,6 +100,10 @@ describe('crypto checkout', () => {
       return { status: 404, json: {} };
     });
 
+    const checkout = await handler({ httpMethod: 'GET', path: '/buy' });
+    expect(checkout.body).toContain('Как правильно отправить USDT?');
+    expect(checkout.body).toContain('Публичная форма принимает только USDT');
+
     const random = jest.spyOn(Math, 'random').mockReturnValue(0);
     try {
       const buyRes = await handler({
