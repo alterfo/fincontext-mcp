@@ -17,7 +17,7 @@ function notFoundPage() {
 <p class="brand">FinContext MCP</p>
 <h1>Страница не найдена</h1>
 <p class="lead">Проверьте адрес или откройте нужный раздел сайта.</p>
-<p><a href="/" data-track="not_found_home">На главную</a> · <a href="/calculator" data-track="not_found_calculator">Калькулятор кассового разрыва</a> · <a href="/demo" data-track="not_found_demo">Демо MCP</a> · <a href="/buy" data-track="not_found_buy">Купить лицензию</a></p>
+<p><a href="/" data-track="not_found_home">На главную</a> · <a href="/calculator" data-track="not_found_calculator">Калькулятор кассового разрыва</a> · <a href="/demo" data-track="not_found_demo">Демо MCP</a> · <a href="/buy?plan=monthly" data-track="not_found_buy">Купить лицензию</a></p>
 <p class="fine">Руководства: <a href="/cashgap">кассовый разрыв</a> · <a href="/reconcile">сверка выписки</a>. Вопросы: <a href="/support">поддержка</a>.</p>
 </main>
 </body>

@@ -42,7 +42,7 @@ ${pageMeta('Поддержка FinContext MCP: опишите проблему �
 <button type="submit">Отправить</button>
 </form>
 <p id="msg" class="msg" role="status"></p>
-<p class="fine">Обращение попадёт в очередь поддержки. <a href="/buy" data-track="cta_buy_support">Купить лицензию</a></p>
+<p class="fine">Обращение попадёт в очередь поддержки. <a href="/buy?plan=monthly" data-track="cta_buy_support">Купить лицензию</a></p>
 </main>
 <script>
 (function () {

@@ -69,7 +69,7 @@ ${pageMeta(description, '/about', title, true)}
 
 <h2>Проверить самостоятельно</h2>
 <p>В <a href="/demo" data-track="cta_demo_about">демо</a> все четыре инструмента работают без ключа на замороженных данных. <a href="/prompts" data-track="cta_prompts_about">10 готовых вопросов</a> помогают начать с агентом, а <a href="/connect" data-track="cta_connect_about">инструкция по подключению</a> показывает готовый JSON для Cline.</p>
-<p><a href="/buy" data-track="cta_buy_about">Купить на год</a> · ${proMonthlyLink('cta_buy_monthly_about', monthlyPrice, monthlyDays)} · <a href="/support" data-track="cta_support_about">Поддержка</a> · <a href="/privacy" data-track="cta_privacy_about">Политика конфиденциальности</a></p>
+<p>${proMonthlyLink('cta_buy_monthly_about', monthlyPrice, monthlyDays)} · <a href="/buy" data-track="cta_buy_about">Купить на год</a> · <a href="/support" data-track="cta_support_about">Поддержка</a> · <a href="/privacy" data-track="cta_privacy_about">Политика конфиденциальности</a></p>
 
 <h2>Вопросы о проекте</h2>
 ${faqMarkup}

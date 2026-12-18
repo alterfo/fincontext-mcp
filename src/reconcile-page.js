@@ -92,7 +92,7 @@ ${RECONCILE_FAQ.map(
 <p>В <a href="/demo" data-track="cta_demo_reconcile">демо</a> кнопка «Сверить выписку с учётом» вызывает <code>reconcile</code> на замороженных данных. Ключ и подключение не нужны.</p>
 <p>Если банк и учёт сходятся, но денег до выплаты не хватает, это уже кассовый разрыв. Его считает отдельный инструмент, а пример разобран в <a href="/cashgap" data-track="cta_cashgap_reconcile">статье о кассовом разрыве</a>.</p>
 <p>Pro-лицензия открывает <code>reconcile</code> и <code>cashgap_forecast</code>. Цена — <strong>${proOfferText(price, monthlyPrice, monthlyDays)}</strong>.</p>
-<p><a href="/buy" data-track="cta_buy_reconcile">Купить на год</a> · ${proMonthlyLink('cta_buy_monthly_reconcile', monthlyPrice, monthlyDays)} · <a href="/support" data-track="cta_support_reconcile">Поддержка</a></p>
+<p>${proMonthlyLink('cta_buy_monthly_reconcile', monthlyPrice, monthlyDays)} · <a href="/buy" data-track="cta_buy_reconcile">Купить на год</a> · <a href="/support" data-track="cta_support_reconcile">Поддержка</a></p>
 </article>
 </main>
 <script src="/tracker.js"></script>
