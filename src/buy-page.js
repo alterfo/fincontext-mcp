@@ -278,14 +278,14 @@ ${pageMeta('Купить лицензию FinContext MCP Pro: прогноз к�
 <h1>FinContext MCP Pro</h1>
 <p class="lead">Лицензия ${termLead}. Открывает прогноз кассового разрыва, сверку и алерты в ответе прогноза.</p>
 <p class="price">${formatRub(displayPrice)} <span>${term}</span></p>
-<p class="fine">${termNote}</p>
+<p class="fine">Без регистрации. ${termNote}</p>
 ${hasMonthly ? `<div class="plan-options" aria-label="Выбор тарифа"><div class="plan-option plan-current" aria-current="true"><span>Выбранный тариф</span><strong>${escapeHtml(currentLabel)}</strong></div><a class="plan-option" href="${escapeHtml(altHref)}" data-track="buy_switch_plan">${escapeHtml(altLabel)}</a></div>` : ''}
 ${paymentNote ? `<p class="fine">${escapeHtml(paymentNote)}</p>` : ''}
 ${cryptoPaymentSteps(paymentNote)}
 <form id="buyForm">
 <input type="hidden" id="renewal" value="${escapeHtml(renewal)}">
 <input type="hidden" id="plan" value="${selectedPlan}">
-<label for="email">Email для связи по заказу</label>
+<label for="email">Email для ключа и связи по заказу</label>
 <input id="email" name="email" type="email" required placeholder="you@company.ru" autocomplete="email">
 <button type="submit">Оплатить</button>
 </form>

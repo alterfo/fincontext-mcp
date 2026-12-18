@@ -130,7 +130,8 @@ curl -sS -X POST "$(terraform output -raw ydb_document_api_endpoint)" \
 payment; it returns `confirmation_url`. `POST /yookassa` is the payment webhook:
 it re-reads the payment from YooKassa and, on `succeeded`, signs a Pro license
 and saves it in the order. `GET /license?order=<id>` returns the key; the same
-URL is the payment `return_url`. A repeat webhook is idempotent.
+URL is the payment `return_url`. A repeat webhook is idempotent. The page states that no account
+is created and labels the email for key delivery and order contact.
 The paid `/license` page shows the actual expiry date read from the signed key.
 An expired key shows a renewal link to `/buy?utm_source=license_renewal`.
 Page and email dates use `Europe/Moscow`.
