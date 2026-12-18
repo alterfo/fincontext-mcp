@@ -858,3 +858,13 @@ submission.
 - Tracker-blocked Chrome at 390x844 rendered `/prompts`, `/`, `/demo` and `/connect` with width and scrollWidth 390. The prompts page had all ten prompts.
 - IndexNow returned 200 for `/prompts`, `/`, `/demo` and `/connect` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - The learn pass at step 9379 found no new signals.
+
+## Answer the checkout setup question and link first prompts (2026-12-18 13:02Z)
+
+- `/buy` now answers "Что понадобится для запуска?" in the visible FAQ and matching FAQPage JSON-LD. The answer names Yandex Cloud, Terraform, read-only Tochka tokens and MoySklad for reconciliation.
+- The checkout now links to `/prompts` for ten questions to try after connecting. The link carries `cta_prompts_buy`.
+- Gate: 46 suites / 485 tests, lint, build and whitespace checks passed. Feature commit `06ec524`; deployed version `d4etviehpqi3vcjooc3u`, created 13:02:18Z and ACTIVE.
+- Live default, monthly and both renewal checkout variants served seven FAQs with the setup question last, the prompt link and the same canonical URL.
+- Tracker-blocked Chrome at 390×844 kept width and scrollWidth at 390 on all four variants. The pay button bottom stayed at 818.203px for annual and monthly, and at 839.203px for both renewal variants.
+- IndexNow returned 200 for `/buy` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- Learn rules on bash quoting and anchor-count assumptions are committed as `891afd1`.
