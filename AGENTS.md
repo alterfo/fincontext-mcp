@@ -51,6 +51,9 @@ endpoint.
   do not send a monthly price label to the annual-default `/buy` URL.
 - Keep the `Current scope` and `Corrections` blocks in `/llms.txt`: third-party catalogue text may
   persist outdated claims about a proprietary product, a managed service, or 1C/Kontur connectors.
+- The name FinContext collides with the unrelated `fincontext.ai` Plaid service. Search records are
+  ours only when they link `alterfo/fincontext-mcp` or the project's gateway domain; do not adopt
+  their pricing, connectors, or status.
 - Keep FAQPage JSON-LD in the visible FAQ body, not `<head>`. The metadata guard rejects
   Wildberries/Ozon there even inside a negative connector disclaimer.
 - The homepage is the FinContext MCP page, not the old Aprox consulting offer. List only Tochka and
@@ -154,6 +157,8 @@ endpoint.
 - For read-only order or visit scans, map the tfvars value `yc_static_key_secret` to
   `YC_STATIC_KEY_SECRET`; do not invent `YC_STATIC_ACCESS_KEY`. Check exact tfvars key names first:
   a wrong mapping authenticates as a garbage signature and YDB returns 403 `signature is invalid`.
+- Direct `signRequest` calls require `now: new Date()`; omitting it throws
+  `Cannot read properties of undefined (reading 'toISOString')` inside `amzDate`.
 - Payment configuration uses exact keys `crypto_usdt_address`, optional `crypto_trongrid_api_key`,
   `yookassa_shop_id` and `yookassa_secret_key`. A shortened name returns empty and falsely looks
   unconfigured; both payment providers are optional and presence checks must mask values.
