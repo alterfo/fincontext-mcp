@@ -169,6 +169,8 @@ describe('buy page', () => {
     expect(ld.mainEntity[7].acceptedAnswer.text).toContain('оплата по счёту не подключены');
     expect(ld.mainEntity[8].acceptedAnswer.text).toContain('Серверный таймер проверит платёж каждые 5 минут');
     expect(ld.mainEntity[8].acceptedAnswer.text).toContain('ссылку «Вернуться к последнему заказу»');
+    expect(ld.mainEntity[8].acceptedAnswer.text).toContain('адрес кошелька, с которого отправляли');
+    expect(ld.mainEntity[8].acceptedAnswer.text).not.toContain('email заказа');
     expect(html).not.toContain('YooKassa');
     expect(html).toContain('href="/support?topic=usdt" data-track="cta_support_buy_usdt"');
     expect(html).toContain('href="/support?topic=presale" data-track="cta_support_presale_buy"');
