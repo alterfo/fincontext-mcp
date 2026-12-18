@@ -356,24 +356,57 @@ describe('calculator', () => {
           listeners['example:' + name] = fn;
         },
       };
-      const out = { hidden: true, innerHTML: '' };
+      const outListeners = {};
+      const out = {
+        hidden: true,
+        innerHTML: '',
+        addEventListener: (name, fn) => {
+          outListeners[name] = fn;
+        },
+      };
+      const msg = { textContent: '' };
       const document = {
-        getElementById: (id) => (id === 'calcForm' ? form : id === 'result' ? out : example),
+        getElementById: (id) => (id === 'calcForm' ? form : id === 'result' ? out : id === 'msg' ? msg : example),
       };
       let replaced = '';
+      let copied = '';
+      const location = {
+        href: 'https://example.test/calculator?utm_source=test#result',
+        pathname: '/calculator',
+        search: '?utm_source=test',
+        hash: '#result',
+      };
       const window = {
         aproxTrack: (event) => events.push(event),
-        location: { pathname: '/calculator', search: '?utm_source=test', hash: '#result' },
+        location,
         history: {
           replaceState: (_state, _title, url) => {
             replaced = url;
+            location.href = 'https://example.test' + url;
           },
         },
       };
-      vm.runInNewContext(script, { document, window, URLSearchParams });
+      const navigator = {
+        clipboard: {
+          writeText: (text) => {
+            copied = text;
+            return Promise.resolve();
+          },
+        },
+      };
+      vm.runInNewContext(script, { document, window, navigator, URLSearchParams });
       if (useExample) listeners['example:click']();
       else listeners.submit({ preventDefault: () => {} });
-      return { out, events, replaced };
+      return {
+        out,
+        events,
+        replaced,
+        msg,
+        copy: () => {
+          outListeners.click({ target: { id: 'copy-result-link' } });
+          return copied;
+        },
+      };
     };
 
     const covered = run('400000');
@@ -384,6 +417,8 @@ describe('calculator', () => {
     expect(covered.out.innerHTML).toContain('data-track="cta_demo_calculator_result"');
     expect(covered.out.innerHTML).toContain('data-track="cta_buy_calculator_result"');
     expect(covered.out.innerHTML).toContain('data-track="cta_buy_monthly_calculator_result"');
+    expect(covered.out.innerHTML).toContain('id="copy-result-link"');
+    expect(covered.out.innerHTML).toContain('data-track="calculator_copy_link"');
     expect(covered.out.innerHTML).toContain('href="/buy?plan=monthly"');
     expect(covered.out.innerHTML).toContain('Купить на год — 49 000 ₽</a>');
     expect(covered.out.innerHTML).toContain('Купить на 30 дней — 5 900 ₽</a>');
@@ -391,6 +426,9 @@ describe('calculator', () => {
     expect(covered.replaced).toBe(
       '/calculator?utm_source=test&balance=60000&monthly=300000&payout=400000&delay=14#result'
     );
+    expect(covered.copy()).toBe('https://example.test' + covered.replaced);
+    await Promise.resolve();
+    expect(covered.msg.textContent).toBe('Ссылка скопирована.');
 
     const short = run('0');
     expect(short.out.innerHTML).toContain('Выплаты не хватит: нужно ещё <strong>80 000 ₽</strong>');

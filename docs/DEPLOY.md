@@ -265,6 +265,7 @@ endpoints, tools and pages for AI crawlers. The `/calculator` days-of-cash resul
 expenses only; its closing balance after the delayed payout uses the monthly payout input and
 shows any remaining shortfall. Calculator inputs accept whole rubles, and a GET query prefills
 and renders the result; client-side submissions update the query without reloading the page.
+The result has a copy-link button for the current URL, with clipboard feedback.
 `/connect` mirrors the verified Cline steps in `llms-install.md`
 and prints the configured demo URL and `streamableHttp` JSON. `/tochka` describes only the
 read-only accounts, balances and statement operations in `src/connectors/tochka.js`. `/moysklad`

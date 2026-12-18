@@ -9,6 +9,12 @@ function resultOf(body) {
 }
 
 describe('shareable calculator results', () => {
+  test('llms.txt tells agents how to link a prefilled result', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/llms.txt' });
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('Query parameters balance, monthly, payout and delay prefill and render the result.');
+  });
+
   test('plain calculator stays hidden, empty, and uses a GET form', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/calculator' });
     expect(res.statusCode).toBe(200);
@@ -37,7 +43,9 @@ describe('shareable calculator results', () => {
     expect(result.html).toContain('на <strong>6 дн.</strong>');
     expect(result.html).toContain('нехватка составит <strong>80 000 ₽</strong>');
     expect(result.html).toContain('остаток составит <strong>320 000 ₽</strong>');
-    expect(result.html).toContain('Ссылка с этим расчётом — в адресной строке.');
+    expect(result.html).toContain('id="copy-result-link"');
+    expect(result.html).toContain('Скопировать ссылку на расчёт');
+    expect(result.html).toContain('<span id="msg" role="status"></span>');
     expect(res.body.match(/<link rel="canonical" href="([^"]+)"/)[1]).toMatch(/\/calculator$/);
     expect(res.headers['Cache-Control']).toBe('no-store');
   });

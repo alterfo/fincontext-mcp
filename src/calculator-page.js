@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, formatRub, proMonthlyLink, publicBaseUrl, escapeHtml } = require('./buy-page');
+const { PAGE_CSS, pageMeta, formatRub, proMonthlyLink, publicBaseUrl, escapeHtml, COPY_HELPER } = require('./buy-page');
 
 function parseCalculatorInput(query) {
   if (!query || typeof query !== 'object') return null;
@@ -55,7 +55,7 @@ function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDay
     '<p class="fine"><a href="/demo" data-track="cta_demo_calculator_result">Посмотреть, как считает FinContext MCP</a> · ' +
     `<a href="/buy" data-track="cta_buy_calculator_result">Купить на год — ${formatRub(price)}</a> · ` +
     `${proMonthlyLink('cta_buy_monthly_calculator_result', monthlyPrice, monthlyDays)}</p>` +
-    '<p class="fine">Ссылка с этим расчётом — в адресной строке.</p>';
+    '<p class="fine"><button type="button" id="copy-result-link" class="secondary" data-track="calculator_copy_link">Скопировать ссылку на расчёт</button> <span id="msg" role="status"></span></p>';
   const resultHtml = input ? calculatorResultHtml(input, resultCta) : '';
   const applicationLd = JSON.stringify({
     '@context': 'https://schema.org',
@@ -110,12 +110,16 @@ ${pageMeta(description, '/calculator', title)}
 <p class="fine"><a href="/demo" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · <a href="/buy" data-track="cta_buy_calculator">Купить на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_calculator', monthlyPrice, monthlyDays)} · <a href="/support" data-track="cta_support_calculator">Поддержка</a></p>
 </main>
 <script>
+${COPY_HELPER}
 (function () {
   var form = document.getElementById('calcForm');
   var out = document.getElementById('result');
   var example = document.getElementById('example');
   var resultCta = '${resultCta.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}';
   var money = function (n) { return Math.round(n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' ') + ' ₽'; };
+  out.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'copy-result-link') copyText(window.location.href, null, 'Ссылка скопирована.');
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var balance = Number(form.balance.value) || 0;

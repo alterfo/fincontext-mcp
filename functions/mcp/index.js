@@ -936,7 +936,7 @@ function llmsTxt() {
     `- [Home](${base}/): what the server does and links to the demo.`,
     `- [Demo](${base}/demo): all four tools on frozen data without a key.`,
     `- [Buy Pro license](${base}/buy): ${price} RUB/year; the key is issued after payment confirmation. Monthly plan: ${monthlyPrice} RUB/month for 30 days, no auto-renewal: ${base}/buy?plan=monthly.`,
-    `- [Calculator](${base}/calculator): how many days the cash lasts when a marketplace payout is delayed.`,
+    `- [Calculator](${base}/calculator): how many days the cash lasts when a marketplace payout is delayed. Query parameters balance, monthly, payout and delay prefill and render the result.`,
     `- [Cash-gap forecast](${base}/cashgap): formula, worked example and five ways to close a gap.`,
     `- [Bank reconciliation](${base}/reconcile): checklist, matching keys and exception types for reconciling a bank statement with accounting.`,
     `- [Connect a client](${base}/connect): Cline steps, Streamable HTTP JSON and self-hosted setup.`,
