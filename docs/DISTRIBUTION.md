@@ -1247,3 +1247,11 @@ submission.
 - Enriched the homepage Organization JSON-LD with its founder and links to the repository plus the two Habr articles, the vc.ru article and the dev.to article. Product and WebSite IDs are unchanged. This makes the canonical brand entity and its sources explicit without submitting a form or creating an account.
 - Gate: 47 suites / 511 tests, lint and build passed. Commit `0d1bbd2`. New mcp version `d4edgn4bi6f0cp1hlinp` and sync version `d4esmtfhprkqma02cj8r` are ACTIVE at 16:13:26Z. The cache-busted homepage was live after two polls and carries the enriched Organization block.
 - Submitted all 14 saved sitemap URLs to IndexNow; all three endpoints returned HTTP 200. Post-apply Terraform plan: no changes. Traffic remains 22 uniques / 25 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Answer the stale catalogue payment claim on About (2026-12-18 16:14Z)
+
+- The new catalogues still attribute YooKassa to the public checkout. The About FAQ answered the 1C/Kontur and unrelated `fincontext.ai` questions but did not state the actual public payment method.
+- Added a fifth visible FAQ item and matching FAQPage schema: public checkout accepts only USDT on Tron (TRC-20); cards, СБП and invoice payment are unavailable; both plans are one-off without auto-renewal.
+- Gate: 47 suites / 511 tests, lint and build passed. Commit `bc2529c`. New mcp version `d4esng8djntoheqno1gb` and sync version `d4ecp822p9u6k5lbbrl6` are ACTIVE at 16:14:37Z.
+- The cache-busted `/about` was live after one poll with five visible details and five schema questions; the payment answer matches. IndexNow accepted `/about` at all three endpoints with HTTP 200. Post-apply Terraform plan: no changes.
+- Traffic remains 22 uniques / 25 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
