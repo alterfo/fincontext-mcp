@@ -987,3 +987,11 @@ submission.
 - Gate: 47 suites / 500 tests, lint, build and whitespace checks passed. Deployed version `d4ebcffudi1uj28e4uvc`, created 13:49:52Z and ACTIVE. Both `/calculator` and a prefilled query variant served the seven-item FAQ with matching visible and JSON-LD answers.
 - Submitted `/calculator` to IndexNow with an explicit key location at `api.indexnow.org`, `www.bing.com/indexnow` and `yandex.com/indexnow`; all returned HTTP 200. Traffic stayed at 17 uniques and 20 pageviews. Orders stayed at 1 pending, 0 paid, revenue 0 ₽. New support tickets: 0.
 - The learn pass at step 9881 recorded two project guardrails: parenthesize a jq `//` fallback before comparing it, and generate the IndexNow payload only after saving the sitemap. Rule commit `e1821d0`. The goal remains active and unachieved.
+
+## Put the price and USDT payment in the homepage search description (2026-12-18 13:52Z)
+
+- The homepage description did not mention its price or payment method. Replaced all four identical copies (meta, Open Graph, Twitter and Product JSON-LD) with a 148-character description naming Pro at 49 000 ₽/year, USDT payment and the keyless demo. Rule commit `3ef04d9`; feature commit `a43c6b0`.
+- Gate: 47 suites / 500 tests, lint, build and whitespace checks passed. Deployed version `d4e36c717om94lf77trr`, created 13:52:30Z and ACTIVE. Polling showed the live homepage with all four new copies, three matching description tags and Product JSON-LD equal to them.
+- Checked every internal link from the 14 sitemap pages: 24 unique targets, none returned 4xx. A Cloud Logging group lookup returned `Unavailable`, so crawl activity could not be inspected there.
+- IndexNow accepted `/` at `api.indexnow.org`, `www.bing.com/indexnow` and `yandex.com/indexnow`, all HTTP 200. Traffic stayed at 17 uniques and 20 pageviews. Orders stayed at 1 pending, 0 paid, revenue 0 ₽. New support tickets: 0.
+- The learn pass at step 9921 found no new project signal; the Cloud Logging lookup was a transient service error. The goal remains active and unachieved.
