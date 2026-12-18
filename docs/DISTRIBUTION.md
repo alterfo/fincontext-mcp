@@ -794,3 +794,12 @@ submission.
 - At 390x844 the submit button bottom stayed at 818.203px for `/buy` and `/buy?plan=monthly`, and 839.203px for the monthly renewal variant. All three had scrollWidth and clientWidth 390 and showed the savings sentence.
 - IndexNow returned 200 for `/buy` on both endpoints; its sitemap lastmod is 2026-12-18.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Publish both checkout plans as Product offers (2026-12-18 12:38Z)
+
+- `/buy` now emits Product JSON-LD with separate RUB Offers for the configured annual and monthly plans, pointing to the annual page and `?plan=monthly`. The visible copy did not change.
+- The monthly Offer is emitted only when its configured price is positive. Prices come from the same configuration as the visible checkout.
+- Gate: 45 suites / 475 tests, lint, build and whitespace checks passed. Commit `04ce701`; deployed version `d4eprejg9r2ibjj6d5hk`, created 12:37:37Z and ACTIVE.
+- Live HTML carried FAQPage and Product JSON-LD: annual 49000 RUB at `/buy`, monthly 5900 RUB at `/buy?plan=monthly`. Both the default checkout and its monthly view needed a short gateway re-poll before showing the new block.
+- IndexNow returned 200 for `/buy` on both endpoints; its sitemap lastmod is 2026-12-18.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
