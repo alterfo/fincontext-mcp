@@ -740,3 +740,13 @@ submission.
 - Commit `708332b`; deployed version `d4evmdh535lq2fmn7bq3`, created 12:17:32Z and ACTIVE. Live `/calculator` returned 200 with the complete JSON-LD and `Cache-Control: no-store`.
 - Submitted `/calculator` to IndexNow; both endpoints returned HTTP 200. Checked the legacy sitemap ping endpoints: Google returned 404 and Bing returned 410 because pings are deprecated, so no channel was added.
 - Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Share calculator results without JavaScript (2026-12-18 12:21Z)
+
+- `/calculator` now accepts a GET query, prefills the inputs and server-renders the same result. This supports reloads, sharing and no-JavaScript readers.
+- Client-side submissions now put the four inputs in history via `replaceState`, preserving other query parameters. The form falls back to GET. The tracker still sends only the pathname; the app stores no amounts, but shared URLs contain them.
+- Money inputs accept whole rubles (`step=1`) instead of only multiples of 1,000. Invalid query values stay hidden and are not reflected.
+- Gate: 44 suites / 469 tests, lint, build and whitespace checks passed. Feature commit `c623660`.
+- Deployed version `d4eelo0asahgbntkm5a4`, created 12:20:37Z and ACTIVE. Live GET query returned the correct amounts and prefilled fields; invalid input stayed hidden. Chrome CDP, with tracking blocked, confirmed a 60,500 ₽ balance updates the URL and survives reload with the same result.
+- Submitted `/calculator` to IndexNow; both endpoints returned HTTP 200.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
