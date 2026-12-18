@@ -42,6 +42,8 @@ endpoint.
   the replaced section.
 - Parenthesize each pipe inside a `jq` array: `[(.a|contains("x")), (.a|contains("y"))]`.
   Without parentheses the comma passes a boolean into the next filter, which errors.
+- Parenthesize a `//` fallback before comparing it: `select(((.data.step // 0) > 9831) and ...)`.
+  Without parentheses `.data.step // (false and ...)` selects every record with a step.
 - After a fake handler save, re-read the current map entry before mutating a test order.
   PutItem replaces the map object, so a previously captured item silently misses persisted state.
 - A zero CDP resource count shortly after navigation does not prove a listener failed. Wait for
@@ -217,6 +219,9 @@ endpoint.
 - Owner decision 2026-12-18: keep the public checkout USDT-only. Do not ask again to add YooKassa
   credentials or treat their absence as a pending blocker. Keep optional YooKassa code for
   self-hosted deployments, but focus site work on USDT conversion.
+- Build the IndexNow payload after saving and parsing the sitemap, and check its URL count before
+  posting. A leftover Node prelude read the not-yet-saved sitemap and printed ENOENT; the later
+  script overwrote the file and the posts still returned 200.
 
 ## YDB Document API tables
 
