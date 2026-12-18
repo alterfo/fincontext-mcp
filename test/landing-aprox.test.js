@@ -127,6 +127,9 @@ describe('aprox landing', () => {
     const context = { renew, utm_source: 'license_renewal' };
     const buy = await handler({ httpMethod: 'GET', path: '/buy', queryStringParameters: context });
     expect(buy.body).toContain(`href="/demo?from=buy&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_demo_buy"`);
+    expect(buy.body).toContain(
+      `href="/calculator?renew=${renew}&amp;utm_source=license_renewal" data-track="cta_calculator_buy"`
+    );
     const demo = await handler({ httpMethod: 'GET', path: '/demo', queryStringParameters: context });
     expect(demo.body).toContain(`href="/buy?renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_demo_result"`);
     expect(demo.body).toContain(`href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=license_renewal" data-track="cta_buy_monthly_demo_result"`);
@@ -143,6 +146,26 @@ describe('aprox landing', () => {
     const buy = await handler({ httpMethod: 'GET', path: '/buy', queryStringParameters: context });
     expect(buy.body).toContain(
       `href="/demo?from=buy&amp;plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_demo_buy"`
+    );
+    expect(buy.body).toContain(
+      `href="/calculator?plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_calculator_buy"`
+    );
+    const calculator = await handler({
+      httpMethod: 'GET',
+      path: '/calculator',
+      queryStringParameters: { plan: 'monthly', renew, utm_source: 'calculator' },
+    });
+    expect(calculator.body.indexOf('data-track="cta_buy_monthly_calculator_result"')).toBeLessThan(
+      calculator.body.indexOf('data-track="cta_buy_calculator_result"')
+    );
+    expect(calculator.body).toContain(
+      `href="/buy?plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_monthly_calculator_result"`
+    );
+    expect(calculator.body).toContain(
+      `href="/buy?renew=${renew}&amp;utm_source=calculator" data-track="cta_buy_calculator_result"`
+    );
+    expect(calculator.body).toContain(
+      `href="/demo?plan=monthly&amp;renew=${renew}&amp;utm_source=calculator" data-track="cta_demo_calculator"`
     );
     const demo = await handler({
       httpMethod: 'GET',

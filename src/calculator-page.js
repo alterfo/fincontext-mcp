@@ -51,10 +51,31 @@ function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDay
     'Посчитайте, на сколько дней хватит денег на счетах при задержке выплаты Wildberries или Ozon и какая сумма нужна, чтобы закрыть разрыв.';
   const input = parseCalculatorInput(query);
   const valueOf = (name) => (input ? ` value="${escapeHtml(input[name])}"` : '');
+  const context = query && typeof query === 'object' ? query : {};
+  const renewal = /^[0-9a-f-]{36}$/i.test(context.renew || '') ? context.renew : '';
+  const source = context.utm_source || '';
+  const selectedPlan = context.plan === 'monthly' ? 'monthly' : 'annual';
+  const returnParams = new URLSearchParams();
+  if (renewal) returnParams.set('renew', renewal);
+  if (source) returnParams.set('utm_source', source);
+  const returnQuery = returnParams.toString();
+  const annualHref = '/buy' + (returnQuery ? '?' + returnQuery : '');
+  const demoParams = new URLSearchParams();
+  if (selectedPlan === 'monthly') demoParams.set('plan', 'monthly');
+  if (renewal) demoParams.set('renew', renewal);
+  if (source) demoParams.set('utm_source', source);
+  const demoHref = '/demo' + (demoParams.toString() ? '?' + demoParams.toString() : '');
+  const annualResultLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_calculator_result">Купить на год — ${formatRub(price)}</a>`;
+  const monthlyResultLink = proMonthlyLink('cta_buy_monthly_calculator_result', monthlyPrice, monthlyDays, returnQuery);
+  const resultPlanLinks =
+    selectedPlan === 'monthly' ? `${monthlyResultLink} · ${annualResultLink}` : `${annualResultLink} · ${monthlyResultLink}`;
+  const annualFooterLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_calculator">Купить на год — ${formatRub(price)}</a>`;
+  const monthlyFooterLink = proMonthlyLink('cta_buy_monthly_calculator', monthlyPrice, monthlyDays, returnQuery);
+  const footerPlanLinks =
+    selectedPlan === 'monthly' ? `${monthlyFooterLink} · ${annualFooterLink}` : `${annualFooterLink} · ${monthlyFooterLink}`;
   const resultCta =
-    '<p class="fine"><a href="/demo" data-track="cta_demo_calculator_result">Посмотреть, как считает FinContext MCP</a> · ' +
-    `<a href="/buy" data-track="cta_buy_calculator_result">Купить на год — ${formatRub(price)}</a> · ` +
-    `${proMonthlyLink('cta_buy_monthly_calculator_result', monthlyPrice, monthlyDays)}</p>` +
+    `<p class="fine"><a href="${escapeHtml(demoHref)}" data-track="cta_demo_calculator_result">Посмотреть, как считает FinContext MCP</a> · ` +
+    `${resultPlanLinks}</p>` +
     '<p class="fine"><button type="button" id="copy-result-link" class="secondary" data-track="calculator_copy_link">Скопировать ссылку на расчёт</button> <span id="msg" role="status"></span></p>';
   const resultHtml = input ? calculatorResultHtml(input, resultCta) : '';
   const applicationLd = JSON.stringify({
@@ -107,7 +128,7 @@ ${pageMeta(description, '/calculator', title)}
 <div id="result" class="result"${input ? '' : ' hidden'}>${resultHtml}</div>
 <p class="fine"><a href="/cashgap" data-track="cta_article_calculator">Как посчитать кассовый разрыв: статья</a></p>
 <p class="fine">Расчёт грубый: без налогов, процентов по кредитам и сезонности. FinContext MCP считает разрыв точнее — по вашим счетам и выплатам.</p>
-<p class="fine"><a href="/demo" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · <a href="/buy" data-track="cta_buy_calculator">Купить на год — ${formatRub(price)}</a> · ${proMonthlyLink('cta_buy_monthly_calculator', monthlyPrice, monthlyDays)} · <a href="/support" data-track="cta_support_calculator">Поддержка</a></p>
+<p class="fine"><a href="${escapeHtml(demoHref)}" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · ${footerPlanLinks} · <a href="/support" data-track="cta_support_calculator">Поддержка</a></p>
 </main>
 <script>
 ${COPY_HELPER}

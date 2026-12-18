@@ -308,6 +308,11 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
   if (renewal) demoParams.set('renew', renewal);
   if (plans.source) demoParams.set('utm_source', plans.source);
   const demoHref = '/demo' + (demoParams.toString() ? '?' + demoParams.toString() : '');
+  const calcParams = new URLSearchParams();
+  if (selectedPlan === 'monthly') calcParams.set('plan', 'monthly');
+  if (renewal) calcParams.set('renew', renewal);
+  if (plans.source) calcParams.set('utm_source', plans.source);
+  const calcHref = '/calculator' + (calcParams.toString() ? '?' + calcParams.toString() : '');
   const altLabel = hasMonthly
     ? altPlan === 'monthly'
       ? `Купить на месяц — ${formatRub(plans.monthlyPrice)}`
@@ -347,7 +352,7 @@ ${cryptoPaymentSteps(paymentNote)}
 <p id="resume" class="fine" hidden></p>
 <p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ и ссылку на неё.</p>
 ${savingsNote}
-<p class="fine">Хотите сначала проверить? <a href="${escapeHtml(demoHref)}" data-track="cta_demo_buy">Демо всех четырёх инструментов без ключа</a>.</p>
+<p class="fine">Хотите сначала проверить? <a href="${escapeHtml(demoHref)}" data-track="cta_demo_buy">Демо всех четырёх инструментов без ключа</a> · <a href="${escapeHtml(calcHref)}" data-track="cta_calculator_buy">Рассчитать кассовый разрыв</a>.</p>
 <p class="fine"><a href="/connect" data-track="cta_connect_buy">Как подключить сервер к Cline — пошаговая инструкция</a>.</p>
 <h2>Вопросы перед покупкой</h2>
 ${buyFaqMarkup()}
