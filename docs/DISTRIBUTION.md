@@ -1232,3 +1232,11 @@ submission.
 - No order or support ticket followed either session. At 16:06 two more direct homepage visits arrived from distinct visitor IDs. No user agent is recorded, so they cannot be classified as humans or crawlers. The counter now shows 22 uniques / 25 pageviews (direct 14, habr.com 8).
 - The funnel is working far enough to produce engaged sessions, but there is no evidence that a further copy change would solve the final step. No product change or deploy this round. Orders: 1 pending, 0 paid, 0 ₽. New support tickets: 0.
 - Learn pass found no new failure signal. The goal remains active and unachieved.
+
+## Disclose credit lines outside the forecast (2026-12-18 16:11Z)
+
+- The same live Habr comment added a second point: a credit line is often opened too late. The cash-gap, calculator and forecast copy did not say whether available credit is included. The forecast model uses account balances and planned flows only.
+- Added a credit-line exclusion to the actual `cashgap_forecast` assumptions array, the cash-gap FAQ answer, the calculator FAQ accuracy answer and the visible calculator disclaimer. Regression assertions cover all three formats.
+- Gate: 47 suites / 511 tests, lint and build passed. Commit `e519907`. New mcp version `d4e4edceu9phghcb34fp` and sync version `d4edbb9l499jbd2t7o38` are ACTIVE at 16:11:11Z.
+- The live `/calculator` and `/cashgap` pages contain the new wording. A live demo forecast returned the new assumption. Post-apply Terraform plan: no changes.
+- IndexNow accepted `/calculator` and `/cashgap` at all three endpoints with HTTP 200. Traffic remains 22 uniques / 25 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
