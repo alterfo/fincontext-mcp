@@ -36,6 +36,7 @@ describe('shareable calculator results', () => {
     expect(faq.mainEntity.map((item) => item.name)).toEqual([
       'Почему калькулятор показывает кассовый разрыв?',
       'Какие данные подставить?',
+      'Учитывать ли резервный счёт?',
       'Насколько точен расчёт?',
       'Нужна ли лицензия для калькулятора?',
       'Что делать, если разрыв уже есть?',
@@ -45,11 +46,11 @@ describe('shareable calculator results', () => {
         `<details><summary>${item.name}</summary><p>${item.acceptedAnswer.text}</p></details>`
       );
     }
-    expect(res.body.match(/<details>/g)).toHaveLength(5);
+    expect(res.body.match(/<details>/g)).toHaveLength(6);
     expect(res.body).toContain('<section class="calc-faq" aria-labelledby="calculator-faq">');
     const afterHeading = res.body.slice(res.body.indexOf('<h2 id="calculator-faq">'));
     expect(afterHeading).toContain('<script type="application/ld+json">');
-    expect(faq.mainEntity[2].acceptedAnswer.text).toContain('до 365 дней');
+    expect(faq.mainEntity[3].acceptedAnswer.text).toContain('до 365 дней');
   });
 
   test('GET query renders and prefills the same cash-gap result as the client', async () => {
