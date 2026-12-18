@@ -31,6 +31,12 @@ describe('MCP FaaS handler', () => {
     expect(page.headers['Content-Security-Policy']).toContain("frame-ancestors 'none'");
     expect(page.headers['Content-Security-Policy']).toContain("object-src 'none'");
     expect(page.headers['Content-Security-Policy']).toContain("connect-src 'self'");
+    expect(page.headers['Content-Security-Policy']).toContain(
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com"
+    );
+    expect(page.headers['Content-Security-Policy']).toContain(
+      "font-src 'self' https://fonts.gstatic.com"
+    );
     const rpc = await handler(post({ jsonrpc: '2.0', id: 3, method: 'initialize', params: {} }));
     expect(rpc.headers['Cache-Control']).toBe('no-store');
     expect(rpc.headers['X-Content-Type-Options']).toBe('nosniff');
