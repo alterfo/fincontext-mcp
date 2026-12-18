@@ -1364,3 +1364,9 @@ submission.
 - Workflow run [50346005771](https://github.com/alterfo/fincontext-mcp/actions/runs/50346005771) succeeded. The official registry now has 0.1.2 as `isLatest`, with `websiteUrl` on the product domain and its remote at `/demo/mcp`, published at 17:09:08Z. Older 0.1.0 and 0.1.1 records remain in search but are not latest.
 - Gate: 48 suites / 531 tests, lint and build passed. Terraform applied 0 add / 2 change and the post-apply plan has no changes. New mcp version `d4eq5l8ili0tpucvrdg0` and sync version `d4ent3np6e12iai3vba0` are ACTIVE at 17:09:27Z. Live initialize on both `/demo/mcp` and `/mcp` reports `serverInfo.version` 0.1.2. Registry deployment guidance and the durable check were committed in `4543884`.
 - Traffic stayed at 23 uniques / 26 pageviews. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. No public HTML changed, so no IndexNow submission was made this round. The goal remains active and unachieved.
+
+## Deprecate the stale 0.1.0 and 0.1.1 registry records (2026-12-18 17:12Z)
+
+- The two older official registry records were still `active` and still pointed at the empty public `/mcp`, although 0.1.2 was `isLatest`. Added a guarded manual `deprecate_versions` input to the OIDC workflow and dispatched run [50346493693](https://github.com/alterfo/fincontext-mcp/actions/runs/50346493693) for 0.1.0 and 0.1.1. It succeeded; both records are now `deprecated`, while 0.1.2 remains active and latest on the frozen demo endpoint. Commit `8c078fb`; docs `e067803`.
+- Gate after the workflow change: 48 suites / 531 tests and lint passed. No runtime source changed, so no new build, deploy or site-content IndexNow submission was made.
+- The registry metadata shows 0.1.0 deprecated at 17:11:42.913Z and 0.1.1 at 17:11:43.178Z. Traffic stayed at 23 uniques / 26 pageviews. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. The goal remains active and unachieved.
