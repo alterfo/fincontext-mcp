@@ -95,6 +95,8 @@ endpoint.
   payment and keyless demo.
 - The homepage source is `landing-aprox/index.html`, copied to `functions/mcp/aprox-assets`.
   `src/landing.js` was the retired prototype and was deleted; do not restore it.
+- Checkout copy changes must also update the homepage's visible FAQ and duplicate FAQPage JSON-LD,
+  not only page modules. Grep both homepage copies for the old promise before deploying.
 - Keep the static homepage meta, Open Graph, Twitter and Product JSON-LD descriptions identical.
   The old "селлеров Wildberries и Ozon" wording survived a visible-copy update in those four fields.
 - Derive an alternate-link target from the page's own canonical URL in tests. When

@@ -165,8 +165,9 @@ describe('aprox landing', () => {
     expect(faq.mainEntity[6].acceptedAnswer.text).toContain('Если резервный счёт подключён');
     expect(faq.mainEntity[7].name).toBe('Как оплатить лицензию?');
     expect(faq.mainEntity[7].acceptedAnswer.text).toContain('только USDT в сети Tron (TRC-20)');
+    expect(faq.mainEntity[7].acceptedAnswer.text).toContain('Email указывать необязательно');
     expect(home.body).toContain(
-      'Оплата — только USDT (TRC-20). Точную сумму и адрес кошелька страница покажет после ввода email.'
+      'Оплата — только USDT (TRC-20). Точную сумму и адрес кошелька страница покажет после создания заказа; email необязателен.'
     );
     const visible = home.body
       .replace(/<script[\s\S]*?<\/script>/g, ' ')
