@@ -46,6 +46,10 @@ endpoint.
   Without parentheses `.data.step // (false and ...)` selects every record with a step.
 - After a fake handler save, re-read the current map entry before mutating a test order.
   PutItem replaces the map object, so a previously captured item silently misses persisted state.
+  When an order test continues to a page, extend the fake HTTPS router with every DynamoDB action
+  that page calls. A `/pay` 500 after an accepted POST was a missing `GetItem` mock, not a code
+  failure. A YooKassa validation test that only expects a 400 still needs the temporary
+  `LICENSE_PRIVATE_KEY` required by `billingReady`; otherwise the handler correctly returns 503.
 - A zero CDP resource count shortly after navigation does not prove a listener failed. Wait for
   the expected fetch or poll the count; 800ms missed a successful `/crypto/status` after `/license`,
   while 2500ms showed it. Do not change code on that first zero.
