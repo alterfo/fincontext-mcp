@@ -40,6 +40,9 @@ endpoint.
   copying a long template-literal hunk; `cut` output hides its tail and rejects the patch.
 - After a fake handler save, re-read the current map entry before mutating a test order.
   PutItem replaces the map object, so a previously captured item silently misses persisted state.
+- A zero CDP resource count shortly after navigation does not prove a listener failed. Wait for
+  the expected fetch or poll the count; 800ms missed a successful `/crypto/status` after `/license`,
+  while 2500ms showed it. Do not change code on that first zero.
 - To assert a CTA's visible text and destination together, match the complete anchor (`<a ...>text</a>`).
   A regex that stops at the opening tag contains attributes but not the link text.
 - ESLint rejects literal repeated spaces in regex (`no-regex-spaces`). Use string
@@ -134,8 +137,9 @@ endpoint.
   `NotAllowedError` and the fallback showed the copy error.
 - The paid licence page offers a client-side `.ics` renewal reminder. Keep it local, derive its
   date from the signed expiry, and do not describe it as an email reminder.
-- The USDT pay page polls `/crypto/status` every 30 seconds and redirects to the licence page.
-  Keep its automatic-check copy aligned with that script.
+- The USDT pay page polls `/crypto/status` every 30 seconds and also when it becomes visible.
+  The pending crypto licence page polls every 15 seconds and likewise. Both redirect or reload
+  when paid; keep the automatic-check copy aligned with that script.
 - Render the buy page's USDT steps only when `paymentNote` names USDT, so a YooKassa deployment
   does not show crypto wallet instructions.
 - Keep both manual plans: annual `license_price`/`license_days` and monthly
@@ -195,6 +199,9 @@ endpoint.
 - USDT confirmation matches one exact incoming transfer amount. Tell buyers on `/pay` and in the
   buy FAQ that the network fee is paid on top and the transfer must be one transaction; a
   fee-short or split payment never matches.
+- Allocate new USDT quotes from the full 990000 micro-unit suffix space and skip every quoted
+  amount already pending. Do not restore the old two-decimal suffix or `cryptoAmount` helper;
+  concurrent `/buy` requests can scan before either saves and choose the same amount.
 
 ## Yandex Cloud Function deploys
 

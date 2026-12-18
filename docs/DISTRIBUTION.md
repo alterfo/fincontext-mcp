@@ -591,3 +591,12 @@ submission.
 - Live CDP simulation: before a synthetic `visibilitychange` both pages had 0 `/crypto/status` requests; afterward `/pay` had 1 and the pending-licence page had 1 with its pending state intact. The `/pay` layout at 390x844 is unchanged: width 390, copy buttons at y=700 to 748 and y=764 to 812. No IndexNow because the changed pages are `noindex`.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
 - Learn: recorded that a saved fake order object becomes stale after PutItem replaces the map entry; re-read the current map entry before mutating a test fixture. Written to repo AGENTS.
+
+## Use all six decimals for unique USDT quotes (2026-12-18 09:24Z)
+
+- The first pass allocated a unique amount only among 99 two-decimal suffixes. Two simultaneous `/buy` requests could scan the same pending list before either saved and quote the same amount, making the incoming transfer ambiguous.
+- `uniqueCryptoAmount` now draws from the full 990000 micro-unit suffix space and skips every amount already quoted to pending orders. Removed the obsolete two-decimal `cryptoAmount` helper and its test.
+- Tests cover skipping taken micro-amounts, wrapping at the end of the range, exhausting the range, and sequential quotes differing by one micro-unit. Gate: 39 suites / 430 tests, lint, build. Commit `3d0d173`. Deployed version `d4ehhsen5bh0vursjgbm` at 09:23:42Z, ACTIVE.
+- A local CDP render at 390x844 with a six-decimal quote stayed at width 390. The lead remains two lines; copy buttons stay inside the first screen at y=700 to 748 and y=764 to 812. No IndexNow because the public copy did not change.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+- Learn: recorded that a zero CDP resource count shortly after navigation can be a timing false negative; wait for the fetch before treating a listener as broken.
