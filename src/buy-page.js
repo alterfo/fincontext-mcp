@@ -293,6 +293,8 @@ const BUY_MOBILE_CSS = `
     .fine { margin-top: 16px; }
     .plan-options { margin: 12px 0; }
     #buyForm button { margin-top: 8px; }
+    .renewal .lead { margin-bottom: 8px; }
+    .renewal .fine { margin-top: 8px; }
   }
 `;
 
@@ -375,7 +377,7 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
 ${pageMeta(metaDescription, '/buy', 'Купить лицензию — FinContext MCP Pro')}
 <style>${PAGE_CSS}${BUY_MOBILE_CSS}</style>
 </head>
-<body>
+<body${renewal ? ' class="renewal"' : ''}>
 <main>
 <p class="brand">FinContext MCP</p>
 <h1>FinContext MCP Pro</h1>
