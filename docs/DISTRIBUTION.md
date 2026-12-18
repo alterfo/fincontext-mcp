@@ -1240,3 +1240,10 @@ submission.
 - Gate: 47 suites / 511 tests, lint and build passed. Commit `e519907`. New mcp version `d4e4edceu9phghcb34fp` and sync version `d4edbb9l499jbd2t7o38` are ACTIVE at 16:11:11Z.
 - The live `/calculator` and `/cashgap` pages contain the new wording. A live demo forecast returned the new assumption. Post-apply Terraform plan: no changes.
 - IndexNow accepted `/calculator` and `/cashgap` at all three endpoints with HTTP 200. Traffic remains 22 uniques / 25 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Strengthen the brand identity graph (2026-12-18 16:13Z)
+
+- The search results now include `mcprepository.com/alterfo/fincontext-mcp` and `skillfoxx.ru/en/mcp/fincontext-mcp`. Both repeat stale YooKassa, 1C or Kontur claims from an older README. The current default-branch README already corrects them; `/llms.txt` and `/about` name these catalogues. The domain's own pages still do not appear in the results.
+- Enriched the homepage Organization JSON-LD with its founder and links to the repository plus the two Habr articles, the vc.ru article and the dev.to article. Product and WebSite IDs are unchanged. This makes the canonical brand entity and its sources explicit without submitting a form or creating an account.
+- Gate: 47 suites / 511 tests, lint and build passed. Commit `0d1bbd2`. New mcp version `d4edgn4bi6f0cp1hlinp` and sync version `d4esmtfhprkqma02cj8r` are ACTIVE at 16:13:26Z. The cache-busted homepage was live after two polls and carries the enriched Organization block.
+- Submitted all 14 saved sitemap URLs to IndexNow; all three endpoints returned HTTP 200. Post-apply Terraform plan: no changes. Traffic remains 22 uniques / 25 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
