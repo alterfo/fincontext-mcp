@@ -277,6 +277,10 @@ describe('aprox landing', () => {
     expect(demo.body).toContain('data-tool="get_cash_position"');
     expect(demo.body).toContain('id="meaning"');
     expect(demo.body).toContain('function explain(tool, r)');
+    expect(demo.body).toContain('function run(tool, scrollToResult)');
+    expect(demo.body).toContain("run(b.getAttribute('data-tool'), true)");
+    expect(demo.body).toContain("meaning.scrollIntoView({ block: 'start', behavior: 'smooth' })");
+    expect(demo.body).toContain("run('get_cash_position', false)");
     expect(demo.body).toContain('Сначала короткая расшифровка');
     expect(demo.body).toContain('code { color: #38bdf8; overflow-wrap: anywhere; }');
     expect(demo.body).toContain('id="demo-next"');

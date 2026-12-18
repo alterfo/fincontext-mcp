@@ -153,7 +153,7 @@ ${COPY_HELPER}
     }
     return '';
   }
-  function run(tool) {
+  function run(tool, scrollToResult) {
     if (busy) return;
     busy = true;
     meaning.hidden = true;
@@ -167,15 +167,16 @@ ${COPY_HELPER}
         meaning.textContent = explain(tool, x.body.result || {});
         meaning.hidden = false;
         msg.textContent = 'Ответ на замороженных данных.';
+        if (scrollToResult) meaning.scrollIntoView({ block: 'start', behavior: 'smooth' });
       })
       .catch(function (e) { msg.textContent = 'Ошибка: ' + e.message; })
       .then(function () { busy = false; buttons.forEach(function (b) { b.disabled = false; }); });
   }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { run(b.getAttribute('data-tool')); }); });
+  buttons.forEach(function (b) { b.addEventListener('click', function () { run(b.getAttribute('data-tool'), true); }); });
   document.getElementById('copy-config').addEventListener('click', function () {
     copyText(document.getElementById('demo-config').value, null, 'Конфиг скопирован.');
   });
-  run('get_cash_position');
+  run('get_cash_position', false);
 })();
 </script>
 <script src="/tracker.js"></script>
