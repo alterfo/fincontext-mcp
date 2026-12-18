@@ -27,6 +27,8 @@ describe('checkout funnel events', () => {
     expect(html).toContain('setInterval(check, 30000)');
     expect(html).toContain("document.addEventListener('visibilitychange'");
     expect(html).toContain("document.visibilityState === 'visible'");
+    expect(html).toContain("window.addEventListener('pageshow'");
+    expect(html).toContain('if (event.persisted) check()');
   });
 
   test('paid and pending licence pages track renewal and support actions', () => {
@@ -48,5 +50,7 @@ describe('checkout funnel events', () => {
     expect(pending).toContain('setInterval(check, 15000)');
     expect(pending).toContain("document.addEventListener('visibilitychange'");
     expect(pending).toContain("document.visibilityState === 'visible'");
+    expect(pending).toContain("window.addEventListener('pageshow'");
+    expect(pending).toContain('if (event.persisted) check()');
   });
 });

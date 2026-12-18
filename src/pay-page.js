@@ -77,6 +77,9 @@ ${COPY_HELPER}
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') check();
   });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) check();
+  });
 })();
 </script>
 <script src="/tracker.js"></script>
