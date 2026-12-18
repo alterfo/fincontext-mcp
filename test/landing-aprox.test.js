@@ -66,8 +66,13 @@ describe('aprox landing', () => {
     const faq = [...home.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1]))
       .find((data) => data['@type'] === 'FAQPage');
-    expect(faq.mainEntity).toHaveLength(7);
+    expect(faq.mainEntity).toHaveLength(8);
     expect(faq.mainEntity[6].name).toBe('Остаток считается по всем счетам?');
+    expect(faq.mainEntity[7].name).toBe('Как оплатить лицензию?');
+    expect(faq.mainEntity[7].acceptedAnswer.text).toContain('только USDT в сети Tron (TRC-20)');
+    expect(home.body).toContain(
+      'Оплата — только USDT (TRC-20). Точную сумму и адрес кошелька страница покажет после ввода email.'
+    );
     const visible = home.body
       .replace(/<script[\s\S]*?<\/script>/g, ' ')
       .replace(/<[^>]+>/g, ' ')
