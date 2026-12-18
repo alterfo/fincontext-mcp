@@ -84,6 +84,22 @@ describe('buy page', () => {
     expect(buyPage('60000.00')).toContain('Около 5 000 \u20bd в месяц');
   });
 
+  test('the annual plan compares its price with twelve configured monthly periods', () => {
+    const annual = buyPage('49000.00', '', '', {
+      monthlyPrice: '5900.00',
+      monthlyDays: 30,
+      selectedPlan: 'annual',
+    });
+    expect(annual).toContain(
+      '12 периодов по 30 дней стоят 70 800 \u20bd. Годовой тариф — 49 000 \u20bd: дешевле на 21 800 \u20bd.'
+    );
+    expect(annual.indexOf('Годовой тариф — 49 000')).toBeGreaterThan(annual.indexOf('id="buyForm"'));
+    expect(buyPage('49000.00')).not.toContain('Годовой тариф —');
+    expect(buyPage('60000.00', '', '', { monthlyPrice: '0', monthlyDays: 30 })).not.toContain(
+      '12 периодов по'
+    );
+  });
+
   test('the narrow buy first screen compacts spacing above the pay button', () => {
     const html = buyPage('49000.00', 'Оплата в USDT (TRC-20). Сумма фиксируется по курсу ЦБ.');
     expect(html).toContain('@media (max-width: 480px) {');

@@ -245,6 +245,16 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
       : renewal
         ? `При активной лицензии новый срок добавится к ней. Около ${formatRub(Number(price) / 12)} в месяц, платёж раз в год.`
         : `Около ${formatRub(Number(price) / 12)} в месяц при годовой оплате. Платёж один раз в год.`;
+  const monthlyYear = Number(plans.monthlyPrice) * 12;
+  const annualPrice = Number(price);
+  const savings =
+    hasMonthly && Number.isFinite(monthlyYear) && Number.isFinite(annualPrice)
+      ? monthlyYear - annualPrice
+      : 0;
+  const savingsNote =
+    savings > 0
+      ? `<p class="fine">12 периодов по ${monthlyDays} дней стоят ${formatRub(monthlyYear)}. Годовой тариф — ${formatRub(price)}: дешевле на ${formatRub(savings)}.</p>`
+      : '';
   const altPlan = selectedPlan === 'monthly' ? 'annual' : 'monthly';
   const altParams = new URLSearchParams();
   altParams.set('plan', altPlan);
@@ -293,6 +303,7 @@ ${cryptoPaymentSteps(paymentNote)}
 <p id="msg" class="msg" role="status"></p>
 <p id="resume" class="fine" hidden></p>
 <p class="fine">После оплаты вы вернётесь на страницу с ключом. Сохраните ключ и ссылку на неё.</p>
+${savingsNote}
 <p class="fine">Хотите сначала проверить? <a href="${escapeHtml(demoHref)}" data-track="cta_demo_buy">Демо всех четырёх инструментов без ключа</a>.</p>
 <p class="fine"><a href="/connect" data-track="cta_connect_buy">Как подключить сервер к Cline — пошаговая инструкция</a>.</p>
 <h2>Вопросы перед покупкой</h2>
