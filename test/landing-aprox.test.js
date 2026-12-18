@@ -297,6 +297,9 @@ describe('aprox landing', () => {
     expect(afterResultCta).toBeLessThan(demo.body.indexOf('<section aria-labelledby="demo-examples">'));
     expect(demo.body).toContain('data-track="cta_buy_demo_after_result">Pro на год — 49 000 ₽</a>');
     expect(demo.body).toContain('data-track="cta_buy_monthly_demo_after_result"');
+    expect(demo.body).toContain('<p id="demo-tools">Нажмите кнопку.');
+    expect(demo.body).toContain('<a href="#demo-tools" data-track="demo_back_to_tools">← Другие инструменты</a>');
+    expect(demo.body.indexOf('id="demo-back"')).toBeGreaterThan(demo.body.indexOf('id="demo-result-next"'));
   });
 });
 

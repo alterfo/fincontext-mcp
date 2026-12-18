@@ -83,7 +83,7 @@ ${pageMeta('Попробуйте FinContext MCP без ключа: остато�
 <h1>Демо FinContext MCP</h1>
 <p class="lead">Вымышленная компания, данные за 2 августа 2026. Ключ не нужен: все четыре инструмента открыты.</p>
 ${fromBuy ? `<p class="fine" id="demo-return"><strong>Вернуться к оплате:</strong> ${resultLinks}</p>` : ''}
-<p>Нажмите кнопку. Ответ вернёт тот же обработчик, который доступен MCP-клиенту на <code>POST /demo/mcp</code>.</p>
+<p id="demo-tools">Нажмите кнопку. Ответ вернёт тот же обработчик, который доступен MCP-клиенту на <code>POST /demo/mcp</code>.</p>
 <button class="tool" type="button" data-tool="get_cash_position" data-track="demo_get_cash_position">Остаток на счетах<code>get_cash_position</code></button>
 <button class="tool" type="button" data-tool="check_payment" data-track="demo_check_payment">Проверить платёж<code>check_payment</code></button>
 <button class="tool" type="button" data-tool="reconcile" data-track="demo_reconcile">Сверить выписку с учётом<code>reconcile</code></button>
@@ -94,6 +94,7 @@ ${fromBuy ? `<p class="fine" id="demo-return"><strong>Вернуться к оп
 <p class="fine">Сначала короткая расшифровка, ниже — сырой JSON. Компания вымышленная, данные заморожены.</p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
 <p class="fine" id="demo-result-next"><strong>Это демо на замороженных данных.</strong> Подключить на своих данных: ${afterResultLinks}</p>
+<p class="fine" id="demo-back"><a href="#demo-tools" data-track="demo_back_to_tools">← Другие инструменты</a></p>
 <section aria-labelledby="demo-examples">
 <h2 id="demo-examples">Что показывают четыре инструмента</h2>
 <p>Результаты сценария на 2 августа 2026 года:</p>
