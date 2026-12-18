@@ -600,3 +600,11 @@ submission.
 - A local CDP render at 390x844 with a six-decimal quote stayed at width 390. The lead remains two lines; copy buttons stay inside the first screen at y=700 to 748 and y=764 to 812. No IndexNow because the public copy did not change.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
 - Learn: recorded that a zero CDP resource count shortly after navigation can be a timing false negative; wait for the fetch before treating a listener as broken.
+
+## Recheck payment after a back-forward cache restore (2026-12-18 09:26Z)
+
+- A returning buyer could be restored from the browser back-forward cache without firing `visibilitychange`. Added a `pageshow` handler that calls the existing check only when `event.persisted` is true.
+- Kept normal page loads timer-only. Added assertions for the listener on both `/pay` and the pending crypto licence page.
+- Gate: 39 suites / 430 tests, lint, build. Commit `d8ba555`. Deployed version `d4eggjf4vckir031vrnh` at 09:26:03Z, ACTIVE.
+- Live CDP simulation: a non-persisted `pageshow` left 0 `/crypto/status` requests on both pages; a persisted one produced 1 on each. The earlier visibility-change checks still produced 1 request per page.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.

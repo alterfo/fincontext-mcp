@@ -137,9 +137,9 @@ endpoint.
   `NotAllowedError` and the fallback showed the copy error.
 - The paid licence page offers a client-side `.ics` renewal reminder. Keep it local, derive its
   date from the signed expiry, and do not describe it as an email reminder.
-- The USDT pay page polls `/crypto/status` every 30 seconds and also when it becomes visible.
-  The pending crypto licence page polls every 15 seconds and likewise. Both redirect or reload
-  when paid; keep the automatic-check copy aligned with that script.
+- The USDT pay page polls `/crypto/status` every 30 seconds, when it becomes visible, and on a
+  persisted `pageshow` after a back-forward cache restore. The pending crypto licence page polls
+  every 15 seconds and likewise. Both redirect or reload when paid; keep the copy aligned.
 - Render the buy page's USDT steps only when `paymentNote` names USDT, so a YooKassa deployment
   does not show crypto wallet instructions.
 - Keep both manual plans: annual `license_price`/`license_days` and monthly
