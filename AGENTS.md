@@ -142,6 +142,8 @@ endpoint.
   `fonts.googleapis.com` in style-src and `fonts.gstatic.com` in font-src.
 - Never pass a bash grep regex containing an apostrophe. Use the grep tool or a Node heredoc
   instead; a later retry after the first quote rule still produced `unexpected EOF`.
+- In a shell polling loop, exit Node with a number (`process.exit(ok ? 0 : 1)`). Passing a
+  boolean throws `ERR_INVALID_ARG_TYPE`, so the loop can sleep until it times out.
 - Do not call `rg` in bash here; it is not installed. Use the grep tool for repository searches.
 - When a new public-page link is added, bump an anchor-count assertion only if that link matches the
   assertion's regex. The `/connect` funnel regex counts `/buy`, `/demo` and `/support` only, so the

@@ -1272,3 +1272,11 @@ submission.
 - Gate: 47 suites / 513 tests, lint and build passed. New mcp version `d4eo91544oqd5a3a9ffv` and sync version `d4e5karf7knn5n2cmp9b` are ACTIVE at 16:22:42Z.
 - Live cache-busted checks confirmed monthly before annual on `/` and default `/calculator`; `?plan=annual` keeps annual before monthly. IndexNow accepted all 14 sitemap URLs at all three endpoints with HTTP 200. Post-apply Terraform plan: no changes.
 - Traffic is 23 uniques / 26 pageviews (direct 15, habr.com 8). Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
+
+## Answer the reserve-account comment in the cash-gap guide (2026-12-18 16:29Z)
+
+- The only public comment on Habr article 1121640 says the reserve account is the first balance people forget, and that a credit line is often opened too late. The calculator already covered both points, but the `/cashgap` guide only said "all accounts" and did not explicitly exclude undrawn credit.
+- The guide now asks to include a reserve account when its money is available for payments. It says not to count a credit line as a balance: the limit still has to be drawn and should be opened in advance as a separate plan item. Commit `ce3b849`.
+- Gate: 47 suites / 513 tests, lint and build passed. New mcp version `d4evmklqrbl50hs5qbod` and sync version `d4emvpicbjhjlvn1018v` are ACTIVE at 16:28:46Z.
+- The cache-busted live guide showed the new text after one poll. IndexNow accepted all 14 sitemap URLs at all three endpoints with HTTP 200. Post-apply Terraform plan: no changes.
+- No reply was posted from Oleg's account. A reply draft is provided to the owner in the round report. Traffic is 23 uniques / 26 pageviews. Orders: 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.
