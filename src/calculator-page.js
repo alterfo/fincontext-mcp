@@ -1,6 +1,6 @@
 'use strict';
 
-const { PAGE_CSS, pageMeta, formatRub, proMonthlyLink, publicBaseUrl, escapeHtml, COPY_HELPER } = require('./buy-page');
+const { PAGE_CSS, pageMeta, formatRub, proMonthlyLink, publicBaseUrl, escapeHtml, COPY_HELPER, faqJsonLd } = require('./buy-page');
 
 function parseCalculatorInput(query) {
   if (!query || typeof query !== 'object') return null;
@@ -45,6 +45,32 @@ function calculatorResultHtml(input, resultCta) {
   return html + resultCta;
 }
 
+const CALCULATOR_FAQ = [
+  {
+    question: 'Почему калькулятор показывает кассовый разрыв?',
+    answer:
+      'Он сравнивает остаток на счетах с обязательными расходами за дни задержки. Если расходы за этот срок больше остатка, разница и есть кассовый разрыв.',
+  },
+  {
+    question: 'Какие данные подставить?',
+    answer: 'Сложите остатки по всем счетам в рублях. Расходы и выплату укажите за месяц, а задержку — в днях.',
+  },
+  {
+    question: 'Насколько точен расчёт?',
+    answer:
+      'Это грубая оценка без налогов, процентов по кредитам, сезонности и других поступлений. FinContext MCP прогнозирует остаток по вашим счетам, платежам и допущениям до 365 дней.',
+  },
+  {
+    question: 'Нужна ли лицензия для калькулятора?',
+    answer: 'Нет. Калькулятор бесплатный и работает без ключа. Для прогноза по реальным данным, сверки и алертов нужна лицензия Pro.',
+  },
+  {
+    question: 'Что делать, если разрыв уже есть?',
+    answer:
+      'Посмотрите дату выплаты и ближайшие обязательные платежи. В статье разобраны пять способов закрыть разрыв; калькулятор только показывает его размер.',
+  },
+];
+
 function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 30, query = null) {
   const title = 'Калькулятор кассового разрыва селлера — FinContext MCP';
   const description =
@@ -73,6 +99,9 @@ function calculatorPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDay
   const monthlyFooterLink = proMonthlyLink('cta_buy_monthly_calculator', monthlyPrice, monthlyDays, returnQuery);
   const footerPlanLinks =
     selectedPlan === 'monthly' ? `${monthlyFooterLink} · ${annualFooterLink}` : `${annualFooterLink} · ${monthlyFooterLink}`;
+  const faqMarkup = CALCULATOR_FAQ.map(
+    (item) => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`
+  ).join('\n');
   const resultCta =
     `<p class="fine"><a href="${escapeHtml(demoHref)}" data-track="cta_demo_calculator_result">Посмотреть, как считает FinContext MCP</a> · ` +
     `${resultPlanLinks}</p>` +
@@ -105,6 +134,11 @@ ${pageMeta(description, '/calculator', title)}
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
   .result { margin-top: 24px; padding: 20px; border: 1px solid #2a3444; border-radius: 12px; background: #11151c; }
   .result strong { color: #38bdf8; font-size: 24px; }
+  .calc-faq { margin-top: 28px; }
+  .calc-faq h2 { font-size: 22px; }
+  .calc-faq details { margin: 8px 0; }
+  .calc-faq summary { cursor: pointer; color: #e8edf5; }
+  .calc-faq details p { margin: 6px 0 12px; color: #b6c2d4; overflow-wrap: anywhere; }
   button.secondary { background: transparent; border: 1px solid #38bdf8; color: #38bdf8; }
 </style>
 </head>
@@ -128,6 +162,11 @@ ${pageMeta(description, '/calculator', title)}
 <div id="result" class="result"${input ? '' : ' hidden'}>${resultHtml}</div>
 <p class="fine"><a href="/cashgap" data-track="cta_article_calculator">Как посчитать кассовый разрыв: статья</a></p>
 <p class="fine">Расчёт грубый: без налогов, процентов по кредитам и сезонности. FinContext MCP считает разрыв точнее — по вашим счетам и выплатам.</p>
+<section class="calc-faq" aria-labelledby="calculator-faq">
+<h2 id="calculator-faq">Вопросы о расчёте</h2>
+${faqMarkup}
+</section>
+<script type="application/ld+json">${faqJsonLd(CALCULATOR_FAQ)}</script>
 <p class="fine"><a href="${escapeHtml(demoHref)}" data-track="cta_demo_calculator">Демо всех четырёх инструментов</a> · ${footerPlanLinks} · <a href="/support" data-track="cta_support_calculator">Поддержка</a></p>
 </main>
 <script>

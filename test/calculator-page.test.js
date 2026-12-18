@@ -27,6 +27,31 @@ describe('shareable calculator results', () => {
     expect(result.html).toBe('');
   });
 
+  test('GET /calculator pairs visible calculation questions with FAQPage JSON-LD', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/calculator' });
+    expect(res.statusCode).toBe(200);
+    const blocks = [...res.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    expect(blocks).toHaveLength(2);
+    const faq = blocks.map((block) => JSON.parse(block[1])).find((data) => data['@type'] === 'FAQPage');
+    expect(faq.mainEntity.map((item) => item.name)).toEqual([
+      'Почему калькулятор показывает кассовый разрыв?',
+      'Какие данные подставить?',
+      'Насколько точен расчёт?',
+      'Нужна ли лицензия для калькулятора?',
+      'Что делать, если разрыв уже есть?',
+    ]);
+    for (const item of faq.mainEntity) {
+      expect(res.body).toContain(
+        `<details><summary>${item.name}</summary><p>${item.acceptedAnswer.text}</p></details>`
+      );
+    }
+    expect(res.body.match(/<details>/g)).toHaveLength(5);
+    expect(res.body).toContain('<section class="calc-faq" aria-labelledby="calculator-faq">');
+    const afterHeading = res.body.slice(res.body.indexOf('<h2 id="calculator-faq">'));
+    expect(afterHeading).toContain('<script type="application/ld+json">');
+    expect(faq.mainEntity[2].acceptedAnswer.text).toContain('до 365 дней');
+  });
+
   test('GET query renders and prefills the same cash-gap result as the client', async () => {
     const res = await handler({
       httpMethod: 'GET',
