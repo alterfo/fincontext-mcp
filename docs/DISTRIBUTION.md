@@ -868,3 +868,12 @@ submission.
 - Tracker-blocked Chrome at 390×844 kept width and scrollWidth at 390 on all four variants. The pay button bottom stayed at 818.203px for annual and monthly, and at 839.203px for both renewal variants.
 - IndexNow returned 200 for `/buy` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
 - Learn rules on bash quoting and anchor-count assumptions are committed as `891afd1`.
+
+## Copy every prompt from its own card (2026-12-18 13:04Z)
+
+- `/prompts` now has ten "Скопировать вопрос" buttons, one for each card, and a shared live status message. A successful copy puts that card's exact prompt on the clipboard.
+- The page reuses `COPY_HELPER` and tracks each copy control as `prompt_copy`.
+- Gate: 46 suites / 486 tests, lint, build and whitespace checks passed. Feature commit `2bd4f60`; deployed version `d4ekr43t61a2ffauq30r`, created 13:04:15Z and ACTIVE.
+- Live Chrome at 390×844 copied all ten prompts and matched each against its card text. Width and scrollWidth stayed at 390, and the shared message read "Вопрос скопирован.".
+- IndexNow returned 200 for `/prompts` on both endpoints. Traffic stayed at 17 uniques and 20 pageviews, with the same paths, sources and events. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+- The learn pass at step 9469 strengthened the quote-grep rule after a repeated bash syntax error. Rule commit `dcf3e7c`.
