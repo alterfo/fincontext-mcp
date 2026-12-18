@@ -118,9 +118,11 @@ endpoint.
   Feed that same list to the visible `<details>` and FAQPage JSON-LD; update its count and
   positional indices when inserting a question. Keep the credit-line exclusion and reserve-account
   caveat in README and `/llms.txt` too; tests cover all three surfaces.
-- When replacing shared visible copy or result markup, grep tests for the old literal in the same
-  change. The calculator result is one string used by server and client; an old hint assertion
-  failed after the copy-link button replaced it.
+- When replacing shared visible copy, link destinations or result markup, grep tests for the old
+  literal and for path arrays/templates in the same change. The calculator result is one string
+  used by server and client; an old hint assertion failed after the copy-link button replaced it.
+  A 404 test built its expected href from `['/buy']`, survived a literal `href="/buy"` search and
+  failed only in the full gate after the destination changed.
 - When migrating a hostname, grep separately for the full hostname and its unique suffix. A test
   that asserted only the gateway suffix survived the full-hostname replacement and failed later.
 - Bump `SITEMAP_LASTMOD` when public page content changes; every sitemap URL emits that date as

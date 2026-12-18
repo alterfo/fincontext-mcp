@@ -1312,3 +1312,11 @@ submission.
 - Gate: 47 suites / 516 tests, lint and build passed. A 390px CDP check of a rendered answer page had no horizontal overflow (`clientWidth` and `scrollWidth` 390). No real ticket was submitted: the answer view was verified with a mocked YDB GetItem and a local browser fixture.
 - New mcp version `d4ehk4fm92dsji8tj5el` and sync version `d4e5e6iok9r3pf0bvle8` are ACTIVE at 16:45:40Z. Live `/support` contains the ticket link, an invalid UUID and an unknown UUID both return the private 404 headers, and the live privacy page shows the disclosure. Terraform post-apply plan reports no changes.
 - IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. Traffic is 23 uniques / 26 pageviews. The goal remains active and unachieved.
+
+## Put monthly purchase links first across every organic page (2026-12-18 16:51Z)
+
+- The homepage and calculator already put the 30-day plan first, but the guides, about, prompts and connect pages still offered annual first. Every organic page now shows its tracked 30-day link before the annual link. The fallback purchase links on privacy, support and the 404 page now select `/buy?plan=monthly`. The annual choice remains visible and `/buy` still defaults to annual. Commit `c7ff9b2`.
+- The first full gate failed an existing 404 test that still expected `href="/buy"`; it now checks the monthly destination. The rerun passed 48 suites / 526 tests, lint and build.
+- New mcp version `d4en9trtuntflt1b88kv` and sync version `d4eoeobcalvfa4edo9qi` are ACTIVE at 16:49:20Z. A corrected live check confirmed the monthly-first order on all seven priced organic pages and the monthly destination on privacy, support and the 404 page. Terraform post-apply plan reports no changes.
+- A CDP check at 390×844 with `/tracker.js` blocked covered all ten live pages. Each had `clientWidth` and `scrollWidth` 390 and no leaf-text overflow. The two code blocks on `/connect` still scroll inside their own `pre` blocks.
+- IndexNow accepted all 14 live sitemap URLs at all three endpoints with HTTP 200. Traffic stayed at 23 uniques / 26 pageviews. Live YDB scan: 1 order, pending 1, paid 0, paid total 0 ₽. Live ticket count is 0. The goal remains active and unachieved.
