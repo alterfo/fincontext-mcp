@@ -1052,3 +1052,11 @@ submission.
 - Owner-site commit `b2b3807`; Deploy run `50321389708` passed. Live `/cv?v=b2b3807` at 15:03:42Z contains both tagged product links, the repo and the case link. The 41 site/SEO tests and pro build passed. Submitted `/cv` to IndexNow: all three endpoints returned 200.
 - The learn pass at step 10441 clarified that the SOCKS proxy is for `terraform init` and tests, not `terraform plan`/`apply`: a proxied plan failed at `endpointsResolver`; direct succeeded. Recorded the transient GitHub push retry too. Rule commit `4cc1c36`; incidents updated.
 - Traffic remains 20 uniques and 23 pageviews. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0. The goal remains active and unachieved.
+
+## Repeat the Pro offer beneath the demo result (2026-12-18 15:05Z)
+
+- The first demo-only visitor ran all four tools and never clicked a buy link. The result JSON appears below the existing CTA, so added a second Pro offer directly under the output: `Это демо на замороженных данных. Подключить на своих данных: …`.
+- Both plans remain available in the result context. New tracked links use `cta_buy_demo_after_result` and `cta_buy_monthly_demo_after_result`; renewal and `utm_source` context is preserved.
+- Gate: 47 suites / 507 tests, lint and build passed. Feature commit `b252023`. New mcp version `d4evgtmkk676tasavkj4` and sync version `d4e0o394gfbbmnc6qehh` are ACTIVE at 15:05:11Z. Post-apply Terraform plan: no changes.
+- Live `/demo` contains the post-result CTA and returns `no-store`. Headless Chrome at 390×844 with tracker blocked: `innerWidth=clientWidth=scrollWidth=390`; after loading a result, `outBottom=1522`, the new CTA starts at 1550px, and the meaning text is visible. A cache-busted URL was required for that browser check.
+- Traffic remains 20 uniques and 23 pageviews. Orders: 1 pending, 0 paid, 0 ₽ revenue. New support tickets: 0. The learn pass at step 10470 found no new signals. The goal remains active and unachieved.
