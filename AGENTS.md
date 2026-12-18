@@ -117,6 +117,7 @@ endpoint.
   `fonts.googleapis.com` in style-src and `fonts.gstatic.com` in font-src.
 - Never pass a bash grep regex containing an apostrophe. Use the grep tool or a Node heredoc
   instead; a later retry after the first quote rule still produced `unexpected EOF`.
+- Do not call `rg` in bash here; it is not installed. Use the grep tool for repository searches.
 - When a new public-page link is added, bump an anchor-count assertion only if that link matches the
   assertion's regex. The `/connect` funnel regex counts `/buy`, `/demo` and `/support` only, so the
   new tracked `/prompts` link correctly left its count at 4; changing it to 5 failed the suite.
