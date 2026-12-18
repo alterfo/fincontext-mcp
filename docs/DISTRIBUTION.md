@@ -785,3 +785,12 @@ submission.
 - Gate: 45 suites / 473 tests, lint, build and whitespace checks passed. Feature commit `c0f6934`; deployed version `d4ei246ssbp04cfo6vu8`, created 12:31:58Z and ACTIVE.
 - At 390x844 the live 404 had scrollWidth 390, seven guide/offer links, no tracker scripts, and `noindex, nofollow`.
 - No IndexNow submission: the new page is deliberately non-indexable. Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
+
+## Show the annual savings and surface the free calculator (2026-12-18 12:35Z)
+
+- The checkout now states, for the configured prices, that 12 periods of 30 days cost 70 800 ₽ and the 49 000 ₽ annual plan saves 21 800 ₽. The sentence is computed from the configured prices and appears below the form, so the submit button did not move.
+- Added the free calculator link to the README's first screen and the Cline install guide; both previously omitted it. The live GitHub copies contain one link each.
+- Gate: 45 suites / 474 tests, lint, build and whitespace checks passed. Feature commit `973b7cd`; docs commit `8ee4b24`; deployed version `d4e4ecrq6rav4pvl9681`, created 12:34:59Z and ACTIVE.
+- At 390x844 the submit button bottom stayed at 818.203px for `/buy` and `/buy?plan=monthly`, and 839.203px for the monthly renewal variant. All three had scrollWidth and clientWidth 390 and showed the savings sentence.
+- IndexNow returned 200 for `/buy` on both endpoints; its sitemap lastmod is 2026-12-18.
+- Traffic stayed at 17 uniques and 20 pageviews, with the same sources, paths and event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. The goal remains active and unachieved.
