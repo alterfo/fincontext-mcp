@@ -1103,3 +1103,9 @@ submission.
 - The calculator's first screen was also measured: its four inputs end at 633px and both actions sit at 649–699px. No calculator change was needed.
 - Gate: 47 suites / 508 tests, lint and build passed. Commit `e1a7946`. New mcp version `d4e7ekt5ctiqntl6hq6u` and sync version `d4e2t8ve8hnler06in8p` are ACTIVE at 15:19:52Z. Post-apply Terraform plan: no changes.
 - Both the plain and `?v=e1a7946` homepage/CSS variants serve the change. Submitted `/` to IndexNow; all three endpoints returned 200. Traffic remains 20 uniques and 23 pageviews; orders 1 pending, 0 paid, 0 ₽; new support tickets 0. Learn pass at step 10684 found no new signals. The goal remains active and unachieved.
+
+## Verify the public link graph and make local crawls honest (2026-12-18 15:21Z)
+
+- Crawled all 14 sitemap pages through the handler and checked 20 unique internal link targets. All returned HTTP 200; no production change was needed.
+- The first crawl did not set `PUBLIC_BASE_URL`. The sitemap returned relative `<loc>` paths and the absolute-URL regex found zero pages. Fixed the environment, reran the crawl and recorded the requirement in `AGENTS.md` and the learn archive.
+- Traffic remains 20 uniques and 23 pageviews. Orders remain 1 pending, 0 paid, 0 ₽; new support tickets 0. The goal remains active and unachieved.

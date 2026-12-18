@@ -121,6 +121,7 @@ endpoint.
   that asserted only the gateway suffix survived the full-hostname replacement and failed later.
 - Bump `SITEMAP_LASTMOD` when public page content changes; every sitemap URL emits that date as
   `<lastmod>`.
+- Set `PUBLIC_BASE_URL=https://fincontext.oleg-sidorkin.ru` when crawling the local handler. Without it the sitemap `<loc>` values are relative, so an absolute-URL regex finds zero pages; treat zero discovered URLs as a failed crawl, not a passing link check.
 - Use Cline's documented `type: "streamableHttp"` in client JSON; do not rely on an undocumented
   `http` alias. Keep the licence-page config, `llms-install.md` and the `docs/DEPLOY.md` example aligned.
 - Hosted `/mcp` returns an empty cash position and only the two open tools. Point every public demo
