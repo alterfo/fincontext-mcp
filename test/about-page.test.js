@@ -28,7 +28,7 @@ describe('about FinContext MCP', () => {
 
   test('project questions appear visibly and in FAQPage JSON-LD', async () => {
     const res = await handler({ httpMethod: 'GET', path: '/about' });
-    expect(res.body.match(/<details>/g)).toHaveLength(4);
+    expect(res.body.match(/<details>/g)).toHaveLength(5);
     const ld = [...res.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1]))
       .find((item) => item['@type'] === 'FAQPage');
@@ -38,8 +38,10 @@ describe('about FinContext MCP', () => {
       'Поддерживаются ли 1С и Контур?',
       'Какие инструменты открывает лицензия Pro?',
       'Где проверить исходники и инструкцию?',
+      'Как оплатить лицензию Pro?',
     ]);
     expect(ld.mainEntity[1].acceptedAnswer.text).toContain('коннекторы Точки и МойСклада');
+    expect(ld.mainEntity[4].acceptedAnswer.text).toContain('только USDT в сети Tron (TRC-20)');
   });
 
   test('sitemap and llms.txt advertise the about page', async () => {

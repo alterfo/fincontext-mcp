@@ -27,6 +27,11 @@ function aboutPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 3
       answer:
         'Исходники и README: https://github.com/alterfo/fincontext-mcp. Установка: /connect и docs/DEPLOY.md в репозитории.',
     },
+    {
+      question: 'Как оплатить лицензию Pro?',
+      answer:
+        'Публичная форма принимает только USDT в сети Tron (TRC-20). Карты, СБП и оплата по счёту не подключены. Тарифы разовые, без автосписания.',
+    },
   ];
   const faqMarkup = faq
     .map((item) => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`)
