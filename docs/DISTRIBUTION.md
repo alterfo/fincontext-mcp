@@ -620,3 +620,11 @@ submission.
 - The timer now repairs paid orders without a licence before scanning pending USDT transfers. `/pay` polls every 30 seconds and the pending `/license` page every 15 seconds, with visibility and persisted `pageshow` checks on both.
 - Updated `docs/DEPLOY.md` to describe those behaviors. Documentation-only; no code or deploy change.
 - Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
+
+## Add browser security headers and audit dependencies (2026-12-18 09:30Z)
+
+- HTML and JSON responses now send `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY` through the shared header objects. This blocks MIME sniffing and framing of checkout pages.
+- Gate: 39 suites / 430 tests, lint, build. Commit `7d17956`. Deployed version `d4en43ocm8lmqolcmbo1` at 09:29:53Z, ACTIVE.
+- Live checks returned both headers on `/`, `/buy`, `/calculator`, `/pay`, `/license`, `/mcp` and the JSON-RPC ping. MCP preflight still returned `access-control-allow-origin: *` and the same allowed headers and methods.
+- `npm audit` reported 0 vulnerabilities for production and all dependencies; no package changes were needed.
+- Traffic stayed at 17 uniques, 20 pageviews and the same event totals. Orders stayed at 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support tickets 0. The goal remains active and unachieved.
