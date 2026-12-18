@@ -474,3 +474,8 @@ submission.
 - Crawled the 11 sitemap pages and checked all 17 unique same-origin links: none returned 4xx or 5xx. The primary pages returned 200 in 0.11–0.35 seconds, so the live funnel has no broken internal destination or obvious response-time blocker.
 - Traffic stayed at 15 uniques and 15 pageviews with only `page` events. Orders still 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support 0; the round-135 leads scan found no message.
 - Progress on the objective is blocked externally: the owner instruction pauses account-based distribution, so no new audience channel can be opened. The live environment also has no verified Postbox sender, so buyer and renewal emails are skipped. Resume after an explicit account action or a configured verified sender.
+
+## Two new Habr visitors reach the calculator, demo, and buy page (2026-12-18 08:30Z)
+
+- After the round-136 audit, two new `habr.com` visitors raised the totals from 15 to 17 uniques and from 15 to 20 pageviews. At 04:21Z one went from `/calculator` to `/demo` and called all four demo tools. At 08:11Z another submitted the calculator, clicked the result CTA to `/buy`, then clicked the demo CTA and opened `/demo`. No `buy_submit` event, new order, lead, or support ticket followed.
+- This is the first observed calculator, demo, and calculator-to-buy activity. The 08:12Z visitor spent 18 seconds on `/buy` before choosing the demo instead of the purchase form. Orders remain 1 pending smoke-test order, 0 paid, revenue 0 ₽. Support 0.
