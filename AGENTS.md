@@ -328,7 +328,8 @@ endpoint.
 - The two founder Habr articles ([1121634](https://habr.com/ru/articles/1121634/),
   [1121640](https://habr.com/ru/articles/1121640/)) were updated on 2026-12-19 with the current
   trial/monthly/annual offer, USDT public checkout and self-hosted YooKassa. Editing them needs the
-  owner's Habr account and explicit permission; do not post a comment.
+  owner's Habr account and explicit permission; do not post a comment. Both also use the canonical
+  `fincontext.oleg-sidorkin.ru` links; the pre-migration text still had the raw gateway hostname.
 - Habr's article editor Save button opens a confirmation dialog. No publish request is sent until
   clicking `Опубликовать`; check the current accessibility tree for that dialog before diagnosing
   validation failure. Opening docked Chrome DevTools shrinks the editor page viewport.
