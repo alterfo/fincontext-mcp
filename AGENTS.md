@@ -411,6 +411,8 @@ endpoint.
   imply new `/buy?plan=monthly`, whose old cached page lacked the new JSON-LD. A plain curl can see
   new HTML while a no-query Chrome load still gets the old page; use `?v=<commit>` for the DOM check
   and confirm the new marker exists before measuring it.
+- A cache-busted `/sitemap.xml?...` can serve the new `<lastmod>` before the canonical no-query URL.
+  Wait for the no-query URL before submitting IndexNow, because crawlers fetch that canonical URL.
 - When polling for changed FAQPage JSON-LD, parse the JSON or match a complete serialized section.
   A needle spanning adjacent question `name` fields omits each `acceptedAnswer`, so all four
   variants showed `old` after they already served the new order. Fix the predicate before waiting.
