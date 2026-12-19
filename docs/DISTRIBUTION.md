@@ -1447,3 +1447,10 @@ submission.
 - Tests cover trial and monthly switch labels plus the plan-specific view and submit events. Full gate: 48 suites, 533 tests passed; lint, diff check and build passed. Function version `d4e2eteqapgpda7cl58d` is `$latest`.
 - Live default, monthly, annual and renewal HTML now contain the new event hooks and still select trial, monthly, annual and trial-fallback respectively. IndexNow accepted all 14 sitemap URLs at three endpoints with HTTP 200.
 - Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or account action was made.
+
+## Refresh the GitHub repository card for the trial (2026-12-19 00:51Z)
+
+- The public GitHub repository description still said `Pro licence 49 000 ₽/year or 5 900 ₽/30 days` and omitted the 1 900 ₽ trial. GitHub search and repository cards were still presenting the old entry offer.
+- Replaced it with the current trial-first description: `FinContext MCP — self-hosted cash and payment context for Russian SMB (Tochka, MoySklad): reconciliation and cash-gap forecast. Keyless demo; 14-day Pro trial — 1 900 ₽, USDT checkout.`
+- Added the accurate topics `model-context-protocol`, `yandex-cloud-functions` and `usdt`. The GitHub API confirms the description, homepage and all 17 topics; the public repository HTML contains the trial text and no old annual-only description.
+- No code deployment was needed. Traffic is still 24 uniques / 27 pageviews; YDB has 1 pending order, 0 paid, 0 ₽. No live test order or account action was made.

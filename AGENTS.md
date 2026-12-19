@@ -287,6 +287,9 @@ endpoint.
   id and made-up duration were caught only in the pre-commit diff check.
 - GitHub raw URLs can keep serving the old file after a push. Compare the remote branch commit and
   fetch the file through the GitHub contents API before concluding the commit failed.
+- The GitHub repository description is another public plan surface, not only the README. A trial
+  launch can leave its card on the old annual-only price. Check and update it with
+  `gh repo edit`; verify the public HTML no longer contains the old description.
 - Do not mark the revenue goal blocked solely because account distribution is paused. The owner
   expects useful work to continue; his «давай делай мне деньги» was a direct resume. Call
   `update_goal` with `resume`, but do not treat that vague phrase as channel-specific permission.
