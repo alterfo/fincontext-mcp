@@ -1574,3 +1574,9 @@ submission.
 - The public GitHub description already advertises the trial, but the README linked the calculator, demo, checkout and connection guide yet not the in-depth articles. Added one «Руководства» line linking `/cashgap`, `/reconcile`, `/tochka` and `/moysklad` with `utm_source=github`.
 - All four attributed URLs returned HTTP 200 without redirect. The 48-suite / 537-test gate passed; no site deployment was needed. `/stats` stayed at 25 uniques / 41 pageviews. This adds referral paths for repository readers; it does not prove a visit or indexing.
 - A 01:51Z live link-graph check confirmed `/reconcile` now appears as an inbound path for `/tochka` and `/moysklad` (each 3 → 4 sitemap sources). The 30-day total remained 25 uniques / 41 pageviews; read-only orders still show one pending annual order, zero paid and 0 ₽.
+
+## Screen the WWmcp Russia/CIS catalog (2026-12-19 01:53Z)
+
+- A search surfaced `theYahia/WWmcp`, a catalog focused on MCP servers for Russia, CIS and other non-Western APIs. Its README describes 39 Russia/CIS servers and currently lists `@theyahia/*` packages rather than an open index of existing third-party servers.
+- Its contribution path says to scaffold a new server with `@theyahia/create-mcp`, implement its tools, add a changeset and open a PR. That is not a self-serve listing for the existing FinContext MCP, and posting a PR or issue is not authorized. Took no action.
+- The 30-day total remained 25 uniques / 41 pageviews and no CTA event was added. All 14 sitemap pages still have no `noindex` header, robots meta tag or body directive.
