@@ -1491,3 +1491,9 @@ submission.
 - The 01:15Z scheduled cycle found no new uniques or orders: 24 uniques / 27 pageviews, 1 pending order, 0 paid. GitHub shows 10 views / 6 unique visitors over 14 days, all on 17 December and none since; there are no `github.com` sources in `/stats`.
 - Bing and Brave `site:fincontext.oleg-sidorkin.ru` searches found no pages. A crawler user agent receives HTTP 200 and `robots.txt` and the sitemap are valid. Traffic still has only direct and `habr.com` sources. Do not attribute extra reach to the copy changes until the site is indexed; the next metric is `site:` pages and attributable sources in `/stats` after seven days.
 - Rechecked the live sitemap (14 URLs) and key file (HTTP 200). Resubmitted those URLs with the documented key: `api.indexnow.org`, `www.bing.com` and `yandex.com` each returned HTTP 200. Acceptance is not proof of indexing. No public page changed.
+
+## Refresh the sitemap lastmod after the plan-event deploy (2026-12-19 01:21Z)
+
+- Found `SITEMAP_LASTMOD` still set to `2026-12-18` although the plan-specific checkout hooks changed `/buy` HTML and were deployed after midnight UTC on 19 December. Updated the constant in `functions/mcp/index.js` and the assertion in `test/landing-aprox.test.js` to `2026-12-19`.
+- Gate: 48 suites / 533 tests, lint, `git diff --check` and build passed. Terraform planned only in-place updates to the mcp and sync functions. Apply succeeded; `$latest` versions are `d4ehpgsbgpng5q0beiua` and `d4e9vbf876srgk7h3apj`, both created 2026-12-19T01:20:53Z. A post-apply plan reports no changes.
+- The canonical `/sitemap.xml` now returns all 14 URLs with `<lastmod>2026-12-19</lastmod>`. A cache-busted request saw the change before the plain URL did. Resubmitted the canonical 14 URLs to all three IndexNow endpoints; each returned HTTP 200. This is a recrawl signal, not evidence of indexing or traffic.
