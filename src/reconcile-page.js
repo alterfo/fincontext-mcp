@@ -32,7 +32,7 @@ function reconcilePage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сверка банковской выписки с учётом: чек-лист расхождений — FinContext MCP</title>
-${pageMeta('Как сверить банковскую выписку с платежами МойСклад: ключи сопоставления, частичная оплата, дубли и типовые расхождения. Чек-лист и демо reconcile.', '/reconcile', 'Сверка банковской выписки с учётом: чек-лист расхождений — FinContext MCP', { datePublished: '2026-12-18', dateModified: '2026-12-18' })}
+${pageMeta('Как сверить банковскую выписку с платежами МойСклад: ключи сопоставления, частичная оплата, дубли и типовые расхождения. Чек-лист и демо reconcile.', '/reconcile', 'Сверка банковской выписки с учётом: чек-лист расхождений — FinContext MCP', { datePublished: '2026-12-18', dateModified: '2026-12-19' })}
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }
@@ -77,7 +77,7 @@ ${pageMeta('Как сверить банковскую выписку с пла�
 <h2>Что делает инструмент reconcile</h2>
 <p><code>reconcile</code> получает операции банка и учёта за период. Он группирует их по УИН, номеру документа, ИНН или назначению и сравнивает суммы и даты.</p>
 <p>В ответе есть <code>summary</code>, список <code>matched</code> и список <code>exceptions</code>. Среди исключений: <code>missing_in_ledger</code>, <code>missing_in_bank</code>, <code>partial_payment</code>, <code>amount_mismatch</code>, <code>duplicate</code> и <code>purpose_ambiguous</code>.</p>
-<p>Инструмент использует read-only данные: выписку Точки и платёжные документы МойСклад. Он ничего не меняет в банке или учёте.</p>
+<p>Инструмент использует read-only данные: выписку <a href="/tochka" data-track="cta_tochka_reconcile">Точки</a> и платёжные документы <a href="/moysklad" data-track="cta_moysklad_reconcile">МойСклад</a>. Он ничего не меняет в банке или учёте.</p>
 
 <h2 id="faq">Частые вопросы о сверке</h2>
 ${RECONCILE_FAQ.map(

@@ -55,9 +55,17 @@ describe('search metadata', () => {
     );
   });
 
+  test('reconcile guide links to the two connectors named in its explanation', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/reconcile' });
+    expect(res.body).toContain('<a href="/tochka" data-track="cta_tochka_reconcile">Точки</a>');
+    expect(res.body).toContain(
+      '<a href="/moysklad" data-track="cta_moysklad_reconcile">МойСклад</a>'
+    );
+  });
+
   test.each([
     ['/cashgap', '2026-12-17', '2026-12-19'],
-    ['/reconcile', '2026-12-18', '2026-12-18'],
+    ['/reconcile', '2026-12-18', '2026-12-19'],
     ['/connect', '2026-12-18', '2026-12-18'],
     ['/tochka', '2026-12-18', '2026-12-18'],
     ['/moysklad', '2026-12-18', '2026-12-18'],
