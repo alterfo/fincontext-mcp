@@ -1515,3 +1515,10 @@ submission.
 - The read-only visit audit found page rows with empty path, source, referrer and visitor. They added pageviews but no uniques. Before this deploy there were 13 such rows from 19 December, the latest at 01:27:21Z. The handler parsed invalid JSON as `{}` and still called `recordVisit`, which defaulted it to a page event.
 - Added `parseVisitPayload`: malformed JSON, non-objects and payloads without a non-empty `t` or `p` return 204 without writing. Valid page and named checkout events still pass. Full gate: 48 suites / 535 tests, lint, diff check and build passed. Terraform updated both functions.
 - `$latest` versions are `d4ej7bu7bt7t4ogoif31` and `d4ejk69soje67gt3hcoq`, both ACTIVE and created 2026-12-19T01:28:13Z. A malformed direct invocation returned 204; the recount stayed at 13 and the latest junk timestamp stayed 01:27:21Z. The 13 historical rows remain and still inflate pageviews; they do not affect uniques.
+
+## Check the first new /cashgap visitor (2026-12-19 01:33Z)
+
+- Fresh `/stats?days=30`: 25 uniques / 41 pageviews (17 Dec 15/15, 18 Dec 9/12, 19 Dec 1/14). Sources: direct 17/30, habr.com 8/11. Events include no `buy_view_*` or `buy_submit*`. Orders: 1 pending (annual, created 17 Dec), 0 paid, 0 ₽.
+- The new unique at 01:27:22Z has one page event on `/cashgap`, empty source/referrer, no tracked CTA event. It is valid (path and visitor are present), unlike the 13 empty-path rows last seen at 01:27:21Z.
+- All seven `/cashgap` links return 200. GitHub traffic is still 10 views / 6 unique visitors over 14 days, all on 17 Dec. Bing and Brave `site:` searches still show no indexed pages.
+- No code change: one one-page visit does not prove a page defect. Next hypothesis: the `/cashgap` offer appears only after the whole article; an earlier tracked link to `/calculator` would move a reader one step toward checkout. Measure `cta_calculator_cashgap` events and `/calculator` visits per `/cashgap` pageview after the next visitors.
