@@ -1543,3 +1543,10 @@ submission.
 - Headless Chrome at 390x844 loaded `/cashgap?v=cta278` and intercepted the exact `/t` URL with an empty 204, so no visit row was written. The page beacon carried `p=/cashgap`.
 - Clicking the new top link emitted exactly one `cta_calculator_cashgap` with `p=/cashgap`, then navigated to `/calculator` and emitted its page beacon. No duplicate CTA event or browser error was observed.
 - `/stats` remained 25 uniques / 41 pageviews and the event list did not change. The link and its tracking work; conversion lift still requires an external visitor.
+
+## Make the selected checkout plan visually selected (2026-12-19 01:40Z)
+
+- A 390px screenshot showed the current trial plan used `aria-current="true"` but looked darker than the bright-blue plan links, so the selected choice could read as disabled. Gave `.plan-current` the accent border and background; left the other plans quiet until hover or keyboard focus. No price, copy or purchase behaviour changed.
+- Gate: 48 suites / 536 tests, lint, diff check and build passed. Terraform updated both functions. `$latest` versions are `d4e2k4lojdhradcboogd` and `d4e4jmq9bmp63r9dcp2n`, both ACTIVE and created 2026-12-19T01:39:39Z. A post-apply plan reports no changes.
+- Chrome at 390x844, with `/t` intercepted and answered 204, confirmed the current card has the accent border and background for default, monthly and annual selections. The pay button bottom was 814px for default and renewal variants, 825px for monthly and annual, all inside the 844px viewport; document width stayed 390px. `/stats` stayed at 25 uniques / 41 pageviews.
+- Submitted the changed canonical `/buy` to all three IndexNow endpoints; each returned HTTP 200. Acceptance is not indexing.

@@ -345,6 +345,8 @@ describe('buy page', () => {
     expect(trial).toContain('Разовый платёж за 14 дней, без автосписания.');
     expect(trial).toContain('id="plan" value="trial"');
     expect(trial).toContain('<span>Пробный — 14 дн.</span><strong>1 900 ₽</strong>');
+    expect(trial).toContain('<div class="plan-option plan-current" aria-current="true"><span>Пробный — 14 дн.</span><strong>1 900 ₽</strong></div>');
+    expect(trial).toContain('.plan-current { border-color: #38bdf8; background: #0d2a3a; box-shadow: inset 0 0 0 1px #38bdf8; }');
   });
 
   test('licensePage shows the license for a paid order', () => {

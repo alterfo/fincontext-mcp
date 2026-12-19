@@ -333,12 +333,12 @@ const PAGE_CSS = `
   .fine { margin-top: 28px; color: #8fa0b5; font-size: 14px; }
   .hint { margin-top: 4px; color: #8fa0b5; font-size: 13px; line-height: 1.35; }
   .plan-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 22px 0 18px; }
-  .plan-option { display: flex; flex-direction: column; justify-content: center; min-height: 78px; padding: 10px 8px; border: 1px solid #2a3444; border-radius: 10px; text-align: center; }
-  .plan-current { background: #11151c; }
-  .plan-current span { font-size: 12px; color: #8fa0b5; }
+  .plan-option { display: flex; flex-direction: column; justify-content: center; min-height: 78px; padding: 10px 8px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; text-align: center; }
+  .plan-current { border-color: #38bdf8; background: #0d2a3a; box-shadow: inset 0 0 0 1px #38bdf8; }
+  .plan-current span { font-size: 12px; color: #b6c2d4; }
   .plan-option strong { font-size: 15px; line-height: 1.25; white-space: nowrap; }
-  a.plan-option { border-color: #38bdf8; background: #0d2a3a; color: #e8edf5; font-weight: 600; text-align: center; text-decoration: none; }
-  a.plan-option:hover { background: #123b52; }
+  a.plan-option { color: #e8edf5; font-weight: 600; text-align: center; text-decoration: none; }
+  a.plan-option:hover, a.plan-option:focus-visible { border-color: #38bdf8; background: #123b52; }
   .steps { margin: 8px 0 10px; padding-left: 22px; color: #b6c2d4; }
   .steps li { margin: 2px 0; }
   textarea { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #2a3444; border-radius: 10px; background: #11151c; color: inherit; font: 13px/1.5 ui-monospace, monospace; }
