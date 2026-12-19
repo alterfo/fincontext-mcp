@@ -297,6 +297,8 @@ endpoint.
   [1121640](https://habr.com/ru/articles/1121640/)) have about 18K combined reach but still
   describe only the annual price and optional YooKassa. They are another stale offer surface.
   Editing them needs the owner's Habr account and explicit permission; do not post a comment.
+- Third-party syndications of those posts still repeat the annual-only price (phu.lt and Hamidun
+  News). They are not our controlled pages; record the mismatch, not change our offer to match it.
 - Give the GitHub repository-card Website URL `utm_source=github`. GitHub outbound links can omit
   the referrer, so without the parameter those landing visits appear as direct traffic.
 - Do not mark the revenue goal blocked solely because account distribution is paused. The owner
