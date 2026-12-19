@@ -39,4 +39,11 @@ describe('cash-gap guide FAQ', () => {
     expect(CASHGAP_FAQ[3].answer).toContain('первый день разрыва, максимальный дефицит и дата его достижения');
     expect(CASHGAP_FAQ[3].answer).toContain('Кредитные линии и другое финансирование не входят в расчёт');
   });
+
+  test('puts the tracked calculator link before the explanation', async () => {
+    const res = await handler({ httpMethod: 'GET', path: '/cashgap' });
+    const link = 'href="/calculator" data-track="cta_calculator_cashgap"';
+    expect(res.body.match(new RegExp(link, 'g'))).toHaveLength(1);
+    expect(res.body.indexOf(link)).toBeLessThan(res.body.indexOf('<h2>Что такое кассовый разрыв</h2>'));
+  });
 });

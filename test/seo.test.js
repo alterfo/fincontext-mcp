@@ -56,12 +56,12 @@ describe('search metadata', () => {
   });
 
   test.each([
-    ['/cashgap', '2026-12-17'],
-    ['/reconcile', '2026-12-18'],
-    ['/connect', '2026-12-18'],
-    ['/tochka', '2026-12-18'],
-    ['/moysklad', '2026-12-18'],
-  ])('%s publishes Article JSON-LD that matches its title, description and canonical URL', async (path, published) => {
+    ['/cashgap', '2026-12-17', '2026-12-19'],
+    ['/reconcile', '2026-12-18', '2026-12-18'],
+    ['/connect', '2026-12-18', '2026-12-18'],
+    ['/tochka', '2026-12-18', '2026-12-18'],
+    ['/moysklad', '2026-12-18', '2026-12-18'],
+  ])('%s publishes Article JSON-LD that matches its title, description and canonical URL', async (path, published, modified) => {
     const res = await handler({ httpMethod: 'GET', path });
     const title = res.body.match(/<title>([\s\S]*?)<\/title>/)[1];
     const description = res.body.match(/<meta name="description" content="([^"]*)"/)[1];
@@ -76,7 +76,7 @@ describe('search metadata', () => {
     expect(data.image).toEqual([`${BASE}/og-image.png`]);
     expect(data.inLanguage).toBe('ru-RU');
     expect(data.datePublished).toBe(published);
-    expect(data.dateModified).toBe('2026-12-18');
+    expect(data.dateModified).toBe(modified);
     expect(data.author.name).toBe('FinContext MCP');
     expect(data.author.url).toBe(`${BASE}/about`);
     expect(data.author.sameAs).toContain('https://github.com/alterfo/fincontext-mcp');
@@ -85,7 +85,7 @@ describe('search metadata', () => {
     expect(res.body.match(/property="og:type"/g)).toHaveLength(1);
     expect(res.body).toContain('<meta property="og:type" content="article">');
     expect(res.body).toContain(`<meta property="article:published_time" content="${published}T00:00:00.000Z">`);
-    expect(res.body).toContain('<meta property="article:modified_time" content="2026-12-18T00:00:00.000Z">');
+    expect(res.body).toContain(`<meta property="article:modified_time" content="${modified}T00:00:00.000Z">`);
   });
 
   test('pageMeta only adds article JSON-LD and article Open Graph metadata when the page opts in', () => {

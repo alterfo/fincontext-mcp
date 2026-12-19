@@ -1523,3 +1523,10 @@ submission.
 - All seven `/cashgap` links return 200. GitHub traffic is still 10 views / 6 unique visitors over 14 days, all on 17 Dec. Bing and Brave `site:` searches still show no indexed pages.
 - No code change: one one-page visit does not prove a page defect. Next hypothesis: the `/cashgap` offer appears only after the whole article; an earlier tracked link to `/calculator` would move a reader one step toward checkout. Measure `cta_calculator_cashgap` events and `/calculator` visits per `/cashgap` pageview after the next visitors.
 - After the API Gateway cache expired, a malformed public `POST /t` returned 204. `/stats` before and after stayed at 25 uniques / 41 pageviews, with 13 pathless pageviews, confirming the gateway now serves the validation fix. The 13 historical junk rows remain.
+
+## Move the cash-gap calculator link above the explanation (2026-12-19 01:35Z)
+
+- The first new valid visit since 18 December opened `/cashgap` but produced no tracked CTA event. Moved the existing calculator link from after the calculation steps to directly after the lead, with standalone wording. Kept the same `cta_calculator_cashgap` value so before/after clicks remain comparable.
+- Updated the cash-gap guide's Article `dateModified` and Open Graph modified time to 2026-12-19. Added an assertion that the tracked link occurs once and before the first explanatory heading; `SITEMAP_LASTMOD` was already 2026-12-19.
+- Gate: 48 suites / 536 tests, lint, diff check and build passed. Terraform updated both functions. `$latest` versions are `d4em1g6366r62c9aqiba` and `d4em6p7tpsff280dfe38`, both ACTIVE and created 2026-12-19T01:34:46Z.
+- The canonical `/cashgap` page serves the early link before `<h2>Что такое кассовый разрыв</h2>` and the 2026-12-19 modified date. Measure `cta_calculator_cashgap` events and `/calculator` visits per `/cashgap` pageview after the next visitors; one prior pageview cannot prove lift.
