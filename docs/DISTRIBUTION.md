@@ -1530,3 +1530,4 @@ submission.
 - Updated the cash-gap guide's Article `dateModified` and Open Graph modified time to 2026-12-19. Added an assertion that the tracked link occurs once and before the first explanatory heading; `SITEMAP_LASTMOD` was already 2026-12-19.
 - Gate: 48 suites / 536 tests, lint, diff check and build passed. Terraform updated both functions. `$latest` versions are `d4em1g6366r62c9aqiba` and `d4em6p7tpsff280dfe38`, both ACTIVE and created 2026-12-19T01:34:46Z.
 - The canonical `/cashgap` page serves the early link before `<h2>Что такое кассовый разрыв</h2>` and the 2026-12-19 modified date. Measure `cta_calculator_cashgap` events and `/calculator` visits per `/cashgap` pageview after the next visitors; one prior pageview cannot prove lift.
+- A headless Chrome check at 390x844 with `/t` blocked found one calculator link, fully visible at y=336–380px. Document width was 390px with no horizontal overflow.
