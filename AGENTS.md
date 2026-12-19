@@ -472,3 +472,9 @@ endpoint.
   `serverInfo.version` values. An expired local publisher token does not block the OIDC path.
   Retire stale records through the manual `deprecate_versions` workflow input, then verify their
   registry metadata says `deprecated` and no longer `isLatest`.
+
+## MoySklad partner research
+
+- Plain `fetch` of `www.moysklad.ru/partners` returns HTTP 200 with a 66×66 GIF anti-bot challenge.
+  Read individual partner profiles in headless Chrome after the script renders; the rendered page
+  exposes the partner description and public `mailto:`/site links that search snippets omit.
