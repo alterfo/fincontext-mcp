@@ -407,6 +407,10 @@ endpoint.
   assignment lines; an earlier name-only `grep` still printed the full values to the terminal.
   Do not read these via `terraform console`: it returns `(sensitive value)`, which also leads to
   YDB `AccessDeniedException`. Parse the quoted tfvars value directly instead.
+- Read-only scans also work with `Authorization: Bearer $(yc iam create-token)` against the
+  database Document API endpoint with `X-Amz-Target: DynamoDB_20120810.Scan`, `TableName` inside
+  the JSON body. This `yc` has no working `yc ydb ... query` and hangs; appending `/orders` to the
+  endpoint returns `ResourceNotFound` for a database named `.../orders`.
 - Direct `signRequest` calls require `now: new Date()`; omitting it throws
   `Cannot read properties of undefined (reading 'toISOString')` inside `amzDate`.
 - Each bash call is a fresh shell, including for inline audit scripts. Re-read variables such as
