@@ -293,6 +293,10 @@ endpoint.
 - The GitHub repository description is another public plan surface, not only the README. A trial
   launch can leave its card on the old annual-only price. Check and update it with
   `gh repo edit`; verify the public HTML no longer contains the old description.
+- The two founder Habr articles ([1121634](https://habr.com/ru/articles/1121634/),
+  [1121640](https://habr.com/ru/articles/1121640/)) have about 18K combined reach but still
+  describe only the annual price and optional YooKassa. They are another stale offer surface.
+  Editing them needs the owner's Habr account and explicit permission; do not post a comment.
 - Give the GitHub repository-card Website URL `utm_source=github`. GitHub outbound links can omit
   the referrer, so without the parameter those landing visits appear as direct traffic.
 - Do not mark the revenue goal blocked solely because account distribution is paused. The owner

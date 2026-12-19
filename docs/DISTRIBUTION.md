@@ -1478,3 +1478,9 @@ submission.
 - Both timer triggers are `ACTIVE`: `fincontext-mcp-crypto-timer` runs every 5 minutes against the MCP function, and `fincontext-mcp-sync-timer` runs every minute. The crypto timer has no HTTP path or payload; the function identifies it by `messages` without `httpMethod`.
 - Ran `yc serverless function invoke fincontext-mcp --data '{"messages":["manual-timer-check-263"]}'` to exercise that same handler path. It returned HTTP 200 with `{"ok":true,"pending":1,"paid":0,"repaired":0,"reminders":0}`. No order was marked paid and no licence was issued by this check.
 - The Cloud Logging read API returned `Unavailable` for both attempts, so this does not prove a particular recent scheduled invocation from logs. It does prove the deployed entrypoint, payment scan and repair path respond correctly to the trigger event shape.
+
+## Record the stale offers in the two Habr articles (2026-12-19 00:58Z)
+
+- The live [FinContext article](https://habr.com/ru/articles/1121634/) shows 9K reach and still says only «Pro-лицензия стоит 49 000 ₽ в год» and «USDT TRC-20 или YooKassa, если она настроена». The [cash-gap calculator article](https://habr.com/ru/articles/1121640/) shows 9.2K reach and still describes only the annual Pro price. Both still use the legacy gateway host in links, which now 301s to the current landing and `/buy`.
+- This is the largest stale public offer surface: both articles were read before the 14-day trial and monthly plan existed. Do not edit, comment or repost through the owner's Habr account without explicit authorization; no Habr account action was taken.
+- Prepared replacement for the first article's offer paragraph: «Pro-лицензия: 14 дней — 1 900 ₽, 30 дней — 5 900 ₽, год — 49 000 ₽. Это разовые платежи без автосписания. Публичная оплата — USDT (TRC-20); YooKassa доступна только в своей установке.» The second article's parenthetical should instead name the 14-day trial first and link `/buy`.
