@@ -192,6 +192,9 @@ endpoint.
   checks every matching anchor.
 - Instrument checkout actions with `window.aproxTrack` or `data-track`; never include the buyer
   email or licence key in an event payload.
+- Keep the plan-specific checkout hooks: `buy_view_<plan>` and `buy_submit_<plan>` alongside the
+  legacy `buy_submit`, and `buy_switch_plan_<destination>` on plan links. The `/t` endpoint accepts
+  these names; the 40-character event limit keeps every current plan suffix.
 - When inspecting visit rows, project to `ts`, `event`, `path`, `source`, and `referrer` only.
   Never print the `visitor` hash or the row `id`.
 - Keep the order-specific `/license?order=` link visible and copyable on `/pay`; the live

@@ -1439,3 +1439,11 @@ submission.
 - `https://skillfoxx.ru/en/mcp/fincontext-mcp` says its description was updated on 5 October and repeats the false 1C/Kontur and YooKassa-only claims. The repository was checked on 18 December, but the description did not follow the README.
 - `/robots.txt` allows all and names the sitemap; the homepage has no robots noindex. So discovery is not blocked locally. The two stale snapshots need a correction through the owner's account or the directory's refresh process; no account or form action was taken.
 - Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No code change was needed.
+
+## Split checkout analytics by selected plan (2026-12-19 00:50Z)
+
+- The buy funnel only emitted one `buy_submit` event and one `buy_switch_plan` event. After adding trial, monthly and annual plans, we could see that a checkout started, but not which offer it used.
+- `/buy` now emits `buy_view_<plan>` after the tracker loads and keeps the legacy `buy_submit` while adding `buy_submit_<selected plan>`. Plan-switch anchors now use `buy_switch_plan_<destination plan>`. No visitor identifier, email or other new field is sent.
+- Tests cover trial and monthly switch labels plus the plan-specific view and submit events. Full gate: 48 suites, 533 tests passed; lint, diff check and build passed. Function version `d4e2eteqapgpda7cl58d` is `$latest`.
+- Live default, monthly, annual and renewal HTML now contain the new event hooks and still select trial, monthly, annual and trial-fallback respectively. IndexNow accepted all 14 sitemap URLs at three endpoints with HTTP 200.
+- Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or account action was made.

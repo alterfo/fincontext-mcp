@@ -5,8 +5,17 @@ const { payPage } = require('../src/pay-page');
 
 describe('checkout funnel events', () => {
   test('checkout reports submit, creation and failure without sending the email', () => {
-    const html = buyPage('49000.00');
+    const html = buyPage('49000.00', '', '', {
+      monthlyPrice: '5900.00',
+      monthlyDays: 30,
+      trialPrice: '1900.00',
+      trialDays: 14,
+      selectedPlan: 'annual',
+    });
     expect(html).toContain("window.aproxTrack('buy_submit')");
+    expect(html).toContain("window.aproxTrack('buy_submit_' + planCode)");
+    expect(html).toContain("window.aproxTrack('buy_view_' + document.getElementById('plan').value)");
+    expect(html).toContain('data-track="buy_switch_plan_');
     expect(html).toContain("window.aproxTrack('buy_created')");
     expect(html).toContain("window.aproxTrack('buy_failed')");
     expect(html).not.toContain("aproxTrack(form.email.value");

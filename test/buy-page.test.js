@@ -320,8 +320,8 @@ describe('buy page', () => {
     expect(annual).not.toContain('Email для ключа');
     expect(annual).toContain('<div class="plan-options" role="group" aria-label="Выбор тарифа">');
     expect(annual).toContain('<span>Год</span><strong>49 000 ₽</strong>');
-    expect(annual).toContain('href="/buy?plan=trial" data-track="buy_switch_plan"><span>Пробный — 14 дн.</span><strong>1 900 ₽</strong></a>');
-    expect(annual).toContain('href="/buy?plan=monthly" data-track="buy_switch_plan"><span>30 дней</span><strong>5 900 ₽</strong></a>');
+    expect(annual).toContain('href="/buy?plan=trial" data-track="buy_switch_plan_trial"><span>Пробный — 14 дн.</span><strong>1 900 ₽</strong></a>');
+    expect(annual).toContain('href="/buy?plan=monthly" data-track="buy_switch_plan_monthly"><span>30 дней</span><strong>5 900 ₽</strong></a>');
     const monthly = buyPage('49000.00', 'Оплата в USDT (TRC-20).', '', {
       ...plans,
       selectedPlan: 'monthly',
@@ -331,8 +331,8 @@ describe('buy page', () => {
     expect(monthly).toContain('<span>30 дней</span><strong>5 900 ₽</strong>');
     expect(monthly).toContain('5 900 ₽ <span>в месяц</span>');
     expect(monthly).toContain('Оплата раз в 30 дней, без автосписания.');
-    expect(monthly).toContain('href="/buy?plan=trial" data-track="buy_switch_plan"><span>Пробный — 14 дн.</span><strong>1 900 ₽</strong></a>');
-    expect(monthly).toContain('href="/buy?plan=annual" data-track="buy_switch_plan"><span>Год</span><strong>49 000 ₽</strong></a>');
+    expect(monthly).toContain('href="/buy?plan=trial" data-track="buy_switch_plan_trial"><span>Пробный — 14 дн.</span><strong>1 900 ₽</strong></a>');
+    expect(monthly).toContain('href="/buy?plan=annual" data-track="buy_switch_plan_annual"><span>Год</span><strong>49 000 ₽</strong></a>');
     expect(monthly).toContain('href="/buy?plan=annual"');
     expect(monthly).toContain('id="plan" value="monthly"');
     expect(monthly).toContain("plan: document.getElementById('plan').value");

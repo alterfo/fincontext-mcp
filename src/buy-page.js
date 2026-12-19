@@ -436,7 +436,7 @@ function buyPage(price, paymentNote = '', renewal = '', plans = {}) {
           .map((choice) =>
             choice.code === selectedPlan
               ? `<div class="plan-option plan-current" aria-current="true"><span>${escapeHtml(choice.name)}</span><strong>${formatRub(choice.price)}</strong></div>`
-              : `<a class="plan-option" href="${escapeHtml(planHref(choice.code))}" data-track="buy_switch_plan"><span>${escapeHtml(choice.name)}</span><strong>${formatRub(choice.price)}</strong></a>`
+              : `<a class="plan-option" href="${escapeHtml(planHref(choice.code))}" data-track="buy_switch_plan_${choice.code}"><span>${escapeHtml(choice.name)}</span><strong>${formatRub(choice.price)}</strong></a>`
           )
           .join('')}</div>`
       : '';
@@ -524,7 +524,11 @@ ${buyProductJsonLd(price, plans)}
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     msg.textContent = '';
-    if (window.aproxTrack) window.aproxTrack('buy_submit');
+    var planCode = document.getElementById('plan').value || 'unknown';
+    if (window.aproxTrack) {
+      window.aproxTrack('buy_submit');
+      window.aproxTrack('buy_submit_' + planCode);
+    }
     btn.disabled = true;
     fetch('/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value, renewal_of: document.getElementById('renewal').value, plan: document.getElementById('plan').value }) })
       .then(function (r) { return r.json(); })
@@ -552,6 +556,7 @@ ${buyProductJsonLd(price, plans)}
 })();
 </script>
 <script src="/tracker.js"></script>
+<script>if (window.aproxTrack) window.aproxTrack('buy_view_' + document.getElementById('plan').value);</script>
 </body>
 </html>`;
 }
