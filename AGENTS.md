@@ -76,6 +76,9 @@ endpoint.
 - The name FinContext collides with the unrelated `fincontext.ai` Plaid service. Search records are
   ours only when they link `alterfo/fincontext-mcp` or the project's gateway domain; do not adopt
   their pricing, connectors, or status.
+- MCPRepository and SkillFoxx still show old pricing, gateway links, optional YooKassa and 1C/Kontur
+  claims. They are stale third-party snapshots, not product facts. Correcting them needs the owner's
+  account or a directory refresh; do not restore those claims in our README to match them.
 - Keep FAQPage JSON-LD in the visible FAQ body, not `<head>`. The metadata guard rejects
   Wildberries/Ozon there even inside a negative connector disclaimer.
 - A page that passes `article=true` to `pageMeta` emits Article JSON-LD before its FAQPage block.

@@ -1432,3 +1432,10 @@ submission.
 - Live `/privacy`, `/support`, an unknown URL and `/buy` all now serve the new links and the fresh checkout still selects `trial`. Updated tests and AGENTS to require the inherited default, not a forced monthly override.
 - Full gate: 48 suites, 533 tests passed; lint passed. Built and applied through Terraform. `$latest` is function version `d4ep36d5q4nk8q2gl527` (21:39:21Z). Resubmitted all 14 sitemap URLs to IndexNow at three endpoints, each returned HTTP 200.
 - Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No live test order or channel action was made.
+
+## Audit stale third-party listings (2026-12-19 00:45Z)
+
+- `https://mcprepository.com/alterfo/fincontext-mcp` still says `49 000 ₽/year or 5 900 ₽/30 days`, uses the old gateway links, and says Pro unlocks 1C and Kontur plus optional YooKassa. The GitHub README now has the 1 900 ₽ trial and explicitly denies those connectors. A cache-busting request returned a fresh Last-Modified header but the same old text.
+- `https://skillfoxx.ru/en/mcp/fincontext-mcp` says its description was updated on 5 October and repeats the false 1C/Kontur and YooKassa-only claims. The repository was checked on 18 December, but the description did not follow the README.
+- `/robots.txt` allows all and names the sitemap; the homepage has no robots noindex. So discovery is not blocked locally. The two stale snapshots need a correction through the owner's account or the directory's refresh process; no account or form action was taken.
+- Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order. No code change was needed.
