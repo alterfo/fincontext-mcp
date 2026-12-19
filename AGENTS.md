@@ -326,9 +326,12 @@ endpoint.
   launch can leave its card on the old annual-only price. Check and update it with
   `gh repo edit`; verify the public HTML no longer contains the old description.
 - The two founder Habr articles ([1121634](https://habr.com/ru/articles/1121634/),
-  [1121640](https://habr.com/ru/articles/1121640/)) have about 18K combined reach but still
-  describe only the annual price and optional YooKassa. They are another stale offer surface.
-  Editing them needs the owner's Habr account and explicit permission; do not post a comment.
+  [1121640](https://habr.com/ru/articles/1121640/)) were updated on 2026-12-19 with the current
+  trial/monthly/annual offer, USDT public checkout and self-hosted YooKassa. Editing them needs the
+  owner's Habr account and explicit permission; do not post a comment.
+- Habr's article editor Save button opens a confirmation dialog. No publish request is sent until
+  clicking `Опубликовать`; check the current accessibility tree for that dialog before diagnosing
+  validation failure. Opening docked Chrome DevTools shrinks the editor page viewport.
 - Third-party syndications of those posts still repeat the annual-only price (phu.lt and Hamidun
   News). They are not our controlled pages; record the mismatch, not change our offer to match it.
 - Give the GitHub repository-card Website URL `utm_source=github`. GitHub outbound links can omit
