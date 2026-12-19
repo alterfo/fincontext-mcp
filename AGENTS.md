@@ -301,6 +301,8 @@ endpoint.
 
 ## Distribution log
 
+- Read `/stats` through `terraform output -raw visits_stats_url` in `infra/`; a bare
+  `/stats?days=30` returns 403, and the JSON `events` field is a map of counts, not a list.
 - Take a `docs/DISTRIBUTION.md` heading timestamp from the `date -u` output, not from memory; a
   guessed time needed an amend twice.
 - Append a new `docs/DISTRIBUTION.md` entry at EOF with `*** End of File`, not a body bullet.
