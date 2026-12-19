@@ -304,7 +304,9 @@ endpoint.
 - Third-party syndications of those posts still repeat the annual-only price (phu.lt and Hamidun
   News). They are not our controlled pages; record the mismatch, not change our offer to match it.
 - Give the GitHub repository-card Website URL `utm_source=github`. GitHub outbound links can omit
-  the referrer, so without the parameter those landing visits appear as direct traffic.
+  the referrer, so without the parameter those landing visits appear as direct traffic. Put the
+  same source on every navigational public-site link in `README.md` and `llms-install.md`; leave
+  `/demo/mcp` endpoint examples and MCP JSON unchanged.
 - Do not mark the revenue goal blocked solely because account distribution is paused. The owner
   expects useful work to continue; his «давай делай мне деньги» was a direct resume. Call
   `update_goal` with `resume`, but do not treat that vague phrase as channel-specific permission.

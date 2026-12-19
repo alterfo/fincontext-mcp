@@ -1497,3 +1497,9 @@ submission.
 - Found `SITEMAP_LASTMOD` still set to `2026-12-18` although the plan-specific checkout hooks changed `/buy` HTML and were deployed after midnight UTC on 19 December. Updated the constant in `functions/mcp/index.js` and the assertion in `test/landing-aprox.test.js` to `2026-12-19`.
 - Gate: 48 suites / 533 tests, lint, `git diff --check` and build passed. Terraform planned only in-place updates to the mcp and sync functions. Apply succeeded; `$latest` versions are `d4ehpgsbgpng5q0beiua` and `d4e9vbf876srgk7h3apj`, both created 2026-12-19T01:20:53Z. A post-apply plan reports no changes.
 - The canonical `/sitemap.xml` now returns all 14 URLs with `<lastmod>2026-12-19</lastmod>`. A cache-busted request saw the change before the plain URL did. Resubmitted the canonical 14 URLs to all three IndexNow endpoints; each returned HTTP 200. This is a recrawl signal, not evidence of indexing or traffic.
+
+## Attribute GitHub-facing documentation links to GitHub (2026-12-19 01:24Z)
+
+- Rechecked the live `/stats?days=30` before editing: 24 uniques / 37 pageviews, sources direct 16 / 26 and habr.com 8 / 11. Ten page events on 19 December have an empty path and zero uniques; they are not new visitors. The timer invoke returned HTTP 200 with pending 1, paid 0, repaired 0, reminders 0.
+- README and `llms-install.md` page links did not identify their source when GitHub omitted the referrer. Added `utm_source=github` to every navigational public-site link in both files. Left `/demo/mcp` endpoint examples and MCP JSON unchanged. Added an assertion for every public-site page link and updated the two exact README plan-link assertions.
+- Full gate: 48 suites / 534 tests, lint and `git diff --check` passed. No product code changed, so no deploy or IndexNow submission. The next measurable signal is a `github` source in `/stats` if a reader clicks; this edit does not create traffic.

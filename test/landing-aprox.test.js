@@ -714,12 +714,25 @@ describe('installation docs', () => {
     expect(readme).toContain('Исходный план и контекст (исторический): [`docs/PLAN.md`](docs/PLAN.md).');
     expect(readme).toContain('**Pro-лицензия стоит 49 000 ₽ в год или 5 900 ₽ на 30 дней. Пробный тариф — 1 900 ₽ на 14 дней.**');
     expect(readme).toContain('**Попробовать демо без ключа:**');
-    expect(readme).toContain('[на год — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual)');
-    expect(readme).toContain('[на 30 дней — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly)');
+    expect(readme).toContain('[на год — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual&utm_source=github)');
+    expect(readme).toContain('[на 30 дней — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly&utm_source=github)');
     expect(readme).not.toContain('5 900 ₽/мес');
     expect(readme).toContain('На публичном сайте оплата в USDT (TRC-20)');
     const plan = fs.readFileSync(path.join(root, 'docs/PLAN.md'), 'utf8');
     expect(plan).toContain('> **Исторический документ.** Это исходный план, а не описание текущей реализации.');
     expect(plan).toContain('Сейчас реализованы только коннекторы Точки и МойСклад. Коннекторов к 1С и Контуру нет.');
+  });
+
+  test('public-site links in the GitHub docs identify GitHub as the source', () => {
+    for (const file of ['README.md', 'llms-install.md']) {
+      const text = fs.readFileSync(path.join(root, file), 'utf8');
+      const links = [...text.matchAll(/https:\/\/fincontext\.oleg-sidorkin\.ru\/[^\s)>"\x60]+/g)]
+        .map((match) => match[0].replace(/[.,;:]+$/, ''));
+      const pageLinks = links.filter((href) => new URL(href).pathname !== '/demo/mcp');
+      expect(pageLinks.length).toBeGreaterThan(0);
+      for (const href of pageLinks) {
+        expect(new URL(href).searchParams.get('utm_source')).toBe('github');
+      }
+    }
   });
 });

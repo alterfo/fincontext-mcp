@@ -1,7 +1,7 @@
 # FinContext MCP — install instructions for Cline
 
 FinContext MCP gives an AI agent a consolidated view of a Russian SMB's money: live cash across bank accounts, payment status, statement reconciliation and a cash-gap forecast.
-To estimate a marketplace payout cash gap without installing anything, use the free calculator: https://fincontext.oleg-sidorkin.ru/calculator.
+To estimate a marketplace payout cash gap without installing anything, use the free calculator: https://fincontext.oleg-sidorkin.ru/calculator?utm_source=github.
 
 ## Option 1 — try the demo endpoint (no setup)
 
@@ -52,8 +52,8 @@ Set the paid key as `FINCONTEXT_PRO_KEY` in the function environment, or send it
 
 ## Links
 
-- Homepage: <https://fincontext.oleg-sidorkin.ru/>
-- Buy a Pro license: [trial, 14 days — 1 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=trial) · [30 days — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly) · [annual — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual)
+- Homepage: <https://fincontext.oleg-sidorkin.ru/?utm_source=github>
+- Buy a Pro license: [trial, 14 days — 1 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=trial&utm_source=github) · [30 days — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly&utm_source=github) · [annual — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual&utm_source=github)
 - License scope: one company, one deployed FinContext MCP instance. Another company or second instance needs a separate license.
-- Support: <https://fincontext.oleg-sidorkin.ru/support> · osidorkin85@gmail.com
-- Privacy: <https://fincontext.oleg-sidorkin.ru/privacy>
+- Support: <https://fincontext.oleg-sidorkin.ru/support?utm_source=github> · osidorkin85@gmail.com
+- Privacy: <https://fincontext.oleg-sidorkin.ru/privacy?utm_source=github>

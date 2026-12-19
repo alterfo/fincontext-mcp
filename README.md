@@ -6,14 +6,14 @@
 - **Стек:** Yandex Cloud Functions + API Gateway + YDB + Lockbox; JS.
 - **Pro-лицензия стоит 49 000 ₽ в год или 5 900 ₽ на 30 дней. Пробный тариф — 1 900 ₽ на 14 дней.** Все три тарифа разовые, без автосписания. Код под Apache-2.0; `get_cash_position` и `check_payment` бесплатны, `reconcile`, `cashgap_forecast` и алерты открывает Pro-ключ. На публичном сайте оплата в USDT (TRC-20), ключ выдаётся автоматически после подтверждения; YooKassa можно включить в своём облаке.
 
-**Посчитать кассовый разрыв без установки:** <https://fincontext.oleg-sidorkin.ru/calculator>.
-**Попробовать демо без ключа:** <https://fincontext.oleg-sidorkin.ru/demo> · **Купить Pro-лицензию:** [пробный на 14 дней — 1 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=trial) · [на 30 дней — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly) · [на год — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual) · **Лендинг:** <https://fincontext.oleg-sidorkin.ru/> · **Поддержка:** <https://fincontext.oleg-sidorkin.ru/support>
+**Посчитать кассовый разрыв без установки:** <https://fincontext.oleg-sidorkin.ru/calculator?utm_source=github>.
+**Попробовать демо без ключа:** <https://fincontext.oleg-sidorkin.ru/demo?utm_source=github> · **Купить Pro-лицензию:** [пробный на 14 дней — 1 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=trial&utm_source=github) · [на 30 дней — 5 900 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=monthly&utm_source=github) · [на год — 49 000 ₽](https://fincontext.oleg-sidorkin.ru/buy?plan=annual&utm_source=github) · **Лендинг:** <https://fincontext.oleg-sidorkin.ru/?utm_source=github> · **Поддержка:** <https://fincontext.oleg-sidorkin.ru/support?utm_source=github>
 
 Сервер опубликован в официальном MCP Registry: `io.github.alterfo/fincontext-mcp` (<https://registry.modelcontextprotocol.io/v0/servers?search=fincontext-mcp>), метаданные — [`server.json`](server.json). Опубликованная запись 0.1.3 указывает на публичный `/demo/mcp` с замороженными данными. Для боевых данных — свой endpoint из Terraform.
 
 Расширение для Gemini CLI — [`gemini-extension.json`](gemini-extension.json): подключает публичное демо `/demo/mcp` без ключа (тема репозитория `gemini-cli-extension`).
 
-Установка для Cline и LLM-агентов — [`llms-install.md`](llms-install.md) (демо `/demo/mcp` или self-hosted Terraform). Короткая инструкция с готовым JSON — <https://fincontext.oleg-sidorkin.ru/connect>.
+Установка для Cline и LLM-агентов — [`llms-install.md`](llms-install.md) (демо `/demo/mcp` или self-hosted Terraform). Короткая инструкция с готовым JSON — <https://fincontext.oleg-sidorkin.ru/connect?utm_source=github>.
 Agent Skill для каталогов навыков — [`skills/fincontext-cash-control/SKILL.md`](skills/fincontext-cash-control/SKILL.md).
 
 Статьи: [Хабр: MCP-сервер](https://habr.com/ru/articles/1121634/) · [Хабр: кассовый разрыв](https://habr.com/ru/articles/1121640/) · [vc.ru](https://vc.ru/life/3330711-kak-rasschitat-kassovyy-razryv-sellera) · [dev.to](https://dev.to/amiwho/fincontext-mcp-a-self-hosted-mcp-server-for-russian-smb-cash-flow-4pn6).
@@ -22,7 +22,7 @@ Agent Skill для каталогов навыков — [`skills/fincontext-cas
 
 [![Add demo to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=fincontext-mcp&config=%7B%22url%22%3A%22https%3A%2F%2Ffincontext.oleg-sidorkin.ru%2Fdemo%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
-Политика конфиденциальности: <https://fincontext.oleg-sidorkin.ru/privacy> · Поддержка: <https://fincontext.oleg-sidorkin.ru/support>, osidorkin85@gmail.com.
+Политика конфиденциальности: <https://fincontext.oleg-sidorkin.ru/privacy?utm_source=github> · Поддержка: <https://fincontext.oleg-sidorkin.ru/support?utm_source=github>, osidorkin85@gmail.com.
 
 ## Glama
 
