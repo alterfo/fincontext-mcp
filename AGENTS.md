@@ -193,6 +193,9 @@ endpoint.
   checks every matching anchor.
 - Instrument checkout actions with `window.aproxTrack` or `data-track`; never include the buyer
   email or licence key in an event payload.
+- Validate `/t` payloads before `recordVisit`: malformed JSON, arrays and objects without a non-empty
+  `t` or `p` return 204 without writing. Treating an invalid body as `{}` stored empty page events
+  that inflated pageviews; `parseVisitPayload` guards this and has a regression test.
 - Keep the plan-specific checkout hooks: `buy_view_<plan>` and `buy_submit_<plan>` alongside the
   legacy `buy_submit`, and `buy_switch_plan_<destination>` on plan links. The `/t` endpoint accepts
   these names; the 40-character event limit keeps every current plan suffix.

@@ -1,7 +1,7 @@
 'use strict';
 
 const { handler } = require('../functions/mcp/index');
-const { normalizeVisit, summarize, visitorId, ydbRequest } = require('../src/visits');
+const { parseVisitPayload, normalizeVisit, summarize, visitorId, ydbRequest } = require('../src/visits');
 
 const ROWS = [
   { day: '2026-12-17', visitor: 'v1', event: 'page', source: 'habr', path: '/' },
@@ -39,6 +39,24 @@ describe('visit counter', () => {
     expect(visitorId('ok-id-12345')).toBe('ok-id-12345');
     expect(visitorId('<script>')).toBe('');
     expect(visitorId('short')).toBe('');
+  });
+
+  test('parseVisitPayload rejects malformed, empty and non-event beacons', () => {
+    expect(parseVisitPayload('{not json')).toBeNull();
+    expect(parseVisitPayload('')).toBeNull();
+    expect(parseVisitPayload('{}')).toBeNull();
+    expect(parseVisitPayload('[]')).toBeNull();
+    expect(parseVisitPayload('null')).toBeNull();
+    expect(parseVisitPayload(JSON.stringify({ v: 'abc-DEF_12345', s: 'x' }))).toBeNull();
+    expect(parseVisitPayload(JSON.stringify({ t: 'page', p: '/', v: 'abc-DEF_12345' }))).toEqual({
+      t: 'page',
+      p: '/',
+      v: 'abc-DEF_12345',
+    });
+    expect(parseVisitPayload(JSON.stringify({ t: 'buy_submit', v: 'abc-DEF_12345' }))).toEqual({
+      t: 'buy_submit',
+      v: 'abc-DEF_12345',
+    });
   });
 
   test('summarize counts pageviews, uniques and events', () => {

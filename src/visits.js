@@ -57,6 +57,18 @@ function visitorId(value) {
   return /^[A-Za-z0-9_-]{8,64}$/.test(v) ? v : '';
 }
 
+function parseVisitPayload(raw) {
+  let input;
+  try {
+    input = JSON.parse(raw || '');
+  } catch (_err) {
+    return null;
+  }
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
+  if (!clean(input.t, 40) && !clean(input.p, 200)) return null;
+  return input;
+}
+
 function normalizeVisit(input, now = new Date()) {
   const day = now.toISOString().slice(0, 10);
   return {
@@ -211,6 +223,7 @@ function summarize(rows, range = {}) {
 
 module.exports = {
   visitsConfig,
+  parseVisitPayload,
   normalizeVisit,
   visitorId,
   recordVisit,

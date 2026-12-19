@@ -15,7 +15,7 @@ const {
   renewalRemindersDue,
   sendRenewalReminder,
 } = require('../../src/license-email');
-const { visitsConfig, recordVisit, scanVisits, summarize, dayRange } = require('../../src/visits');
+const { visitsConfig, parseVisitPayload, recordVisit, scanVisits, summarize, dayRange } = require('../../src/visits');
 const {
   billingConfig,
   isBillingConfigured,
@@ -524,13 +524,8 @@ function tokenMatches(given, expected) {
 }
 
 async function handleTrack(event) {
-  let payload = {};
-  try {
-    const raw = decodeBody(event);
-    payload = raw ? JSON.parse(raw) : {};
-  } catch (_err) {
-    payload = {};
-  }
+  const payload = parseVisitPayload(decodeBody(event));
+  if (!payload) return response(204, null, CORS_HEADERS);
   try {
     const outcome = await recordVisit(payload);
     if (outcome.stored) {
