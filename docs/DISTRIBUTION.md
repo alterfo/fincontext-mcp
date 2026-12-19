@@ -1537,3 +1537,9 @@ submission.
 - After the early-CTA deploy changed `/cashgap` and its modified date, submitted only that canonical URL to `api.indexnow.org`, `www.bing.com` and `yandex.com`; all three returned HTTP 200. Acceptance is not indexing.
 - A safe-field event scan found one `habr.com` visitor on 18 December: `calculator_submit` and `calculator_result` at 08:12:20Z, `cta_buy_calculator_result` at 08:12:38Z, then `cta_demo_buy` at 08:12:57Z. This is a real calculator → buy → demo path, but it predates the plan-specific `buy_view_*` instrumentation. One path does not justify checkout copy changes or restoring a card-payment promise.
 - `/stats` remains 25 uniques / 41 pageviews with no new CTA event yet. Do not attribute reach or conversion lift to the earlier link until another `/cashgap` visitor interacts with it.
+
+## Verify the moved cash-gap calculator CTA in the live browser (2026-12-19 01:38Z)
+
+- Headless Chrome at 390x844 loaded `/cashgap?v=cta278` and intercepted the exact `/t` URL with an empty 204, so no visit row was written. The page beacon carried `p=/cashgap`.
+- Clicking the new top link emitted exactly one `cta_calculator_cashgap` with `p=/cashgap`, then navigated to `/calculator` and emitted its page beacon. No duplicate CTA event or browser error was observed.
+- `/stats` remained 25 uniques / 41 pageviews and the event list did not change. The link and its tracking work; conversion lift still requires an external visitor.
