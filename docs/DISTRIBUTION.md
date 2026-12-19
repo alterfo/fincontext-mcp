@@ -1531,3 +1531,9 @@ submission.
 - Gate: 48 suites / 536 tests, lint, diff check and build passed. Terraform updated both functions. `$latest` versions are `d4em1g6366r62c9aqiba` and `d4em6p7tpsff280dfe38`, both ACTIVE and created 2026-12-19T01:34:46Z.
 - The canonical `/cashgap` page serves the early link before `<h2>Что такое кассовый разрыв</h2>` and the 2026-12-19 modified date. Measure `cta_calculator_cashgap` events and `/calculator` visits per `/cashgap` pageview after the next visitors; one prior pageview cannot prove lift.
 - A headless Chrome check at 390x844 with `/t` blocked found one calculator link, fully visible at y=336–380px. Document width was 390px with no horizontal overflow.
+
+## Resubmit the edited cash-gap URL and inspect the prior funnel (2026-12-19 01:37Z)
+
+- After the early-CTA deploy changed `/cashgap` and its modified date, submitted only that canonical URL to `api.indexnow.org`, `www.bing.com` and `yandex.com`; all three returned HTTP 200. Acceptance is not indexing.
+- A safe-field event scan found one `habr.com` visitor on 18 December: `calculator_submit` and `calculator_result` at 08:12:20Z, `cta_buy_calculator_result` at 08:12:38Z, then `cta_demo_buy` at 08:12:57Z. This is a real calculator → buy → demo path, but it predates the plan-specific `buy_view_*` instrumentation. One path does not justify checkout copy changes or restoring a card-payment promise.
+- `/stats` remains 25 uniques / 41 pageviews with no new CTA event yet. Do not attribute reach or conversion lift to the earlier link until another `/cashgap` visitor interacts with it.
