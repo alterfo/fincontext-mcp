@@ -306,7 +306,9 @@ endpoint.
 - Give the GitHub repository-card Website URL `utm_source=github`. GitHub outbound links can omit
   the referrer, so without the parameter those landing visits appear as direct traffic. Put the
   same source on every navigational public-site link in `README.md` and `llms-install.md`; leave
-  `/demo/mcp` endpoint examples and MCP JSON unchanged.
+  `/demo/mcp` endpoint examples and MCP JSON unchanged. In a link-coverage assertion, stop the URL
+  match at backticks too: an inline-code `/demo/mcp` example otherwise includes a trailing backtick
+  and fails the page-link check.
 - Do not mark the revenue goal blocked solely because account distribution is paused. The owner
   expects useful work to continue; his «давай делай мне деньги» was a direct resume. Call
   `update_goal` with `resume`, but do not treat that vague phrase as channel-specific permission.
