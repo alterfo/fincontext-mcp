@@ -307,6 +307,9 @@ endpoint.
 - Before editing or committing after a wait, re-read `git log -1`, `git status` and the active
   scheduled-session projection. A scheduled session can resume mid-cycle and commit: `c7e380a`
   appeared after the last observed head without a new main-session turn.
+- Never schedule a recurring FinContext cycle with target `new`: each occurrence creates a new DSH
+  session. The 15-minute schedule on 2026-12-19 produced a session per run until the owner objected.
+  Use a fixed target session or `new_once`, and pause the schedule when the owner objects.
 - Read `/stats` through `terraform output -raw visits_stats_url` in `infra/`; a bare
   `/stats?days=30` returns 403, and the JSON `events` field is a map of counts, not a list.
 - Take a `docs/DISTRIBUTION.md` heading timestamp from the `date -u` output, not from memory; a
