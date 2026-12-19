@@ -205,6 +205,9 @@ endpoint.
 - Headless-browser checks on the live site execute `/tracker.js` and add visit rows. Block it in
   CDP. If not blocked, delete only the distinct visitor groups matching the run's time window and
   path/event shape, re-read stats, and never present those rows as external visits.
+- IndexNow HTTP 200 is acceptance, not indexing. When search `site:` queries find no own pages,
+  check robots/sitemap/crawler responses and resubmit the sitemap, but do not attribute reach to
+  offer edits. Measure indexed pages and attributable `/stats` sources after several days.
 - For a 390px layout check, use CDP `Emulation.setDeviceMetricsOverride` and require
   `document.documentElement.scrollWidth === document.documentElement.clientWidth` and
   `clientWidth === 390`. Mobile emulation can expand `innerWidth` to an overflowing layout width,
