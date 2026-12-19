@@ -1,0 +1,29 @@
+aws_region    = "us-east-1"
+function_name = "fincontext-mcp"
+stage_name    = "prod"
+
+mcp_zip_path  = "../build/mcp.zip"
+sync_zip_path = "../build/sync.zip"
+
+sync_cron       = "0 */1 * * ? *"
+report_currency = "RUB"
+
+tochka_base_url   = "https://enter.tochka.com/sandbox/v2"
+moysklad_base_url = ""
+
+tochka_token   = ""
+moysklad_token = ""
+
+# visits_token = "long-random-string"
+
+# lead_notify_from = "noreply@yourdomain.ru"
+# lead_notify_to   = "you@example.com"
+
+# license_private_key   = "-----BEGIN PRIVATE KEY----- ..."
+# yookassa_shop_id      = ""
+# yookassa_secret_key   = ""
+# crypto_usdt_address   = "T..."
+# crypto_trongrid_api_key = ""
+# pro_key               = "eyJ..."
+
+# public_base_url = "https://mcp.example.com"

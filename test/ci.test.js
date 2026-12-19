@@ -39,4 +39,9 @@ describe('CI workflow', () => {
     expect(body).toMatch(/terraform fmt/);
     expect(body).toMatch(/terraform validate/);
   });
+
+  test('validates the AWS root module alongside the default module', () => {
+    expect(body).toMatch(/terraform -chdir=aws init -backend=false/);
+    expect(body).toMatch(/terraform -chdir=aws validate/);
+  });
 });

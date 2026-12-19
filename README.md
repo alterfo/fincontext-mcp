@@ -37,6 +37,8 @@ Agent Skill для каталогов навыков — [`skills/fincontext-cas
 
 Сервер разворачивается клиентом в своём Yandex Cloud модулем Terraform из [`infra/`](infra). Что хранится, что никогда не покидает облако клиента, инструкции по подключению MCP-клиента и least-privilege сервис-аккаунт — в [`docs/DEPLOY.md`](docs/DEPLOY.md). Все переменные окружения, токены и пошаговый деплой собраны в [`docs/SETUP.md`](docs/SETUP.md).
 
+Есть альтернативный Terraform-модуль для AWS: [`infra/aws`](infra/aws). Его состав, ограничения и порядок развёртывания — в [`docs/DEPLOY-AWS.md`](docs/DEPLOY-AWS.md).
+
 ## Демо
 
 Страница `GET /demo` открывает демо в браузере. Четыре инструмента (`get_cash_position`, `check_payment`, `reconcile`, `cashgap_forecast`) вызываются на замороженной фикстуре `src/demo-data.json` (эндпоинт `POST /demo`), реальные токены не нужны. Ответы помечены `demo: true` и предупреждением `DEMO: frozen sample data, not a real company.`.

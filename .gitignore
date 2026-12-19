@@ -10,6 +10,7 @@ coverage/
 *.tfstate
 *.tfstate.*
 infra/terraform.tfvars
+infra/aws/terraform.tfvars
 *.pem
 infra/crypto-wallet.key
 infra/tfplan

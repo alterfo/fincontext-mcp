@@ -5,6 +5,10 @@ own Yandex Cloud folder with the Terraform module in [`infra/`](../infra). The
 developer never runs the server, never holds your credentials, and never sees a
 bank or accounting token.
 
+The [`infra/aws`](../infra/aws) module is an AWS alternative to this Yandex
+Cloud module. See [`DEPLOY-AWS.md`](DEPLOY-AWS.md) for its resource map, setup
+steps and limits. This guide covers the reference Yandex Cloud deployment.
+
 ## What the module creates
 
 | Resource | Purpose |

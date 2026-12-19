@@ -31,3 +31,19 @@ terraform plan -var 'cloud_id=...' -var 'folder_id=...'
 
 Package the functions into `build/mcp.zip` and `build/sync.zip` before `apply`
 (see the deploy doc). The zips are git-ignored build artifacts.
+
+## AWS root module
+
+[`aws/`](aws/) is a separate Terraform root module for AWS. It runs the same
+function archives on Lambda behind API Gateway REST and uses DynamoDB tables,
+EventBridge schedules, and an IAM user for the handler's SigV4 calls.
+
+```bash
+cd infra/aws
+cp terraform.tfvars.example terraform.tfvars
+terraform init
+terraform validate
+```
+
+See [`../docs/DEPLOY-AWS.md`](../docs/DEPLOY-AWS.md) for the resource map,
+configuration, and verification status.
