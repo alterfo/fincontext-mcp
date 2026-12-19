@@ -12,8 +12,8 @@ const { promptsPage } = require('./prompts-page');
 const FEED_HUB_URL = 'https://pubsubhubbub.appspot.com/';
 
 const FEED_ARTICLES = [
-  { path: '/about', render: aboutPage, published: '2026-12-18' },
-  { path: '/prompts', render: promptsPage, published: '2026-12-18' },
+  { path: '/about', render: aboutPage, published: '2026-12-18', modified: '2026-12-19' },
+  { path: '/prompts', render: promptsPage, published: '2026-12-18', modified: '2026-12-19' },
   { path: '/reconcile', render: reconcilePage, published: '2026-12-18', modified: '2026-12-19' },
   { path: '/connect', render: connectPage, published: '2026-12-18', modified: '2026-12-18' },
   { path: '/tochka', render: tochkaPage, published: '2026-12-18', modified: '2026-12-18' },

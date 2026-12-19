@@ -47,7 +47,7 @@ function aboutPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 3
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-${pageMeta(description, '/about', title, true)}
+${pageMeta(description, '/about', title, { datePublished: '2026-12-18', dateModified: '2026-12-19' })}
 <style>${PAGE_CSS}
   main { max-width: 760px; }
   article h2 { margin-top: 30px; }
@@ -65,7 +65,7 @@ ${pageMeta(description, '/about', title, true)}
 <p>Проект развивает GitHub-аккаунт <a href="https://github.com/alterfo">alterfo</a>. Код открыт под Apache-2.0, публичный сайт — этот домен.</p>
 
 <h2>Только Точка и МойСклад</h2>
-<p>Сейчас реализованы два read-only коннектора: Точка и МойСклад. Коннекторов к 1С, Контуру, Wildberries и Ozon API нет.</p>
+<p>Сейчас реализованы два read-only коннектора: <a href="/tochka" data-track="cta_tochka_about">Точка</a> и <a href="/moysklad" data-track="cta_moysklad_about">МойСклад</a>. Коннекторов к 1С, Контуру, Wildberries и Ozon API нет.</p>
 <p>Без лицензии доступны <code>get_cash_position</code> и <code>check_payment</code>. Pro-ключ открывает <code>reconcile</code> и <code>cashgap_forecast</code>, включая алерты в ответе прогноза. ${escapeHtml(proOfferText(price, monthlyPrice, monthlyDays, trialPrice, trialDays))}.</p>
 
 <h2>FinContext.ai — не этот проект</h2>

@@ -52,6 +52,8 @@ describe('AI agent prompt library', () => {
     expect(res.body).toContain('href="/demo" data-track="cta_demo_prompts"');
     expect(res.body).toContain('href="/connect" data-track="cta_connect_prompts"');
     expect(res.body).toContain('href="/calculator" data-track="cta_calculator_prompts"');
+    expect(res.body).toContain('href="/tochka" data-track="cta_tochka_prompts"');
+    expect(res.body).toContain('href="/moysklad" data-track="cta_moysklad_prompts"');
     expect(res.body).toContain('href="/buy?plan=annual" data-track="cta_buy_prompts"');
     expect(res.body).toContain('href="/buy?plan=monthly" data-track="cta_buy_monthly_prompts"');
     expect(res.body).toContain('href="/support" data-track="cta_support_prompts"');

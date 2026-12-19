@@ -59,7 +59,7 @@ ${group.prompts
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-${pageMeta(description, '/prompts', title, true)}
+${pageMeta(description, '/prompts', title, { datePublished: '2026-12-18', dateModified: '2026-12-19' })}
 <style>${PAGE_CSS}
   main { max-width: 760px; }
   article h2 { margin-top: 30px; }
@@ -78,7 +78,7 @@ ${pageMeta(description, '/prompts', title, true)}
 <h1>Что спросить у AI-агента о финансах</h1>
 <p class="lead">10 готовых вопросов для агента с FinContext MCP. Подставьте свои суммы, даты и названия контрагентов.</p>
 <p id="msg" class="msg" role="status"></p>
-<p>Промпт сам по себе не даёт доступа к данным. Нужен подключённый MCP-сервер и доступ к Точке и МойСклад. Агент может выбрать один из четырёх инструментов и показать его ответ.</p>
+<p>Промпт сам по себе не даёт доступа к данным. Нужен подключённый MCP-сервер и доступ к данным <a href="/tochka" data-track="cta_tochka_prompts">Точки</a> и <a href="/moysklad" data-track="cta_moysklad_prompts">МойСклад</a>. Агент может выбрать один из четырёх инструментов и показать его ответ.</p>
 ${groups}
 <h2>Проверить без ключа</h2>
 <p>В <a href="/demo" data-track="cta_demo_prompts">демо</a> все четыре инструмента работают на замороженных данных вымышленной компании. Инструкция по подключению — в <a href="/connect" data-track="cta_connect_prompts">гайде для Cline</a>. Быстрый расчёт кассового разрыва без агента есть в <a href="/calculator" data-track="cta_calculator_prompts">калькуляторе</a>.</p>
