@@ -356,8 +356,8 @@ function decodeBody(event) {
 function pathOf(event) {
   const raw =
     (event &&
-      (event.path ||
-        event.url ||
+      (event.url ||
+        event.path ||
         (event.requestContext && (event.requestContext.path || event.requestContext.resourcePath)))) ||
     '/';
   const q = raw.indexOf('?');
@@ -371,7 +371,7 @@ function publicBaseUrl() {
 }
 
 function legacyHostRedirect(event, method, path) {
-  if (method !== 'GET' || path === '/mcp' || path === '/demo/mcp') return null;
+  if (method !== 'GET' || path === '/mcp') return null;
   const headers = (event && event.headers) || {};
   const domainName = event && event.requestContext && event.requestContext.domainName;
   const host = String(headers.host || headers.Host || domainName || '')
@@ -389,10 +389,11 @@ function legacyHostRedirect(event, method, path) {
     }
   }
   const query = params.toString();
+  const target = path === '/demo/mcp' ? '/demo' : path;
   return {
     statusCode: 301,
     headers: {
-      Location: `${publicBaseUrl()}${path}${query ? `?${query}` : ''}`,
+      Location: `${publicBaseUrl()}${target}${query ? `?${query}` : ''}`,
       'Cache-Control': 'public, max-age=3600',
     },
     body: '',

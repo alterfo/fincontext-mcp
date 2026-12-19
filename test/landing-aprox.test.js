@@ -145,8 +145,14 @@ describe('aprox landing', () => {
     });
     expect(canonical.statusCode).toBe(200);
 
-    const api = await handler({ httpMethod: 'GET', path: '/demo/mcp', headers: { host: legacyHost } });
-    expect(api.statusCode).not.toBe(301);
+    const api = await handler({
+      httpMethod: 'GET',
+      url: '/demo/mcp',
+      path: '/{url+}',
+      headers: { host: legacyHost },
+    });
+    expect(api.statusCode).toBe(301);
+    expect(api.headers.Location).toBe('https://fincontext.oleg-sidorkin.ru/demo');
     const rpc = await handler({
       httpMethod: 'POST',
       path: '/demo/mcp',
@@ -154,6 +160,14 @@ describe('aprox landing', () => {
       body: '{"jsonrpc":"2.0","id":1,"method":"tools/list"}',
     });
     expect(rpc.statusCode).toBe(200);
+    const rpcViaGateway = await handler({
+      httpMethod: 'POST',
+      url: '/demo/mcp',
+      path: '/{url+}',
+      headers: { host: legacyHost },
+      body: '{"jsonrpc":"2.0","id":1,"method":"tools/list"}',
+    });
+    expect(rpcViaGateway.statusCode).toBe(200);
   });
 
   test('homepage FAQ schema matches the visible buyer answers', async () => {

@@ -109,9 +109,10 @@ the API Gateway. The default `*.apigw.yandexcloud.net` hostname remains availabl
 
 After cutover the handler answers GET requests received on the legacy
 `*.apigw.yandexcloud.net` host with a 301 to the configured `public_base_url`.
-The path and query string are preserved. `/mcp` and `/demo/mcp` are excluded,
-and POST requests are never redirected. This consolidates links from existing
-articles and keeps MCP clients on the legacy transport unchanged.
+The path and query string are preserved; the actual request URL takes priority
+over the OpenAPI route template. `/mcp` stays excluded, the `/demo/mcp` GET link
+goes to `/demo`, and POST requests are never redirected. This consolidates links
+from existing articles and keeps MCP clients on the legacy transport unchanged.
 
 ## First-party visit counter
 
