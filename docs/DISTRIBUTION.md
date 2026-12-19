@@ -1556,3 +1556,9 @@ submission.
 - After the `/cashgap` content change, `/feed.xml` still reported 18 December because `lastBuildDate` used the first article's publication date. Added the five Article-marked feed resources' `modified` dates and now derive the channel date from the latest `modified || published`. The cash-gap item's `pubDate` remains 17 December, preserving its history and GUID.
 - Gate: 48 suites / 536 tests, lint, diff check and build passed. Terraform updated both functions. `$latest` versions are `d4e45ttshqihamdpvq7l` and `d4ep8rgca3g5s0584170`, both ACTIVE and created 2026-12-19T01:42:28Z. A post-apply plan reports no changes.
 - The canonical feed serves `<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>` and the unchanged cash-gap `<pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>`. One WebSub publish returned HTTP 204; acceptance is not proof of a fetch or indexing. No URL changed, so no IndexNow submission was made.
+
+## Verify the cash-gap → calculator → trial checkout path (2026-12-19 01:47Z)
+
+- Headless Chrome at 390x844, with the exact `/t` URL intercepted and answered 204, clicked the new top calculator link, used «Посчитать пример», then followed the trial result CTA. The result had one trial link to `/buy?plan=trial`, plus explicit monthly and annual links. The browser landed on `/buy?plan=trial`; no order form was submitted.
+- Beacons in order: `page /cashgap`, `cta_calculator_cashgap`, `page /calculator`, `calculator_result`, `calculator_example`, `cta_buy_trial_calculator_result`, `page /buy`, `buy_view_trial`. No duplicate CTA event or browser error occurred; `/stats` remained 25 uniques / 41 pageviews.
+- This proves the intended path and its measurement work end to end. It does not prove external conversion or revenue; the next signal is a new external `cta_calculator_cashgap` event.
