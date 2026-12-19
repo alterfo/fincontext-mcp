@@ -332,7 +332,12 @@ endpoint.
   `fincontext.oleg-sidorkin.ru` links; the pre-migration text still had the raw gateway hostname.
 - Habr's article editor Save button opens a confirmation dialog. No publish request is sent until
   clicking `Опубликовать`; check the current accessibility tree for that dialog before diagnosing
-  validation failure. Opening docked Chrome DevTools shrinks the editor page viewport.
+  validation failure. To rewrite the body, decode the textarea value, replace the full text with
+  `setValue`, type one temporary character then Backspace, and compare the decoded textarea before
+  saving. Opening docked Chrome DevTools shrinks the editor page viewport.
+- After a Habr save returns to the article, its public HTML can briefly serve the previous text.
+  Reload the owner browser and re-fetch the canonical URL after a few seconds before concluding the
+  edit failed or saving again.
 - Third-party syndications of those posts still repeat the annual-only price (phu.lt and Hamidun
   News). They are not our controlled pages; record the mismatch, not change our offer to match it.
 - Give the GitHub repository-card Website URL `utm_source=github`. GitHub outbound links can omit
