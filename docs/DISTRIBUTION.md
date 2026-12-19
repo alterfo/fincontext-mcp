@@ -1466,3 +1466,9 @@ submission.
 
 - The repository card's Website link opened the landing without a source parameter, so its visits were indistinguishable from direct traffic. Verified that the self-hosted tracker reads `utm_source` and stores it in sessionStorage.
 - Set the GitHub homepage to `https://fincontext.oleg-sidorkin.ru/?utm_source=github`. The API confirms the value and the tracked landing URL returns HTTP 200. README links already pass the `github.com` referrer; this covers the no-referrer repository-card link. No code deployment or IndexNow submission was needed.
+
+## Verify the plan-specific checkout events in the live browser (2026-12-19 00:57Z)
+
+- Ran headless Chrome at 390x844 against `/buy?v=262`. Intercepted only `POST /t` with an empty 204 response, so the test could inspect beacon payloads without adding visits. Did not submit an order: the page's `fetch` was replaced with a stub returning an error before clicking the submit button.
+- The default trial view emitted `page` and `buy_view_trial`. A test submit emitted `buy_submit` and `buy_submit_trial`; the stubbed failure emitted `buy_failed`. Navigating to `/buy?plan=monthly&v=262` emitted `page` and `buy_view_monthly`. The switch links carried `buy_switch_plan_trial` and `buy_switch_plan_annual`. No browser exceptions occurred.
+- A first probe used the CDP URL pattern `/t*`, which also matched `/tracker.js`: the tracker never loaded and the missing events looked like a product failure. After narrowing the pattern to exact `/t`, the real events fired. Traffic stayed at 24 uniques / 27 pageviews, and no order request was sent.

@@ -195,6 +195,9 @@ endpoint.
 - Keep the plan-specific checkout hooks: `buy_view_<plan>` and `buy_submit_<plan>` alongside the
   legacy `buy_submit`, and `buy_switch_plan_<destination>` on plan links. The `/t` endpoint accepts
   these names; the 40-character event limit keeps every current plan suffix.
+- When intercepting tracker beacons with CDP Fetch, use the exact `/t` URL pattern. `/t*` also
+  matches `/tracker.js`, so the tracker never loads and its events look missing. Verify the
+  `page` event and expected `buy_view_<plan>` arrive before judging a checkout script.
 - When inspecting visit rows, project to `ts`, `event`, `path`, `source`, and `referrer` only.
   Never print the `visitor` hash or the row `id`.
 - Keep the order-specific `/license?order=` link visible and copyable on `/pay`; the live
