@@ -325,10 +325,11 @@ states that they are not a bank balance.
 ## MCP Registry listing
 
 `server.json` at the repo root describes the frozen demo endpoint (`PUBLIC_BASE_URL/demo/mcp`) for
-the official MCP Registry under the name `io.github.alterfo/fincontext-mcp`. Version 0.1.2,
-matching `SERVER_INFO.version` and the package version, replaced the stale 0.1.1 record that named
-the empty public `/mcp` on the raw API Gateway. The live registry points `websiteUrl` at the
-product site and its remote at `/demo/mcp`, with `isLatest` true. The `v0.1.2` tag runs
+the official MCP Registry under the name `io.github.alterfo/fincontext-mcp`. Version 0.1.3,
+matching `SERVER_INFO.version` and the package version, names the 14-day Pro trial in its public
+description. Version 0.1.2 replaced the stale 0.1.1 record that named the empty public `/mcp` on
+the raw API Gateway. The live registry points `websiteUrl` at the product site and its remote at
+`/demo/mcp`, with `isLatest` true. The `v0.1.3` tag runs
 `.github/workflows/publish-mcp.yml`: it installs the pinned `mcp-publisher`, authenticates through
 GitHub OIDC, validates the manifest and publishes with `--skip-existing`. An expired local
 `mcp-publisher` token is not a blocker; no device login is needed. To publish changed metadata,

@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.alterfo/fincontext-mcp",
-  "description": "Self-hosted MCP for Russian SMB cash control; the public remote is a frozen demo, not company data.",
+  "description": "Self-hosted MCP for Russian SMB cash control; public frozen demo; 14-day Pro trial — 1 900 ₽.",
   "repository": {
     "url": "https://github.com/alterfo/fincontext-mcp",
     "source": "github",
     "id": "1320054680"
   },
-  "version": "0.1.2",
+  "version": "0.1.3",
   "websiteUrl": "https://fincontext.oleg-sidorkin.ru/",
   "remotes": [
     {

@@ -14,13 +14,16 @@ describe('MCP registry manifest', () => {
     expect(new URL(manifest.remotes[0].url).pathname).toBe('/demo/mcp');
     expect(new URL(manifest.remotes[0].url).pathname).not.toBe('/mcp');
     expect(manifest.description).toContain('frozen demo');
+    expect(manifest.description).toContain('14-day Pro trial');
+    expect(manifest.description).toContain('1 900 ₽');
+    expect(manifest.description.length).toBeLessThanOrEqual(100);
   });
 
-  test('README describes the published 0.1.2 record as the frozen demo endpoint', () => {
+  test('README describes the published 0.1.3 record as the frozen demo endpoint', () => {
     const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-    expect(readme).toContain('Опубликованная запись 0.1.2 указывает на публичный `/demo/mcp` с замороженными данными');
+    expect(readme).toContain('Опубликованная запись 0.1.3 указывает на публичный `/demo/mcp` с замороженными данными');
     expect(readme).not.toContain('Опубликованная запись 0.1.1 ещё указывает');
-    expect(readme).toContain('[v0.1.2](https://github.com/alterfo/fincontext-mcp/tree/v0.1.2)');
+    expect(readme).toContain('[v0.1.3](https://github.com/alterfo/fincontext-mcp/tree/v0.1.3)');
     expect(readme).not.toContain('Релиз [v0.1.1]');
   });
 

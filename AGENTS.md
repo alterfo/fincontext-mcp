@@ -404,6 +404,9 @@ endpoint.
 
 ## MCP Registry metadata
 
+- A public plan change also reaches the Official Registry record. Update `server.json`'s one-line
+  description (100-character limit) to name the entry trial price while keeping `frozen demo` and
+  the `/demo/mcp` remote. Assert the price and limit in `test/registry-manifest.test.js`.
 - Official Registry search returns every active version. Pick the record whose
   `_meta["io.modelcontextprotocol.registry/official"].isLatest` is true; the first matching
   name can be an older active release. A valid local `server.json` does not prove the registry
