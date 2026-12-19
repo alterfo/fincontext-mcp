@@ -167,6 +167,9 @@ endpoint.
 - When a new public-page link is added, bump an anchor-count assertion only if that link matches the
   assertion's regex. The `/connect` funnel regex counts `/buy`, `/demo` and `/support` only, so the
   new tracked `/prompts` link correctly left its count at 4; changing it to 5 failed the suite.
+- In live link-audit scripts, decode `&amp;` in extracted hrefs before fetching them. Raw escaped
+  `/demo?from=buy&amp;plan=trial` returned HTTP 400, while the browser-parsed
+  `/demo?from=buy&plan=trial` returned HTTP 200. Do not report escaped regex text as a broken link.
 
 ## Support
 
