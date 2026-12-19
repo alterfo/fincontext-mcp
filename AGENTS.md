@@ -304,6 +304,9 @@ endpoint.
 - After several growth rounds bring no new visitor or order, stop shipping micro-tweaks. State one
   channel or offer decision and its next action; another hypothesis is not a decision. The owner
   called out twenty hypothesis-only rounds on 2026-12-19.
+- Before editing or committing after a wait, re-read `git log -1`, `git status` and the active
+  scheduled-session projection. A scheduled session can resume mid-cycle and commit: `c7e380a`
+  appeared after the last observed head without a new main-session turn.
 - Read `/stats` through `terraform output -raw visits_stats_url` in `infra/`; a bare
   `/stats?days=30` returns 403, and the JSON `events` field is a map of counts, not a list.
 - Take a `docs/DISTRIBUTION.md` heading timestamp from the `date -u` output, not from memory; a
