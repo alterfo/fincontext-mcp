@@ -301,6 +301,9 @@ endpoint.
 
 ## Distribution log
 
+- After several growth rounds bring no new visitor or order, stop shipping micro-tweaks. State one
+  channel or offer decision and its next action; another hypothesis is not a decision. The owner
+  called out twenty hypothesis-only rounds on 2026-12-19.
 - Read `/stats` through `terraform output -raw visits_stats_url` in `infra/`; a bare
   `/stats?days=30` returns 403, and the JSON `events` field is a map of counts, not a list.
 - Take a `docs/DISTRIBUTION.md` heading timestamp from the `date -u` output, not from memory; a
@@ -377,8 +380,11 @@ endpoint.
   set `HTTPS_PROXY=socks5h://127.0.0.1:3333` for `terraform init` and `npm test`, but not for
   `terraform plan` or `apply`: the Yandex provider's gRPC fails through the SOCKS proxy with
   `endpointsResolver ... unexpected EOF`. Without the proxy the optional terraform validate test
-  fails at init; targeted runs of `test/infra.test.js` need the proxy too. Run `terraform fmt` on an edited
-  `infra/terraform.tfvars`; the gate's `fmt -check` includes it.
+  fails at init; targeted runs of `test/infra.test.js` need the proxy too. If `registry.terraform.io`
+  answers 404 with `x-amzn-waf-reason: geo`, point a temporary `TF_CLI_CONFIG_FILE` at a
+  `filesystem_mirror` over `infra/.terraform/providers`; init then uses the existing cache without
+  editing `versions.tf`. Run `terraform fmt` on an edited `infra/terraform.tfvars`; the gate's
+  `fmt -check` includes it.
 - For read-only order or visit scans, map the tfvars value `yc_static_key_secret` to
   `YC_STATIC_KEY_SECRET`; do not invent `YC_STATIC_ACCESS_KEY`. Check exact tfvars key names first:
   a wrong mapping authenticates as a garbage signature and YDB returns 403 `signature is invalid`.
@@ -447,6 +453,10 @@ endpoint.
   `HEAD` needs both a handler mapping and an explicit `head` operation: the function-only deploy
   still returned 405 until 38 public `head` operations were declared. Keep order, payment, metrics
   and ticket routes out of the allowlist and assert both their 405 and the operation count.
+- Yandex API Gateway v0.1 sets `event.path` to the OpenAPI route template (`/{url+}` for the
+  catch-all) and `event.url` to the actual request path. Prefer `event.url` and reproduce that
+  two-field event shape in catch-all tests; using `event.path` redirected legacy `/demo/mcp` to
+  the literal `/{url+}` and a 404.
 
 ## MCP Registry metadata
 
