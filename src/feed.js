@@ -9,6 +9,8 @@ const { moyskladPage } = require('./moysklad-page');
 const { aboutPage } = require('./about-page');
 const { promptsPage } = require('./prompts-page');
 
+const FEED_HUB_URL = 'https://pubsubhubbub.appspot.com/';
+
 const FEED_ARTICLES = [
   { path: '/about', render: aboutPage, published: '2026-12-18' },
   { path: '/prompts', render: promptsPage, published: '2026-12-18' },
@@ -55,6 +57,7 @@ function feedXml() {
 <title>FinContext MCP — руководства</title>
 <link>${escapeXml(`${base}/`)}</link>
 <atom:link href="${escapeXml(`${base}/feed.xml`)}" rel="self" type="application/rss+xml" />
+<atom:link href="${FEED_HUB_URL}" rel="hub" />
 <description>Руководства FinContext MCP: кассовый разрыв, сверка выписки и подключение к Точке и МойСклад.</description>
 <language>ru-RU</language>
 <lastBuildDate>${lastBuildDate}</lastBuildDate>

@@ -31,6 +31,7 @@ describe('guide RSS feed', () => {
     expect(res.body.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n')).toBe(true);
     expect(res.body).toContain('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">');
     expect(res.body).toContain('<atom:link href="https://shop.example/feed.xml" rel="self" type="application/rss+xml" />');
+    expect(res.body).toContain('<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />');
     expect(res.body).toContain('<lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>');
     const items = [...res.body.matchAll(/<item>\n([\s\S]*?)\n<\/item>/g)].map((match) => match[1]);
     expect(items).toHaveLength(7);

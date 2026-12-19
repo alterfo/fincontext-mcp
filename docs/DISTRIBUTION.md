@@ -1503,3 +1503,9 @@ submission.
 - Rechecked the live `/stats?days=30` before editing: 24 uniques / 37 pageviews, sources direct 16 / 26 and habr.com 8 / 11. Ten page events on 19 December have an empty path and zero uniques; they are not new visitors. The timer invoke returned HTTP 200 with pending 1, paid 0, repaired 0, reminders 0.
 - README and `llms-install.md` page links did not identify their source when GitHub omitted the referrer. Added `utm_source=github` to every navigational public-site link in both files. Left `/demo/mcp` endpoint examples and MCP JSON unchanged. Added an assertion for every public-site page link and updated the two exact README plan-link assertions.
 - Full gate: 48 suites / 534 tests, lint and `git diff --check` passed. No product code changed, so no deploy or IndexNow submission. The next measurable signal is a `github` source in `/stats` if a reader clicks; this edit does not create traffic.
+
+## Advertise the WebSub hub for feed discovery (2026-12-19 01:26Z)
+
+- Search still returned no pages from `site:fincontext.oleg-sidorkin.ru` after the sitemap resubmission. The RSS feed had a `rel="self"` link but no hub. Google Feedfetcher documents WebSub as a feed-fetch path, not a guaranteed Search indexing path; treat this as another discovery signal.
+- Added `<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />` to `/feed.xml` in `src/feed.js` and asserted it in `test/feed.test.js`. Gate: 48 suites / 534 tests, lint, diff check and build passed. Terraform updated both functions; `$latest` versions are `d4eirr6jfu37i8rul9pi` and `d4eb14kae3skhhffnq7f`, created 2026-12-19T01:25:26Z. A post-apply plan reports no changes.
+- The canonical `/feed.xml` serves seven items plus both links. One WebSub publish POST for that feed URL returned HTTP 204. The hub accepted the notification; no fetch, indexing or traffic claim follows. Next signals remain indexed pages and attributable `/stats` sources after several days.
