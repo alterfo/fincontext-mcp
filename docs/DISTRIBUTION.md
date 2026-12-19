@@ -1461,3 +1461,8 @@ submission.
 - Full gate: 48 suites, 533 tests passed; lint, diff check and build passed. Terraform deployed function version `d4ec4gv0n8aq4demn06o`. Live `/demo/mcp` and `/mcp` both initialize with `serverInfo.version` 0.1.3.
 - Commit `1af00ec` and tag `v0.1.3`. GitHub Actions publish run [50421435628](https://github.com/alterfo/fincontext-mcp/actions/runs/50421435628) succeeded. The registry now marks 0.1.3 `isLatest` and shows the trial description, website and frozen `/demo/mcp` remote. Published GitHub release [v0.1.3](https://github.com/alterfo/fincontext-mcp/releases/tag/v0.1.3).
 - Public pages did not change, so no IndexNow submission was needed. Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order.
+
+## Attribute GitHub-card clicks to GitHub (2026-12-19 00:55Z)
+
+- The repository card's Website link opened the landing without a source parameter, so its visits were indistinguishable from direct traffic. Verified that the self-hosted tracker reads `utm_source` and stores it in sessionStorage.
+- Set the GitHub homepage to `https://fincontext.oleg-sidorkin.ru/?utm_source=github`. The API confirms the value and the tracked landing URL returns HTTP 200. README links already pass the `github.com` referrer; this covers the no-referrer repository-card link. No code deployment or IndexNow submission was needed.
