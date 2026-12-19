@@ -1573,3 +1573,4 @@ submission.
 
 - The public GitHub description already advertises the trial, but the README linked the calculator, demo, checkout and connection guide yet not the in-depth articles. Added one «Руководства» line linking `/cashgap`, `/reconcile`, `/tochka` and `/moysklad` with `utm_source=github`.
 - All four attributed URLs returned HTTP 200 without redirect. The 48-suite / 537-test gate passed; no site deployment was needed. `/stats` stayed at 25 uniques / 41 pageviews. This adds referral paths for repository readers; it does not prove a visit or indexing.
+- A 01:51Z live link-graph check confirmed `/reconcile` now appears as an inbound path for `/tochka` and `/moysklad` (each 3 → 4 sitemap sources). The 30-day total remained 25 uniques / 41 pageviews; read-only orders still show one pending annual order, zero paid and 0 ₽.
