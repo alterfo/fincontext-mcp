@@ -17,6 +17,7 @@
 Agent Skill для каталогов навыков — [`skills/fincontext-cash-control/SKILL.md`](skills/fincontext-cash-control/SKILL.md).
 
 Статьи: [Хабр: MCP-сервер](https://habr.com/ru/articles/1121634/) · [Хабр: кассовый разрыв](https://habr.com/ru/articles/1121640/) · [vc.ru](https://vc.ru/life/3330711-kak-rasschitat-kassovyy-razryv-sellera) · [dev.to](https://dev.to/amiwho/fincontext-mcp-a-self-hosted-mcp-server-for-russian-smb-cash-flow-4pn6).
+Руководства: [кассовый разрыв](https://fincontext.oleg-sidorkin.ru/cashgap?utm_source=github) · [сверка выписки с учётом](https://fincontext.oleg-sidorkin.ru/reconcile?utm_source=github) · [Точка](https://fincontext.oleg-sidorkin.ru/tochka?utm_source=github) · [МойСклад](https://fincontext.oleg-sidorkin.ru/moysklad?utm_source=github).
 
 ## Kiro
 

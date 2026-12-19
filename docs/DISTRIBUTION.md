@@ -1568,3 +1568,8 @@ submission.
 - The live internal link graph showed `/tochka` and `/moysklad` each reachable from only three sitemap pages, mostly navigation and each other. In the reconciliation guide's explanation of the read-only inputs, linked «Точки» to `/tochka` and «МойСклад» to `/moysklad`, with `cta_tochka_reconcile` and `cta_moysklad_reconcile`.
 - Updated the guide's Article/OG modified date and feed metadata to 19 December; its publication date remains 18 December. Added an assertion for both live anchors and updated the existing date assertion. Gate: 48 suites / 537 tests, lint, diff check and build passed. Terraform updated both functions; `$latest` versions are `d4erl811pmmvm6bsdk1n` and `d4ejfi6qr07tnb353j53`, both ACTIVE and created 2026-12-19T01:48:43Z. A post-apply plan reports no changes.
 - The canonical page serves both tracked links and the 19 December modified date. All 14 sitemap URLs returned HTTP 200; `/stats` remained 25 uniques / 41 pageviews. Submitted only the changed `/reconcile` URL to three IndexNow endpoints; each returned HTTP 200. Acceptance is not indexing.
+
+## Add README entry points to four existing guides (2026-12-19 01:50Z)
+
+- The public GitHub description already advertises the trial, but the README linked the calculator, demo, checkout and connection guide yet not the in-depth articles. Added one «Руководства» line linking `/cashgap`, `/reconcile`, `/tochka` and `/moysklad` with `utm_source=github`.
+- All four attributed URLs returned HTTP 200 without redirect. The 48-suite / 537-test gate passed; no site deployment was needed. `/stats` stayed at 25 uniques / 41 pageviews. This adds referral paths for repository readers; it does not prove a visit or indexing.
