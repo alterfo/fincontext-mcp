@@ -337,6 +337,8 @@ endpoint.
 - Build the IndexNow payload after saving and parsing the sitemap, and check its URL count before
   posting. A leftover Node prelude read the not-yet-saved sitemap and printed ENOENT; the later
   script overwrote the file and the posts still returned 200.
+- The deployment guide wraps the IndexNow key path between `GET` and `/...txt`. Match `GET\s+\/`
+  when extracting it from Markdown; a literal single space fails with `key file not found`.
 - If `yandex.com/indexnow` returns curl 92 `HTTP/2 stream ... INTERNAL_ERROR`, retry with
   `--http1.1`; it returned 200 after `api.indexnow.org` and `www.bing.com/indexnow` had succeeded.
 - Owner decision 2026-12-18: use `fincontext.oleg-sidorkin.ru`, a subdomain of the existing
