@@ -1472,3 +1472,9 @@ submission.
 - Ran headless Chrome at 390x844 against `/buy?v=262`. Intercepted only `POST /t` with an empty 204 response, so the test could inspect beacon payloads without adding visits. Did not submit an order: the page's `fetch` was replaced with a stub returning an error before clicking the submit button.
 - The default trial view emitted `page` and `buy_view_trial`. A test submit emitted `buy_submit` and `buy_submit_trial`; the stubbed failure emitted `buy_failed`. Navigating to `/buy?plan=monthly&v=262` emitted `page` and `buy_view_monthly`. The switch links carried `buy_switch_plan_trial` and `buy_switch_plan_annual`. No browser exceptions occurred.
 - A first probe used the CDP URL pattern `/t*`, which also matched `/tracker.js`: the tracker never loaded and the missing events looked like a product failure. After narrowing the pattern to exact `/t`, the real events fired. Traffic stayed at 24 uniques / 27 pageviews, and no order request was sent.
+
+## Verify the scheduled USDT scan path in production (2026-12-19 00:57Z)
+
+- Both timer triggers are `ACTIVE`: `fincontext-mcp-crypto-timer` runs every 5 minutes against the MCP function, and `fincontext-mcp-sync-timer` runs every minute. The crypto timer has no HTTP path or payload; the function identifies it by `messages` without `httpMethod`.
+- Ran `yc serverless function invoke fincontext-mcp --data '{"messages":["manual-timer-check-263"]}'` to exercise that same handler path. It returned HTTP 200 with `{"ok":true,"pending":1,"paid":0,"repaired":0,"reminders":0}`. No order was marked paid and no licence was issued by this check.
+- The Cloud Logging read API returned `Unavailable` for both attempts, so this does not prove a particular recent scheduled invocation from logs. It does prove the deployed entrypoint, payment scan and repair path respond correctly to the trigger event shape.

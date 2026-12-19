@@ -376,6 +376,10 @@ endpoint.
 
 - For `yc` output use `--format json > file`; `-o` is not supported. `yc serverless trigger list`
   returns `.rule` as an object, so print only name/status or inspect keys before using `@tsv`.
+- Exercise the deployed scheduled crypto scan without waiting for cron by invoking the function with
+  `--data '{"messages":["..."]}'`. The timer branch requires `messages` without `httpMethod` and
+  returns pending/paid/repaired counts. Do not treat a Cloud Logging `Unavailable` response as
+  evidence that an ACTIVE trigger is broken; it prevents a log-based claim, not the invoke check.
 - Yandex function version lists use `created_at`, not `createdAt`; filtering `status=ACTIVE`
   includes many old versions. Select the version tagged `$latest` as the deployed one. Some entries
   omit `tags`; use `select((.tags // []) | index("$latest"))` instead of indexing `.tags` directly.
