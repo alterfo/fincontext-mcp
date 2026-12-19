@@ -1625,3 +1625,8 @@ submission.
 - This is an explicit opt-out. Do not reply, follow up or retry this contact. Exclude it from any future outreach. It is not a lead, demo or sale, so the revenue metrics are unchanged.
 - A Gmail search for the outreach subject found only this one reply thread. Fresh `/stats?days=30` at 04:31Z is 25 uniques / 41 pageviews, sources direct 17/30 and habr.com 8/11, with no `moysklad-partner` source and no new `cta_*` or `buy_*` event. Read-only `orders` scan shows the same one pending 49 000 ₽ smoke-test order, 0 paid; `tickets` is empty. `git status` is clean at `a3bc112`.
 - No code, site or deploy change. Next hypothesis: one of the other 18 delivered contacts replies to `hello@oleg-sidorkin.ru`; check the ImprovMX log first, then a `/demo` visit with source `moysklad-partner`. A reply that is not an opt-out is the next signal; do not send a follow-up without a new owner decision.
+
+## Local Chrome demo visit after the opt-out (2026-12-19 04:42Z)
+
+- The already-open local Chrome window opened `https://fincontext.oleg-sidorkin.ru/demo?utm_source=moysklad-partner` from the email link. `/stats?days=30` changed from 25 uniques / 41 pageviews to 26 / 42, and a `moysklad-partner` source appeared with 1 unique / 1 pageview. This visit moved in the local browser window and added only a page event; it is not evidence that a partner clicked the link.
+- The only genuine lead signal so far remains the 04:21Z explicit opt-out. The other 18 delivered contacts are silent. Count no partner interest or sale from this local pageview; keep the site frozen and await a real reply.
