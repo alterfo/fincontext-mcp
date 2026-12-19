@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const https = require('https');
 const { ydbRequest, decodeItems } = require('./visits');
+const { leadsConfig, sendPostboxEmail } = require('./leads');
 
 const DEFAULT_TABLE = 'tickets';
 const MAX_MESSAGE = 4000;
@@ -101,6 +102,30 @@ async function recordTicket(input, env = process.env, now = new Date()) {
   return { stored: true, ticket };
 }
 
+function supportNotificationMessage(ticket, baseUrl = '') {
+  const base = String(baseUrl || '').replace(/\/+$/, '');
+  const lines = [
+    'Новое обращение в поддержку FinContext MCP.',
+    '',
+    `Номер: ${ticket.id}`,
+    `Email: ${ticket.email}`,
+    `Время: ${ticket.created_at}`,
+  ];
+  if (base) lines.push(`Открыть: ${base}/support?ticket=${encodeURIComponent(ticket.id)}`);
+  lines.push('', 'Сообщение:', ticket.message);
+  return { subject: `Новое обращение в поддержку: ${ticket.email}`, text: lines.join('\n') };
+}
+
+async function notifySupportTicket(ticket, env = process.env, now = new Date()) {
+  const cfg = leadsConfig(env);
+  if (!cfg.keyId || !cfg.secret || !cfg.from || !cfg.to) {
+    return { notified: false, reason: 'email_not_configured' };
+  }
+  const message = supportNotificationMessage(ticket, env.PUBLIC_BASE_URL || '');
+  const result = await sendPostboxEmail(cfg.to, message.subject, message.text, cfg, now);
+  return result.sent ? { notified: true } : { notified: false, reason: result.reason || 'not_sent' };
+}
+
 async function scanTickets(env = process.env, now = new Date()) {
   const cfg = supportConfig(env);
   if (!supportConfigured(cfg)) return { configured: false, rows: [] };
@@ -129,6 +154,8 @@ module.exports = {
   normalizeTicket,
   ticketItem,
   recordTicket,
+  supportNotificationMessage,
+  notifySupportTicket,
   storeTicket,
   loadTicket,
   scanTickets,

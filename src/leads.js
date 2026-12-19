@@ -69,27 +69,46 @@ async function storeLead(lead, cfg, now) {
   throw new Error(`ydb ${res.status}: ${res.body.slice(0, 200)}`);
 }
 
-async function sendPostboxEmail(to, subject, text, cfg, now) {
+function postboxRawMessage(to, subject, text, from, now) {
+  const encodedSubject = `=?UTF-8?B?${Buffer.from(subject).toString('base64')}?=`;
+  const encodedBody = Buffer.from(String(text).replace(/\r?\n/g, '\r\n'))
+    .toString('base64')
+    .replace(/.{1,76}/g, '$&\r\n');
+  return [
+    `From: ${from}`,
+    `To: <${to}>`,
+    `Subject: ${encodedSubject}`,
+    `Date: ${now.toUTCString()}`,
+    `Message-ID: <${crypto.randomUUID()}@fincontext.oleg-sidorkin.ru>`,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: base64',
+    '',
+    encodedBody,
+  ].join('\r\n');
+}
+
+async function sendPostboxEmail(to, subject, text, cfg, now = new Date()) {
   if (!cfg.keyId || !cfg.secret || !cfg.from || !to) return { sent: false, reason: 'email_not_configured' };
-  const params = new URLSearchParams();
-  params.set('Action', 'SendEmail');
-  params.set('Source', cfg.from);
-  params.set('Destination.ToAddresses.member.1', to);
-  params.set('Message.Subject.Data', subject);
-  params.set('Message.Body.Text.Data', text);
-  const body = params.toString();
+  const raw = postboxRawMessage(to, subject, text, cfg.from, now);
+  const body = JSON.stringify({
+    FromEmailAddress: cfg.from,
+    Destination: { ToAddresses: [to] },
+    Content: { Raw: { Data: Buffer.from(raw).toString('base64') } },
+  });
+  const endpoint = `${String(cfg.postboxEndpoint).replace(/\/+$/, '')}/v2/email/outbound-emails`;
   const signed = signRequest({
     method: 'POST',
-    url: cfg.postboxEndpoint,
+    url: endpoint,
     service: 'ses',
     region: cfg.region,
     accessKeyId: cfg.keyId,
     secretAccessKey: cfg.secret,
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    headers: { 'content-type': 'application/json' },
     body,
     now,
   });
-  const res = await httpsPost(cfg.postboxEndpoint, signed.headers, body);
+  const res = await httpsPost(endpoint, signed.headers, body);
   if (res.status >= 200 && res.status < 300) return { sent: true };
   throw new Error(`postbox ${res.status}: ${res.body.slice(0, 200)}`);
 }

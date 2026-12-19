@@ -30,7 +30,15 @@ const {
   planFor,
 } = require('../../src/billing');
 const { buyPage, licensePage } = require('../../src/buy-page');
-const { supportConfig, supportConfigured, recordTicket, loadTicket, scanTickets, storeTicket } = require('../../src/support');
+const {
+  supportConfig,
+  supportConfigured,
+  recordTicket,
+  notifySupportTicket,
+  loadTicket,
+  scanTickets,
+  storeTicket,
+} = require('../../src/support');
 const { notFoundPage } = require('../../src/not-found-page');
 const { supportPage, supportTicketPage, supportTicketProblemPage } = require('../../src/support-page');
 const { privacyPage } = require('../../src/privacy-page');
@@ -771,6 +779,12 @@ async function handleSupport(event) {
   try {
     const out = await recordTicket({ email, message });
     if (!out.stored) return response(503, { ok: false, error: 'support_not_configured' });
+    try {
+      const notice = await notifySupportTicket(out.ticket);
+      if (!notice.notified) console.log(`[SUPPORT_NOTIFY] skipped for ${out.ticket.id}: ${notice.reason}`);
+    } catch (err) {
+      console.log(`[SUPPORT_NOTIFY] failed for ${out.ticket.id}: ${err.message}`);
+    }
     return response(200, { ok: true, id: out.ticket.id });
   } catch (err) {
     console.log(`[SUPPORT] failed: ${err.message}`);

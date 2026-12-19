@@ -13,6 +13,7 @@ const {
 } = require('../src/license-email');
 const { licenseFor } = require('../src/billing');
 const { generateKeyPair } = require('../src/license');
+const { decodePostboxCall } = require('./postbox-mail');
 
 function capturePostbox(statusCode = 200) {
   const original = https.request;
@@ -61,12 +62,13 @@ describe('licence email', () => {
       expect(out).toEqual({ sent: true });
       expect(fake.calls).toHaveLength(1);
       expect(fake.calls[0].hostname).toBe('postbox.cloud.yandex.net');
-      const params = new URLSearchParams(fake.calls[0].body);
-      expect(params.get('Action')).toBe('SendEmail');
-      expect(params.get('Source')).toBe('noreply@fc.example');
-      expect(params.get('Destination.ToAddresses.member.1')).toBe('buyer@shop.ru');
-      expect(params.get('Message.Subject.Data')).toBe('Ключ FinContext MCP Pro');
-      const text = params.get('Message.Body.Text.Data');
+      expect(fake.calls[0].path).toBe('/v2/email/outbound-emails');
+      const email = decodePostboxCall(fake.calls[0]);
+      expect(email.payload.FromEmailAddress).toBe('noreply@fc.example');
+      expect(email.payload.Destination.ToAddresses[0]).toBe('buyer@shop.ru');
+      expect(email.subject).toBe('Ключ FinContext MCP Pro');
+      expect(email.headers).toContain('To: <buyer@shop.ru>');
+      const text = email.text;
       expect(text).toContain(order.license);
       expect(text).toContain('FINCONTEXT_PRO_KEY');
       expect(text).toContain('https://fc.example/license?order=order-1');
@@ -147,9 +149,9 @@ describe('licence email', () => {
       const out = await sendRenewalReminder({ id: 'order-1', email: 'buyer@shop.ru', license }, env);
       expect(out).toEqual({ sent: true });
       expect(fake.calls).toHaveLength(1);
-      const params = new URLSearchParams(fake.calls[0].body);
-      expect(params.get('Message.Subject.Data')).toBe('Продлите лицензию FinContext MCP Pro');
-      expect(params.get('Message.Body.Text.Data')).toContain(
+      const email = decodePostboxCall(fake.calls[0]);
+      expect(email.subject).toBe('Продлите лицензию FinContext MCP Pro');
+      expect(email.text).toContain(
         'https://fc.example/buy?renew=order-1&utm_source=license_renewal'
       );
     } finally {

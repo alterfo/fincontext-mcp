@@ -379,8 +379,8 @@ endpoint.
   bounce and do not retry without owner permission.
 - Sending from the project Postbox identity uses `/v2/email/outbound-emails` JSON
   `{FromEmailAddress,Destination:{ToAddresses},Content:{Raw:{Data}}}` with SigV4 service `ses`,
-  not the legacy form helper in `src/leads.js`. Postbox `Delivery` means the recipient mail server
-  accepted; it is not proof of Inbox placement. Gmail put an SPF/DKIM/DMARC-passing test in Spam
+  not the legacy form request that returned HTTP 404. `src/leads.js` now sends this shape. Postbox
+  `Delivery` means the recipient mail server accepted; it is not proof of Inbox placement. Gmail put an SPF/DKIM/DMARC-passing test in Spam
   as a lookalike. Judge authentication from raw headers and placement separately. Use the root
   `hello@oleg-sidorkin.ru` Reply-To alias because the sending subdomain is a CNAME and has no MX.
 - `docs/DISTRIBUTION.md` is English-only and has no Russian twin. Do not add one or assume one

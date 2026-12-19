@@ -7,6 +7,7 @@ const { handler } = require('../functions/mcp/index');
 const { normalizeTicket, ticketItem, supportConfig } = require('../src/support');
 const { supportTicketPage } = require('../src/support-page');
 const { decodeItems } = require('../src/visits');
+const { decodePostboxCall } = require('./postbox-mail');
 
 function installHttps(router) {
   const original = https.request;
@@ -121,6 +122,96 @@ describe('support tickets', () => {
       body: JSON.stringify({ email: 'buyer@shop.ru', message: 'ключ не работает после оплаты' }),
     });
     expect(res.statusCode).toBe(503);
+  });
+
+  test('POST /support stores the ticket and emails the configured owner', async () => {
+    const env = {
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      SUPPORT_YDB_DOCAPI: 'https://docapi.test/base',
+      SUPPORT_TABLE: 'tickets',
+      LEAD_NOTIFY_FROM: 'hello@fincontext.test',
+      LEAD_NOTIFY_TO: 'owner@example.test',
+      POSTBOX_ENDPOINT: 'https://postbox.test',
+      PUBLIC_BASE_URL: 'https://fincontext.test',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+    const calls = [];
+    const fake = installHttps((call) => {
+      calls.push(call);
+      if (call.headers['x-amz-target'] === 'DynamoDB_20120810.PutItem') return { status: 200, json: {} };
+      if (JSON.parse(call.body).Content?.Raw) return { status: 200, json: {} };
+      return { status: 500, json: { unexpected: true } };
+    });
+    try {
+      const res = await handler({
+        httpMethod: 'POST',
+        path: '/support',
+        body: JSON.stringify({ email: 'buyer@shop.ru', message: 'Не проходит оплата по пробному тарифу.' }),
+      });
+      expect(res.statusCode).toBe(200);
+      const payload = JSON.parse(res.body);
+      expect(payload.ok).toBe(true);
+      expect(payload.id).toMatch(/[0-9a-f-]{36}/);
+      expect(calls).toHaveLength(2);
+      expect(JSON.parse(calls[0].body).Item.email.S).toBe('buyer@shop.ru');
+      const email = decodePostboxCall(calls[1]);
+      expect(email.payload.FromEmailAddress).toBe(env.LEAD_NOTIFY_FROM);
+      expect(email.payload.Destination.ToAddresses[0]).toBe(env.LEAD_NOTIFY_TO);
+      expect(email.subject).toBe('Новое обращение в поддержку: buyer@shop.ru');
+      const text = email.text;
+      expect(text).toContain(`Номер: ${payload.id}`);
+      expect(text).toContain('Не проходит оплата по пробному тарифу.');
+      expect(text).toContain(`https://fincontext.test/support?ticket=${payload.id}`);
+    } finally {
+      fake.restore();
+      for (const key of Object.keys(env)) {
+        if (saved[key] === undefined) delete process.env[key];
+        else process.env[key] = saved[key];
+      }
+    }
+  });
+
+  test('POST /support still succeeds when the owner notification fails', async () => {
+    const env = {
+      YC_STATIC_KEY_ID: 'key-1',
+      YC_STATIC_KEY_SECRET: 'secret-2',
+      SUPPORT_YDB_DOCAPI: 'https://docapi.test/base',
+      LEAD_NOTIFY_FROM: 'hello@fincontext.test',
+      LEAD_NOTIFY_TO: 'owner@example.test',
+      POSTBOX_ENDPOINT: 'https://postbox.test',
+    };
+    const saved = {};
+    for (const key of Object.keys(env)) {
+      saved[key] = process.env[key];
+      process.env[key] = env[key];
+    }
+    const fake = installHttps((call) => {
+      if (call.headers['x-amz-target'] === 'DynamoDB_20120810.PutItem') return { status: 200, json: {} };
+      return { status: 500, json: {} };
+    });
+    const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      const res = await handler({
+        httpMethod: 'POST',
+        path: '/support',
+        body: JSON.stringify({ email: 'buyer@shop.ru', message: 'Не проходит оплата по пробному тарифу.' }),
+      });
+      expect(res.statusCode).toBe(200);
+      expect(JSON.parse(res.body).ok).toBe(true);
+      expect(log.mock.calls.flat().join(' ')).toContain('[SUPPORT_NOTIFY] failed');
+    } finally {
+      log.mockRestore();
+      fake.restore();
+      for (const key of Object.keys(env)) {
+        if (saved[key] === undefined) delete process.env[key];
+        else process.env[key] = saved[key];
+      }
+    }
   });
 
   test('POST /support/tickets requires the admin token', async () => {

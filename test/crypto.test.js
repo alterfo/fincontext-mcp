@@ -7,6 +7,7 @@ const { handler } = require('../functions/mcp/index');
 const { uniqueCryptoAmount, findMatchingTransfer } = require('../src/crypto');
 const { generateKeyPair, verifyLicense, licenseExpiry } = require('../src/license');
 const { orderItem, licenseFor } = require('../src/billing');
+const { decodePostboxCall } = require('./postbox-mail');
 
 function installHttps(router) {
   const original = https.request;
@@ -79,7 +80,7 @@ describe('crypto checkout', () => {
         return { status: 200, json: { data: transfers } };
       }
       if (call.hostname === 'postbox.cloud.yandex.net') {
-        postboxEmails.push(new URLSearchParams(call.body));
+        postboxEmails.push(decodePostboxCall(call));
         return { status: 200, json: {} };
       }
       if (call.hostname === 'docapi.test') {
@@ -179,10 +180,10 @@ describe('crypto checkout', () => {
       expect(check.valid).toBe(true);
       expect(check.payload.sub).toBe('buyer@shop.ru');
       expect(postboxEmails).toHaveLength(1);
-      expect(postboxEmails[0].get('Destination.ToAddresses.member.1')).toBe('buyer@shop.ru');
-      expect(postboxEmails[0].get('Message.Subject.Data')).toBe('Ключ FinContext MCP Pro');
-      expect(postboxEmails[0].get('Message.Body.Text.Data')).toContain(paidBody.license);
-      expect(postboxEmails[0].get('Message.Body.Text.Data')).toContain(
+      expect(postboxEmails[0].payload.Destination.ToAddresses[0]).toBe('buyer@shop.ru');
+      expect(postboxEmails[0].subject).toBe('Ключ FinContext MCP Pro');
+      expect(postboxEmails[0].text).toContain(paidBody.license);
+      expect(postboxEmails[0].text).toContain(
         `https://fc.example/license?order=${buy.order}`
       );
       const paidLicense = await handler({
@@ -212,7 +213,7 @@ describe('crypto checkout', () => {
       expect(secondCheck.valid).toBe(true);
       expect(secondCheck.payload.sub).toBe('second-buyer@shop.ru');
       expect(postboxEmails).toHaveLength(2);
-      expect(postboxEmails[1].get('Destination.ToAddresses.member.1')).toBe('second-buyer@shop.ru');
+      expect(postboxEmails[1].payload.Destination.ToAddresses[0]).toBe('second-buyer@shop.ru');
 
       const redirect = await handler({ httpMethod: 'GET', path: '/pay', queryStringParameters: { order: buy.order } });
       expect(redirect.statusCode).toBe(302);
@@ -492,7 +493,7 @@ describe('crypto checkout', () => {
         return { status: 200, json: { data: transfers } };
       }
       if (call.hostname === 'postbox.cloud.yandex.net') {
-        postboxEmails.push(new URLSearchParams(call.body));
+        postboxEmails.push(decodePostboxCall(call));
         return { status: postboxUp ? 200 : 500, json: {} };
       }
       if (call.hostname === 'docapi.test') {
@@ -540,7 +541,7 @@ describe('crypto checkout', () => {
       const sentItem = orders.get(buy.order);
       expect(sentItem.license_email_sent_at.S).toBeTruthy();
       let sentCalls = postboxEmails.length;
-      expect(postboxEmails[sentCalls - 1].get('Message.Subject.Data')).toBe('Ключ FinContext MCP Pro');
+      expect(postboxEmails[sentCalls - 1].subject).toBe('Ключ FinContext MCP Pro');
 
       const paidLicense = await handler({
         httpMethod: 'GET',
@@ -619,7 +620,7 @@ describe('crypto checkout', () => {
     const postboxEmails = [];
     const fake = installHttps((call) => {
       if (call.hostname === 'postbox.cloud.yandex.net') {
-        postboxEmails.push(new URLSearchParams(call.body));
+        postboxEmails.push(decodePostboxCall(call));
         return { status: 200, json: {} };
       }
       if (call.hostname === 'docapi.test') {
@@ -640,8 +641,8 @@ describe('crypto checkout', () => {
       expect(first.statusCode).toBe(200);
       expect(JSON.parse(first.body).reminders).toBe(1);
       expect(postboxEmails).toHaveLength(1);
-      expect(postboxEmails[0].get('Message.Subject.Data')).toBe('Продлите лицензию FinContext MCP Pro');
-      expect(postboxEmails[0].get('Message.Body.Text.Data')).toContain(
+      expect(postboxEmails[0].subject).toBe('Продлите лицензию FinContext MCP Pro');
+      expect(postboxEmails[0].text).toContain(
         `https://fc.example/buy?renew=${order.id}&utm_source=license_renewal`
       );
       expect(orders.get(order.id).renewal_reminder_sent_at.S).toBeTruthy();
