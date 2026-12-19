@@ -220,6 +220,9 @@ endpoint.
 - `/feed.xml` advertises `https://pubsubhubbub.appspot.com/` as its WebSub hub. After a feed
   change, wait for the canonical feed to serve it, then POST `hub.mode=publish` with that feed URL
   to the hub. HTTP 204 is acceptance, not proof of a hub fetch, indexing or traffic.
+- `FEED_ARTICLES` includes `/about` and `/prompts`, which do not emit Article `dateModified`.
+  Compute `lastBuildDate` from `modified || published`, and assert `dateModified` only for pages
+  that declare it.
 - For a 390px layout check, use CDP `Emulation.setDeviceMetricsOverride` and require
   `document.documentElement.scrollWidth === document.documentElement.clientWidth` and
   `clientWidth === 390`. Mobile emulation can expand `innerWidth` to an overflowing layout width,

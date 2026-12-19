@@ -1550,3 +1550,9 @@ submission.
 - Gate: 48 suites / 536 tests, lint, diff check and build passed. Terraform updated both functions. `$latest` versions are `d4e2k4lojdhradcboogd` and `d4e4jmq9bmp63r9dcp2n`, both ACTIVE and created 2026-12-19T01:39:39Z. A post-apply plan reports no changes.
 - Chrome at 390x844, with `/t` intercepted and answered 204, confirmed the current card has the accent border and background for default, monthly and annual selections. The pay button bottom was 814px for default and renewal variants, 825px for monthly and annual, all inside the 844px viewport; document width stayed 390px. `/stats` stayed at 25 uniques / 41 pageviews.
 - Submitted the changed canonical `/buy` to all three IndexNow endpoints; each returned HTTP 200. Acceptance is not indexing.
+
+## Keep the feed lastBuildDate current after article edits (2026-12-19 01:42Z)
+
+- After the `/cashgap` content change, `/feed.xml` still reported 18 December because `lastBuildDate` used the first article's publication date. Added the five Article-marked feed resources' `modified` dates and now derive the channel date from the latest `modified || published`. The cash-gap item's `pubDate` remains 17 December, preserving its history and GUID.
+- Gate: 48 suites / 536 tests, lint, diff check and build passed. Terraform updated both functions. `$latest` versions are `d4e45ttshqihamdpvq7l` and `d4ep8rgca3g5s0584170`, both ACTIVE and created 2026-12-19T01:42:28Z. A post-apply plan reports no changes.
+- The canonical feed serves `<lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>` and the unchanged cash-gap `<pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>`. One WebSub publish returned HTTP 204; acceptance is not proof of a fetch or indexing. No URL changed, so no IndexNow submission was made.

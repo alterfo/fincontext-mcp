@@ -14,11 +14,11 @@ const FEED_HUB_URL = 'https://pubsubhubbub.appspot.com/';
 const FEED_ARTICLES = [
   { path: '/about', render: aboutPage, published: '2026-12-18' },
   { path: '/prompts', render: promptsPage, published: '2026-12-18' },
-  { path: '/reconcile', render: reconcilePage, published: '2026-12-18' },
-  { path: '/connect', render: connectPage, published: '2026-12-18' },
-  { path: '/tochka', render: tochkaPage, published: '2026-12-18' },
-  { path: '/moysklad', render: moyskladPage, published: '2026-12-18' },
-  { path: '/cashgap', render: cashgapPage, published: '2026-12-17' },
+  { path: '/reconcile', render: reconcilePage, published: '2026-12-18', modified: '2026-12-18' },
+  { path: '/connect', render: connectPage, published: '2026-12-18', modified: '2026-12-18' },
+  { path: '/tochka', render: tochkaPage, published: '2026-12-18', modified: '2026-12-18' },
+  { path: '/moysklad', render: moyskladPage, published: '2026-12-18', modified: '2026-12-18' },
+  { path: '/cashgap', render: cashgapPage, published: '2026-12-17', modified: '2026-12-19' },
 ];
 
 function escapeXml(value) {
@@ -50,7 +50,9 @@ function feedXml() {
 <description>${escapeXml(details.description)}</description>
 </item>`;
   }).join('\n');
-  const lastBuildDate = new Date(`${FEED_ARTICLES[0].published}T00:00:00.000Z`).toUTCString();
+  const lastBuildDate = new Date(
+    `${FEED_ARTICLES.map((article) => article.modified || article.published).sort().at(-1)}T00:00:00.000Z`
+  ).toUTCString();
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
