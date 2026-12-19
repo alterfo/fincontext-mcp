@@ -147,6 +147,7 @@ function calculatorPage(
   const resultCta =
     `<p class="fine"><a href="${escapeHtml(demoHref)}" data-track="cta_demo_calculator_result">Посмотреть, как считает FinContext MCP</a> · ` +
     `${resultPlanLinks}</p>` +
+    '<p class="fine" id="calculator-presale">Остались вопросы по задаче? <a href="/support?topic=presale" data-track="cta_support_presale_calculator_result">Задайте их до покупки</a> — ответим, подходит ли FinContext для ваших данных.</p>' +
     '<p class="fine"><button type="button" id="copy-result-link" class="secondary" data-track="calculator_copy_link">Скопировать ссылку на расчёт</button> <span id="msg" role="status"></span></p>';
   const resultHtml = input ? calculatorResultHtml(input, resultCta) : '';
   const applicationLd = JSON.stringify({

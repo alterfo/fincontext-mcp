@@ -414,6 +414,10 @@ describe('aprox landing', () => {
     expect(demo.body).toContain('Сначала короткая расшифровка');
     expect(demo.body).toContain('code { color: #38bdf8; overflow-wrap: anywhere; }');
     expect(demo.body).toContain('id="demo-next"');
+    expect(demo.body).toContain('id="demo-presale"');
+    expect(demo.body).toContain('href="/support?topic=presale" data-track="cta_support_presale_demo"');
+    expect(demo.body.indexOf('id="demo-presale"')).toBeGreaterThan(demo.body.indexOf('id="demo-next"'));
+    expect(demo.body.indexOf('id="demo-presale"')).toBeLessThan(demo.body.indexOf('<pre id="out"'));
     expect(demo.body).toContain('data-track="cta_buy_demo_result"');
     expect(demo.body).toContain('data-track="cta_buy_demo_result">Pro на год — 49 000 ₽</a>');
     expect(demo.body).toContain('data-track="cta_buy_monthly_demo_result"');
@@ -646,6 +650,8 @@ describe('calculator', () => {
     expect(covered.out.innerHTML).toContain('data-track="cta_demo_calculator_result"');
     expect(covered.out.innerHTML).toContain('data-track="cta_buy_calculator_result"');
     expect(covered.out.innerHTML).toContain('data-track="cta_buy_monthly_calculator_result"');
+    expect(covered.out.innerHTML).toContain('id="calculator-presale"');
+    expect(covered.out.innerHTML).toContain('href="/support?topic=presale" data-track="cta_support_presale_calculator_result"');
     expect(covered.out.innerHTML).toContain('id="copy-result-link"');
     expect(covered.out.innerHTML).toContain('data-track="calculator_copy_link"');
     expect(covered.out.innerHTML).toContain('href="/buy?plan=monthly"');

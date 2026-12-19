@@ -122,6 +122,7 @@ ${fromBuy ? `<p class="fine" id="demo-return"><strong>Вернуться к оп
 <p id="msg" class="msg" role="status"></p>
 <p id="meaning" class="meaning" hidden></p>
 <p class="fine" id="demo-next"><strong>Подключить на своих данных:</strong> ${resultLinks}</p>
+<p class="fine" id="demo-presale">Остались вопросы по задаче? <a href="/support?topic=presale" data-track="cta_support_presale_demo">Задайте их до покупки</a> — ответим, подходит ли FinContext для ваших данных.</p>
 <p class="fine">Сначала короткая расшифровка, ниже — сырой JSON. Компания вымышленная, данные заморожены.</p>
 <pre id="out" class="output">Загружаю остаток на счетах…</pre>
 <p class="fine" id="demo-result-next"><strong>Это демо на замороженных данных.</strong> Подключить на своих данных: ${afterResultLinks}</p>
