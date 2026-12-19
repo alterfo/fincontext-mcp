@@ -370,6 +370,18 @@ endpoint.
   the exact post text and message id after sending.
 - Owner decision 2026-12-18 after message 160: do not publish, pin, comment or repost anything
   further in @jfyi_ps. Leave channel distribution to the owner and do not ask again.
+- Before partner outreach, check every recipient domain has MX. The official MoySklad catalog
+  listed `info@mspervayaliniya.ru` even though the domain had an A record but no MX and HTTPS was
+  refused; Postbox returned Bounce. A directory profile is not proof the mailbox works. Record the
+  bounce and do not retry without owner permission.
+- Sending from the project Postbox identity uses `/v2/email/outbound-emails` JSON
+  `{FromEmailAddress,Destination:{ToAddresses},Content:{Raw:{Data}}}` with SigV4 service `ses`,
+  not the legacy form helper in `src/leads.js`. Postbox `Delivery` means the recipient mail server
+  accepted; it is not proof of Inbox placement. Gmail put an SPF/DKIM/DMARC-passing test in Spam
+  as a lookalike. Judge authentication from raw headers and placement separately. Use the root
+  `hello@oleg-sidorkin.ru` Reply-To alias because the sending subdomain is a CNAME and has no MX.
+- `docs/DISTRIBUTION.md` is English-only and has no Russian twin. Do not add one or assume one
+  exists; an earlier `wc docs/DISTRIBUTION.ru.md` failed after a handoff mentioned a twin.
 
 ## YDB Document API tables
 
