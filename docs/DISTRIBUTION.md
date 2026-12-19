@@ -1580,3 +1580,10 @@ submission.
 - A search surfaced `theYahia/WWmcp`, a catalog focused on MCP servers for Russia, CIS and other non-Western APIs. Its README describes 39 Russia/CIS servers and currently lists `@theyahia/*` packages rather than an open index of existing third-party servers.
 - Its contribution path says to scaffold a new server with `@theyahia/create-mcp`, implement its tools, add a changeset and open a PR. That is not a self-serve listing for the existing FinContext MCP, and posting a PR or issue is not authorized. Took no action.
 - The 30-day total remained 25 uniques / 41 pageviews and no CTA event was added. All 14 sitemap pages still have no `noindex` header, robots meta tag or body directive.
+
+## Verify homepage → trial checkout tracking (2026-12-19 02:02Z)
+
+- 18 homepage uniques and zero recorded homepage `cta_*` events left open the possibility that the homepage click hook was broken.
+- Headless Chrome at 390x844 with the exact `/t` URL intercepted and answered 204 clicked `cta_buy_trial_hero`. It emitted `page /`, `cta_buy_trial_hero`, `page /buy` and `buy_view_trial`, then landed on `/buy?plan=trial`. No browser exception occurred.
+- `/stats` stayed at 25 uniques / 41 pageviews, so the probe wrote no visit. The hook works: zero homepage CTA events means no recorded clicks, not a lost event. No code or deploy change.
+- Read-only timer invoke returned `pending 1, paid 0, repaired 0, reminders 0`; no new order or trial. Next hypothesis: the earlier `/cashgap` CTA, deployed 01:34Z, has not been seen by an external visitor yet. Measure `cta_calculator_cashgap` from the next `/cashgap` visitor.
