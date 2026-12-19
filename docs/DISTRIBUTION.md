@@ -1454,3 +1454,10 @@ submission.
 - Replaced it with the current trial-first description: `FinContext MCP — self-hosted cash and payment context for Russian SMB (Tochka, MoySklad): reconciliation and cash-gap forecast. Keyless demo; 14-day Pro trial — 1 900 ₽, USDT checkout.`
 - Added the accurate topics `model-context-protocol`, `yandex-cloud-functions` and `usdt`. The GitHub API confirms the description, homepage and all 17 topics; the public repository HTML contains the trial text and no old annual-only description.
 - No code deployment was needed. Traffic is still 24 uniques / 27 pageviews; YDB has 1 pending order, 0 paid, 0 ₽. No live test order or account action was made.
+
+## Publish the trial-aware 0.1.3 MCP Registry record and GitHub release (2026-12-19 00:54Z)
+
+- The Official MCP Registry still had the 0.1.2 description without any price. Bumped `server.json`, `package.json`, the lockfile and `SERVER_INFO` to 0.1.3. The new one-line Registry description is `Self-hosted MCP for Russian SMB cash control; public frozen demo; 14-day Pro trial — 1 900 ₽.` (93 characters).
+- Full gate: 48 suites, 533 tests passed; lint, diff check and build passed. Terraform deployed function version `d4ec4gv0n8aq4demn06o`. Live `/demo/mcp` and `/mcp` both initialize with `serverInfo.version` 0.1.3.
+- Commit `1af00ec` and tag `v0.1.3`. GitHub Actions publish run [50421435628](https://github.com/alterfo/fincontext-mcp/actions/runs/50421435628) succeeded. The registry now marks 0.1.3 `isLatest` and shows the trial description, website and frozen `/demo/mcp` remote. Published GitHub release [v0.1.3](https://github.com/alterfo/fincontext-mcp/releases/tag/v0.1.3).
+- Public pages did not change, so no IndexNow submission was needed. Traffic is still 24 uniques / 27 pageviews. YDB has 1 pending order, 0 paid, 0 ₽, no trial order.
