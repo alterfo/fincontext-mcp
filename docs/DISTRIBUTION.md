@@ -1719,3 +1719,8 @@ submission.
 - After the gap, `/stats` rose from 30 uniques / 48 pageviews to 31 / 49; direct traffic rose from 19 / 32 to 20 / 33. The only new safe visit row is `2026-12-20T13:10:37.353Z`, `/support`, with empty source and referrer, and no following event. A read-only scan still has 0 tickets and one pending order. This is one direct pageview, not a lead or attributable catalogue visit.
 - The owner allowed correcting the existing `punkpeye/awesome-remote-mcp-servers` PR [#8918](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/8918). Its entry and description named the raw gateway and `/mcp`, which is only the empty hosted surface with two open tools. Changed both to the canonical site and the keyless frozen `/demo/mcp`; the entry now says the demo uses frozen data and names Tochka, MoySklad, reconciliation and forecast. Removed the implication that the hosted endpoint exposes real accounts. The connector badge and the website Glama backlink remain.
 - The corrected PR head is `9a648b7db0a473dfa85c89304a375c5f9249e0c8`; both `check-submission` checks completed with `success`, `welcome` was skipped and the PR is mergeable. The earlier `awesome-mcp-servers` PR #23512 is also still open and clean.
+
+## Remove the last raw-gateway comment from PR #8918 (2026-12-20 21:51Z)
+
+- With the owner's permission, edited the existing author comment `7814439463` on the remote-catalog PR instead of posting a new one. It now names the canonical homepage and `/demo/mcp`, and points to the updated PR description. The update landed at `2026-12-20T21:51:45Z`.
+- A later `/stats` read is unchanged at 31 uniques / 49 pageviews and the same event counts. Both catalogue PRs (#23512 and #8918) remain open and mergeable with no new reviewer response.
