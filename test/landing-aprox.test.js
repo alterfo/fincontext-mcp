@@ -52,6 +52,8 @@ describe('aprox landing', () => {
     expect(home.body).toContain(`<meta name="description" content="${description}" />`);
     expect(home.body).toContain(`<meta property="og:description" content="${description}" />`);
     expect(home.body).toContain(`<meta name="twitter:description" content="${description}" />`);
+    expect(home.body).toContain('<meta name="google-site-verification" content="gOmoB2MD5otGYCowu1GKh64v2jjpcbj1R6H817Uwb0Q" />');
+    expect(home.body).toContain('<meta name="yandex-verification" content="4bca214bf505f42c" />');
     expect(home.body).not.toContain('fonts.googleapis.com');
     expect(home.body).not.toContain('fonts.gstatic.com');
     const productLd = [...home.body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
