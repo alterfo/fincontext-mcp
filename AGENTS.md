@@ -341,6 +341,14 @@ endpoint.
 - After a Habr save returns to the article, its public HTML can briefly serve the previous text.
   Reload the owner browser and re-fetch the canonical URL after a few seconds before concluding the
   edit failed or saving again.
+- The vc.ru editor is Editor.js with one contenteditable AXTextArea per paragraph. An AX `setValue`
+  changes only the DOM: Save can show «Пост сохранен» while the original article remains. Click the
+  paragraph, select its literal text, type with real keyboard input, press Tab to blur, then click
+  `Сохранить` and verify the public HTML. Edit mode is the article's three-dot menu, `Редактировать`.
+- In the Hashnode editor the top `Update` opens Post settings; only its second `Update` submits.
+  A long `typeText` into the Markdown textarea interleaved characters. Replace the entire body with
+  `setValue`, type one temporary character then Backspace, verify the textarea, then confirm both
+  Update buttons. Our dev.to, vc.ru and Hashnode copies were corrected on 2026-12-20.
 - Third-party syndications of those posts still repeat the annual-only price (phu.lt and Hamidun
   News). They are not our controlled pages; record the mismatch, not change our offer to match it.
 - Give the GitHub repository-card Website URL `utm_source=github`. GitHub outbound links can omit
