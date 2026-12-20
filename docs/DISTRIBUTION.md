@@ -1705,3 +1705,4 @@ submission.
 ## Reconcile USDT receipts with orders (2026-12-20 08:16Z)
 
 - A read-only TronGrid query for confirmed inbound USDT (TRC-20) transfers to the configured wallet returned 0 transfers. Comparing transaction ids and amounts with all orders found 0 matching paid orders, 0 matching pending orders and 0 unmatched transfers. No payment was missed by the automation and no extra revenue exists.
+- At 08:17Z the `fincontext-mcp-crypto-timer` was ACTIVE with the five-minute cron and the sync timer with the one-minute cron. A direct deployed timer invocation returned `{"ok":true,"pending":1,"paid":0,"repaired":0,"reminders":0}`. The automatic scan still sees the pending order and completes without a failure.
