@@ -1676,3 +1676,4 @@ submission.
 - Full gate with the documented SOCKS proxy: 49 suites, 591 tests passed. Lint, build and diff check passed. Terraform plan changed only the two function archives.
 - Deployed function version `d4elsnv0np9ovbiv8s1j` at 06:02:41Z. The canonical `/demo` served trial → monthly → annual, and `/demo?plan=annual` served annual first. The canonical sitemap carried `<lastmod>2026-12-20</lastmod>` on all 14 URLs. IndexNow returned 200 at api.indexnow.org, www.bing.com and yandex.com.
 - Stats stayed 30 uniques / 48 pageviews after deployment and IndexNow checks. Orders remain one pending test order from 17 December, 0 paid, 0 ₽ revenue; new support tickets 0. No outreach was sent.
+- A live audit of all 14 sitemap pages found no other annual-first multi-plan CTA group. Homepage, guides and calculator already put trial first, then monthly and annual; support and privacy use the bare trial-default `/buy`.
