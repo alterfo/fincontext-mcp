@@ -334,6 +334,12 @@ endpoint.
   two open tools with empty data. With owner approval, replace those with the canonical site and
   `/demo/mcp`, describe that endpoint as a frozen keyless demo, and keep the connector badge and
   website backlink.
+- Glama's quality grade needs a successful Dockerfile test and a published release in admin, not
+  only a live connector. Start the stdio server with `mcp-proxy -- node scripts/stdio-server.js`;
+  `tsx` is not installed and `src/mcp.js` only exports. After a successful test, use that test's
+  Make Release instead of starting another build. A stale test tab can stay on `Testing` after
+  success, so check a fresh admin tab's Recent Tests. The form may revert to the old command, so
+  reset it before each build. Admin actions require explicit owner permission.
 - The GitHub repository description is another public plan surface, not only the README. A trial
   launch can leave its card on the old annual-only price. Check and update it with
   `gh repo edit`; verify the public HTML no longer contains the old description.
