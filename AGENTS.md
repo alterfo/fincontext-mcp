@@ -328,6 +328,11 @@ endpoint.
 - Before opening a catalogue PR, search `gh search prs --author alterfo --state open` for an
   existing submission. Redirect the source review to the PR's actual `head.repo.full_name` and
   `head.ref`; the fork may have a custom name such as `awesome-mcp-servers-punkpeye`.
+- When correcting an existing catalogue PR, inspect both its patch and its description for every
+  endpoint. The awesome-remote-mcp-servers #8918 entry still named the retired raw gateway and
+  advertised `/mcp`, which serves only two open tools with empty data. With owner approval, replace
+  both with the canonical site and `/demo/mcp`, describe that endpoint as a frozen keyless demo,
+  and keep the Glama connector badge and website backlink.
 - The GitHub repository description is another public plan surface, not only the README. A trial
   launch can leave its card on the old annual-only price. Check and update it with
   `gh repo edit`; verify the public HTML no longer contains the old description.
