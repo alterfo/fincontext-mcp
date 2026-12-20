@@ -1757,3 +1757,9 @@ submission.
 - Next signal: a fresh search-engine-indexed landing or product page, then an attributable non-Google visit. Verification and recrawl acceptance are setup evidence, not proof of a new visit or sale.
 - Follow-up at 23:44Z: URL Inspection showed `/buy`, `/demo` and `/calculator` as not indexed. Requested indexing for each and GSC confirmed `Отправлен запрос на индексирование`. The Pages report still said data processing; `/stats` stayed 31 / 49.
 - After the verification deploy, sent the changed homepage to IndexNow: `api.indexnow.org` and `www.bing.com` returned 200; `yandex.com` returned 202 with `success: true`. Googlebot received HTTP 200 on `/buy` with its canonical and no noindex header; robots.txt allows all paths. `/stats` stayed 31 / 49.
+
+## mcpservers.org listing is live but its hosted command is legacy (2026-12-20 23:46Z)
+
+- The 17 December mcpservers.org submission is now live at `https://mcpservers.org/zh-TW/servers/alterfo/fincontext-mcp`. The page mirrors the current README and lists the current trial/monthly/annual prices and Tochka/MoySklad-only scope. Its hosted setup command uses `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp`.
+- That legacy URL still answers POST initialize as `fincontext-mcp` 0.1.3. It has only the two open tools and no company data; GET returns 404. The full keyless demo is the canonical `/demo/mcp`. Added a dated `/llms.txt` correction directing agents to `/demo/mcp` or the customer's Terraform `mcp_endpoint`.
+- `/stats` remained 31 / 49 with no mcpservers.org source yet. This is a live directory listing, not a referral or sale.

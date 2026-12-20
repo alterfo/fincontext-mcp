@@ -525,6 +525,13 @@ describe('seo routes', () => {
         'repeats the 1C and Kontur Pro add-ons, the 49,000 RUB/year-only price and retired gateway links.'
       );
       expect(llms.body).toContain('Current code has only Tochka and MoySklad connectors; use https://example.test/ and https://example.test/demo/mcp.');
+      expect(llms.body).toContain('the mcpservers.org/zh-TW/servers/alterfo/fincontext-mcp page has current scope and prices');
+      expect(llms.body).toContain(
+        'its hosted MCP command uses the legacy gateway /mcp. That URL initializes but exposes only the two open tools with no company data'
+      );
+      expect(llms.body).toContain(
+        'use https://example.test/demo/mcp for all four frozen tools, or the mcp_endpoint from your own Terraform deployment.'
+      );
       expect(llms.body).not.toContain('cost of the license');
       expect(llms.body).not.toContain('1C-Kontur');
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });
