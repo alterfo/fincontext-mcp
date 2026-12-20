@@ -322,6 +322,9 @@ endpoint.
   id and made-up duration were caught only in the pre-commit diff check.
 - GitHub raw URLs can keep serving the old file after a push. Compare the remote branch commit and
   fetch the file through the GitHub contents API before concluding the commit failed.
+- A Yandex deployment does not publish source. After a code or docs commit, compare the default
+  remote branch with HEAD, push when behind, and wait for the push-triggered CI run to finish.
+  On 20 December the public default branch was 17 commits behind local HEAD until it was pushed.
 - The GitHub repository description is another public plan surface, not only the README. A trial
   launch can leave its card on the old annual-only price. Check and update it with
   `gh repo edit`; verify the public HTML no longer contains the old description.
