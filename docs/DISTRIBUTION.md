@@ -1679,3 +1679,9 @@ submission.
 - A live audit of all 14 sitemap pages found no other annual-first multi-plan CTA group. Homepage, guides and calculator already put trial first, then monthly and annual; support and privacy use the bare trial-default `/buy`.
 - Tracker-blocked headless Chrome at 390×844 loaded `/demo` and clicked `check_payment`. The result box was at top 0–76px, the offer block at 84–173px, and the trial link at 99–137px. Page width stayed 390px; stats remained 30 / 48.
 - At 06:06Z, `terraform plan -detailed-exitcode` returned 0 with no differences. Stats were still 30 uniques / 48 pageviews.
+
+## Publish the current branch and record the GitHub referral signal (2026-12-20 06:08Z)
+
+- GitHub traffic rose to 16 views / 12 unique visitors in the 14-day window, from 10 / 6. Its visible referrers are `habr.com` (3) and Google (2), with the repository overview as the top path. This is repository attention, not a site visit: `/stats` still has no `github` source and remained at 30 / 48.
+- The public default branch was still `50748d5` from the previous day, 17 commits behind local HEAD. A fast-forward push published `50748d5..cf409ab`, including the trial-first demo, pre-sale links, support email and the AWS Terraform module. The public `src/demo-page.js` now contains the trial-first selected plan.
+- GitHub Actions run [50589421963](https://github.com/alterfo/fincontext-mcp/actions/runs/50589421963) succeeded. Both jobs passed: Node tests, lint and package build, plus Terraform fmt and validation for both modules.
