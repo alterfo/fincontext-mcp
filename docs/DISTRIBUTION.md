@@ -1668,3 +1668,11 @@ submission.
 - The owner chose «Оставить рассылку на паузе» when asked whether to contact candidates again. No email, follow-up or public post was sent; the outreach pause remains in force.
 - `/stats` rose from 27 uniques / 45 pageviews at 14:37Z to 30 / 48 at 05:58Z. Read-only visit rows since the prior snapshot: 14:49Z `/` from `www.google.com`; 21:08:32Z `/demo` with empty source/referrer, then `demo_check_payment` at 21:09:02Z and `demo_cashgap_forecast` at 21:09:06Z; 22:14:49Z `/` with empty source/referrer. That is three new visitors, including one direct visitor who tried two demo tools.
 - No new CTA or checkout event appeared. Orders remain one pending test order from 17 December, with 0 paid and 0 ₽ revenue; new support tickets 0. This is a traffic signal, not a buyer or attributable Habr conversion.
+
+## Put the trial first on direct demo results (2026-12-20 06:03Z)
+
+- The new direct `/demo` visitor ran `check_payment` and `cashgap_forecast`, then left without a purchase click. The bare demo, also linked from the homepage and calculator, still presented the 49 000 ₽ annual offer before the 1 900 ₽ trial, despite the trial-first policy.
+- A bare `/demo` now orders trial, monthly and annual in its result, after-result and footer CTAs. Explicit `?plan=annual` still puts annual first at all three places; monthly and trial queries are unchanged. Commit `7cfd37c`.
+- Full gate with the documented SOCKS proxy: 49 suites, 591 tests passed. Lint, build and diff check passed. Terraform plan changed only the two function archives.
+- Deployed function version `d4elsnv0np9ovbiv8s1j` at 06:02:41Z. The canonical `/demo` served trial → monthly → annual, and `/demo?plan=annual` served annual first. The canonical sitemap carried `<lastmod>2026-12-20</lastmod>` on all 14 URLs. IndexNow returned 200 at api.indexnow.org, www.bing.com and yandex.com.
+- Stats stayed 30 uniques / 48 pageviews after deployment and IndexNow checks. Orders remain one pending test order from 17 December, 0 paid, 0 ₽ revenue; new support tickets 0. No outreach was sent.
