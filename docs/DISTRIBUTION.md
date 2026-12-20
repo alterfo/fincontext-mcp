@@ -1746,3 +1746,12 @@ submission.
 - Added a dated `/llms.txt` correction naming it, the Tochka/MoySklad-only scope, current trial and monthly prices, and the canonical site. No third-party account action or message was sent.
 - The brand-name search still puts unrelated fincontext.ai / Plaid products first, while the older Habr snippet still shows the pre-update annual-only price. Those are search-index snapshots; the live Habr page was updated on 19 December and our About page already disambiguates the project from fincontext.ai.
 - Built and applied commit `e0835a1`. The canonical `/llms.txt` served the phu.lt correction; `/stats` stayed at 31 uniques / 49 pageviews.
+
+## Verify the site in Google Search Console and Yandex Webmaster (2026-12-20 23:41Z)
+
+- After `/stats` had stuck at 31 / 49 and `site:` queries still returned no project pages, the owner explicitly authorized both accounts and both services. Used the existing signed-in Chrome sessions; no new account or password change was made.
+- Google Search Console accepted the URL-prefix property `https://fincontext.oleg-sidorkin.ru/`. Added its `google-site-verification` token `gOmoB2MD5otGYCowu1GKh64v2jjpcbj1R6H817Uwb0Q` to the homepage and deployed copy, then verified ownership. URL Inspection reported `URL есть в индексе Google` for the homepage. It had been indexed despite the empty `site:` results. Requested a fresh crawl; GSC confirmed `Отправлен запрос на индексирование`.
+- Submitted `https://fincontext.oleg-sidorkin.ru/sitemap.xml` in GSC and received `Файл Sitemap отправлен`. The overview was still processing data, so there are no index-coverage counts to report yet.
+- Yandex Webmaster accepted `https://fincontext.oleg-sidorkin.ru` after adding `yandex-verification` token `4bca214bf505f42c`. The access table shows `alterfo` as owner. Accepted the same sitemap (`Файл sitemap успешно добавлен`) and queued all 14 canonical URLs for recrawl; each was shown as `Отправлена`, leaving 136 of the 150 daily slots. The Yandex dashboard says its data will appear later.
+- Added both tags to `landing-aprox/index.html` and `functions/mcp/aprox-assets/index.html` and asserted them in `test/landing-aprox.test.js`. Built and applied commit `8963d5e`; the canonical homepage served both tags. `/stats` stayed at 31 uniques / 49 pageviews.
+- Next signal: a fresh search-engine-indexed landing or product page, then an attributable non-Google visit. Verification and recrawl acceptance are setup evidence, not proof of a new visit or sale.

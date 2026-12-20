@@ -521,6 +521,18 @@ endpoint.
   two-field event shape in catch-all tests; using `event.path` redirected legacy `/demo/mcp` to
   the literal `/{url+}` and a 404.
 
+## Search-engine ownership
+
+- Keep both ownership meta tags in `landing-aprox/index.html` and its deployed
+  `functions/mcp/aprox-assets/index.html` copy. Google Search Console verified the URL-prefix
+  property `https://fincontext.oleg-sidorkin.ru/` with `google-site-verification` token
+  `gOmoB2MD5otGYCowu1GKh64v2jjpcbj1R6H817Uwb0Q`; Yandex Webmaster verified the site with
+  `yandex-verification` token `4bca214bf505f42c`. Removal can revoke access.
+- Google URL Inspection reported the homepage already in the Google index and was asked to
+  recrawl it on 20 December. The canonical sitemap was submitted and accepted; Yandex accepted
+  the same sitemap and queued all 14 canonical URLs for recrawl. Do not describe the site as
+  unindexed solely because an external `site:` query returns no visible results.
+
 ## MCP Registry metadata
 
 - A public plan change also reaches the Official Registry record. Update `server.json`'s one-line
