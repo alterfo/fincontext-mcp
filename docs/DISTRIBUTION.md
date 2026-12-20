@@ -1701,3 +1701,7 @@ submission.
 - At 08:14Z, after the three articles had been corrected and the source pushed, `/stats` was still 30 uniques / 48 pageviews with the same four sources. GitHub traffic was still 16 views / 12 unique visitors, and dev.to showed 0 reactions and 0 comments. The corrections produced no measurable new visit in the first two hours.
 - Read-only scans still found one pending test order from 17 December, 0 paid orders and 0 support tickets. No sale occurred.
 - Before changing trust copy, checked `/buy?plan=trial`: it did not name the seller's status, INN or refund policy. The owner was asked whether to publish seller details, only the author name, or leave the page unchanged. He chose «Оставить /buy как есть». Do not add those details or ask again without a new request.
+
+## Reconcile USDT receipts with orders (2026-12-20 08:16Z)
+
+- A read-only TronGrid query for confirmed inbound USDT (TRC-20) transfers to the configured wallet returned 0 transfers. Comparing transaction ids and amounts with all orders found 0 matching paid orders, 0 matching pending orders and 0 unmatched transfers. No payment was missed by the automation and no extra revenue exists.
