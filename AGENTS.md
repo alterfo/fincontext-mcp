@@ -432,7 +432,7 @@ endpoint.
   tables.
 - `saveOrder` writes only whitelisted `orderItem` fields. Add every new order marker there and to
   the `decodeItem(orderItem(...))` round-trip test; otherwise persistence silently drops it.
-- Local terraform: export `YC_TOKEN=$(yc iam create-token)` (the provider has no token in config);
+- Local terraform: in a fresh shell, prefix the command with `YC_TOKEN=$(yc iam create-token)` or export it first. The provider has no token in config, so a plain `terraform apply` fails with `one of 'token' or 'service_account_key_file' should be specified`. Then
   set `HTTPS_PROXY=socks5h://127.0.0.1:3333` for `terraform init` and `npm test`, but not for
   `terraform plan` or `apply`: the Yandex provider's gRPC fails through the SOCKS proxy with
   `endpointsResolver ... unexpected EOF`. Without the proxy the optional terraform validate test
