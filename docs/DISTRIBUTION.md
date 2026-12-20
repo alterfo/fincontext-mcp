@@ -1678,3 +1678,4 @@ submission.
 - Stats stayed 30 uniques / 48 pageviews after deployment and IndexNow checks. Orders remain one pending test order from 17 December, 0 paid, 0 ₽ revenue; new support tickets 0. No outreach was sent.
 - A live audit of all 14 sitemap pages found no other annual-first multi-plan CTA group. Homepage, guides and calculator already put trial first, then monthly and annual; support and privacy use the bare trial-default `/buy`.
 - Tracker-blocked headless Chrome at 390×844 loaded `/demo` and clicked `check_payment`. The result box was at top 0–76px, the offer block at 84–173px, and the trial link at 99–137px. Page width stayed 390px; stats remained 30 / 48.
+- At 06:06Z, `terraform plan -detailed-exitcode` returned 0 with no differences. Stats were still 30 uniques / 48 pageviews.
