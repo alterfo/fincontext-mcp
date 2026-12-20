@@ -466,6 +466,9 @@ endpoint.
   `--data '{"messages":["..."]}'`. The timer branch requires `messages` without `httpMethod` and
   returns pending/paid/repaired counts. Do not treat a Cloud Logging `Unavailable` response as
   evidence that an ACTIVE trigger is broken; it prevents a log-based claim, not the invoke check.
+- A direct `yc serverless function invoke ... --format json` returns the envelope `{statusCode,
+  headers, body}` with `body` as a JSON string. Decode `body` before reading `ok`, `pending`,
+  `paid` or `repaired`; printing only top-level fields shows `{}` and can look like an empty scan.
 - Yandex function version lists use `created_at`, not `createdAt`; filtering `status=ACTIVE`
   includes many old versions. Select the version tagged `$latest` as the deployed one. Some entries
   omit `tags`; use `select((.tags // []) | index("$latest"))` instead of indexing `.tags` directly.
