@@ -325,6 +325,9 @@ endpoint.
 - A Yandex deployment does not publish source. After a code or docs commit, compare the default
   remote branch with HEAD, push when behind, and wait for the push-triggered CI run to finish.
   On 20 December the public default branch was 17 commits behind local HEAD until it was pushed.
+- Before opening a catalogue PR, search `gh search prs --author alterfo --state open` for an
+  existing submission. Redirect the source review to the PR's actual `head.repo.full_name` and
+  `head.ref`; the fork may have a custom name such as `awesome-mcp-servers-punkpeye`.
 - The GitHub repository description is another public plan surface, not only the README. A trial
   launch can leave its card on the old annual-only price. Check and update it with
   `gh repo edit`; verify the public HTML no longer contains the old description.

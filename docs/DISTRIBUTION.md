@@ -1706,3 +1706,10 @@ submission.
 
 - A read-only TronGrid query for confirmed inbound USDT (TRC-20) transfers to the configured wallet returned 0 transfers. Comparing transaction ids and amounts with all orders found 0 matching paid orders, 0 matching pending orders and 0 unmatched transfers. No payment was missed by the automation and no extra revenue exists.
 - At 08:17Z the `fincontext-mcp-crypto-timer` was ACTIVE with the five-minute cron and the sync timer with the one-minute cron. A direct deployed timer invocation returned `{"ok":true,"pending":1,"paid":0,"repaired":0,"reminders":0}`. The automatic scan still sees the pending order and completes without a failure.
+
+## Advance the existing awesome-mcp-servers PR (2026-12-20 08:23Z)
+
+- The owner approved opening one PR to `punkpeye/awesome-mcp-servers`. Before forking, an author search found the existing open [PR #23512](https://github.com/punkpeye/awesome-mcp-servers/pull/23512) from 17 December. Its head is the actual fork `alterfo/awesome-mcp-servers-punkpeye:main`, not the separately named fork. We updated that PR instead of creating a duplicate.
+- The PR still carried a connector badge and an older description. Its automated maintainer comment required a Glama server score badge once the server listing existed. The live server listing now returns 200 at `https://glama.ai/mcp/servers/alterfo/fincontext-mcp`; its score badge is rated B and says the listing is claimed and remote-capable.
+- Replaced the PR entry with the server score badge, added the current Tochka/MoySklad scope and trial entry price, and updated the PR body to use the canonical `/demo` and POST `/demo/mcp` links instead of the raw gateway. Added the server listing and its badge to `README.md` beside the connector listing.
+- Both `check-submission` checks on head `3f966e75c726a9279cd528a5462b533fe6e7daa4` completed with `success`; `welcome` was skipped and the PR is mergeable. It remains open for maintainer review.
