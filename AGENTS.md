@@ -532,6 +532,8 @@ endpoint.
   recrawl it on 20 December. The canonical sitemap was submitted and accepted; Yandex accepted
   the same sitemap and queued all 14 canonical URLs for recrawl. Do not describe the site as
   unindexed solely because an external `site:` query returns no visible results.
+- At the same check, Google reported `/buy`, `/demo` and `/calculator` as not indexed. All three
+  were submitted for indexing. Do not extend the homepage's indexed status to the other pages.
 
 ## MCP Registry metadata
 
