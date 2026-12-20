@@ -267,10 +267,10 @@ endpoint.
   purchase area; a prose mention still sends CTAs to annual. A fresh `/buy` without a plan defaults
   to trial when configured; `/buy?renew=...` without a plan stays annual. Show all plans as a
   visible three-card chooser above payment. Homepage paid CTAs and every organic
-  guide page put the trial first, then monthly and annual. The default `/calculator` result is
-  trial-first; explicit `?plan=annual` keeps annual first. Footer purchase links on privacy, support
-  and the 404 page use bare `/buy` and inherit the trial-first default. `README.md` and `llms-install.md` list trial,
-  then monthly, then annual.
+  guide page put the trial first, then monthly and annual. The default `/calculator` and `/demo`
+  results are trial-first; explicit `?plan=annual` keeps annual first on either page. Footer
+  purchase links on privacy, support and the 404 page use bare `/buy` and inherit the
+  trial-first default. `README.md` and `llms-install.md` list trial, then monthly, then annual.
   An annual-only link must name only the annual price and explicitly target `/buy?plan=annual`,
   including the dynamic demo and calculator annual hrefs. Do not reuse `proOfferText`'s mixed
   multi-plan phrase on an annual link. Keep the monthly price in `proMonthlyLink`.

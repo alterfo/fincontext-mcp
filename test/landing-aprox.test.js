@@ -421,7 +421,14 @@ describe('aprox landing', () => {
     expect(demo.body).toContain('data-track="cta_buy_demo_result"');
     expect(demo.body).toContain('data-track="cta_buy_demo_result">Pro на год — 49 000 ₽</a>');
     expect(demo.body).toContain('data-track="cta_buy_monthly_demo_result"');
+    expect(demo.body).toContain('data-track="cta_buy_trial_demo_result"');
     expect(demo.body).toContain('data-track="cta_buy_demo">Купить на год — 49 000 ₽</a>');
+    expect(demo.body.indexOf('data-track="cta_buy_trial_demo_result"')).toBeLessThan(
+      demo.body.indexOf('data-track="cta_buy_monthly_demo_result"')
+    );
+    expect(demo.body.indexOf('data-track="cta_buy_monthly_demo_result"')).toBeLessThan(
+      demo.body.indexOf('data-track="cta_buy_demo_result"')
+    );
     const resultCta = demo.body.indexOf('id="demo-next"');
     expect(resultCta).toBeGreaterThan(demo.body.indexOf('id="meaning"'));
     expect(resultCta).toBeLessThan(demo.body.indexOf('<pre id="out"'));
@@ -434,6 +441,17 @@ describe('aprox landing', () => {
     expect(demo.body).toContain('<p id="demo-tools">Нажмите кнопку.');
     expect(demo.body).toContain('<a href="#demo-tools" data-track="demo_back_to_tools">← Другие инструменты</a>');
     expect(demo.body.indexOf('id="demo-back"')).toBeGreaterThan(demo.body.indexOf('id="demo-result-next"'));
+  });
+
+  test('demo keeps annual first only when explicitly requested', async () => {
+    const demo = await handler({
+      httpMethod: 'GET',
+      path: '/demo',
+      queryStringParameters: { plan: 'annual' },
+    });
+    expect(demo.body.indexOf('data-track="cta_buy_demo_result"')).toBeLessThan(
+      demo.body.indexOf('data-track="cta_buy_trial_demo_result"')
+    );
   });
 });
 
@@ -451,7 +469,7 @@ describe('seo routes', () => {
       expect(sitemap.body).toContain('<loc>https://example.test/demo</loc>');
       const rows = sitemap.body.split('\n').filter((line) => line.startsWith('  <url>'));
       expect(rows).toHaveLength(14);
-      for (const row of rows) expect(row.endsWith('<lastmod>2026-12-19</lastmod></url>')).toBe(true);
+      for (const row of rows) expect(row.endsWith('<lastmod>2026-12-20</lastmod></url>')).toBe(true);
       const llms = await handler({ httpMethod: 'GET', path: '/llms.txt' });
       expect(llms.statusCode).toBe(200);
       expect(llms.body).toContain('https://example.test/mcp');

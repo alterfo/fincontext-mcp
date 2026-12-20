@@ -87,7 +87,7 @@ const HTML_HEADERS = {
 };
 const INDEXNOW_KEY = 'e51652d33e564e8d502422b50d9e6c1c';
 const LEGACY_GATEWAY_HOST = 'd5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net';
-const SITEMAP_LASTMOD = '2026-12-19';
+const SITEMAP_LASTMOD = '2026-12-20';
 const PUBLIC_HEAD_PATHS = new Set([
   '/', '/styles.css', '/app.js', '/fincontext-icon.png', '/og-image.png', '/audit',
   '/audit/styles.css', '/audit/app.js', '/audit/tokens.css', '/audit/components.css',

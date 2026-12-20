@@ -56,7 +56,7 @@ function demoPage(
   if (renewal) annualParams.set('renew', renewal);
   if (context.source) annualParams.set('utm_source', context.source);
   const annualHref = '/buy?' + annualParams.toString();
-  const selectedPlan = context.plan === 'monthly' || context.plan === 'trial' ? context.plan : 'annual';
+  const selectedPlan = context.plan === 'monthly' || context.plan === 'annual' ? context.plan : 'trial';
   const fromBuy = context.from === 'buy';
   const annualResultLink = `<a href="${escapeHtml(annualHref)}" data-track="cta_buy_demo_result">Pro на год — ${formatRub(price)}</a>`;
   const monthlyResultLink = proMonthlyLink(
