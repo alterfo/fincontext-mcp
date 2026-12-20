@@ -534,6 +534,13 @@ endpoint.
   unindexed solely because an external `site:` query returns no visible results.
 - At the same check, Google reported `/buy`, `/demo` and `/calculator` as not indexed. All three
   were submitted for indexing. Do not extend the homepage's indexed status to the other pages.
+- Do not read a Google URL Inspection result or press its request button until the page text
+  contains the exact queried URL and its status. The previous result stayed on screen for several
+  seconds after Search; acting on it can request the wrong URL and consume the daily quota.
+  Google showed `Квота превышена` on 20 December after the batch; do not submit more until it
+  resets. A GSC sitemap row can show `Не получено` with type `Неизвестно` shortly after an
+  accepted submission; independently confirm Googlebot receives a 200 XML sitemap and wait for
+  the fetch instead of treating that transient state as a validation error.
 
 ## MCP Registry metadata
 

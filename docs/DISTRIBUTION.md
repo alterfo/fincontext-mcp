@@ -1763,3 +1763,10 @@ submission.
 - The 17 December mcpservers.org submission is now live at `https://mcpservers.org/zh-TW/servers/alterfo/fincontext-mcp`. The page mirrors the current README and lists the current trial/monthly/annual prices and Tochka/MoySklad-only scope. Its hosted setup command uses `https://d5ddkcpsmc9uets0n8s8.kocrdvxt.apigw.yandexcloud.net/mcp`.
 - That legacy URL still answers POST initialize as `fincontext-mcp` 0.1.3. It has only the two open tools and no company data; GET returns 404. The full keyless demo is the canonical `/demo/mcp`. Added a dated `/llms.txt` correction directing agents to `/demo/mcp` or the customer's Terraform `mcp_endpoint`.
 - `/stats` remained 31 / 49 with no mcpservers.org source yet. This is a live directory listing, not a referral or sale.
+
+## Google indexing batch and daily quota (2026-12-20 23:55Z)
+
+- Google URL Inspection reported `/tochka`, `/moysklad`, `/cashgap`, `/connect`, `/about` and `/support` as not indexed. Exact-URL reloads preceded confirmed submissions for `/tochka`, `/moysklad` and `/support`. An earlier bulk helper acted before the newly searched URL had replaced the old result, so its path labels for `/cashgap`, `/connect` and `/about` are not reliable; later submissions may have repeated an earlier URL.
+- Google then showed `Квота превышена`: «превысили ежедневную квоту… Попробуйте повторно отправить его завтра». Stop URL Inspection submissions until the quota resets. `/cashgap` and the remaining unrequested URLs still need a fresh check.
+- The GSC Sitemaps report showed `/sitemap.xml`, submitted 21 Dec 2026, with type `Неизвестно`, status `Не получено`, blank last-processed date and 0 discovered pages. Googlebot independently received HTTP 200, `application/xml; charset=utf-8`, with all 14 `<loc>` entries. This is a pending fetch, not a sitemap validation error.
+- `/stats` stayed 31 uniques / 49 pageviews. No sale or new visit followed the indexing work.
