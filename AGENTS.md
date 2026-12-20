@@ -368,6 +368,9 @@ endpoint.
   buyer-facing licence explanation, including the `/buy` and `/about` FAQs and the issued-key page.
 - Owner decision 2026-12-19: add a 14-day paid trial for 1 900 ₽. It includes the same Pro tools,
   is a one-off payment without auto-renewal, and leaves the 30-day and annual plans in place.
+- Owner decision 2026-12-20: leave `/buy` without a published seller status, INN or refund
+  policy. When asked, the owner chose «Оставить /buy как есть». Do not ask again or invent these
+  details.
 - Build the IndexNow payload after saving and parsing the sitemap, and check its URL count before
   posting. A leftover Node prelude read the not-yet-saved sitemap and printed ENOENT; the later
   script overwrote the file and the posts still returned 200.

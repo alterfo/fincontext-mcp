@@ -1695,3 +1695,9 @@ submission.
 - Updated the existing Hashnode copy with the same corrected facts and `utm_source=hashnode` links. Its canonical URL still points to dev.to, and the disclosure line now persists. The public page confirms the removed connector claim, the new plans and the lack of the old host.
 - Recorded the vc.ru contenteditable blur requirement and the two-step Hashnode Update flow in `AGENTS.md`.
 - `/stats` stayed at 30 uniques / 48 pageviews with no new source. Orders remain one pending test order from 17 December, 0 paid, 0 ₽ revenue.
+
+## Measure the corrected articles and confirm checkout scope (2026-12-20 08:15Z)
+
+- At 08:14Z, after the three articles had been corrected and the source pushed, `/stats` was still 30 uniques / 48 pageviews with the same four sources. GitHub traffic was still 16 views / 12 unique visitors, and dev.to showed 0 reactions and 0 comments. The corrections produced no measurable new visit in the first two hours.
+- Read-only scans still found one pending test order from 17 December, 0 paid orders and 0 support tickets. No sale occurred.
+- Before changing trust copy, checked `/buy?plan=trial`: it did not name the seller's status, INN or refund policy. The owner was asked whether to publish seller details, only the author name, or leave the page unchanged. He chose «Оставить /buy как есть». Do not add those details or ask again without a new request.
