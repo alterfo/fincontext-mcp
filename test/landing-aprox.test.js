@@ -516,6 +516,13 @@ describe('seo routes', () => {
       expect(llms.body).toContain(
         'Its Tochka and MoySklad-only scope and frozen https://example.test/demo/mcp endpoint are correct.'
       );
+      expect(llms.body).toContain(
+        'phu.lt/en/fincontext-mcp-a-self-hosted-mcp-server-for-russian-smb-cash-flow copy of the older English article'
+      );
+      expect(llms.body).toContain(
+        'repeats the 1C and Kontur Pro add-ons, the 49,000 RUB/year-only price and retired gateway links.'
+      );
+      expect(llms.body).toContain('Current code has only Tochka and MoySklad connectors; use https://example.test/ and https://example.test/demo/mcp.');
       expect(llms.body).not.toContain('cost of the license');
       expect(llms.body).not.toContain('1C-Kontur');
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });

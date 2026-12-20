@@ -1739,3 +1739,10 @@ submission.
 - Added a dated correction to `/llms.txt` naming the article and the current 1,900 ₽ / 14-day and 5,900 ₽ / 30-day plans. It also says the public checkout accepts USDT (TRC-20) only. No third-party account action or message was sent.
 - The same search still returns SkillFoxx with the old 1C, Kontur and proprietary claims, now attributed to repository data updated on 20 December. Its existing correction remains in `/llms.txt`.
 - Built and applied commit `c85df58`. The canonical `/llms.txt` served the new line, and `/stats` was unchanged at 31 uniques / 49 pageviews.
+
+## Name the stale phu.lt syndication in llms.txt (2026-12-20 22:41Z)
+
+- A fresh search surfaced the unedited `phu.lt` copy of the older English article. It still claims 1C and Kontur Pro add-ons, only the annual price and retired gateway links. Its canonical is dev.to.
+- Added a dated `/llms.txt` correction naming it, the Tochka/MoySklad-only scope, current trial and monthly prices, and the canonical site. No third-party account action or message was sent.
+- The brand-name search still puts unrelated fincontext.ai / Plaid products first, while the older Habr snippet still shows the pre-update annual-only price. Those are search-index snapshots; the live Habr page was updated on 19 December and our About page already disambiguates the project from fincontext.ai.
+- Built and applied commit `e0835a1`. The canonical `/llms.txt` served the phu.lt correction; `/stats` stayed at 31 uniques / 49 pageviews.
