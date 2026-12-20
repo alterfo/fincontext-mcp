@@ -506,6 +506,16 @@ describe('seo routes', () => {
         'the mcprepository.com/alterfo/fincontext-mcp snapshot also shows the old gateway URL and lists YooKassa'
       );
       expect(llms.body).toContain('the skillfoxx.ru/en/mcp/fincontext-mcp listing repeats the YooKassa, 1C and Kontur claims');
+      expect(llms.body).toContain(
+        'news.hamidun.com/en/news/19740/fincontext-mcp-teaches-an-ai-agent-to-project-a-cash-gap-365 article is an AI-processed copy'
+      );
+      expect(llms.body).toContain(
+        'It repeats only the 49,000 RUB/year price and mentions optional YooKassa; the current public offer adds a 1,900 RUB / 14-day trial and 5,900 RUB / 30-day plan.'
+      );
+      expect(llms.body).toContain('The public checkout accepts USDT (TRC-20) only.');
+      expect(llms.body).toContain(
+        'Its Tochka and MoySklad-only scope and frozen https://example.test/demo/mcp endpoint are correct.'
+      );
       expect(llms.body).not.toContain('cost of the license');
       expect(llms.body).not.toContain('1C-Kontur');
       const key = await handler({ httpMethod: 'GET', path: '/e51652d33e564e8d502422b50d9e6c1c.txt' });

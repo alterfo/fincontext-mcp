@@ -1732,3 +1732,10 @@ submission.
 - The public server page then changed from no quality grade to `quality_grade:b` (maintenance also B). The live badge description now says `claimed by its maintainer, tool definitions rated B, 2 tools, remote-capable, maintenance rated B`; the 2 is because Glama starts the stdio server without a Pro key, so only the two open tools are exposed. The page and registry listing resolve to the full 0.1.3 manifest.
 - Updated the existing `awesome-mcp-servers` PR #23512 body to name the quality grade B, maintenance grade B and verified 0.1.3 release. No new PR comment was posted. The admin form reverted to showing the old `tsx` command after the test, so set the working command again before any future Glama build.
 - With the owner's permission, edited the existing author comment `7814445998` on PR #23512 instead of posting a new one. It no longer says the server listing is pending review; it now names the live claimed listing, the passed 0.1.3 startup test, and quality grade B (maintenance B). The edit landed at `2026-12-20T22:36:49Z`. `/stats` remained 31 / 49.
+
+## Add an older syndication to the llms.txt corrections (2026-12-20 22:39Z)
+
+- A fresh search surfaced a Hamidun News article, `news.hamidun.com/en/news/19740/fincontext-mcp-teaches-an-ai-agent-to-project-a-cash-gap-365`. Its page identifies it as AI-processed from Habr AI and still repeats the pre-update offer: only 49,000 ₽ per year, plus optional YooKassa. It predates the trial and 30-day plans. Its Tochka/MoySklad-only scope and frozen `/demo/mcp` endpoint are correct.
+- Added a dated correction to `/llms.txt` naming the article and the current 1,900 ₽ / 14-day and 5,900 ₽ / 30-day plans. It also says the public checkout accepts USDT (TRC-20) only. No third-party account action or message was sent.
+- The same search still returns SkillFoxx with the old 1C, Kontur and proprietary claims, now attributed to repository data updated on 20 December. Its existing correction remains in `/llms.txt`.
+- Built and applied commit `c85df58`. The canonical `/llms.txt` served the new line, and `/stats` was unchanged at 31 uniques / 49 pageviews.
