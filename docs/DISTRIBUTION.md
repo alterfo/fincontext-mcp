@@ -1829,3 +1829,9 @@ submission.
 - A fresh cached URL Inspection for `https://fincontext.oleg-sidorkin.ru/buy` showed `URL нет в индексе Google`, `URL неизвестен Google`, no referring sitemap, no last crawl and `Отсутствует` for crawl/fetch/index permission fields. The live test earlier reported fetch and indexing allowed.
 - Left `Запросить индексирование` unpressed: the daily quota had not reset. The prior `?retry=1` sitemap success is acceptance and discovery, not a processed sitemap association for this URL yet.
 - Traffic stayed 31 uniques / 49 pageviews.
+
+## Link both founder articles to the connector guides (2026-12-21 00:32Z)
+
+- Both published founder articles now link to `/tochka`, `/moysklad`, `/reconcile` and `/connect` once each, in context. The first article also links `Cline` to its setup guide. This uses the existing permission to edit the two founder articles; no comment, new post or other channel action was sent.
+- Verified the public HTML after Habr's cache caught up: all four canonical links appear once in each article, and the current 1,900 ₽ / 5,900 ₽ / 49,000 ₽ offer text remains intact. Habr applies `rel="noopener nofollow"` to these links.
+- `/stats` stayed 31 uniques / 49 pageviews. The links remove a gap between the high-reach articles and the detailed guides; their traffic effect is not yet known.
