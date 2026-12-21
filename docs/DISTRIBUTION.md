@@ -1841,3 +1841,8 @@ submission.
 - Updated dev.to article `5295837` through its API, within the existing permission to edit the owned copy. Its connector paragraph now links inline to `/tochka?utm_source=devto` and `/moysklad?utm_source=devto`; its Links section adds the Tochka guide, MoySklad guide and reconciliation checklist. Public HTML shows 2, 2 and 1 clickable anchors respectively; the existing setup link and current offers are intact.
 - Updated the existing vc.ru copy through its signed-in editor. The installation paragraph now includes tracked URLs for `/tochka`, `/moysklad`, `/reconcile` and `/connect` with `utm_source=vcru`; the post displayed «Пост сохранен» and the public body contains the new sentence and all four URLs. vc.ru renders these raw URLs as plain text, not `<a href>` anchors.
 - The Hashnode copy remains unchanged; it canonicalizes to dev.to. No new post, comment or account action was sent. `/stats` stayed 31 uniques / 49 pageviews, with one pending test order and no paid orders.
+
+## Request a refresh of the existing mcpservers.org listing (2026-12-21 00:41Z)
+
+- The live mcpservers.org listing already mirrors the current README scope and plan prices, and `/llms.txt` already warns that its hosted command points to the legacy empty `/mcp` instead of the keyless `/demo/mcp`. Triggered that listing's existing `請求更新` control; it now shows `已請求` (requested).
+- A reload after more than a minute still showed the old gateway command and the requested state. This is only a refresh request: it did not confirm a listing change and no message, new listing or account was created. Yandex crawl statistics still showed zero indexed pages, all 14 recrawl URLs queued; `/stats` was still 31 / 49.
