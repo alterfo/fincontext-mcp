@@ -1782,3 +1782,4 @@ submission.
 - After the original `/sitemap.xml` still showed `Не получено` on reload, submitted `https://fincontext.oleg-sidorkin.ru/sitemap.xml?retry=1`. The query returns the identical valid 200 XML with all 14 `<loc>` entries from the same function.
 - GSC confirmed `Файл Sitemap отправлен`. Its report immediately showed the query row with type `Sitemap`, submitted and read 21 Dec 2026, status `Успешно`, **14 discovered pages**, 0 videos. The original `/sitemap.xml` row still shows `Не получено`, 0 discovered.
 - Google has now successfully fetched a sitemap listing all 14 canonical pages. This is discovery evidence, not indexing or revenue. `/stats` stayed 31 uniques / 49 pageviews.
+- At 00:06Z GSC Pages still said `Данные обрабатываются`. A fresh read-only YDB scan still found one pending test order, 0 paid orders and 0 tickets; the newest visit remained the 20 December `/support` page. No new sale or visit followed the sitemap fetch.
