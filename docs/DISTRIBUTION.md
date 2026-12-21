@@ -1851,3 +1851,9 @@ submission.
 
 - The only pending order is still the 17 December crypto test: 49,000 ₽ quoted as 589.14 USDT. TRON's address validator accepts the receiving wallet, but TronGrid shows zero incoming USDT transfers and zero account transactions. No transfer is waiting to be matched, so the pending quote is not lost revenue.
 - Google Search Console's Pages report still said it was processing data and to retry in about a day. `/stats` stayed 31 / 49; there are no paid orders or tickets.
+
+## Add guide links to the existing Hashnode copy (2026-12-21 00:47Z)
+
+- Updated the existing Hashnode copy through the signed-in owner editor. The connector paragraph now links to `/tochka?utm_source=hashnode` and `/moysklad?utm_source=hashnode`; the Links section adds the Tochka guide, MoySklad guide and reconciliation checklist. This uses the existing permission to edit the owned copy.
+- The first `Update` opened Post settings; the second `Update` saved the edit and showed `Article updated`. The public page initially served the old body, then showed the new anchors after about eight seconds: `/tochka` appears twice, `/moysklad` twice and `/reconcile` once. The 1,900 / 5,900 / 49,000 ₽ offer and the dev.to canonical remain intact.
+- No new post, comment or other outreach was sent. `/stats` stayed 31 / 49; there are no paid orders or tickets.

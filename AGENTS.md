@@ -382,7 +382,9 @@ endpoint.
 - In the Hashnode editor the top `Update` opens Post settings; only its second `Update` submits.
   A long `typeText` into the Markdown textarea interleaved characters. Replace the entire body with
   `setValue`, type one temporary character then Backspace, verify the textarea, then confirm both
-  Update buttons. Our dev.to, vc.ru and Hashnode copies were corrected on 2026-12-20.
+  Update buttons. After the `Article updated` toast, public HTML can lag briefly: re-fetch after
+  several seconds before concluding the edit failed. Our dev.to, vc.ru and Hashnode copies were
+  corrected on 2026-12-20.
 - Third-party syndications of those posts still repeat the annual-only price (phu.lt and Hamidun
   News). They are not our controlled pages; record the mismatch, not change our offer to match it.
 - Give the GitHub repository-card Website URL `utm_source=github`. GitHub outbound links can omit
