@@ -1798,3 +1798,4 @@ submission.
 
 - Opened the direct Yandex Webmaster crawl-history page after the dashboard's temporary-data-update notice. Selected `Все страницы`: it showed `0 страниц` and `Нет проиндексированных страниц`. `Последние изменения` showed `Последние 0 изменений`.
 - Earlier Yandex accepted all 14 recrawl submissions, but that acceptance is not indexing. The crawl-history report is stronger negative evidence than a `site:` search result. `/stats` stayed 31 uniques / 49 pageviews.
+- At 00:14Z the Yandex diagnostics page showed `Ошибок не обнаружено` and `Нет ошибок и рекомендаций`. The same page warned that report exports and data updates are temporarily unavailable, so this is not fresh proof of health. `/stats` stayed 31 / 49.
