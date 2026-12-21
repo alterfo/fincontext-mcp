@@ -1812,3 +1812,8 @@ submission.
 - Both page `dateModified` values, their RSS entries and `SITEMAP_LASTMOD` moved to 2026-12-21. Lint and all 49 suites / 591 tests passed. Commit `608e7d4`; CI succeeded.
 - Terraform updated mcp version `d4et7jsnp0ocl0kgmfuh` and sync version `d4eig9ob9okgr2e4i4po` at 00:18:46Z. Canonical `/tochka`, `/moysklad`, `/feed.xml` and `/sitemap.xml` served the new copy and dates.
 - Resubmitted all 14 URLs to IndexNow (api.indexnow.org, Bing and Yandex all HTTP 200), published the updated feed to WebSub (HTTP 204), and resubmitted the successful `?retry=1` sitemap in GSC, which confirmed `Файл Sitemap отправлен` and still showed `Успешно`. `/stats` stayed 31 uniques / 49 pageviews.
+
+## Yandex recrawl requests remain queued (2026-12-21 00:22Z)
+
+- The Yandex Webmaster `Переобход страниц` page showed all 14 submitted URLs as `В очереди`, with 136 of 150 daily slots left. It warns that updates happen only after several database refreshes.
+- This explains the zero indexed-page count without proving a crawl failure. No new recrawl request was sent; `/stats` stayed 31 uniques / 49 pageviews.

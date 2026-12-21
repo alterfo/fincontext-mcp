@@ -538,7 +538,8 @@ endpoint.
 - On 21 December Yandex Webmaster's direct crawl-statistics page was available even though the
   dashboard said its data was temporarily unavailable. `Все страницы` explicitly reported
   `0 страниц` and `Нет проиндексированных страниц`. Treat this as Yandex not yet indexing the
-  site; a recrawl submission is acceptance, not indexing.
+  site; a recrawl submission is acceptance, not indexing. The recrawl queue still listed all 14
+  URLs as `В очереди` with 136 of 150 daily slots left; the page warns updates are not immediate.
 - At the same check, Google reported `/buy`, `/demo` and `/calculator` as not indexed. All three
   were submitted for indexing. Do not extend the homepage's indexed status to the other pages.
 - Do not read a Google URL Inspection result or press its request button until the page text
