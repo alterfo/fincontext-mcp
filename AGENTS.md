@@ -141,6 +141,9 @@ endpoint.
 - When bumping a guide's `dateModified`, update both the JSON-LD date assertion and the literal
   `article:modified_time` Open Graph assertion. `pageMeta` derives both from the same date; a test
   that already checks JSON-LD can still fail later in the full gate on the literal meta tag.
+  Also move the matching `modified` value in `src/feed.js` and the fixed date in the `test/seo.test.js`
+  table. If that becomes the newest feed date, update the literal `lastBuildDate` in
+  `test/feed.test.js` and bump `SITEMAP_LASTMOD` plus its assertion.
 - Set `PUBLIC_BASE_URL=https://fincontext.oleg-sidorkin.ru` when crawling the local handler. Without it the sitemap `<loc>` values are relative, so an absolute-URL regex finds zero pages; treat zero discovered URLs as a failed crawl, not a passing link check.
 - Use Cline's documented `type: "streamableHttp"` in client JSON; do not rely on an undocumented
   `http` alias. Keep the licence-page config, `llms-install.md` and the `docs/DEPLOY.md` example aligned.
