@@ -1869,3 +1869,10 @@ submission.
 - The latest `habr.com` event was at 2026-12-18 08:12:57Z. The trial and plan chooser were deployed on 2026-12-19, so these visitors saw the earlier annual-first checkout. The current three-plan offer has not been tested by any identified referral yet.
 - The two `www.google.com` visits were both to `/` on 19 December and produced no onward event. Their referrer is only `https://www.google.com/`, so it does not identify a search query. Do not treat them as evidence that the site ranks for a buyer query.
 - Bing Webmaster Tools was signed out in the owner browser. No Microsoft account was created or sign-in attempted. The current task remains waiting for indexed pages and measuring the next referred visitor; do not change prices or checkout copy again before that traffic arrives.
+
+## Google crawled /demo but has not indexed it yet (2026-12-21 00:56Z)
+
+- Google's cached URL Inspection for `/demo` showed `URL нет в индексе Google` and `Страница просканирована, но пока не проиндексирована`. The report also displayed `Временная ошибка при обработке`.
+- The page was discovered through the sitemap and a link from `/`. Googlebot for smartphones scanned it at 03:00:07 local time (`21 дек. 2026 г.`); scanning and indexing were allowed, the fetch succeeded, and the user-selected canonical was `/demo`. This is a Google processing delay, not a robots or page-content block.
+- Cached inspections for `/calculator` and `/buy` still showed `URL неизвестен Google`, with no last scan. Their separate live tests both returned `URL доступен Google` and `Эту страницу можно проиндексировать`. These live tests were not the quota-limited `Запросить индексирование` action; no indexing request was sent.
+- Traffic stayed 31 uniques / 49 pageviews. Orders remained one pending, zero paid and zero licences.
