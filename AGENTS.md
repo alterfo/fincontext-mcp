@@ -317,7 +317,8 @@ endpoint.
   session. The 15-minute schedule on 2026-12-19 produced a session per run until the owner objected.
   Use a fixed target session or `new_once`, and pause the schedule when the owner objects.
 - Read `/stats` through `terraform output -raw visits_stats_url` in `infra/`; a bare
-  `/stats?days=30` returns 403, and the JSON `events` field is a map of counts, not a list.
+  `/stats?days=30` returns 403. The total field is `uniques` (plural), and the JSON `events` field
+  is a map of counts, not a list.
 - Take a `docs/DISTRIBUTION.md` heading timestamp from the `date -u` output, not from memory; a
   guessed time needed an amend twice.
 - Append a new `docs/DISTRIBUTION.md` entry at EOF with `*** End of File`, not a body bullet.
