@@ -1804,3 +1804,11 @@ submission.
 
 - Rechecked the GitHub repository card: description names the 1 900 ₽ trial and all 17 topics are present. Latest release notes already name all three plans, USDT checkout and the `/demo/mcp` demo. Glama's live listing names all three prices and has no legacy gateway hostname.
 - Searches for Russian SMB cash-flow and Tochka/MoySklad MCP problems surface both founder Habr articles and the mcpservers.org listing. A brand query still mixes in the unrelated `fincontext.ai` service. GSC Pages still said `Данные обрабатываются`; `/stats` stayed 31 / 49.
+
+## Name official MCP alternatives in both connector guides (2026-12-21 00:20Z)
+
+- The Tochka guide now links Tochka's 17 November 2026 news about its own MCP server for bank services. It explains that FinContext is an independent, read-only, self-hosted project that connects Tochka statements with MoySklad accounting.
+- The MoySklad guide now links the official integrations catalogue's 18 September 2026 article for SOLOpreneur, a third-party paid product with 340 operations. It says FinContext does not replace that product: its scope is payment documents, bank reconciliation and cash-gap forecast.
+- Both page `dateModified` values, their RSS entries and `SITEMAP_LASTMOD` moved to 2026-12-21. Lint and all 49 suites / 591 tests passed. Commit `608e7d4`; CI succeeded.
+- Terraform updated mcp version `d4et7jsnp0ocl0kgmfuh` and sync version `d4eig9ob9okgr2e4i4po` at 00:18:46Z. Canonical `/tochka`, `/moysklad`, `/feed.xml` and `/sitemap.xml` served the new copy and dates.
+- Resubmitted all 14 URLs to IndexNow (api.indexnow.org, Bing and Yandex all HTTP 200), published the updated feed to WebSub (HTTP 204), and resubmitted the successful `?retry=1` sitemap in GSC, which confirmed `Файл Sitemap отправлен` and still showed `Успешно`. `/stats` stayed 31 uniques / 49 pageviews.
