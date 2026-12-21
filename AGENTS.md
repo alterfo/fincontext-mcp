@@ -178,7 +178,9 @@ endpoint.
 
 - The customer form `GET /support` posts to `POST /support` and stores a ticket in the `tickets`
   Document API table. Admin routes: `GET /support/tickets?token=<visits_token>` (add `&status=new`)
-  and `POST /support/tickets` with `{id, status, answer}`; the token is `VISITS_TOKEN`.
+  and `POST /support/tickets` with `{id, status, answer}`; the token is `VISITS_TOKEN`. The raw
+  gateway `/support/tickets` URL returns HTTP 301 to the canonical host; use the canonical URL or
+  pass `curl -L`, otherwise the response body is not JSON.
 - Label the support email `Email для связи`, not for an answer: the deployment cannot send mail.
   Tell the buyer the answer appears on the support status page instead.
 - The form links after submit to `/support?ticket=<uuid>`, the buyer-facing answer view. Load only
