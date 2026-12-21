@@ -16,8 +16,8 @@ const FEED_ARTICLES = [
   { path: '/prompts', render: promptsPage, published: '2026-12-18', modified: '2026-12-19' },
   { path: '/reconcile', render: reconcilePage, published: '2026-12-18', modified: '2026-12-19' },
   { path: '/connect', render: connectPage, published: '2026-12-18', modified: '2026-12-18' },
-  { path: '/tochka', render: tochkaPage, published: '2026-12-18', modified: '2026-12-18' },
-  { path: '/moysklad', render: moyskladPage, published: '2026-12-18', modified: '2026-12-18' },
+  { path: '/tochka', render: tochkaPage, published: '2026-12-18', modified: '2026-12-21' },
+  { path: '/moysklad', render: moyskladPage, published: '2026-12-18', modified: '2026-12-21' },
   { path: '/cashgap', render: cashgapPage, published: '2026-12-17', modified: '2026-12-19' },
 ];
 

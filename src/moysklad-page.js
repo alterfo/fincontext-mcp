@@ -9,7 +9,7 @@ function moyskladPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP-сервер для МойСклад: платежи и сверка с банком — FinContext MCP</title>
-${pageMeta('FinContext MCP читает входящие и исходящие платежи МойСклад и сверяет их с выпиской банка. МойСклад — сторона учёта, а не остаток на счетах.', '/moysklad', 'MCP-сервер для МойСклад: платежи и сверка с банком — FinContext MCP', { datePublished: '2026-12-18', dateModified: '2026-12-18' })}
+${pageMeta('FinContext MCP читает входящие и исходящие платежи МойСклад и сверяет их с выпиской банка. МойСклад — сторона учёта, а не остаток на счетах.', '/moysklad', 'MCP-сервер для МойСклад: платежи и сверка с банком — FinContext MCP', { datePublished: '2026-12-18', dateModified: '2026-12-21' })}
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }
@@ -29,6 +29,7 @@ ${pageMeta('FinContext MCP читает входящие и исходящие �
   <li>Сумму, дату, контрагента, назначение и номер документа.</li>
 </ul>
 <p>Документы запрашиваются за нужный период. Товары, заказы, складские остатки и касса в коннектор не входят. Токен МойСклад лежит в вашем Yandex Lockbox и не уходит разработчику.</p>
+<p>В каталоге интеграций МойСклад есть <a href="https://www.moysklad.ru/integratsii/blog/mcp-server-moysklad-uznayte-kak-upravlyat-svoim-biznesom-po-novomu/">стороннее платное решение SOLOpreneur</a> с 340 операциями. FinContext MCP не заменяет его: здесь только платёжные документы для сверки с банком и прогноза кассового разрыва.</p>
 
 <h2>Это учёт, а не остаток на счёте</h2>
 <p>МойСклад не сообщает остаток денег на расчётном счёте. Он показывает платёжные документы в учёте. Денежный остаток <code>get_cash_position</code> считает по банковским счетам из коннектора Точки.</p>

@@ -14,6 +14,8 @@ describe('Tochka connector guide', () => {
     expect(res.body).toContain('Коннектор только читает');
     expect(res.body).toContain('read-only токен Точки в Lockbox-секрет');
     expect(res.body).toContain('не продукт Точки');
+    expect(res.body).toContain('собственный MCP-сервер</a>');
+    expect(res.body).toContain('только читает данные и связывает выписку Точки с учётом МойСклад');
     expect(res.body).not.toMatch(/>\s*(?:aprox|Aprox)\s*</);
     expect(res.body).not.toContain('Wildberries');
     expect(res.body).not.toContain('Ozon');

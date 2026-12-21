@@ -13,6 +13,8 @@ describe('MoySklad connector guide', () => {
     expect(res.body).toContain('Исходящие платежи <code>paymentout</code>');
     expect(res.body).toContain('МойСклад не сообщает остаток денег на расчётном счёте');
     expect(res.body).toContain('Товары, заказы, складские остатки и касса в коннектор не входят');
+    expect(res.body).toContain('стороннее платное решение SOLOpreneur</a>');
+    expect(res.body).toContain('FinContext MCP не заменяет его');
     expect(res.body).toContain('Токен МойСклад лежит в вашем Yandex Lockbox');
     expect(res.body).toContain('https://api.moysklad.ru/api/remap/1.2');
     expect(res.body).not.toMatch(/>\s*(?:aprox|Aprox)\s*</);

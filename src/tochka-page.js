@@ -9,7 +9,7 @@ function tochkaPage(price = '49000.00', monthlyPrice = '5900.00', monthlyDays = 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP-сервер для Точки: остатки и выписка для AI-агента — FinContext MCP</title>
-${pageMeta('FinContext MCP читает счета, остатки и выписку Точки по API и отдаёт их AI-агенту через MCP. Работает в вашем Yandex Cloud, токен хранится в вашем Lockbox.', '/tochka', 'MCP-сервер для Точки: остатки и выписка для AI-агента — FinContext MCP', { datePublished: '2026-12-18', dateModified: '2026-12-18' })}
+${pageMeta('FinContext MCP читает счета, остатки и выписку Точки по API и отдаёт их AI-агенту через MCP. Работает в вашем Yandex Cloud, токен хранится в вашем Lockbox.', '/tochka', 'MCP-сервер для Точки: остатки и выписка для AI-агента — FinContext MCP', { datePublished: '2026-12-18', dateModified: '2026-12-21' })}
 <style>${PAGE_CSS}
   article h2 { margin-top: 32px; }
   article p, article li { line-height: 1.6; }
@@ -30,6 +30,7 @@ ${pageMeta('FinContext MCP читает счета, остатки и выпис
 </ul>
 <p>Коннектор только читает. Он не отправляет платежи и не меняет данные в банке. Токен Точки хранится в вашем Yandex Lockbox и не уходит разработчику.</p>
 <p>FinContext MCP — сторонний open-source проект, а не продукт Точки.</p>
+<p>У Точки есть <a href="https://tochka.com/news/predprinimateli-poluchili-vozmozhnost-rabotat-s-servisom-tochka-bank-cherez-ii-agentov/">собственный MCP-сервер</a> для банковских сервисов. FinContext MCP — независимый проект: он работает в вашем Yandex Cloud, только читает данные и связывает выписку Точки с учётом МойСклад.</p>
 
 <h2>Что получает AI-агент</h2>
 <ul>

@@ -69,8 +69,8 @@ describe('search metadata', () => {
     ['/cashgap', '2026-12-17', '2026-12-19'],
     ['/reconcile', '2026-12-18', '2026-12-19'],
     ['/connect', '2026-12-18', '2026-12-18'],
-    ['/tochka', '2026-12-18', '2026-12-18'],
-    ['/moysklad', '2026-12-18', '2026-12-18'],
+    ['/tochka', '2026-12-18', '2026-12-21'],
+    ['/moysklad', '2026-12-18', '2026-12-21'],
   ])('%s publishes Article JSON-LD that matches its title, description and canonical URL', async (path, published, modified) => {
     const res = await handler({ httpMethod: 'GET', path });
     const title = res.body.match(/<title>([\s\S]*?)<\/title>/)[1];
