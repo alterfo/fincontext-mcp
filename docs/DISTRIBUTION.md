@@ -1876,3 +1876,10 @@ submission.
 - The page was discovered through the sitemap and a link from `/`. Googlebot for smartphones scanned it at 03:00:07 local time (`21 дек. 2026 г.`); scanning and indexing were allowed, the fetch succeeded, and the user-selected canonical was `/demo`. This is a Google processing delay, not a robots or page-content block.
 - Cached inspections for `/calculator` and `/buy` still showed `URL неизвестен Google`, with no last scan. Their separate live tests both returned `URL доступен Google` and `Эту страницу можно проиндексировать`. These live tests were not the quota-limited `Запросить индексирование` action; no indexing request was sent.
 - Traffic stayed 31 uniques / 49 pageviews. Orders remained one pending, zero paid and zero licences.
+
+## Google has indexed /calculator (2026-12-21 07:44Z)
+
+- Cached URL Inspection now reports `URL есть в индексе Google` for `https://fincontext.oleg-sidorkin.ru/calculator`. The report says Googlebot for smartphones successfully fetched it at 04:32:19 MSK (01:32:19Z), scanning and indexing were allowed, and the user-selected canonical was the page itself.
+- The report lists no referring sitemap or referring page. Google says the URL may be known from other undisclosed sources. This is an indexed-page result, not an attribution of the new visitor.
+- `/demo` still reports `Страница просканирована, но пока не проиндексирована`; its last scan remains 03:00:07 local. `/buy` still reports `URL неизвестен Google`. The Pages report still says data is being processed, and the indexing quota was not yet reset.
+- One new direct visit landed on `/` at 03:12:45Z with no recorded source, referrer or event. Stats are now 32 uniques / 50 pageviews. Orders remain one pending, zero paid, zero licences; there are no new support tickets.

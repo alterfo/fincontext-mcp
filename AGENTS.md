@@ -583,7 +583,8 @@ endpoint.
 - After that successful fetch, the cached URL Inspection for `/buy` still said the URL was
   unknown to Google, with no referring sitemap and no last crawl. The live test independently
   showed scan allowed, fetch successful and indexing allowed. Do not treat the lagging cached
-  report as proof of a failed crawl, or the live test as proof of indexing.
+  report as proof of a failed crawl, or the live test as proof of indexing. The cached indexed
+  status reads `URL есть в индексе Google`; the live test reads `URL доступен Google`.
 
 ## MCP Registry metadata
 
