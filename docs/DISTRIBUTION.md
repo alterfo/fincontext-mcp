@@ -1768,5 +1768,11 @@ submission.
 
 - Google URL Inspection reported `/tochka`, `/moysklad`, `/cashgap`, `/connect`, `/about` and `/support` as not indexed. Exact-URL reloads preceded confirmed submissions for `/tochka`, `/moysklad` and `/support`. An earlier bulk helper acted before the newly searched URL had replaced the old result, so its path labels for `/cashgap`, `/connect` and `/about` are not reliable; later submissions may have repeated an earlier URL.
 - Google then showed `Квота превышена`: «превысили ежедневную квоту… Попробуйте повторно отправить его завтра». Stop URL Inspection submissions until the quota resets. `/cashgap` and the remaining unrequested URLs still need a fresh check.
-- The GSC Sitemaps report showed `/sitemap.xml`, submitted 21 Dec 2026, with type `Неизвестно`, status `Не получено`, blank last-processed date and 0 discovered pages. Googlebot independently received HTTP 200, `application/xml; charset=utf-8`, with all 14 `<loc>` entries. This is a pending fetch, not a sitemap validation error.
+- The GSC Sitemaps report showed `/sitemap.xml`, submitted 21 Dec 2026, with type `Неизвестно`, status `Не получено`, blank last-processed date and 0 discovered pages. Googlebot independently received HTTP 200, `application/xml; charset=utf-8`, with all 14 `<loc>` entries. The first note called this a pending fetch; Google's help defines `Не получено` as a failure to fetch. Corrected at 00:01Z below.
 - `/stats` stayed 31 uniques / 49 pageviews. No sale or new visit followed the indexing work.
+
+## Correct the GSC sitemap diagnosis and retry (2026-12-21 00:01Z)
+
+- Google's Russian Sitemaps help defines `Не получено` as «Google не удалось получить файл Sitemap», not a pending success. The earlier 23:55Z note was wrong to call it a pending fetch.
+- A Google URL Inspection live test at 02:59 MSK (23:59Z) reported `URL доступен Google`. Crawl time 02:59:56, robot `Google Inspection Tool на смартфоне`, scan allowed `Да`, `Получение страницы: Успешно`, indexing allowed `Да`. The cached inspection still showed never crawled and URL not indexed.
+- Resubmitted the identical canonical sitemap after the successful live test. GSC confirmed `Файл Sitemap отправлен`. A reload immediately afterwards still showed `Не получено` with 0 discovered pages; the resubmission is not yet a successful fetch.

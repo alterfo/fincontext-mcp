@@ -538,9 +538,9 @@ endpoint.
   contains the exact queried URL and its status. The previous result stayed on screen for several
   seconds after Search; acting on it can request the wrong URL and consume the daily quota.
   Google showed `Квота превышена` on 20 December after the batch; do not submit more until it
-  resets. A GSC sitemap row can show `Не получено` with type `Неизвестно` shortly after an
-  accepted submission; independently confirm Googlebot receives a 200 XML sitemap and wait for
-  the fetch instead of treating that transient state as a validation error.
+  resets. In the Russian Sitemaps report, `Не получено` means Google could not fetch the
+  sitemap; it is not a pending success. Verify a live fetch with URL Inspection, then resubmit
+  if the live test succeeds. Live tests remain available after the indexing quota is exhausted.
 
 ## MCP Registry metadata
 
