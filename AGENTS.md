@@ -371,6 +371,9 @@ endpoint.
   changes only the DOM: Save can show «Пост сохранен» while the original article remains. Click the
   paragraph, select its literal text, type with real keyboard input, press Tab to blur, then click
   `Сохранить` and verify the public HTML. Edit mode is the article's three-dot menu, `Редактировать`.
+  `selectText` can raise `SELECTION_CHANGED` while still leaving the requested `selectedText`; re-read
+  the tree before retyping. Typed URLs persist as plain text, not `<a href>` anchors. Cmd+K focuses
+  Chrome's address bar, not an editor link dialog.
 - In the Hashnode editor the top `Update` opens Post settings; only its second `Update` submits.
   A long `typeText` into the Markdown textarea interleaved characters. Replace the entire body with
   `setValue`, type one temporary character then Backspace, verify the textarea, then confirm both
