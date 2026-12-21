@@ -1793,3 +1793,8 @@ submission.
 
 - Cached URL Inspection for `/buy` still said `URL нет в индексе Google`, `URL неизвестен Google`, no referring sitemap and no last crawl. That report can lag behind the successful fetch at 00:03Z and does not prove a crawl failure.
 - Ran only the non-quota live test at 03:11 MSK. It said `URL доступен Google` and `Эту страницу можно проиндексировать`; scan allowed `Да`, page fetch `Успешно`, indexing allowed `Да`. Did not press `Запросить индексирование`; the daily quota remains exhausted. `/stats` stayed 31 uniques / 49 pageviews.
+
+## Yandex explicitly reports no indexed pages (2026-12-21 00:13Z)
+
+- Opened the direct Yandex Webmaster crawl-history page after the dashboard's temporary-data-update notice. Selected `Все страницы`: it showed `0 страниц` and `Нет проиндексированных страниц`. `Последние изменения` showed `Последние 0 изменений`.
+- Earlier Yandex accepted all 14 recrawl submissions, but that acceptance is not indexing. The crawl-history report is stronger negative evidence than a `site:` search result. `/stats` stayed 31 uniques / 49 pageviews.
