@@ -1783,3 +1783,8 @@ submission.
 - GSC confirmed `Файл Sitemap отправлен`. Its report immediately showed the query row with type `Sitemap`, submitted and read 21 Dec 2026, status `Успешно`, **14 discovered pages**, 0 videos. The original `/sitemap.xml` row still shows `Не получено`, 0 discovered.
 - Google has now successfully fetched a sitemap listing all 14 canonical pages. This is discovery evidence, not indexing or revenue. `/stats` stayed 31 uniques / 49 pageviews.
 - At 00:06Z GSC Pages still said `Данные обрабатываются`. A fresh read-only YDB scan still found one pending test order, 0 paid orders and 0 tickets; the newest visit remained the 20 December `/support` page. No new sale or visit followed the sitemap fetch.
+
+## Resubmit all 14 URLs to IndexNow after the Google fetch (2026-12-21 00:08Z)
+
+- Built the payload from the canonical sitemap, required 14 URLs and verified all use the canonical host. Submitted them to api.indexnow.org, www.bing.com and yandex.com with HTTP/1.1.
+- All three endpoints returned HTTP 200. This is acceptance, not indexing proof. GSC Pages still said data was processing; `/stats` stayed 31 uniques / 49 pageviews.
