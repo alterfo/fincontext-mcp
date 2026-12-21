@@ -1817,3 +1817,9 @@ submission.
 
 - The Yandex Webmaster `Переобход страниц` page showed all 14 submitted URLs as `В очереди`, with 136 of 150 daily slots left. It warns that updates happen only after several database refreshes.
 - This explains the zero indexed-page count without proving a crawl failure. No new recrawl request was sent; `/stats` stayed 31 uniques / 49 pageviews.
+
+## Older checkout views predate plan tracking (2026-12-21 00:26Z)
+
+- The YDB visit audit found two `/buy` pageviews: 17 December 22:32Z and 18 December 08:12Z, both from `habr.com`, plus one `cta_demo_buy` on 18 December 08:12Z. Neither view has a `buy_view_<plan>` event.
+- Plan-specific tracking landed with `e2d24d5` on 19 December at 00:50Z. The missing events reflect the older hook, not a current instrumentation failure.
+- GSC's Pages report still showed `Данные обрабатываются, повторите попытку приблизительно через день.` Traffic stayed 31 uniques / 49 pageviews.

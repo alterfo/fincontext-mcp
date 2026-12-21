@@ -208,6 +208,9 @@ endpoint.
 - Keep the plan-specific checkout hooks: `buy_view_<plan>` and `buy_submit_<plan>` alongside the
   legacy `buy_submit`, and `buy_switch_plan_<destination>` on plan links. The `/t` endpoint accepts
   these names; the 40-character event limit keeps every current plan suffix.
+- Plan-specific `buy_view_<plan>` tracking landed in `e2d24d5` at 2026-12-19 00:50Z. The two
+  `/buy` pageviews on 17 December 22:32Z and 18 December 08:12Z predate it; their missing
+  `buy_view` events are not evidence the hook is broken.
 - When moving an existing CTA earlier, keep its `data-track` value so before/after clicks remain
   comparable, and test that the link occurs once before the explanatory headings.
 - When intercepting tracker beacons with CDP Fetch, use the exact `/t` URL pattern. `/t*` also
