@@ -349,6 +349,11 @@ endpoint.
 - The GitHub repository description is another public plan surface, not only the README. A trial
   launch can leave its card on the old annual-only price. Check and update it with
   `gh repo edit`; verify the public HTML no longer contains the old description.
+- mcpservers.org rejects a bare curl with HTTP 403; read its listing in the owner Chrome. Its
+  `請求更新` button becomes `已請求` after a refresh request. That state only records the request:
+  a reload still served the legacy `/mcp` command after more than a minute.
+- From this clone, `gh pr view 'owner/repo#N'` is parsed as a branch and fails. Pass the full PR URL
+  (or `--repo owner/repo N`) when checking the two external catalogue PRs.
 - The two founder Habr articles ([1121634](https://habr.com/ru/articles/1121634/),
   [1121640](https://habr.com/ru/articles/1121640/)) were updated on 2026-12-19 with the current
   trial/monthly/annual offer, USDT public checkout and self-hosted YooKassa. Editing them needs the
@@ -480,6 +485,10 @@ endpoint.
 - USDT confirmation matches one exact incoming transfer amount. Tell buyers on `/pay` and in the
   buy FAQ that the network fee is paid on top and the transfer must be one transaction; a
   fee-short or split payment never matches.
+- To check whether the wallet missed a USDT payment, query TronGrid's
+  `/v1/accounts/<address>/transactions/trc20` for the USDT contract and `/transactions`. A valid
+  TRON address can return `data:[]` from `/v1/accounts`; `/wallet/validateaddress` proves its
+  format. Do not infer an invalid wallet from an empty account response.
 - Allocate new USDT quotes from the full 990000 micro-unit suffix space and skip every quoted
   amount already pending. Do not restore the old two-decimal suffix or `cryptoAmount` helper;
   concurrent `/buy` requests can scan before either saves and choose the same amount.

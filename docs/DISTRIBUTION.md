@@ -1846,3 +1846,8 @@ submission.
 
 - The live mcpservers.org listing already mirrors the current README scope and plan prices, and `/llms.txt` already warns that its hosted command points to the legacy empty `/mcp` instead of the keyless `/demo/mcp`. Triggered that listing's existing `請求更新` control; it now shows `已請求` (requested).
 - A reload after more than a minute still showed the old gateway command and the requested state. This is only a refresh request: it did not confirm a listing change and no message, new listing or account was created. Yandex crawl statistics still showed zero indexed pages, all 14 recrawl URLs queued; `/stats` was still 31 / 49.
+
+## Check the pending USDT quote against the receiving wallet (2026-12-21 00:44Z)
+
+- The only pending order is still the 17 December crypto test: 49,000 ₽ quoted as 589.14 USDT. TRON's address validator accepts the receiving wallet, but TronGrid shows zero incoming USDT transfers and zero account transactions. No transfer is waiting to be matched, so the pending quote is not lost revenue.
+- Google Search Console's Pages report still said it was processing data and to retry in about a day. `/stats` stayed 31 / 49; there are no paid orders or tickets.
