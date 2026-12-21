@@ -1776,3 +1776,9 @@ submission.
 - Google's Russian Sitemaps help defines `Не получено` as «Google не удалось получить файл Sitemap», not a pending success. The earlier 23:55Z note was wrong to call it a pending fetch.
 - A Google URL Inspection live test at 02:59 MSK (23:59Z) reported `URL доступен Google`. Crawl time 02:59:56, robot `Google Inspection Tool на смартфоне`, scan allowed `Да`, `Получение страницы: Успешно`, indexing allowed `Да`. The cached inspection still showed never crawled and URL not indexed.
 - Resubmitted the identical canonical sitemap after the successful live test. GSC confirmed `Файл Sitemap отправлен`. A reload immediately afterwards still showed `Не получено` with 0 discovered pages; the resubmission is not yet a successful fetch.
+
+## GSC sitemap fetch succeeds with a query variant (2026-12-21 00:03Z)
+
+- After the original `/sitemap.xml` still showed `Не получено` on reload, submitted `https://fincontext.oleg-sidorkin.ru/sitemap.xml?retry=1`. The query returns the identical valid 200 XML with all 14 `<loc>` entries from the same function.
+- GSC confirmed `Файл Sitemap отправлен`. Its report immediately showed the query row with type `Sitemap`, submitted and read 21 Dec 2026, status `Успешно`, **14 discovered pages**, 0 videos. The original `/sitemap.xml` row still shows `Не получено`, 0 discovered.
+- Google has now successfully fetched a sitemap listing all 14 canonical pages. This is discovery evidence, not indexing or revenue. `/stats` stayed 31 uniques / 49 pageviews.
