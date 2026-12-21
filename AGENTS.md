@@ -359,6 +359,11 @@ endpoint.
   validation failure. To rewrite the body, decode the textarea value, replace the full text with
   `setValue`, type one temporary character then Backspace, and compare the decoded textarea before
   saving. Opening docked Chrome DevTools shrinks the editor page viewport.
+- The Habr body's accessibility value is not valid JSON as emitted: it escapes single quotes as
+  `\'` and ends before ` placeholder="Текст публикации"`. Slice between ` = "` and that placeholder,
+  replace `\'` with `'`, then parse. After focusing, `selectText(... cursor_after)` raised
+  `SELECTION_CHANGED`; instead re-apply `setValue`, type one space and Backspace, and compare the
+  whole decoded body again.
 - After a Habr save returns to the article, its public HTML can briefly serve the previous text.
   Reload the owner browser and re-fetch the canonical URL after a few seconds before concluding the
   edit failed or saving again.

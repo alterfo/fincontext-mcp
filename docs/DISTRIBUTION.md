@@ -1835,3 +1835,9 @@ submission.
 - Both published founder articles now link to `/tochka`, `/moysklad`, `/reconcile` and `/connect` once each, in context. The first article also links `Cline` to its setup guide. This uses the existing permission to edit the two founder articles; no comment, new post or other channel action was sent.
 - Verified the public HTML after Habr's cache caught up: all four canonical links appear once in each article, and the current 1,900 ₽ / 5,900 ₽ / 49,000 ₽ offer text remains intact. Habr applies `rel="noopener nofollow"` to these links.
 - `/stats` stayed 31 uniques / 49 pageviews. The links remove a gap between the high-reach articles and the detailed guides; their traffic effect is not yet known.
+
+## Add guide links to two existing syndicated copies (2026-12-21 00:36Z)
+
+- Updated dev.to article `5295837` through its API, within the existing permission to edit the owned copy. Its connector paragraph now links inline to `/tochka?utm_source=devto` and `/moysklad?utm_source=devto`; its Links section adds the Tochka guide, MoySklad guide and reconciliation checklist. Public HTML shows 2, 2 and 1 clickable anchors respectively; the existing setup link and current offers are intact.
+- Updated the existing vc.ru copy through its signed-in editor. The installation paragraph now includes tracked URLs for `/tochka`, `/moysklad`, `/reconcile` and `/connect` with `utm_source=vcru`; the post displayed «Пост сохранен» and the public body contains the new sentence and all four URLs. vc.ru renders these raw URLs as plain text, not `<a href>` anchors.
+- The Hashnode copy remains unchanged; it canonicalizes to dev.to. No new post, comment or account action was sent. `/stats` stayed 31 uniques / 49 pageviews, with one pending test order and no paid orders.
