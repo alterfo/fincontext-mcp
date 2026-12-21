@@ -1883,3 +1883,9 @@ submission.
 - The report lists no referring sitemap or referring page. Google says the URL may be known from other undisclosed sources. This is an indexed-page result, not an attribution of the new visitor.
 - `/demo` still reports `Страница просканирована, но пока не проиндексирована`; its last scan remains 03:00:07 local. `/buy` still reports `URL неизвестен Google`. The Pages report still says data is being processed, and the indexing quota was not yet reset.
 - One new direct visit landed on `/` at 03:12:45Z with no recorded source, referrer or event. Stats are now 32 uniques / 50 pageviews. Orders remain one pending, zero paid, zero licences; there are no new support tickets.
+
+## Google accepted indexing requests for /buy and /demo (2026-12-21 08:14Z)
+
+- After 08:00Z, Google accepted `Запросить индексирование` for the exact `/buy` URL while its cached status was `URL нет в индексе Google` and `URL неизвестен Google`. It confirmed: `URL добавлен в приоритетную очередь сканирования`.
+- The same confirmation appeared for `/demo`, whose cached status was still `Страница просканирована, но пока не проиндексирована`. These are accepted requests, not indexing results; do not submit them repeatedly.
+- The next request, for `/tochka`, returned `Квота превышена` with «Попробуйте повторно отправить его завтра». It was not accepted, and no further requests were sent. The reset provided only two request slots, so stop at the first quota message instead of assuming a larger daily allowance.

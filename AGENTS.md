@@ -574,8 +574,10 @@ endpoint.
   contains the exact queried URL and its status. The previous result stayed on screen for several
   seconds after Search; acting on it can request the wrong URL and consume the daily quota.
   Google showed `Квота превышена` on 20 December after the batch; do not submit more until it
-  resets. In the Russian Sitemaps report, `Не получено` means Google could not fetch the
-  sitemap; it is not a pending success. Verify a live fetch with URL Inspection, then resubmit
+  resets. After the 08:00Z reset on 21 December, two requests were accepted and the third
+  immediately returned `Квота превышена`; stop at the first quota message. In the Russian Sitemaps
+  report, `Не получено` means Google could not fetch the sitemap; it is not a pending success.
+  Verify a live fetch with URL Inspection, then resubmit
   if the live test succeeds. If the original row still fails, try a query variant of the same
   valid sitemap (for example `/sitemap.xml?retry=1`). GSC accepted it on 21 December and showed
   `Успешно` with 14 discovered pages immediately; the original row still showed `Не получено`.
