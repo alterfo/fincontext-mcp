@@ -544,6 +544,10 @@ endpoint.
   valid sitemap (for example `/sitemap.xml?retry=1`). GSC accepted it on 21 December and showed
   `Успешно` with 14 discovered pages immediately; the original row still showed `Не получено`.
   Live tests remain available after the indexing quota is exhausted.
+- After that successful fetch, the cached URL Inspection for `/buy` still said the URL was
+  unknown to Google, with no referring sitemap and no last crawl. The live test independently
+  showed scan allowed, fetch successful and indexing allowed. Do not treat the lagging cached
+  report as proof of a failed crawl, or the live test as proof of indexing.
 
 ## MCP Registry metadata
 

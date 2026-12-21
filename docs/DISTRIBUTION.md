@@ -1788,3 +1788,8 @@ submission.
 
 - Built the payload from the canonical sitemap, required 14 URLs and verified all use the canonical host. Submitted them to api.indexnow.org, www.bing.com and yandex.com with HTTP/1.1.
 - All three endpoints returned HTTP 200. This is acceptance, not indexing proof. GSC Pages still said data was processing; `/stats` stayed 31 uniques / 49 pageviews.
+
+## Verify `/buy` fetch live and retain its not-indexed status (2026-12-21 00:11Z)
+
+- Cached URL Inspection for `/buy` still said `URL нет в индексе Google`, `URL неизвестен Google`, no referring sitemap and no last crawl. That report can lag behind the successful fetch at 00:03Z and does not prove a crawl failure.
+- Ran only the non-quota live test at 03:11 MSK. It said `URL доступен Google` and `Эту страницу можно проиндексировать`; scan allowed `Да`, page fetch `Успешно`, indexing allowed `Да`. Did not press `Запросить индексирование`; the daily quota remains exhausted. `/stats` stayed 31 uniques / 49 pageviews.
