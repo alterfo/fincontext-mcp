@@ -1862,3 +1862,10 @@ submission.
 
 - Revisited the listing in Chrome. The control is again `請求更新`, not the transient `已請求` state, and the hosted command still points at the legacy gateway `/mcp`. The earlier button state did not confirm a listing update or persist after navigating to the page again. No further refresh click was sent.
 - The `/llms.txt` correction remains the working warning for AI readers: `/mcp` exposes only the two open tools with no company data. The listing's current scope and prices already match the README.
+
+## The three-plan checkout has not yet been seen by referred traffic (2026-12-21 00:53Z)
+
+- A source-by-path audit of the YDB visit rows found eight unique `habr.com` visitors and 20 rows. Five unique visitors reached `/calculator`, two reached `/demo`, and two reached `/buy`; one of the `/buy` visitors also used the calculator and demo. Those visitors produced calculator submissions, demo tool events and a `cta_demo_buy` click, but no `buy_submit`.
+- The latest `habr.com` event was at 2026-12-18 08:12:57Z. The trial and plan chooser were deployed on 2026-12-19, so these visitors saw the earlier annual-first checkout. The current three-plan offer has not been tested by any identified referral yet.
+- The two `www.google.com` visits were both to `/` on 19 December and produced no onward event. Their referrer is only `https://www.google.com/`, so it does not identify a search query. Do not treat them as evidence that the site ranks for a buyer query.
+- Bing Webmaster Tools was signed out in the owner browser. No Microsoft account was created or sign-in attempted. The current task remains waiting for indexed pages and measuring the next referred visitor; do not change prices or checkout copy again before that traffic arrives.
