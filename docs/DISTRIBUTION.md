@@ -1823,3 +1823,9 @@ submission.
 - The YDB visit audit found two `/buy` pageviews: 17 December 22:32Z and 18 December 08:12Z, both from `habr.com`, plus one `cta_demo_buy` on 18 December 08:12Z. Neither view has a `buy_view_<plan>` event.
 - Plan-specific tracking landed with `e2d24d5` on 19 December at 00:50Z. The missing events reflect the older hook, not a current instrumentation failure.
 - GSC's Pages report still showed `Данные обрабатываются, повторите попытку приблизительно через день.` Traffic stayed 31 uniques / 49 pageviews.
+
+## /buy cached inspection is still unknown to Google (2026-12-21 00:27Z)
+
+- A fresh cached URL Inspection for `https://fincontext.oleg-sidorkin.ru/buy` showed `URL нет в индексе Google`, `URL неизвестен Google`, no referring sitemap, no last crawl and `Отсутствует` for crawl/fetch/index permission fields. The live test earlier reported fetch and indexing allowed.
+- Left `Запросить индексирование` unpressed: the daily quota had not reset. The prior `?retry=1` sitemap success is acceptance and discovery, not a processed sitemap association for this URL yet.
+- Traffic stayed 31 uniques / 49 pageviews.
