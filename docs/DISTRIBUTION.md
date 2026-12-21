@@ -1857,3 +1857,8 @@ submission.
 - Updated the existing Hashnode copy through the signed-in owner editor. The connector paragraph now links to `/tochka?utm_source=hashnode` and `/moysklad?utm_source=hashnode`; the Links section adds the Tochka guide, MoySklad guide and reconciliation checklist. This uses the existing permission to edit the owned copy.
 - The first `Update` opened Post settings; the second `Update` saved the edit and showed `Article updated`. The public page initially served the old body, then showed the new anchors after about eight seconds: `/tochka` appears twice, `/moysklad` twice and `/reconcile` once. The 1,900 / 5,900 / 49,000 ₽ offer and the dev.to canonical remain intact.
 - No new post, comment or other outreach was sent. `/stats` stayed 31 / 49; there are no paid orders or tickets.
+
+## mcpservers.org still serves the legacy command after the refresh request (2026-12-21 00:49Z)
+
+- Revisited the listing in Chrome. The control is again `請求更新`, not the transient `已請求` state, and the hosted command still points at the legacy gateway `/mcp`. The earlier button state did not confirm a listing update or persist after navigating to the page again. No further refresh click was sent.
+- The `/llms.txt` correction remains the working warning for AI readers: `/mcp` exposes only the two open tools with no company data. The listing's current scope and prices already match the README.

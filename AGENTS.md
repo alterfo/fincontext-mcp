@@ -350,8 +350,9 @@ endpoint.
   launch can leave its card on the old annual-only price. Check and update it with
   `gh repo edit`; verify the public HTML no longer contains the old description.
 - mcpservers.org rejects a bare curl with HTTP 403; read its listing in the owner Chrome. Its
-  `請求更新` button becomes `已請求` after a refresh request. That state only records the request:
-  a reload still served the legacy `/mcp` command after more than a minute.
+  `請求更新` button becomes `已請求` after a refresh request. That is only transient UI state:
+  reloads still served the legacy `/mcp` command, and navigating back reset the button without a
+  listing change.
 - From this clone, `gh pr view 'owner/repo#N'` is parsed as a branch and fails. Pass the full PR URL
   (or `--repo owner/repo N`) when checking the two external catalogue PRs.
 - The two founder Habr articles ([1121634](https://habr.com/ru/articles/1121634/),
@@ -382,9 +383,11 @@ endpoint.
 - In the Hashnode editor the top `Update` opens Post settings; only its second `Update` submits.
   A long `typeText` into the Markdown textarea interleaved characters. Replace the entire body with
   `setValue`, type one temporary character then Backspace, verify the textarea, then confirm both
-  Update buttons. After the `Article updated` toast, public HTML can lag briefly: re-fetch after
-  several seconds before concluding the edit failed. Our dev.to, vc.ru and Hashnode copies were
-  corrected on 2026-12-20.
+  Update buttons. After `setValue`, the AX textarea line gains `focused`; locate it by its Markdown
+  placeholder rather than an exact `expanded=false` prefix. Allow several seconds for Post settings
+  to appear after the first Update before retrying. After the `Article updated` toast, public HTML
+  can lag briefly: re-fetch after several seconds before concluding the edit failed. Our dev.to,
+  vc.ru and Hashnode copies were corrected on 2026-12-20.
 - Third-party syndications of those posts still repeat the annual-only price (phu.lt and Hamidun
   News). They are not our controlled pages; record the mismatch, not change our offer to match it.
 - Give the GitHub repository-card Website URL `utm_source=github`. GitHub outbound links can omit
