@@ -1889,3 +1889,10 @@ submission.
 - After 08:00Z, Google accepted `Запросить индексирование` for the exact `/buy` URL while its cached status was `URL нет в индексе Google` and `URL неизвестен Google`. It confirmed: `URL добавлен в приоритетную очередь сканирования`.
 - The same confirmation appeared for `/demo`, whose cached status was still `Страница просканирована, но пока не проиндексирована`. These are accepted requests, not indexing results; do not submit them repeatedly.
 - The next request, for `/tochka`, returned `Квота превышена` with «Попробуйте повторно отправить его завтра». It was not accepted, and no further requests were sent. The reset provided only two request slots, so stop at the first quota message instead of assuming a larger daily allowance.
+
+## Cash is short: prepare one paid offer and stop treating indexing as the plan (2026-12-30 07:18Z)
+
+- The owner said «деньги кончаются тем временем» at 10:16 MSK. The income goal was active but disarmed; it was resumed for round 410. Indexing is no longer the plan.
+- A fresh `/stats` check at 07:16Z shows 38 uniques / 65 pageviews, up from 32 / 50 on 21 December: six more uniques and 15 more pageviews. Sources are direct 24 / 42, habr.com 10 / 14, www.google.com 2 / 2, github 1 / 4 and moysklad-partner 1 / 3. No `buy_view_*` or `buy_submit` event was recorded. The orders scan still finds one pending order, zero paid.
+- Decision: offer free written setup help to the first three MoySklad integrators, with the client paying only for a licence (1 900 ₽ / 14 days or 5 900 ₽ / 30 days). A draft is saved at `~/.agents/fincontext-outreach/follow-up-2026-12-30.md`. It targets only the 18 addresses with prior Postbox Delivery, excluding n6 (explicit opt-out) and n17 (bounce).
+- Nothing was sent: the owner paused outreach on 20 December. Ask for explicit permission to use the project Postbox for these 18 follow-ups before sending.
