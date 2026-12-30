@@ -453,6 +453,10 @@ endpoint.
   `Delivery` means the recipient mail server accepted; it is not proof of Inbox placement. Gmail put an SPF/DKIM/DMARC-passing test in Spam
   as a lookalike. Judge authentication from raw headers and placement separately. Use the root
   `hello@oleg-sidorkin.ru` Reply-To alias because the sending subdomain is a CNAME and has no MX.
+- A Postbox `Delivery` snapshot is not final. A `Complaint` is a hard opt-out: add the contact to
+  `~/.agents/fincontext-outreach/suppression-2026-12-30.json`, never email them again, and pause
+  further outreach while statuses settle. On 30 December, 18 follow-ups showed 18 Delivery at
+  08:16Z, then one of them was a Complaint at 08:25Z.
 - `docs/DISTRIBUTION.md` is English-only and has no Russian twin. Do not add one or assume one
   exists; an earlier `wc docs/DISTRIBUTION.ru.md` failed after a handoff mentioned a twin.
 

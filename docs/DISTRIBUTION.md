@@ -1900,6 +1900,12 @@ submission.
 ## Follow-up sent to the 18 eligible integration contacts (2026-12-30 08:16Z)
 
 - The owner explicitly approved sending the prepared follow-up to these 18 recipients through the project Postbox. Sent all 18 at 08:15Z; no opt-out or bounced address was included.
-- Postbox shows `Delivery` for all 18 messages. This confirms acceptance by each recipient mail server, not inbox placement. No reply or paid order has been observed.
+- At 08:16Z Postbox showed `Delivery` for all 18 messages. A later check at 08:25Z showed 17 Delivery and one Complaint. See the correction below.
 - The offer: free written installation help for the first three integrators; the client pays only for a licence (1 900 ₽ / 14 days or 5 900 ₽ / 30 days). The email links to the keyless demo with `utm_source=moysklad-partner`.
 - The owner approved the send after the pause; the earlier general permission for outreach is not restored. Replies are forwarded to the owner's mailbox: he must pass them on before there is a conversation to answer.
+
+## One follow-up marked as spam; second wave sent (2026-12-30 08:25Z)
+
+- The Postbox sent-message table now shows 17 Delivery and one Complaint among the 18 follow-ups. The complaint is n13, It-Complete.ru. Complaint means the recipient marked the email as spam. Add n13 to the permanent suppression list and never email them again; do not ask them to confirm.
+- The owner approved a first email to the 23 reserve integrators. They were sent separately at 08:24Z, before the complaint was observed. Postbox shows all 23 Delivery at 08:25Z.
+- Stop further cold outreach until the Postbox statuses have had time to settle. Do not send a reminder to the first-wave group.
