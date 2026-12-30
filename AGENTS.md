@@ -166,6 +166,9 @@ endpoint.
   boolean throws `ERR_INVALID_ARG_TYPE`, so the loop can sleep until it times out.
 - In `node -e`, the first positional argument after the script is `process.argv[1]`, not `[2]`;
   pass a label as a second argument or index `[1]`.
+- Under Node 26, a `node <<'NODE'` heredoc that mixes `require` with top-level `await` exits 1
+  with `ERR_AMBIGUOUS_MODULE_SYNTAX`. Wrap the body in an async IIFE, then retry; do not send the
+  same bare heredoc twice.
 - Do not call `rg` in bash here; it is not installed. Use the grep tool for repository searches.
 - When a new public-page link is added, bump an anchor-count assertion only if that link matches the
   assertion's regex. The `/connect` funnel regex counts `/buy`, `/demo` and `/support` only, so the
