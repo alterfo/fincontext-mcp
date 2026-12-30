@@ -1915,3 +1915,9 @@ submission.
 - With the owner's explicit permission to check Gmail for FinContext only, the search `in:anywhere FinContext newer_than:1d` returned one unrelated dependabot thread and no outreach reply. The `deliveredto:hello@oleg-sidorkin.ru newer_than:1d` search returned no messages. No response was sent, and the absence of a reply is not a refusal.
 - Postbox still shows 40 Delivery and one Complaint. The only complaint remains n13, It-Complete.ru. The other recipients have not opted out. Do not send another cold email or reminder without a new explicit owner permission.
 - Stats remain 38 uniques / 65 pageviews, with no `buy_view_*` or `buy_submit_*` events. The orders scan still finds one pending order, zero paid and zero licences.
+
+## One-hour check: still no replies; Postbox unchanged (2026-12-30 09:25Z)
+
+- The Gmail search `in:anywhere FinContext newer_than:1d` returned only the same unrelated dependabot thread, 1–1 of 1. No recipient replied. No response was sent.
+- Postbox still shows 40 Delivery and one Complaint. The sole complaint remains n13, It-Complete.ru. The statuses have not changed since 08:56Z.
+- Stats remain 38 uniques / 65 pageviews with no `buy_*` events. Orders remain one pending order with zero paid; the tickets table is empty.
