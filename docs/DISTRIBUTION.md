@@ -1909,3 +1909,9 @@ submission.
 - The Postbox sent-message table now shows 17 Delivery and one Complaint among the 18 follow-ups. The complaint is n13, It-Complete.ru. Complaint means the recipient marked the email as spam. Add n13 to the permanent suppression list and never email them again; do not ask them to confirm.
 - The owner approved a first email to the 23 reserve integrators. They were sent separately at 08:24Z, before the complaint was observed. Postbox shows all 23 Delivery at 08:25Z.
 - Stop further cold outreach until the Postbox statuses have had time to settle. Do not send a reminder to the first-wave group.
+
+## No replies after the 30 December outreach; statuses unchanged (2026-12-30 08:56Z)
+
+- With the owner's explicit permission to check Gmail for FinContext only, the search `in:anywhere FinContext newer_than:1d` returned one unrelated dependabot thread and no outreach reply. The `deliveredto:hello@oleg-sidorkin.ru newer_than:1d` search returned no messages. No response was sent, and the absence of a reply is not a refusal.
+- Postbox still shows 40 Delivery and one Complaint. The only complaint remains n13, It-Complete.ru. The other recipients have not opted out. Do not send another cold email or reminder without a new explicit owner permission.
+- Stats remain 38 uniques / 65 pageviews, with no `buy_view_*` or `buy_submit_*` events. The orders scan still finds one pending order, zero paid and zero licences.
